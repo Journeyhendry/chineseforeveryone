@@ -82,16 +82,6 @@
    "attempts": 12
   },
   {
-   "key": "word-slow-L1-0046",
-   "kind": "word-slow",
-   "text": "吃",
-   "transcript": "饮吃。",
-   "carrierTranscript": "这个词是映尘。",
-   "x3Transcript": "音痴,音痴,音痴。",
-   "check": "beda",
-   "attempts": 12
-  },
-  {
    "key": "word-slow-L1-0511",
    "kind": "word-slow",
    "text": "饺子",
@@ -200,16 +190,6 @@
    "x3Transcript": "音诱,音诱,音诱。",
    "check": "beda",
    "attempts": 12
-  },
-  {
-   "key": "word-slow-L1-0529",
-   "kind": "word-slow",
-   "text": "椅子",
-   "transcript": "音译字。",
-   "carrierTranscript": "这个词是一字。",
-   "x3Transcript": "音译字,音译字,音译字。",
-   "check": "beda",
-   "attempts": 9
   },
   {
    "key": "word-slow-L1-0459",
@@ -472,16 +452,6 @@
    "attempts": 9
   },
   {
-   "key": "casual-c-u06-05",
-   "kind": "casual",
-   "text": "馋",
-   "transcript": "人。",
-   "carrierTranscript": "这个词是,臣。",
-   "x3Transcript": "然、然、然。",
-   "check": "beda",
-   "attempts": 12
-  },
-  {
    "key": "casual-c-u15-01",
    "kind": "casual",
    "text": "老外",
@@ -644,6 +614,42 @@
    "transcript": "能有点大有小一点的吗?",
    "check": "beda",
    "attempts": 5
+  },
+  {
+   "key": "scene-L1-0216-s",
+   "kind": "scene",
+   "text": "现在十点零五分。",
+   "transcript": "现在10点05分。",
+   "check": "beda",
+   "attempts": 5
+  },
+  {
+   "key": "scene-L1-0253-s",
+   "kind": "scene",
+   "text": "哪些是你的？",
+   "transcript": "那些是你的。",
+   "carrierTranscript": "这个词是,那些是你的。",
+   "x3Transcript": "那些是你的,那些是你的,那些是你的。",
+   "check": "beda",
+   "attempts": 6
+  },
+  {
+   "key": "scene-L1-0314-s",
+   "kind": "scene",
+   "text": "我家前边有一个商店。",
+   "transcript": "我家前面有一个商店,",
+   "check": "beda",
+   "attempts": 5
+  },
+  {
+   "key": "scene-L1-0519-d03",
+   "kind": "scene",
+   "text": "好，八块吧。",
+   "transcript": "后八块板。",
+   "carrierTranscript": "这个词是后八块板。",
+   "x3Transcript": "号8块板。",
+   "check": "beda",
+   "attempts": 6
   }
  ]
 }

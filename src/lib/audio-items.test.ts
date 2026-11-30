@@ -5,6 +5,9 @@ import words from '../../data/hsk1/words.json'
 import sentencesFile from '../../data/hsk1/sentences.json'
 import casualFile from '../../data/hsk1/casual.json'
 import dialogsFile from '../../data/hsk1/dialogs.json'
+import naturalFile from '../../data/hsk1/dialogs-natural.json'
+import wordSentencesFile from '../../data/hsk1/word-sentences.json'
+import sceneDialogsFile from '../../data/basics/scene-dialogs.json'
 import itemsFile from '../../data/hsk1/audio-items.json'
 import { NATIVE_LICENSES } from './native-audio'
 
@@ -40,14 +43,42 @@ describe('audio-items.json (daftar teks audio)', () => {
     expect(ofKind('word-slow').map((i) => i.sourceId)).toEqual(ofKind('word').map((i) => i.sourceId))
     expect(ofKind('casual-slow').map((i) => i.sourceId)).toEqual(ofKind('casual').map((i) => i.sourceId))
     for (const i of [...ofKind('word-slow'), ...ofKind('casual-slow')]) expect(i.speed).toBe(0.75)
-    for (const i of [...ofKind('word'), ...ofKind('casual'), ...ofKind('sentence'), ...ofKind('dialog')]) expect(i.speed).toBe(1)
+    for (const i of [...ofKind('word'), ...ofKind('casual'), ...ofKind('sentence'), ...ofKind('dialog'), ...ofKind('scene')]) expect(i.speed).toBe(1)
   })
 
-  it('uses P3 for everything except male dialog lines (L3)', () => {
-    for (const i of items) expect(i.voice).toBe(i.kind === 'dialog' && i.voice === 'L3' ? 'L3' : 'P3')
+  it('uses P3 for everything except male dialog / scene lines (L3)', () => {
+    for (const i of items) expect(i.voice).toBe((i.kind === 'dialog' || i.kind === 'scene') && i.voice === 'L3' ? 'L3' : 'P3')
     expect(ofKind('dialog').filter((i) => i.voice === 'L3').length).toBe(
       dialogsFile.dialogs.flatMap((d) => d.lines).filter((l) => l.gender === 'male').length,
     )
+  })
+
+  it('has an item with the right voice for every word-scene line (word-sentences + Tahap 0 scene-dialogs)', () => {
+    // Same rule as WordScene voiceOf: speaker gender (dialogs-natural.json speakers) male -> L3, else P3.
+    // speak() looks the text up in index.json (L3 map for male voices, else P3), so text + voice must match exactly.
+    const genders = naturalFile.speakers as Record<string, { gender: string }>
+    const indexed = new Set(items.filter((i) => ['word', 'casual', 'sentence', 'dialog', 'scene'].includes(i.kind)).map((i) => `${i.voice}|${i.text}`))
+    const entries = [...wordSentencesFile.entries, ...sceneDialogsFile.entries] as Array<{
+      wordId: string
+      sentence: { hanzi: string; speaker: string | null }
+      dialog: { lines: { who: string; hanzi: string }[] } | null
+    }>
+    const missing: string[] = []
+    let n = 0
+    for (const e of entries) {
+      for (const l of [{ who: e.sentence.speaker, hanzi: e.sentence.hanzi }, ...(e.dialog?.lines ?? [])]) {
+        n++
+        const voice = l.who && genders[l.who]?.gender === 'male' ? 'L3' : 'P3'
+        if (!indexed.has(`${voice}|${l.hanzi}`)) missing.push(`${e.wordId} ${voice} ${l.hanzi}`)
+      }
+    }
+    expect(n).toBeGreaterThanOrEqual(369)
+    expect(missing).toEqual([])
+    // scene items only add text/voice pairs that no other item has (index.json is keyed by text)
+    const others = new Set(items.filter((i) => i.kind !== 'scene').map((i) => `${i.voice}|${i.text}`))
+    const scene = ofKind('scene').map((i) => `${i.voice}|${i.text}`)
+    expect(new Set(scene).size).toBe(scene.length)
+    expect(scene.filter((k) => others.has(k))).toEqual([])
   })
 
   it('has unique, file-safe keys', () => {

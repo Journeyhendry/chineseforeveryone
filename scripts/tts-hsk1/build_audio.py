@@ -65,14 +65,14 @@ R3_EXTRA_ATTEMPTS = 3  # ronde 3: variasi sintesis tambahan untuk item yang teta
 G2P_FIX = {"哪些": "ㄋㄚ3ㄒㄝ1", "哪个": "ㄋㄚ3ㄍㄜ5", "谁": "ㄕㄟ2", "只": "ㄓ十1"}
 # Konsonan awal tak bersuara (frikatif/afrikat) tempat P3 kadang menambah bunyi "i" bersuara di depan.
 DEVOICE_INITIALS = {"j", "q", "x", "zh", "ch", "sh", "z", "c", "s", "f", "h"}
-KIND_ORDER = {"word": 0, "word-slow": 1, "casual": 2, "casual-slow": 3, "dialog": 4, "sentence": 5}
+KIND_ORDER = {"word": 0, "word-slow": 1, "casual": 2, "casual-slow": 3, "dialog": 4, "scene": 5, "sentence": 6}
 MAX_SHARDS = 20
 ITEMS_PER_SHARD = 4  # item gagal diproses berat (beberapa sintesis + 3 cara cek); bagi rata ke banyak shard
 # Batas durasi (detik, termasuk jeda 0,3 dtk): di luar ini hasilnya dianggap gagal (biasanya ngawur).
 DURATION_LIMITS = {
     "word": (0.3, 3.0), "word-slow": (0.3, 4.0),
     "casual": (0.3, 5.0), "casual-slow": (0.3, 7.0),
-    "sentence": (0.3, 12.0), "dialog": (0.3, 12.0),
+    "sentence": (0.3, 12.0), "dialog": (0.3, 12.0), "scene": (0.3, 12.0),
 }
 # Whisper sering salah/mengarang pada klip sangat pendek. Bila transkripsi polos gagal, teks
 # pendek dicek lagi dengan kalimat pembawa (suara DAN kecepatan sama dengan item) di depannya.
@@ -756,9 +756,10 @@ def cmd_merge(args):
     dump_json(AUDIO_DIR / "manifest.json", manifest, indent=1)
 
     # Indeks ringkas untuk website: teks -> berkas (tanpa .mp3), dimuat malas.
-    # Urutan prioritas P3: kata > ungkapan > kalimat > dialog; L3 hanya dialog laki-laki.
+    # Urutan prioritas P3: kata > ungkapan > kalimat > dialog > adegan (hsk1_items.INDEX_KINDS); L3 = baris laki-laki
+    # (dialog dan adegan). Adegan hanya berisi teks/suara yang belum ada (hsk1_items.add_scene_lines).
     idx: dict = {"v": version, "P3": {}, "L3": {}, "slow": {}}
-    order = {"word": 0, "casual": 1, "sentence": 2, "dialog": 3}
+    order = {k: n for n, k in enumerate(hsk1_items.INDEX_KINDS)}
     for it in sorted((i for i in items if i["key"] in files and i["kind"] in order), key=lambda i: order[i["kind"]]):
         tbl = idx[it["voice"]]
         tbl.setdefault(it["text"], mp3_rel(it)[:-4])

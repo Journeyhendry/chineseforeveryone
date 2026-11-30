@@ -15,7 +15,7 @@ ROOT = HERE.parent.parent
 DATA = ROOT / "data" / "hsk1"
 BASICS = ROOT / "data" / "basics"
 OUT = ROOT / "docs" / "tasks" / "task-4c-hasil.md"
-KINDS = ["word", "word-slow", "casual", "casual-slow", "dialog", "sentence"]
+KINDS = ["word", "word-slow", "casual", "casual-slow", "dialog", "scene", "sentence"]
 
 
 def load(p: Path):

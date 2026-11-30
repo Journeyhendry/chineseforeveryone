@@ -50,7 +50,8 @@ function LessonRunner({ info, data, lesson, lessonCount, attempt, onRestart }: P
   const unitWords = useMemo(() => new Map(data.words.map((w) => [w.id, w])), [data])
   const words = useMemo(() => lesson.words.map((id) => unitWords.get(id)).filter((w): w is LessonWord => w !== undefined), [lesson, unitWords])
   const [seed] = useState(newSeed)
-  const [phase, setPhase] = useState<Phase>({ kind: 'intro', i: 0 })
+  // Ulangi (attempt > 0) langsung ke latihan; kenalan kata tetap bisa dibaca lewat halaman unit.
+  const [phase, setPhase] = useState<Phase>(attempt > 0 ? { kind: 'practice' } : { kind: 'intro', i: 0 })
   const [flow, setFlow] = useState<FlowState | null>(null)
   const lessonName = `${t('learn.unitNo', { n: info.order })} · ${t('lesson.title', { n: lesson.order })}`
   useDocumentTitle(`${phase.kind === 'summary' ? t('lesson.summary.screen') : t('lesson.title', { n: lesson.order })} · ${info.title[settings.lang]}`)

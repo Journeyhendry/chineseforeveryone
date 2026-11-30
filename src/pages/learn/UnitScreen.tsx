@@ -66,24 +66,29 @@ export function UnitScreen({ info, data }: { info: LessonUnitInfo; data: UnitDat
                     {l.order}
                   </span>
                   <span className="lesson-tile-main">
-                    <span className="lesson-tile-title">{t('lesson.title', { n: l.order })}</span>
+                    <span className="lesson-tile-head">
+                      <span className="lesson-tile-title">{t('lesson.title', { n: l.order })}</span>
+                      {done ? (
+                        <span className="lesson-tile-status">
+                          <Stars stars={progress.lessons?.[l.id]?.stars ?? 0} />
+                          <span className="lesson-tile-done">
+                            <CheckIcon />
+                            <span>{t('lesson.section.done')}</span>
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="lesson-tile-status muted">{t('lesson.section.new')}</span>
+                      )}
+                    </span>
                     <span className="lesson-tile-words">
                       <span className="sr-only">{t('lesson.section.words')} </span>
-                      <span lang="zh-CN">{hanzi.join(' · ')}</span>
-                    </span>
-                  </span>
-                  <span className="lesson-tile-status">
-                    {done ? (
-                      <>
-                        <Stars stars={progress.lessons?.[l.id]?.stars ?? 0} />
-                        <span className="lesson-tile-done">
-                          <CheckIcon />
-                          <span>{t('lesson.section.done')}</span>
+                      {hanzi.map((h, i) => (
+                        <span key={i} className="lesson-tile-word" lang="zh-CN">
+                          {h}
+                          {i < hanzi.length - 1 ? <span className="sr-only">, </span> : null}
                         </span>
-                      </>
-                    ) : (
-                      <span className="muted">{t('lesson.section.new')}</span>
-                    )}
+                      ))}
+                    </span>
                   </span>
                 </a>
               </li>

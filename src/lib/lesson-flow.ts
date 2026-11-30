@@ -4,7 +4,8 @@ import { buildMatchRound, type MatchRound } from '../games/match.ts'
 import { scramble, stripEnd, tokenize, usablePieces, type GameSentence, type Lexicon, type SentenceQuestion } from '../games/sentence.ts'
 import type { Answer } from './leitner.ts'
 import type { LessonWord } from './lesson-types.ts'
-import { mulberry32, shuffle, wordQuestion, type Question } from './quiz.ts'
+import { isConfusable } from './confusables.ts'
+import { mulberry32, shuffle, type Question, type QuestionKind } from './quiz.ts'
 
 /** Jenis langkah latihan. `meaning` = huruf -> arti (pengganti `listen` bila tidak ada suara). */
 export const PRACTICE_KINDS = ['picture', 'listen', 'meaning', 'match', 'write', 'sentence', 'dialog'] as const
@@ -75,6 +76,34 @@ const replyOf = (w: FlowWord, i: number): DialogReply | null => {
 }
 const textKey = (s: string) => stripEnd(s).replace(/\s/g, '')
 
+/** Teks Mandarin yang tampil/diputar untuk kata ini (kalimat + semua baris dialog). */
+export const wordText = (w: FlowWord): string => [w.sentence?.hanzi ?? '', ...(w.dialog?.lines.map((l) => l.hanzi) ?? [])].join('\n')
+const soundKey = (w: FlowWord) => w.pinyin.trim().toLowerCase().replace(/[\s'-]/g, '')
+
+/**
+ * Soal pilihan kata (tebak gambar / dengar / huruf -> arti) dengan tepat satu jawaban benar:
+ * pengecoh tidak muncul di kalimat/dialog kata itu, tidak mudah tertukar (confusables) dengan
+ * jawaban maupun sesama pengecoh, dan (soal dengar) tidak sebunyi. Unit dulu, lalu HSK 1.
+ */
+export function choiceQuestion(kind: QuestionKind, word: FlowWord, unitWords: readonly FlowWord[], allWords: readonly FlowWord[], rng: () => number): Question | null {
+  const text = wordText(word)
+  const ok = (w: FlowWord) => w.id !== word.id && !text.includes(w.hanzi) && !isConfusable(w, word) && (kind !== 'audio-hanzi' || soundKey(w) !== soundKey(word))
+  const len = [...word.hanzi].length
+  const near = (ws: FlowWord[]) => shuffle(ws, rng).sort((a, b) => Math.abs([...a.hanzi].length - len) - Math.abs([...b.hanzi].length - len))
+  const inUnit = new Set(unitWords.map((w) => w.id))
+  const picked: FlowWord[] = []
+  for (const tier of [near(unitWords.filter(ok)), near(allWords.filter((w) => !inUnit.has(w.id) && ok(w)))]) {
+    for (const w of tier) {
+      if (picked.length === 3) break
+      if (picked.some((p) => isConfusable(p, w) || text.includes(p.hanzi) || (kind === 'audio-hanzi' && soundKey(p) === soundKey(w)))) continue
+      picked.push(w)
+    }
+  }
+  if (picked.length < 3) return null
+  const choices = shuffle([word, ...picked], rng)
+  return { kind, wordId: word.id, choices: choices.map((w) => ({ type: 'word', wordId: w.id })), answer: choices.indexOf(word) }
+}
+
 /**
  * Mini dialog: baris 1 dialog kata + pilihan balasan (benar = baris 2; pengecoh = baris 2 dialog lain,
  * unit dulu lalu HSK 1, tanpa teks kembar). null bila kata tanpa dialog atau pengecoh < 2.
@@ -84,6 +113,9 @@ export function dialogFor(word: FlowWord, unitWords: readonly FlowWord[], allWor
   const right = replyOf(word, 1)
   if (!prompt || !right) return null
   const used = new Set([textKey(prompt.hanzi), textKey(right.hanzi)])
+  // Balasan yang sebagian dari dialog ini (atau sebaliknya) bisa sama-sama pas: tidak dipakai.
+  const own = (word.dialog?.lines ?? []).map((l) => textKey(l.hanzi))
+  const overlaps = (t: string) => own.some((o) => o.includes(t) || t.includes(o))
   const inUnit = new Set(unitWords.map((w) => w.id))
   const others = (ws: readonly FlowWord[]) => shuffle(ws.filter((w) => w.id !== word.id), rng)
   const pool = [...others(unitWords), ...others(allWords.filter((w) => !inUnit.has(w.id)))]
@@ -91,7 +123,7 @@ export function dialogFor(word: FlowWord, unitWords: readonly FlowWord[], allWor
   for (const w of pool) {
     if (wrong.length === 3) break
     const r = replyOf(w, 1)
-    if (!r || used.has(textKey(r.hanzi))) continue
+    if (!r || used.has(textKey(r.hanzi)) || overlaps(textKey(r.hanzi))) continue
     used.add(textKey(r.hanzi))
     wrong.push(r)
   }
@@ -119,12 +151,18 @@ const FILLER: Partial<Record<PracticeKind, number>> = { meaning: 2, listen: 1 }
 function makeStep(kind: PracticeKind, word: FlowWord, input: PlanInput, rng: () => number): PracticeStep | null {
   const base = { id: `${kind}:${word.id}`, retry: false, wordId: word.id }
   switch (kind) {
-    case 'picture':
-      return { ...base, kind, question: wordQuestion('meaning-hanzi', word, input.unitWords, rng) }
-    case 'listen':
-      return { ...base, kind, question: wordQuestion('audio-hanzi', word, input.unitWords, rng) }
-    case 'meaning':
-      return { ...base, kind, question: wordQuestion('hanzi-meaning', word, input.unitWords, rng) }
+    case 'picture': {
+      const question = choiceQuestion('meaning-hanzi', word, input.unitWords, input.allWords, rng)
+      return question ? { ...base, kind, question } : null
+    }
+    case 'listen': {
+      const question = choiceQuestion('audio-hanzi', word, input.unitWords, input.allWords, rng)
+      return question ? { ...base, kind, question } : null
+    }
+    case 'meaning': {
+      const question = choiceQuestion('hanzi-meaning', word, input.unitWords, input.allWords, rng)
+      return question ? { ...base, kind, question } : null
+    }
     case 'write':
       return { ...base, kind, char: word.hanzi }
     case 'sentence': {

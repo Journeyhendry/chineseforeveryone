@@ -4,8 +4,10 @@ import lessons from '../../data/hsk1/mini-lessons.json'
 import scenes from '../../public/art/scenes/index.json'
 import { buildLexicon, isSentenceCorrect } from '../games/sentence'
 import { ALL_WORDS, UNITS } from '../games/testdata'
+import { isConfusable } from './confusables'
 import {
   advance,
+  choiceQuestion,
   dialogFor,
   flowAnswers,
   flowDone,
@@ -23,6 +25,7 @@ import {
   stepWords,
   type PlanInput,
   type PracticeStep,
+  wordText,
 } from './lesson-flow'
 import { lessonStarsFor } from './progress'
 import { mulberry32 } from './quiz'
@@ -106,8 +109,9 @@ describe('data hilang dilewati', () => {
   })
   it('data sangat sedikit: lebih pendek tapi tetap sah, tanpa langkah kembar', () => {
     const steps = planLesson(inputFor('u01-l1', { audio: false, hasScene: () => false, hasStrokes: () => false, allWords: [], unitWords: inputFor('u01-l1').words }))
-    // tiap kata: meaning (+ dialog bila ada pengecoh); + pasang pasangan
-    expect(steps.length).toBeGreaterThanOrEqual(5)
+    // pengecoh tidak cukup (kata saling muncul di kalimat / mudah tertukar): soal pilihan dilewati, pasang pasangan tetap
+    expect(steps.length).toBeGreaterThanOrEqual(1)
+    expect(steps.some((s) => s.kind === 'match')).toBe(true)
     expect(new Set(steps.map((s) => s.id)).size).toBe(steps.length)
   })
   it('kalimat dengan kata di luar HSK 1 / tak terpotong -> tidak ada susun kalimat', () => {
@@ -219,5 +223,59 @@ describe('alur: ulang yang salah + nilai', () => {
     expect(answers).toHaveLength(steps.filter((x) => x.kind !== 'match').length)
     expect(answers.every((a) => !a.correct)).toBe(true)
     expect(new Set(flowWrongWords(s))).toEqual(new Set(inputFor('u01-l1').words.map((w) => w.id)))
+  })
+})
+
+describe('tidak ada soal berjawaban ganda (semua pelajaran, beberapa seed)', () => {
+  const strip = (s: string) => s.replace(/[\p{P}\p{S}\s]/gu, '')
+  for (const audio of [true, false]) {
+    it(`soal pilihan & mini dialog: tepat satu jawaban benar (suara ${audio ? 'ada' : 'tidak ada'})`, () => {
+      let checked = 0
+      for (const l of lessons.lessons) {
+        for (const seed of [1, 2, 3, 4, 5, 6]) {
+          const input = inputFor(l.id, { seed, audio })
+          for (const s of planLesson(input)) {
+            if (s.kind === 'picture' || s.kind === 'listen' || s.kind === 'meaning') {
+              const target = byId.get(s.wordId)!
+              const opts = s.question.choices.map((c) => byId.get(c.type === 'word' ? c.wordId : '')!)
+              const at = `${l.id} seed ${seed} ${s.id}`
+              expect(opts, at).toHaveLength(4)
+              expect(opts[s.question.answer].id, at).toBe(target.id)
+              expect(new Set(opts.map((o) => o.hanzi)).size, at).toBe(4)
+              const text = wordText(target)
+              for (const o of opts) if (o.id !== target.id) expect(text.includes(o.hanzi), `${at}: ${o.hanzi} ada di kalimat`).toBe(false)
+              for (const a of opts) for (const b of opts) if (a.id !== b.id) expect(isConfusable(a, b), `${at}: ${a.hanzi}/${b.hanzi}`).toBe(false)
+              if (s.kind === 'listen') expect(new Set(opts.map((o) => o.pinyin.toLowerCase().replace(/\s/g, ''))).size, at).toBe(4)
+              checked++
+            }
+            if (s.kind === 'dialog') {
+              const own = byId.get(s.wordId)!.dialog!.lines.map((x) => strip(x.hanzi))
+              const texts = s.choices.map((c) => strip(c.hanzi))
+              expect(new Set(texts).size).toBe(texts.length)
+              s.choices.forEach((c, i) => {
+                if (i === s.answer) return
+                const t = strip(c.hanzi)
+                expect(own.some((o) => o.includes(t) || t.includes(o)), `${l.id} ${c.hanzi}`).toBe(false)
+              })
+              checked++
+            }
+          }
+        }
+      }
+      expect(checked).toBeGreaterThan(1000)
+    })
+  }
+
+  it('contoh: 很 tidak jadi pengecoh 好 (kalimat 很好！), 你/您 tidak bersama', () => {
+    const hao = byId.get('L1-0138')!
+    expect(hao.hanzi).toBe('好')
+    const input = inputFor('u01-l1')
+    for (let seed = 0; seed < 50; seed++) {
+      const q = choiceQuestion('meaning-hanzi', hao, input.unitWords, input.allWords, mulberry32(seed))!
+      const hz = q.choices.map((c) => byId.get(c.type === 'word' ? c.wordId : '')!.hanzi)
+      for (const h of hz) if (h !== '好') expect(wordText(hao).includes(h)).toBe(false)
+      expect(hz.includes('你') && hz.includes('您')).toBe(false)
+    }
+    expect(isConfusable(byId.get('L1-0271')!, byId.get('L1-0274')!)).toBe(true)
   })
 })

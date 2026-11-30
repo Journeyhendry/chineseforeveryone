@@ -1,17 +1,18 @@
 // Cadangan progres: file JSON yang diunduh murid dan dipulihkan di browser lain.
+// Versi 2 (task 11) membawa progres v2; file versi 1 tetap dibaca (progresnya dimigrasi di normalizeProgress).
 import { localDay } from './dates.ts'
 import { isMastered } from './leitner.ts'
 import { normalizeProgress, type Progress } from './progress.ts'
 import { normalizeSettings, type Settings } from './settings.ts'
 
 export const BACKUP_APP = 'xue-mandarin'
-export const BACKUP_VERSION = 1
+export const BACKUP_VERSION = 2
 export const BACKUP_MAX_BYTES = 2 * 1024 * 1024
 
 export interface Backup {
   app: typeof BACKUP_APP
   kind: 'backup'
-  version: 1
+  version: 2
   exportedAt: string
   progress: Progress
   settings: Settings
@@ -22,6 +23,9 @@ export interface BackupSummary {
   wordsTracked: number
   wordsMastered: number
   bestStreak: number
+  /** Task 11: pelajaran kecil selesai & unit emas. */
+  lessonsDone: number
+  unitsGold: number
   /** ISO, atau null bila tanggal di file tidak terbaca. */
   exportedAt: string | null
 }
@@ -45,6 +49,8 @@ export function summarize(progress: Progress, exportedAt: string | null): Backup
     wordsTracked: entries.length,
     wordsMastered: entries.filter(isMastered).length,
     bestStreak: progress.streak?.best ?? 0,
+    lessonsDone: Object.keys(progress.lessons ?? {}).length,
+    unitsGold: Object.values(progress.exams ?? {}).filter((e) => e.gold === true).length,
     exportedAt,
   }
 }

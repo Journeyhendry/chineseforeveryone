@@ -5,9 +5,13 @@
 // Kolom task 8 (semuanya opsional): `words` (Leitner), `today` (kata dijawab hari ini), `streak`.
 // Kolom task 0 (opsional): `basics` = hasil latihan Tahap 0 per bagian (bentuk sama dengan unit;
 // tidak masuk Leitner kata HSK 1).
+// Versi 2 (task 11, kunci tetap sama): `lessons` (pelajaran kecil) dan `exams` (ujian unit). Data v1 dimigrasi di
+// normalizeProgress (lihat migrateV1); kolom lama tetap dipakai layar yang ada.
+import miniLessonsFile from '../../data/hsk1/mini-lessons.json'
 import { BASICS_PARTS, type BasicsPart } from './basics.ts'
 import { normalizeStreak, normalizeToday, normalizeWords, type LeitnerEntry, type Streak, type TodayList } from './leitner.ts'
 import { GAME_KINDS, type GameKind } from '../games/kinds.ts'
+import { lessonIndexOf, type LessonIndex } from './mini-lessons.ts'
 
 export type Stars = 0 | 1 | 2 | 3
 
@@ -19,8 +23,30 @@ export interface UnitProgress {
   completedAt?: string
 }
 
+export interface LessonProgress {
+  /** Nilai terbaik 0..1. */
+  bestScore: number
+  /** Pelajaran yang tercatat selalu selesai, jadi bintang 1..3 (lessonStarsFor). */
+  stars: Stars
+  completedAt?: string
+}
+
+export interface ExamProgress {
+  bestScore: number
+  lastScore: number
+  /** Id soal ujian terakhir, supaya ujian berikut memilih soal lain. */
+  lastQuestionIds: string[]
+  attempts: number
+  /** Waktu pertama kali lulus (>= SKIP_PASS), ISO. */
+  passedAt?: string
+  /** Pernah 100 %. Tidak pernah dicabut. */
+  gold?: boolean
+  /** Dibuat dari unit selesai di progres v1: dianggap lulus walau nilainya di bawah SKIP_PASS. */
+  migrated?: true
+}
+
 export interface Progress {
-  version: 1
+  version: 2
   units: Record<string, UnitProgress>
   /** Unit dengan order <= nilai ini terbuka lewat tes loncat. */
   skipUnlockedThrough?: number
@@ -32,6 +58,10 @@ export interface Progress {
   basics?: Partial<Record<BasicsPart, UnitProgress>>
   /** Task 7: skor terbaik game per unit (bintang 0-3) + berapa kali dimainkan. Tidak memengaruhi bintang unit. */
   games?: Record<string, Partial<Record<GameKind, GameProgress>>>
+  /** Task 11: hasil pelajaran kecil (kunci = id pelajaran, mis. u01-l1). */
+  lessons?: Record<string, LessonProgress>
+  /** Task 11: hasil ujian unit (kunci = id unit). Ruang untuk lencana level (stage E) ditambah sebagai kolom baru. */
+  exams?: Record<string, ExamProgress>
 }
 
 export interface GameProgress {
@@ -47,9 +77,18 @@ export interface UnitRef {
 export const PROGRESS_KEY = 'xue.progress.v1'
 export const SKIP_PASS = 0.8
 
-export const emptyProgress = (): Progress => ({ version: 1, units: {} })
+export const emptyProgress = (): Progress => ({ version: 2, units: {} })
 
 const UNIT_ID = /^[a-z0-9-]{1,32}$/
+/** Id pelajaran: `<unitId>-l<n>`; unitId dipakai untuk saringan knownUnitIds. */
+const LESSON_ID = /^([a-z0-9-]{1,32})-l([1-9][0-9]?)$/
+const QUESTION_ID = /^[A-Za-z0-9._:-]{1,64}$/
+const MAX_LESSONS = 2000
+export const MAX_LAST_QUESTIONS = 60
+const MAX_ATTEMPTS = 1_000_000
+
+/** Indeks pelajaran per unit dari data/hsk1/mini-lessons.json (dipakai migrasi v1). */
+export const MINI_LESSON_INDEX: LessonIndex = lessonIndexOf(miniLessonsFile)
 
 export function starsFor(score: number): Stars {
   if (score >= 0.9) return 3
@@ -57,6 +96,17 @@ export function starsFor(score: number): Stars {
   if (score >= 0.6) return 1
   return 0
 }
+
+/** Bintang pelajaran (task 11): >= 0.9 -> 3, >= 0.7 -> 2, selesai -> 1. */
+export function lessonStarsFor(score: number): Stars {
+  if (score >= 0.9) return 3
+  if (score >= 0.7) return 2
+  return 1
+}
+
+const clamp01 = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(1, Math.max(0, v)) : 0)
+const isTime = (v: unknown): v is string => typeof v === 'string' && v.length > 0 && v.length <= 64
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v)
 
 function normalizeUnit(raw: unknown): UnitProgress | null {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return null
@@ -69,10 +119,11 @@ function normalizeUnit(raw: unknown): UnitProgress | null {
 }
 
 /**
- * Pulihkan data apa pun (string JSON, objek, null) menjadi Progress yang valid, per kolom.
- * `knownUnitIds` (opsional): unit di luar daftar dibuang.
+ * Pulihkan data apa pun (string JSON, objek, null) menjadi Progress v2 yang valid, per kolom.
+ * `knownUnitIds` (opsional): unit di luar daftar dibuang (juga pelajaran & ujiannya).
+ * Data tanpa `version: 2` dianggap v1 dan dimigrasi (migrateV1) memakai `lessonIndex`.
  */
-export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>): Progress {
+export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>, lessonIndex: LessonIndex = MINI_LESSON_INDEX): Progress {
   let data: unknown = raw
   if (typeof raw === 'string') {
     try {
@@ -92,7 +143,7 @@ export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>)
       if (u) units[id] = u
     }
   }
-  const out: Progress = { version: 1, units }
+  const out: Progress = { version: 2, units }
   const skip = o.skipUnlockedThrough
   if (typeof skip === 'number' && Number.isInteger(skip) && skip >= 2 && skip <= 1000) out.skipUnlockedThrough = skip
   const words = normalizeWords(o.words)
@@ -105,7 +156,90 @@ export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>)
   if (basics) out.basics = basics
   const games = normalizeGames(o.games, known)
   if (games) out.games = games
+  if (o.version !== 2) return migrateV1(out, lessonIndex)
+  const lessons = normalizeLessons(o.lessons, known)
+  if (lessons) out.lessons = lessons
+  const exams = normalizeExams(o.exams, known)
+  if (exams) out.exams = exams
   return out
+}
+
+/**
+ * Migrasi v1 -> v2 (murni). Tiap unit selesai di v1 (>= 1 bintang): semua pelajarannya selesai dengan nilai unit lama,
+ * dan ujiannya dianggap lulus (`migrated: true`, emas bila nilai 1), supaya tidak ada unit yang terkunci lagi.
+ * Kolom v1 lain disalin apa adanya. `p` sudah dinormalisasi (kolom units dkk.).
+ */
+export function migrateV1(p: Progress, lessonIndex: LessonIndex = MINI_LESSON_INDEX): Progress {
+  const lessons: Record<string, LessonProgress> = {}
+  const exams: Record<string, ExamProgress> = {}
+  for (const [unitId, u] of Object.entries(p.units)) {
+    if (u.stars < 1) continue
+    for (const lessonId of lessonIndex[unitId] ?? []) {
+      const l: LessonProgress = { bestScore: u.bestScore, stars: lessonStarsFor(u.bestScore) }
+      if (u.completedAt) l.completedAt = u.completedAt
+      lessons[lessonId] = l
+    }
+    const e: ExamProgress = { bestScore: u.bestScore, lastScore: u.bestScore, lastQuestionIds: [], attempts: 0 }
+    if (u.completedAt) e.passedAt = u.completedAt
+    if (u.bestScore === 1) e.gold = true
+    e.migrated = true
+    exams[unitId] = e
+  }
+  const out: Progress = { ...p, version: 2 }
+  if (Object.keys(lessons).length) out.lessons = lessons
+  if (Object.keys(exams).length) out.exams = exams
+  return out
+}
+
+function normalizeLessons(raw: unknown, known: Set<string> | null): Progress['lessons'] | undefined {
+  if (!isRecord(raw)) return undefined
+  const out: NonNullable<Progress['lessons']> = {}
+  let n = 0
+  for (const [id, value] of Object.entries(raw)) {
+    const m = LESSON_ID.exec(id)
+    if (!m || (known && !known.has(m[1])) || !isRecord(value)) continue
+    if (n++ >= MAX_LESSONS) break
+    const score = clamp01(value.bestScore)
+    const l: LessonProgress = { bestScore: score, stars: lessonStarsFor(score) }
+    if (isTime(value.completedAt)) l.completedAt = value.completedAt
+    out[id] = l
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
+/** Id soal: string aman (huruf, angka, . _ : -), maks 64 huruf, tanpa duplikat, maks MAX_LAST_QUESTIONS. */
+function normalizeQuestionIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return []
+  const out: string[] = []
+  for (const id of raw) {
+    if (out.length >= MAX_LAST_QUESTIONS) break
+    if (typeof id === 'string' && QUESTION_ID.test(id) && !out.includes(id)) out.push(id)
+  }
+  return out
+}
+
+function normalizeExam(raw: unknown): ExamProgress | null {
+  if (!isRecord(raw)) return null
+  const last = clamp01(raw.lastScore)
+  const best = Math.max(clamp01(raw.bestScore), last)
+  const attempts = typeof raw.attempts === 'number' && Number.isInteger(raw.attempts) ? Math.min(MAX_ATTEMPTS, Math.max(0, raw.attempts)) : 0
+  const e: ExamProgress = { bestScore: best, lastScore: last, lastQuestionIds: normalizeQuestionIds(raw.lastQuestionIds), attempts }
+  const migrated = raw.migrated === true
+  if (isTime(raw.passedAt) && (best >= SKIP_PASS || migrated)) e.passedAt = raw.passedAt
+  if (raw.gold === true || best === 1) e.gold = true
+  if (migrated) e.migrated = true
+  return e
+}
+
+function normalizeExams(raw: unknown, known: Set<string> | null): Progress['exams'] | undefined {
+  if (!isRecord(raw)) return undefined
+  const out: NonNullable<Progress['exams']> = {}
+  for (const [unitId, value] of Object.entries(raw)) {
+    if (!UNIT_ID.test(unitId) || (known && !known.has(unitId))) continue
+    const e = normalizeExam(value)
+    if (e) out[unitId] = e
+  }
+  return Object.keys(out).length ? out : undefined
 }
 
 function normalizeBasics(raw: unknown): Progress['basics'] | null {
@@ -217,6 +351,45 @@ export function recordBasicsResult(p: Progress, part: BasicsPart, score: number,
   const completedAt = old?.completedAt ?? (stars >= 1 ? now.toISOString() : undefined)
   if (completedAt) next.completedAt = completedAt
   return { ...p, basics: { ...p.basics, [part]: next } }
+}
+
+// ---------- pelajaran kecil & ujian unit (task 11) ----------
+
+export const isLessonDone = (p: Progress, lessonId: string) => p.lessons?.[lessonId] !== undefined
+/** Lulus = pernah >= SKIP_PASS, atau unit selesai di progres v1 (migrated). */
+export function isExamPassed(p: Progress, unitId: string): boolean {
+  const e = p.exams?.[unitId]
+  return e !== undefined && (e.bestScore >= SKIP_PASS || e.migrated === true)
+}
+export const isUnitGold = (p: Progress, unitId: string) => p.exams?.[unitId]?.gold === true
+
+/** Simpan hasil pelajaran yang selesai; hanya nilai terbaik. Pelajaran selesai selalu >= 1 bintang. */
+export function recordLessonResult(p: Progress, lessonId: string, score: number, now: Date): Progress {
+  const s = clamp01(score)
+  const old = p.lessons?.[lessonId]
+  if (old && old.bestScore >= s) return p
+  const next: LessonProgress = { bestScore: s, stars: lessonStarsFor(s), completedAt: old?.completedAt ?? now.toISOString() }
+  return { ...p, lessons: { ...p.lessons, [lessonId]: next } }
+}
+
+/**
+ * Simpan hasil ujian unit: percobaan +1, nilai & soal terakhir selalu ditimpa, nilai terbaik dijaga;
+ * >= SKIP_PASS memberi passedAt (sekali), 100 % memberi emas (tidak pernah dicabut).
+ */
+export function recordExamResult(p: Progress, unitId: string, score: number, questionIds: readonly string[], now: Date): Progress {
+  const s = clamp01(score)
+  const old = p.exams?.[unitId]
+  const next: ExamProgress = {
+    bestScore: Math.max(old?.bestScore ?? 0, s),
+    lastScore: s,
+    lastQuestionIds: normalizeQuestionIds(questionIds),
+    attempts: Math.min(MAX_ATTEMPTS, (old?.attempts ?? 0) + 1),
+  }
+  const passedAt = old?.passedAt ?? (s >= SKIP_PASS ? now.toISOString() : undefined)
+  if (passedAt) next.passedAt = passedAt
+  if (old?.gold || s === 1) next.gold = true
+  if (old?.migrated) next.migrated = true
+  return { ...p, exams: { ...p.exams, [unitId]: next } }
 }
 
 // ---------- penyimpanan ----------

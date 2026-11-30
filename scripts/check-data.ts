@@ -9,6 +9,7 @@ import { checkDataLinks, type DataSet } from '../src/lib/data-links.ts'
 import { buildOutputs, checkPinyin, reviewGate, segmentText, type ReviewFile } from '../src/lib/word-sentences.ts'
 import { buildSceneLines, MAX_OUTSIDE_PER_BASICS_LINE, type BasicsDialogsFile, type SceneLinksFile } from '../src/lib/basics-scenes.ts'
 import type { Speaker, UnitData } from '../src/lib/lesson-types.ts'
+import { buildMiniLessons, checkMiniLessons, formatMiniLessons, type MiniLessonsFile, type MiniLessonsInput } from '../src/lib/mini-lessons.ts'
 import { fileUrl, loadWordSentencesInput, WORD_SENTENCES, WORD_SENTENCES_REPORT, WORD_SENTENCES_REVIEW } from './word-sentences-input.ts'
 
 const root = new URL('..', import.meta.url)
@@ -122,6 +123,18 @@ if (existsSync(fileUrl(WORD_SENTENCES))) {
     }
   }
   console.log(`Tahap 0 scenes: ${dialogs.entries.length} greeting dialogs (${lines} lines) checked, scene-lines.json ${built ? 'rebuilt and compared' : 'not built'}`)
+}
+// Pelajaran kecil (task 11): tiap kata tepat satu pelajaran milik unitnya, 3-5 pelajaran per unit, 3-4 kata, dan file
+// sama dengan hasil build ulang (unit `manual` disalin apa adanya).
+{
+  const text = readFileSync(new URL('data/hsk1/mini-lessons.json', root), 'utf8')
+  const file = JSON.parse(text) as MiniLessonsFile
+  const visuals = hsk1<{ items: MiniLessonsInput['visuals'] }>('visuals.json').items
+  errors.push(...checkMiniLessons(file, data.units, data.words.map((w) => w.id)))
+  if (formatMiniLessons(buildMiniLessons({ units: data.units, words: data.words, visuals, existing: file }).file) !== text) {
+    errors.push('data/hsk1/mini-lessons.json is out of date: run `npm run build:mini-lessons`')
+  }
+  console.log(`mini lessons: ${file.lessons.length} lessons checked`)
 }
 console.log(
   `words ${data.words.length}, units ${data.units.length}, sentences ${data.sentences.length}, casual ${data.casual.length}, dialogs ${data.dialogs.length}, visuals ${data.visuals.length}, scenes ${data.scenes.length}, HSK 2 preview words ${data.preview.words.length}`,

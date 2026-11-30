@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "units": {
+    "u01": { "bestScore": 1, "stars": 3, "completedAt": "2026-11-20T09:15:00.000Z" },
+    "u02": { "bestScore": 0.8333333333333334, "stars": 2, "completedAt": "2026-11-21T10:00:00.000Z" },
+    "u03": { "bestScore": 0.6666666666666666, "stars": 1, "completedAt": "2026-11-22T11:30:00.000Z" },
+    "u04": { "bestScore": 0.75, "stars": 2 },
+    "u05": { "bestScore": 0.4166666666666667, "stars": 0 }
+  },
+  "skipUnlockedThrough": 7,
+  "words": {
+    "L1-0517": { "box": 3, "due": "2026-12-01", "seen": 6, "wrong": 1, "last": "2026-11-27" },
+    "L1-0271": { "box": 5, "due": "2026-12-20", "seen": 9, "wrong": 0, "last": "2026-11-28" },
+    "L1-0380": { "box": 1, "due": "2026-11-29", "seen": 2, "wrong": 2, "last": "2026-11-28" }
+  },
+  "today": { "day": "2026-11-28", "words": ["L1-0271", "L1-0380"] },
+  "streak": { "last": "2026-11-28", "current": 4, "best": 6 },
+  "basics": {
+    "nada": { "bestScore": 0.9, "stars": 3, "completedAt": "2026-11-18T08:00:00.000Z" },
+    "pinyin": { "bestScore": 0.5, "stars": 0 }
+  },
+  "games": {
+    "u01": { "jodohkan": { "best": 3, "plays": 4 }, "kartu": { "best": 2, "plays": 1 } },
+    "u02": { "susun": { "best": 1, "plays": 2 } }
+  }
+}

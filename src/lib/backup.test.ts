@@ -19,7 +19,7 @@ function sample(): Progress {
 describe('makeBackup / backupFileName', () => {
   it('bentuk objek dan nama file', () => {
     const b = makeBackup(emptyProgress(), settings, now)
-    expect(b).toMatchObject({ app: 'xue-mandarin', kind: 'backup', version: 1, exportedAt: now.toISOString() })
+    expect(b).toMatchObject({ app: 'xue-mandarin', kind: 'backup', version: 2, exportedAt: now.toISOString() })
     expect(backupFileName(new Date(2026, 10, 3, 12))).toBe('xue-mandarin-cadangan-2026-11-03.json')
   })
 })
@@ -32,7 +32,7 @@ describe('parseBackup', () => {
     if (!r.ok) return
     expect(r.progress).toEqual(p)
     expect(r.settings).toEqual(settings)
-    expect(r.summary).toEqual({ unitsDone: 1, wordsTracked: 2, wordsMastered: 1, bestStreak: 2, exportedAt: now.toISOString() })
+    expect(r.summary).toEqual({ unitsDone: 1, wordsTracked: 2, wordsMastered: 1, bestStreak: 2, lessonsDone: 0, unitsGold: 0, exportedAt: now.toISOString() })
   })
 
   it('terlalu besar', () => {
@@ -58,7 +58,7 @@ describe('parseBackup', () => {
     for (const t of bad) expect(parseBackup(t), t).toEqual({ ok: false, error: 'not-backup' })
   })
   it('versi lebih baru', () => {
-    const t = JSON.stringify({ ...makeBackup(emptyProgress(), settings, now), version: 2 })
+    const t = JSON.stringify({ ...makeBackup(emptyProgress(), settings, now), version: 3 })
     expect(parseBackup(t)).toEqual({ ok: false, error: 'newer-version' })
   })
   it('file sebagian rusak tetap dipulihkan per kolom', () => {
@@ -78,6 +78,7 @@ describe('parseBackup', () => {
     expect(r.ok).toBe(true)
     if (!r.ok) return
     expect(r.progress.units).toEqual({ u01: { bestScore: 0.8, stars: 2 } })
+    expect(r.progress.exams?.u01).toMatchObject({ bestScore: 0.8, migrated: true })
     expect(r.progress.words).toEqual({ a: { box: 5, due: '2026-12-01', seen: 0, wrong: 0 } })
     expect(r.progress.streak).toBeUndefined()
     expect(r.settings).toEqual({ ...DEFAULT_SETTINGS, lang: 'en' })

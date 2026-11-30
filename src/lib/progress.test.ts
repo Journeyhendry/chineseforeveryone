@@ -37,18 +37,19 @@ describe('normalizeProgress', () => {
       },
       skipUnlockedThrough: 'lima',
     })
-    expect(p).toEqual({
-      version: 1,
-      units: {
-        u01: { bestScore: 0.95, stars: 3, completedAt: '2026-01-01T00:00:00Z' },
-        u02: { bestScore: 0, stars: 0 },
-        u03: { bestScore: 1, stars: 3 },
-      },
+    expect(p.version).toBe(2)
+    expect(p.units).toEqual({
+      u01: { bestScore: 0.95, stars: 3, completedAt: '2026-01-01T00:00:00Z' },
+      u02: { bestScore: 0, stars: 0 },
+      u03: { bestScore: 1, stars: 3 },
     })
+    expect(p.skipUnlockedThrough).toBeUndefined()
+    // Bukan version 2 -> dimigrasi: unit selesai mendapat ujian lulus.
+    expect(Object.keys(p.exams ?? {}).sort()).toEqual(['u01', 'u03'])
   })
 
   it('units salah tipe, skip valid', () => {
-    expect(normalizeProgress('{"units":[1],"skipUnlockedThrough":3}')).toEqual({ version: 1, units: {}, skipUnlockedThrough: 3 })
+    expect(normalizeProgress('{"units":[1],"skipUnlockedThrough":3}')).toEqual({ version: 2, units: {}, skipUnlockedThrough: 3 })
     expect(normalizeProgress({ skipUnlockedThrough: 2.5 }).skipUnlockedThrough).toBeUndefined()
     expect(normalizeProgress({ skipUnlockedThrough: -1 }).skipUnlockedThrough).toBeUndefined()
   })
@@ -99,7 +100,7 @@ describe('aturan buka unit', () => {
   })
 
   it('skipUnlockedThrough membuka sampai N', () => {
-    const p: Progress = { version: 1, units: {}, skipUnlockedThrough: 3 }
+    const p: Progress = { version: 2, units: {}, skipUnlockedThrough: 3 }
     expect(units.map((u) => unitStatus(u, units, p))).toEqual(['open', 'open', 'open', 'locked', 'locked'])
   })
 })
@@ -189,9 +190,12 @@ describe('progres lama dengan unit / kata yang sudah tidak ada (task 2b: HSK 1 j
 })
 
 describe('kolom task 8 di normalizeProgress', () => {
-  it('data lama (hanya units) tidak berubah', () => {
+  it('data lama (hanya units) tidak berubah, hanya ditambah hasil migrasi v2', () => {
     const old = { version: 1, units: { u01: { bestScore: 0.8, stars: 2 } }, skipUnlockedThrough: 3 }
-    expect(normalizeProgress(old)).toEqual(old)
+    const { lessons, exams, ...rest } = normalizeProgress(old)
+    expect(rest).toEqual({ ...old, version: 2 })
+    expect(lessons).toBeDefined()
+    expect(exams?.u01).toBeDefined()
   })
 
   it('memulihkan words / today / streak per kolom', () => {
@@ -219,7 +223,8 @@ describe('kolom task 8 di normalizeProgress', () => {
 
   it('kolom baru rusak seluruhnya -> dibuang, kolom lama utuh', () => {
     const p = normalizeProgress({ units: { u01: { bestScore: 1 } }, words: [1, 2], today: { day: 'x' }, streak: { last: 5 } })
-    expect(p).toEqual({ version: 1, units: { u01: { bestScore: 1, stars: 3 } } })
+    expect(p).toEqual({ version: 2, units: { u01: { bestScore: 1, stars: 3 } }, lessons: p.lessons, exams: p.exams })
+    expect(p.words).toBeUndefined()
   })
 
   it('id kata yang tak ada di data tetap disimpan', () => {

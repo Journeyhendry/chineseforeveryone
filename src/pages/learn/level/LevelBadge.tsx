@@ -25,7 +25,7 @@ export function LevelBadge({ level, earned, size = 96, label, pop = false }: { l
       <circle className="lb-medal" cx="60" cy="56" r="48" />
       <circle className="lb-ring" cx="60" cy="56" r="38" />
       <path className="lb-star" d="M60 17 L63.5 25 L72 25.6 L65.5 31 L67.6 39.4 L60 34.8 L52.4 39.4 L54.5 31 L48 25.6 L56.5 25 Z" />
-      <text className="lb-mark" x="60" y="66" textAnchor="middle" fontSize={level === 'hsk1' ? 24 : 19}>
+      <text className="lb-mark" x="60" y="66" textAnchor="middle" fontSize={level === 'hsk1' ? 24 : 16}>
         {mark}
       </text>
       <text className="lb-word" x="60" y="85" textAnchor="middle" fontSize="11">

@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { PageHeader } from '../components/ComingSoon'
 import { useT } from '../i18n/context'
 import { BOXES, BOX_DAYS, boxCounts, currentStreak, trackedCount, todayCount } from '../lib/leitner'
@@ -21,7 +22,7 @@ function Stat({ label, value, note }: { label: string; value: string; note?: str
   )
 }
 
-function Summary({ bank }: { bank: WordBank }) {
+function Summary({ bank, children }: { bank: WordBank; children: ReactNode }) {
   const t = useT()
   const { settings } = useSettings()
   const progress = useProgress()
@@ -50,8 +51,12 @@ function Summary({ bank }: { bank: WordBank }) {
         </dl>
       </section>
 
-      <LevelsCard progress={progress} units={units} />
-      <ExamsCard progress={progress} units={units} />
+      <div className="progress-cols">
+        <div className="progress-col-main">
+          <ExamsCard progress={progress} units={units} />
+        </div>
+        <div className="progress-col-side">
+          <LevelsCard progress={progress} units={units} />
 
       <section className="card progress-boxes" aria-labelledby="boxes-title">
         <h2 id="boxes-title" className="card-title">
@@ -85,6 +90,9 @@ function Summary({ bank }: { bank: WordBank }) {
         </table>
         <p className="muted box-note">{t('progress.boxes.note')}</p>
       </section>
+          {children}
+        </div>
+      </div>
     </>
   )
 }
@@ -96,8 +104,16 @@ export function ProgressPage() {
     <>
       <PageHeader title={t('page.progress.title')} />
       <div className="progress-page">
-        {bank.status === 'ready' ? <Summary bank={bank.data} /> : <LoadState status={bank.status} retry={bank.retry} />}
-        <BackupPanel />
+        {bank.status === 'ready' ? (
+          <Summary bank={bank.data}>
+            <BackupPanel />
+          </Summary>
+        ) : (
+          <>
+            <LoadState status={bank.status} retry={bank.retry} />
+            <BackupPanel />
+          </>
+        )}
       </div>
     </>
   )

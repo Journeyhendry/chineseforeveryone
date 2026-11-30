@@ -57,7 +57,10 @@
 .level-badge.is-unearned .lb-star {
   fill: var(--surface-3);
   stroke: var(--text-soft);
-  stroke-dasharray: 6 5;
+}
+
+.level-badge.is-unearned .lb-medal {
+  stroke-dasharray: 8 6;
 }
 
 .level-badge.is-unearned text {
@@ -146,4 +149,19 @@
 
 .path-level .level-map-go {
   margin-top: var(--space-2);
+}
+
+/* Baris ujian level tidak punya titik jalan: kepala selebar penuh, tanpa belokan dari unit terakhir. */
+@container path (min-width: 640px) {
+  .path-unit.path-level {
+    display: flex;
+  }
+
+  .path-unit:has(+ .path-level)::after {
+    display: none;
+  }
+}
+
+.path-level .unit-desc {
+  max-width: 60ch;
 }

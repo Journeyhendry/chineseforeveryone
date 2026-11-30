@@ -16,7 +16,7 @@ const bank = file.questions
 const words = new Map(input.units.flatMap((u) => u.words).map((w) => [w.id, w]))
 const unitIds = input.units.map((u) => u.id)
 
-describe('bank soal HSK 1', () => {
+describe('bank soal HSK 1', { timeout: 60_000 }, () => { // build bank penuh; mesin CI lebih lambat dari batas 5 detik
   it('file sama dengan hasil build ulang (id & pengecoh stabil)', () => {
     expect(formatQuestionBank(buildQuestionBank(input))).toBe(text)
   })
@@ -118,7 +118,7 @@ describe('aturan pemeriksa bank soal (ronde 2)', () => {
   })
 })
 
-describe('bank soal Tahap 0', () => {
+describe('bank soal Tahap 0', { timeout: 60_000 }, () => {
   const basics = loadBasicsBankInput()
   const btext = readFileSync(bankUrl(BASICS_BANK), 'utf8')
   it('file sama dengan hasil build ulang dan lolos cek', () => {

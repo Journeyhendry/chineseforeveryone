@@ -1604,6 +1604,170 @@ export const PROPS: Record<string, Draw> = {
     ].join('')
   },
   laptop: () => [rect(-26, -40, 52, 34, 4, '#4A4458'), rect(-21, -35, 42, 24, 2, '#A5D8FF', 2), rect(-32, -8, 64, 8, 3, '#868E96', 2.5)].join(''),
+
+  // ---------- task 6c stage 4 (u17–u21) ----------
+  /** Desktop computer on a desk: monitor (a bar chart on the screen, no writing) and a keyboard in front. */
+  computer: () =>
+    [
+      rect(-9, -44, 18, 30, 3, '#868E96', 2.5),
+      rect(-32, -18, 64, 8, 3, '#868E96', 2.5),
+      rect(-66, -126, 132, 88, 8, '#4A4458'),
+      rect(-58, -118, 116, 72, 4, '#E7F5FF', 2.5),
+      rect(-46, -70, 16, 16, 2, '#4C9BE8', 2.5),
+      rect(-24, -86, 16, 32, 2, '#FFD43B', 2.5),
+      rect(-2, -78, 16, 24, 2, '#40C057', 2.5),
+      rect(20, -100, 16, 46, 2, '#F06595', 2.5),
+      line(d('M', -50, -106, 'L', -10, -106), 3, 0.35),
+      rect(-56, -8, 112, 8, 3, '#E9E4F0', 2.5),
+    ].join(''),
+  /** A stack of papers (a busy desk). */
+  'paper-stack': () =>
+    [0, 1, 2, 3, 4]
+      .map((i) => rect(-30 + ((i * 7) % 5) - 2, -10 - i * 9, 60, 10, 2, i % 2 ? '#F8F9FA' : WHITE, 2.5))
+      .join(''),
+  /** Price tag with digits; variant 'old': the price is crossed out in red (a bargain). */
+  'price-tag': (o) => {
+    const v = o.value ?? '10'
+    const w = 40 + v.length * 22
+    const l = -w / 2
+    const out = [
+      shape(d('M', l + 16, -50, 'L', -l, -50, 'L', -l, 0, 'L', l + 16, 0, 'L', l, -25, 'Z'), o.color ?? WHITE),
+      circle(l + 14, -25, 4.5, '#FFF7E8', { sw: 2.5 }),
+      digits(8, -11, v, 38),
+    ]
+    if (o.variant === 'old') out.push(band([[l + 18, -10], [-l - 6, -40]], 3.2, '#FA5252', true, 2))
+    return out.join('')
+  },
+  /** A banknote (flat green, a circle pattern, the value as digits). */
+  banknote: (o) =>
+    [
+      rect(-44, -46, 88, 46, 4, o.color ?? '#B2F2BB'),
+      rect(-38, -40, 76, 34, 3, 'none', 2),
+      circle(-20, -23, 11, '#8CE99A', { sw: 2.5 }),
+      o.value ? digits(18, -11, o.value, 30) : '',
+    ].join(''),
+  /** Hospital: a pale building with a big red cross (no writing). */
+  hospital: () =>
+    [
+      rect(-120, -210, 240, 210, 6, '#F1F3F5'),
+      rect(-128, -220, 256, 14, 4, '#74C0FC', 3),
+      ...[-98, -62, 38, 74].flatMap((x) => [rect(x, -186, 24, 26, 3, '#CFE8F7', 2.5), rect(x, -138, 24, 26, 3, '#CFE8F7', 2.5)]),
+      rect(-34, -196, 68, 68, 10, WHITE, 3),
+      shape(d('M', -9, -184, 'L', 9, -184, 'L', 9, -171, 'L', 22, -171, 'L', 22, -153, 'L', 9, -153, 'L', 9, -140, 'L', -9, -140, 'L', -9, -153, 'L', -22, -153, 'L', -22, -171, 'L', -9, -171, 'Z'), '#E03131', { sw: 3 }),
+      rect(-40, -76, 80, 76, 4, '#A5D8FF', 3),
+      line(d('M', 0, -76, 'L', 0, 0), 3),
+      rect(-48, -86, 96, 12, 4, '#74C0FC', 3),
+    ].join(''),
+  /** Shop sign board with a picture of what the shop sells; variant 'dumpling' (default). No writing. */
+  'shop-sign': () =>
+    [
+      rect(-104, -70, 208, 70, 10, '#E5484D'),
+      rect(-94, -60, 188, 50, 6, '#FFF3BF', 3),
+      ...[-48, 0, 48].map((x) => group('dumpling', PROPS.dumpling({}), { transform: `translate(${x} -16) scale(1.5)` })),
+    ].join(''),
+  /** Family photo in a frame: six people (grandparents, parents, two children), counted easily. */
+  'family-photo': () => {
+    const person = (x: number, y: number, r: number, hair: string, shirt: string, grey = false) =>
+      [
+        shape(d('M', x - r * 1.5, y + r * 2.6, 'Q', x - r * 1.5, y + r * 1.1, x, y + r * 1.1, 'Q', x + r * 1.5, y + r * 1.1, x + r * 1.5, y + r * 2.6, 'Z'), shirt, { sw: 2.5 }),
+        circle(x, y, r, '#F6D3B3', { sw: 2.5 }),
+        shape(d('M', x - r, y - r * 0.05, 'Q', x - r, y - r * 1.15, x, y - r * 1.1, 'Q', x + r, y - r * 1.15, x + r, y - r * 0.05, 'Q', x, y - r * 0.6, x - r, y - r * 0.05, 'Z'), grey ? '#CED4DA' : hair, { sw: 2 }),
+        circle(x - r * 0.36, y + r * 0.15, 1.6, '#231942', { stroke: false }),
+        circle(x + r * 0.36, y + r * 0.15, 1.6, '#231942', { stroke: false }),
+        line(d('M', x - r * 0.3, y + r * 0.45, 'Q', x, y + r * 0.72, x + r * 0.3, y + r * 0.45), 2),
+      ].join('')
+    return [
+      rect(-112, -150, 224, 150, 8, '#C98B5B'),
+      rect(-100, -138, 200, 126, 4, '#FFF3DA', 3),
+      // back row: grandpa, grandma, dad, mom; front row: big brother, little sister
+      person(-72, -106, 13, '#2B2233', '#2F7D6B', true),
+      person(-26, -106, 13, '#2B2233', '#8E5BA8', true),
+      person(22, -108, 14, '#2B2233', '#74C0FC'),
+      person(70, -106, 13, '#2B2233', '#E5484D'),
+      person(-24, -56, 12, '#4A3328', '#F59F00'),
+      person(26, -52, 11, '#2B2233', '#FFD43B'),
+    ].join('')
+  },
+  /** Open exercise book with 田字格 squares; `value`: picture characters written in the first squares (人 日 月 家). */
+  'grid-book': (o) => {
+    const cells = [-62, -28, 6, 40]
+    const out = [
+      shape(d('M', 0, -4, 'Q', -40, -12, -78, -6, 'L', -78, -74, 'Q', -40, -80, 0, -72, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', 0, -4, 'Q', 40, -12, 78, -6, 'L', 78, -74, 'Q', 40, -80, 0, -72, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', -80, -4, 'Q', -40, -8, 0, 0, 'Q', 40, -8, 80, -4, 'L', 80, -1, 'Q', 40, -4, 0, 3, 'Q', -40, -4, -80, -1, 'Z'), o.color ?? '#2F9E44', { sw: 2.5 }),
+    ]
+    const chars = [...(o.value ?? '')]
+    cells.forEach((x, i) => {
+      const cx = x + 11
+      const y = -60
+      out.push(el('rect', { x: x - 6, y, width: 34, height: 34, fill: 'none', 'stroke-width': 2, opacity: 0.6, stroke: '#231942' }))
+      out.push(el('path', { d: `M${x - 6} ${y + 17}h34M${x + 11} ${y}v34`, fill: 'none', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: 0.4 }))
+      if (chars[i]) out.push(glyphText(chars[i], cx, y + 30, 28, '#231942'))
+    })
+    return out.join('')
+  },
+  /** A card with one big, hard character (made-up strokes, not a real character) in a 田字格 square. */
+  'hard-char': () =>
+    [
+      rect(-50, -100, 100, 100, 8, WHITE),
+      el('path', { d: 'M-50 -50H50M0 -100V0', fill: 'none', 'stroke-width': 2, 'stroke-dasharray': '6 6', opacity: 0.3 }),
+      band([[-34, -84], [-20, -84]], 3.4, '#231942', false),
+      band([[-38, -72], [-14, -72]], 3.4, '#231942', false),
+      band([[-26, -88], [-26, -40], [-34, -30]], 3.4, '#231942', false),
+      band([[-38, -54], [-14, -60]], 3.4, '#231942', false),
+      band([[-6, -86], [34, -86], [30, -70]], 3.4, '#231942', false),
+      band([[-2, -72], [-2, -46]], 3.4, '#231942', false),
+      band([[-2, -72], [30, -72], [30, -46], [-2, -46]], 3.4, '#231942', false),
+      band([[-2, -59], [30, -59]], 3.4, '#231942', false),
+      band([[-36, -22], [36, -22]], 3.4, '#231942', false),
+      band([[-10, -36], [-24, -10]], 3.4, '#231942', false),
+      band([[10, -36], [28, -12]], 3.4, '#231942', false),
+    ].join(''),
+  /** A sheet held up proudly: a name written in big wobbly pencil loops (scribbles, no real writing) and a star. */
+  'name-paper': () =>
+    [
+      rect(-56, -84, 112, 84, 5, WHITE),
+      line(d('M', -42, -48, 'Q', -36, -74, -28, -50, 'Q', -22, -30, -16, -56, 'Q', -10, -76, -4, -50, 'Q', 2, -32, 8, -58, 'Q', 14, -76, 20, -50, 'Q', 26, -34, 34, -56, 'L', 42, -60), 4),
+      line(d('M', -40, -28, 'L', 18, -28), 3, 0.35),
+      shape(star5(34, -18, 12, 5.5), YELLOW, { sw: 2.5 }),
+    ].join(''),
+  /** Pencil standing on its tip (rotate it in a hand). */
+  pencil: () =>
+    [
+      rect(-5, -70, 10, 56, 2, '#FFD43B', 2.5),
+      rect(-5, -78, 10, 10, 3, '#F783AC', 2.5),
+      shape(d('M', -5, -14, 'L', 5, -14, 'L', 0, 0, 'Z'), '#F3D9B5', { sw: 2.5 }),
+    ].join(''),
+  /** Standing mirror (shop): oval glass on a wooden stand. */
+  mirror: () =>
+    [
+      rect(-30, -12, 60, 12, 5, WOOD_D),
+      rect(-5, -60, 10, 52, 3, WOOD),
+      ellipse(0, -150, 52, 94, WOOD),
+      ellipse(0, -150, 42, 84, '#DDF0FA', { sw: 3 }),
+      line(d('M', -24, -190, 'L', -6, -214, 'M', -26, -168, 'L', 8, -212), 3.5, 0.5),
+    ].join(''),
+  /** Cool cloth folded on a sick forehead. */
+  towel: () => [rect(-26, -14, 52, 14, 5, '#A5D8FF', 3), line(d('M', -14, -14, 'L', -14, 0, 'M', 10, -14, 'L', 10, 0), 2.5, 0.4)].join(''),
+  /** Thermometer (red bulb, scale without digits). */
+  thermometer: () =>
+    [rect(-6, -70, 12, 64, 6, WHITE, 3), circle(0, -8, 9, '#FA5252', { sw: 3 }), rect(-2.5, -50, 5, 40, 2, '#FA5252', 0), line(d('M', 6, -60, 'L', 2, -60, 'M', 6, -50, 'L', 2, -50, 'M', 6, -40, 'L', 2, -40, 'M', 6, -30, 'L', 2, -30), 2, 0.5)].join(''),
+  /** School / park gate: two brick pillars and a low railing. */
+  gate: () =>
+    [
+      rect(-130, -150, 36, 150, 4, '#D9734E'),
+      rect(94, -150, 36, 150, 4, '#D9734E'),
+      rect(-136, -162, 48, 14, 4, '#B5543A', 3),
+      rect(88, -162, 48, 14, 4, '#B5543A', 3),
+      line(d('M', -94, -100, 'L', -60, -100, 'M', 60, -100, 'L', 94, -100, 'M', -94, -40, 'L', -60, -40, 'M', 60, -40, 'L', 94, -40), 4),
+      line(d('M', -82, -100, 'L', -82, 0, 'M', -70, -100, 'L', -70, 0, 'M', 70, -100, 'L', 70, 0, 'M', 82, -100, 'L', 82, 0), 3.5),
+    ].join(''),
+  /** Doctor's desk with a medicine box (red cross) on it. */
+  'medicine-box': () =>
+    [
+      rect(-30, -40, 60, 40, 6, WHITE),
+      shape(d('M', -5, -32, 'L', 5, -32, 'L', 5, -25, 'L', 12, -25, 'L', 12, -15, 'L', 5, -15, 'L', 5, -8, 'L', -5, -8, 'L', -5, -15, 'L', -12, -15, 'L', -12, -25, 'L', -5, -25, 'Z'), '#E03131', { sw: 2.5 }),
+    ].join(''),
 }
 
 export const PROP_IDS = Object.keys(PROPS)

@@ -114,7 +114,7 @@ Sebelum = audio di commit `936a6e0` (162 file, termasuk 8 yang gagal cek). Sesud
 | ukuran | rujukan asli | sebelum | sesudah | lolos (sesudah) | butir |
 |---|---|---|---|---|---|
 | 1a Whisper large-v3 (lolos cek) | - | 154/162 (95.1%) | 162/162 (100.0%) | ya | 162 |
-| 1a pengenal kedua Whisper medium | - | 89/162 (54.9%), CER 580.9% | 90/162 (55.6%), CER 373.9% | info | 162 |
+| 1a pengenal kedua Whisper medium | - | 89/162 (54.9%), CER 580.9% | 89/162 (54.9%), CER 252.3% | info | 162 |
 | 1b nada benar (semua) | 91.2% | 63.6% | 90.4% | ya (relatif) | 187 |
 | 1c verifikasi di atas ambang (semua) | 90.0% | 62.6% | 89.3% | tidak | 187 |
 | 1d jarak kontur DTW median (semua; batas 2.903) | 1.073 | 1.49 | 0.6 | ya | 187 |
@@ -136,29 +136,29 @@ Sebelum = audio di commit `936a6e0` (162 file, termasuk 8 yang gagal cek). Sesud
 
 | ukuran | rujukan asli | sebelum | sesudah | lolos (sesudah) | butir |
 |---|---|---|---|---|---|
-| 1a Whisper large-v3 (lolos cek) | - | 2357/2448 (96.3%) | 2378/2448 (97.1%) | ya | 2448 |
-| 1a pengenal kedua Whisper medium | - | 1944/2448 (79.4%), CER 13.2% | 1957/2448 (79.9%), CER 16.5% | info | 2448 |
-| 1b nada benar (semua) | 91.2% | 67.7% | 76.0% | tidak (relatif) | 10306 |
-| 1c verifikasi di atas ambang (semua) | 90.0% | 64.3% | 72.9% | tidak | 10306 |
-| 1d jarak kontur DTW median (semua; batas 2.903) | 1.073 | 1.71 | 1.46 | ya | 10306 |
-| 1e rentang nada / rujukan, median (semua) | 1.00 | 0.71 | 0.8 | tidak | 10306 |
-| 1f suku kata di bawah p5 rujukan (semua) | 3.8% | 6.2% | 3.9% | ya | 10306 |
-| 1g teknis (-16 LUFS +-1, puncak <= -1.5 dBTP, tanpa klik/potong) | - | 1834/2424 | 1845/2424 | tidak | 2424 |
+| 1a Whisper large-v3 (lolos cek) | - | 2357/2448 (96.3%) | 2381/2448 (97.3%) | ya | 2448 |
+| 1a pengenal kedua Whisper medium | - | 1944/2448 (79.4%), CER 13.2% | 1966/2448 (80.3%), CER 16.5% | info | 2448 |
+| 1b nada benar (semua) | 91.2% | 67.7% | 80.0% | tidak (relatif) | 10304 |
+| 1c verifikasi di atas ambang (semua) | 90.0% | 64.3% | 77.4% | tidak | 10304 |
+| 1d jarak kontur DTW median (semua; batas 2.903) | 1.073 | 1.71 | 1.31 | ya | 10304 |
+| 1e rentang nada / rujukan, median (semua) | 1.00 | 0.71 | 0.85 | ya | 10304 |
+| 1f suku kata di bawah p5 rujukan (semua) | 3.8% | 6.2% | 2.7% | ya | 10304 |
+| 1g teknis (-16 LUFS +-1, puncak <= -1.5 dBTP, tanpa klik/potong) | - | 1834/2424 | 1856/2424 | tidak | 2424 |
 | 1b nada benar (1 suku kata) | 94.8% | 49.5% | 91.1% | ya (relatif) | 291 |
 | 1c verifikasi di atas ambang (1 suku kata) | 94.3% | 47.1% | 91.1% | ya | 291 |
-| 1d jarak kontur DTW median (1 suku kata; batas 2.721) | 1.108 | 1.86 | 0.79 | ya | 291 |
+| 1d jarak kontur DTW median (1 suku kata; batas 2.721) | 1.108 | 1.86 | 0.74 | ya | 291 |
 | 1e rentang nada / rujukan, median (1 suku kata) | 1.00 | 0.74 | 0.82 | tidak | 291 |
-| 1f suku kata di bawah p5 rujukan (1 suku kata) | 4.3% | 17.2% | 5.3% | tidak | 291 |
-| 1b nada benar (kata 2-4) | 90.0% | 64.5% | 86.0% | ya (relatif) | 2013 |
-| 1c verifikasi di atas ambang (kata 2-4) | 88.7% | 62.1% | 84.4% | tidak | 2013 |
-| 1d jarak kontur DTW median (kata 2-4; batas 2.903) | 1.073 | 1.67 | 0.82 | ya | 2013 |
-| 1e rentang nada / rujukan, median (kata 2-4) | 1.00 | 0.76 | 0.89 | ya | 2013 |
-| 1f suku kata di bawah p5 rujukan (kata 2-4) | 3.8% | 20.1% | 10.7% | tidak | 2013 |
-| 1b nada benar (kalimat >= 5) | 82.9% | 69.2% | 72.9% | tidak (relatif) | 8002 |
-| 1c verifikasi di atas ambang (kalimat >= 5) | 82.9% | 65.5% | 69.4% | tidak | 8002 |
-| 1d jarak kontur DTW median (kalimat >= 5; batas 2.458) | 1.327 | 1.71 | 1.64 | ya | 8002 |
-| 1e rentang nada / rujukan, median (kalimat >= 5) | 1.00 | 0.7 | 0.75 | tidak | 8002 |
-| 1f suku kata di bawah p5 rujukan (kalimat >= 5) | 2.6% | 2.2% | 2.1% | ya | 8002 |
+| 1f suku kata di bawah p5 rujukan (1 suku kata) | 4.3% | 17.2% | 5.0% | ya | 291 |
+| 1b nada benar (kata 2-4) | 90.0% | 64.5% | 90.6% | ya (relatif) | 2013 |
+| 1c verifikasi di atas ambang (kata 2-4) | 88.7% | 62.1% | 89.4% | tidak | 2013 |
+| 1d jarak kontur DTW median (kata 2-4; batas 2.903) | 1.073 | 1.67 | 0.62 | ya | 2013 |
+| 1e rentang nada / rujukan, median (kata 2-4) | 1.00 | 0.76 | 0.91 | ya | 2013 |
+| 1f suku kata di bawah p5 rujukan (kata 2-4) | 3.8% | 20.1% | 5.7% | tidak | 2013 |
+| 1b nada benar (kalimat >= 5) | 82.9% | 69.2% | 77.0% | ya (relatif) | 8000 |
+| 1c verifikasi di atas ambang (kalimat >= 5) | 82.9% | 65.5% | 73.9% | tidak | 8000 |
+| 1d jarak kontur DTW median (kalimat >= 5; batas 2.458) | 1.327 | 1.71 | 1.55 | ya | 8000 |
+| 1e rentang nada / rujukan, median (kalimat >= 5) | 1.00 | 0.7 | 0.83 | tidak | 8000 |
+| 1f suku kata di bawah p5 rujukan (kalimat >= 5) | 2.6% | 2.2% | 1.8% | ya | 8000 |
 
 ### HSK 1 per jenis, sebelum
 
@@ -175,12 +175,12 @@ Sebelum = audio di commit `936a6e0` (162 file, termasuk 8 yang gagal cek). Sesud
 
 | jenis | file | suku kata 1-4 | 1b nada benar | 1c verifikasi | 1d DTW | 1e rentang | 1f pendek | bendera (file) |
 |---|---|---|---|---|---|---|---|---|
-| word | 300 | 422 | 93.4% | 93.1% | 0.605 | 0.9 | 2.1% | {'terlalu_pendek': 10, 'nada_salah': 27, 'nada_lemah': 23} |
-| word-slow | 300 | 422 | 90.3% | 89.6% | 0.69 | 0.88 | 0.6% | {'terlalu_pendek': 3, 'nada_salah': 37, 'nada_lemah': 22} |
-| casual | 72 | 136 | 92.7% | 92.7% | 0.61 | 0.915 | 6.5% | {'terlalu_pendek': 9, 'nada_salah': 9, 'nada_lemah': 5} |
-| casual-slow | 72 | 136 | 84.6% | 81.6% | 0.69 | 0.92 | 2.0% | {'terlalu_pendek': 3, 'nada_salah': 15, 'nada_lemah': 6} |
-| dialog | 125 | 698 | 79.5% | 75.4% | 1.32 | 0.89 | 2.0% | {'terlalu_pendek': 16, 'nada_salah': 46, 'nada_lemah': 9} |
-| sentence | 1555 | 8492 | 73.7% | 70.4% | 1.58 | 0.76 | 4.2% | {'terlalu_pendek': 339, 'nada_salah': 878, 'nada_lemah': 294} |
+| word | 300 | 422 | 93.4% | 92.9% | 0.605 | 0.9 | 2.1% | {'terlalu_pendek': 10, 'nada_salah': 27, 'nada_lemah': 23} |
+| word-slow | 300 | 422 | 91.0% | 90.3% | 0.67 | 0.88 | 0.6% | {'terlalu_pendek': 3, 'nada_salah': 35, 'nada_lemah': 21} |
+| casual | 72 | 136 | 92.7% | 91.9% | 0.6 | 0.91 | 5.2% | {'terlalu_pendek': 8, 'nada_salah': 9, 'nada_lemah': 4} |
+| casual-slow | 72 | 136 | 84.6% | 83.8% | 0.66 | 0.92 | 1.3% | {'terlalu_pendek': 2, 'nada_salah': 15, 'nada_lemah': 5} |
+| dialog | 125 | 698 | 79.1% | 75.4% | 1.295 | 0.89 | 2.0% | {'terlalu_pendek': 16, 'nada_salah': 46, 'nada_lemah': 9} |
+| sentence | 1555 | 8490 | 78.6% | 75.8% | 1.42 | 0.84 | 2.9% | {'terlalu_pendek': 247, 'nada_salah': 643, 'nada_lemah': 206} |
 
 ## 7. Penyetelan (tone-fix.yml)
 
@@ -201,24 +201,24 @@ Sampel kontrol (tidak berbendera, dipilih acak tetap): 20 diproses, 7 diganti (h
 
 Rata-rata file yang diganti (pengukur ronde 2): skor 0.616 -> 0.922, nada benar 58.5% -> 97.8%, rentang 1.18 -> 0.91.
 
-### HSK 1: 904 file diganti dari 1169 diproses
+### HSK 1: 426 file diganti dari 1173 diproses
 
-Sampel kontrol (tidak berbendera, dipilih acak tetap): 77 diproses, 43 diganti (hanya bila skornya naik), 34 dibiarkan; tidak ada file yang diganti dengan skor lebih rendah (aturan `tone_score.better`).
+Sampel kontrol (tidak berbendera, dipilih acak tetap): 0 diproses, 0 diganti (hanya bila skornya naik), 0 dibiarkan; tidak ada file yang diganti dengan skor lebih rendah (aturan `tone_score.better`).
 
 | alasan tidak diganti | jumlah |
 |---|---|
-| tetap (tidak ada kandidat yang lebih baik)) | 124 |
-| tetap (1.0: setelah enkode skor tidak lebih baik)) | 11 |
-| tetap (1.0: setelah enkode skor tidak lebih baik; 0.75: setelah enk) | 7 |
-| tetap (1.0: volume/puncak/klik tidak lolos ({'lufs': -16.2, 'tp': -) | 5 |
-| tetap (1.0: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': -) | 5 |
-| tetap (0.5: setelah enkode skor tidak lebih baik)) | 5 |
-| tetap (0.75: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': ) | 4 |
-| tetap (0.75: setelah enkode skor tidak lebih baik; 1.0: setelah enk) | 4 |
+| tetap (tidak ada kandidat yang lebih baik)) | 549 |
+| tetap (1.0: setelah enkode skor tidak lebih baik)) | 30 |
+| tetap (1.0: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': -) | 12 |
+| tetap (0.5: setelah enkode skor tidak lebih baik)) | 12 |
+| tetap (0.75: setelah enkode skor tidak lebih baik; 1.0: setelah enk) | 8 |
+| tetap (1.0: setelah enkode skor tidak lebih baik; 0.75: setelah enk) | 8 |
+| tetap (0.75: setelah enkode skor tidak lebih baik)) | 8 |
+| tetap (0.75: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': ) | 8 |
 
-Rata-rata file yang diganti (pengukur ronde 2): skor 0.596 -> 0.893, nada benar 50.2% -> 90.7%, rentang 1.15 -> 0.96.
+Rata-rata file yang diganti (pengukur ronde 2): skor 0.707 -> 0.881, nada benar 69.8% -> 90.5%, rentang 0.75 -> 0.89.
 
-Whisper medium pada 904 file yang diganti: lolos sebelum 593 -> sesudah 602.
+Whisper medium pada 426 file yang diganti: lolos sebelum 405 -> sesudah 412.
 
 ## 8. Delapan item Tahap 0 yang dulu gagal
 

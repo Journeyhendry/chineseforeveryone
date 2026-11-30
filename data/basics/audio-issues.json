@@ -3,7 +3,7 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 158,
+    "passed": 159,
     "total": 162
   },
   "pending": [],
@@ -46,19 +46,6 @@
       "attempts": 6,
       "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ji'",
       "file": "rd-ji1-673a.mp3"
-    },
-    {
-      "audioId": "ph-n5",
-      "hanzi": "五",
-      "pinyin": "wǔ",
-      "transcript": "呜。 | x3: 呜。呜。呜。",
-      "sound": true,
-      "toneTarget": 3,
-      "toneDetected": 4,
-      "reason": "nada: F0 terdeteksi nada 4, target nada 3",
-      "attempts": 6,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
-      "file": "ph-n5.mp3"
     }
   ]
 }

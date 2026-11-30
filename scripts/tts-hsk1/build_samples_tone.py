@@ -97,9 +97,11 @@ def basics_rows(ref: str) -> list[dict]:
         if not e:
             continue
         r = fix.get(new_id, {})
-        changed = (k in repl) or bool(e.get("tuning"))
+        cp = e.get("copiedFrom")
+        changed = (k in repl) or bool(e.get("tuning")) or bool(cp)
         note = (f"huruf contoh diganti: {o['hanzi']} {o['pinyin']} → {e['hanzi']} {e['pinyin']}" if k in repl and o
-                else ("disetel nadanya" if e.get("tuning") else "belum berhasil diperbaiki (tetap suara lama)"))
+                else (f"memakai file {cp['hanzi']} {cp['pinyin']} yang bunyinya sama dan lolos cek" if cp
+                      else ("disetel nadanya" if e.get("tuning") else "belum berhasil diperbaiki (tetap suara lama)")))
         rows.append({"id": new_id, "coll": "basics", "label": "Tahap 0 · item yang dulu gagal cek", "text": e["hanzi"], "pinyin": e["pinyin"],
                      "after": f"audio/basics/{e['path']}", "beforeSrc": (f"public/audio/basics/{o['path']}" if o and changed else None),
                      "beforeText": (o["hanzi"] + " " + o["pinyin"]) if (k in repl and o) else None, "note": note, "fix": r,

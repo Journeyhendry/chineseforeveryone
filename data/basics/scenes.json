@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "wordId": "B0-ninhao",
+      "hanzi": "您好",
+      "unitId": "basics",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [
+            {
+              "id": "nainai",
+              "pose": "pointHold",
+              "expression": "happy",
+              "x": 110,
+              "act": "arm-left"
+            },
+            {
+              "id": "seller",
+              "pose": "offer",
+              "expression": "happy",
+              "x": 380,
+              "flip": true,
+              "y": 320,
+              "act": "arm-left"
+            }
+          ],
+          "props": [
+            {
+              "id": "basket",
+              "x": 0,
+              "y": 40,
+              "hold": [
+                0,
+                "right"
+              ],
+              "scale": 0.8
+            },
+            {
+              "id": "market-stall",
+              "x": 360,
+              "y": 336,
+              "front": true,
+              "scale": 0.85
+            },
+            {
+              "id": "apple",
+              "x": 306,
+              "y": 270,
+              "repeat": 5,
+              "dx": 27,
+              "front": true,
+              "scale": 0.9,
+              "roles": [
+                "target"
+              ]
+            }
+          ],
+          "bubbles": [
+            {
+              "from": 1,
+              "x": 196,
+              "y": 6,
+              "w": 273,
+              "h": 53,
+              "text": "您好！您要什么？",
+              "highlight": true,
+              "line": 0
+            },
+            {
+              "from": 0,
+              "x": 6,
+              "y": 48,
+              "w": 241,
+              "h": 53,
+              "text": "我要两个苹果。",
+              "line": 1
+            }
+          ]
+        }
+      ],
+      "alt": {
+        "id": "Di pasar, penjual buah menyapa Nenek dengan sopan: \"您好！您要什么？\" Nenek menunjuk apel: \"我要两个苹果。\"",
+        "en": "At the market, the fruit seller greets Grandma politely: \"您好！您要什么？\" Grandma points at the apples: \"我要两个苹果。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "B0-nimenhao",
+      "hanzi": "你们好",
+      "unitId": "basics",
+      "type": "comic",
+      "background": "restaurant",
+      "panels": [
+        {
+          "characters": [
+            {
+              "id": "mama",
+              "expression": "happy",
+              "x": 60,
+              "scale": 0.9
+            },
+            {
+              "id": "gege",
+              "expression": "happy",
+              "x": 122,
+              "scale": 0.9
+            },
+            {
+              "id": "meimei",
+              "expression": "happy",
+              "x": 180,
+              "scale": 0.95
+            },
+            {
+              "id": "baba",
+              "pose": "count",
+              "fingers": 4,
+              "expression": "happy",
+              "x": 252,
+              "act": "arm-left"
+            },
+            {
+              "id": "waiter",
+              "pose": "offer",
+              "expression": "happy",
+              "x": 410,
+              "flip": true,
+              "act": "arm-left"
+            }
+          ],
+          "props": [],
+          "bubbles": [
+            {
+              "from": 4,
+              "x": 306,
+              "y": 4,
+              "w": 168,
+              "h": 88,
+              "text": "你们好！几个人？",
+              "highlight": true,
+              "line": 0
+            },
+            {
+              "from": 3,
+              "x": 140,
+              "y": 18,
+              "w": 147,
+              "h": 53,
+              "text": "四个人。",
+              "line": 1
+            }
+          ]
+        }
+      ],
+      "alt": {
+        "id": "Keluarga Xiǎo masuk restoran. Pelayan menyapa mereka semua: \"你们好！几个人？\" Ayah mengacungkan empat jari: \"四个人。\"",
+        "en": "The Xiǎo family walks into a restaurant. The waiter greets them all: \"你们好！几个人？\" Dad holds up four fingers: \"四个人。\""
+      },
+      "play": "beckon"
+    },
+    {
+      "wordId": "B0-laoshihao",
+      "hanzi": "老师好",
+      "unitId": "basics",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [
+            {
+              "id": "gege",
+              "pose": "bow",
+              "view": "side",
+              "x": 110,
+              "act": "upper"
+            },
+            {
+              "id": "classmate",
+              "pose": "bow",
+              "view": "side",
+              "x": 220,
+              "act": "upper"
+            },
+            {
+              "id": "teacher",
+              "pose": "wave",
+              "expression": "happy",
+              "x": 400,
+              "flip": true,
+              "act": "arm-left"
+            }
+          ],
+          "props": [
+            {
+              "id": "blackboard",
+              "x": 300,
+              "y": 200,
+              "scale": 0.7
+            },
+            {
+              "id": "desk",
+              "x": 110,
+              "y": 336,
+              "front": true
+            },
+            {
+              "id": "desk",
+              "x": 220,
+              "y": 336,
+              "front": true
+            }
+          ],
+          "bubbles": [
+            {
+              "from": 0,
+              "x": 6,
+              "y": 30,
+              "w": 147,
+              "h": 53,
+              "text": "老师好！",
+              "highlight": true,
+              "line": 0
+            },
+            {
+              "from": 2,
+              "x": 200,
+              "y": 6,
+              "w": 273,
+              "h": 53,
+              "text": "同学们好！请坐。",
+              "line": 1
+            }
+          ]
+        }
+      ],
+      "alt": {
+        "id": "Guru masuk kelas. Kakak dan teman sekelasnya berdiri dan membungkuk: \"老师好！\" Guru melambai: \"同学们好！请坐。\"",
+        "en": "The teacher comes into the classroom. Big Brother and his classmate stand up and bow: \"老师好！\" The teacher waves: \"同学们好！请坐。\""
+      },
+      "play": "bow"
+    },
+    {
+      "wordId": "B0-zaoshanghao",
+      "hanzi": "早上好",
+      "unitId": "basics",
+      "type": "comic",
+      "background": "kitchen",
+      "panels": [
+        {
+          "characters": [
+            {
+              "id": "meimei",
+              "pose": "armsUp",
+              "expression": "happy",
+              "x": 100,
+              "scale": 1.1,
+              "act": "char"
+            },
+            {
+              "id": "mama",
+              "pose": "offer",
+              "expression": "happy",
+              "x": 380,
+              "flip": true,
+              "act": "arm-left"
+            }
+          ],
+          "props": [
+            {
+              "id": "window",
+              "x": 240,
+              "y": 170,
+              "scale": 0.8
+            },
+            {
+              "id": "sun",
+              "x": 240,
+              "y": 120,
+              "scale": 0.5
+            },
+            {
+              "id": "table",
+              "x": 250,
+              "y": 336,
+              "value": "150",
+              "front": true
+            },
+            {
+              "id": "bowl",
+              "x": 225,
+              "y": 268,
+              "front": true
+            },
+            {
+              "id": "youtiao",
+              "x": 280,
+              "y": 268,
+              "scale": 0.8,
+              "front": true
+            },
+            {
+              "id": "steam",
+              "x": 225,
+              "y": 236,
+              "scale": 0.6,
+              "front": true
+            }
+          ],
+          "bubbles": [
+            {
+              "from": 0,
+              "x": 6,
+              "y": 6,
+              "w": 241,
+              "h": 53,
+              "text": "妈妈，早上好！",
+              "highlight": true,
+              "line": 0
+            },
+            {
+              "from": 1,
+              "x": 254,
+              "y": 4,
+              "w": 180,
+              "h": 90,
+              "text": "早上好！吃早饭吧！",
+              "highlight": true,
+              "line": 1
+            }
+          ]
+        }
+      ],
+      "alt": {
+        "id": "Pagi hari, matahari terlihat di jendela dapur. Adik baru bangun dan merentangkan tangan: \"妈妈，早上好！\" Ibu menunjuk sarapan di meja: \"早上好！吃早饭吧！\"",
+        "en": "Morning: the sun shows in the kitchen window. Little Sister has just got up and stretches: \"妈妈，早上好！\" Mom points to breakfast on the table: \"早上好！吃早饭吧！\""
+      },
+      "play": "wave"
+    }
+  ]
+}

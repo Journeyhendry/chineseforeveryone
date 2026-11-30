@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "about": "Task 6c stage 5: dialog pendek untuk 4 salam Tahap 0 yang bukan entri kata HSK 1 (adegan di data/basics/scenes.json). Kalimat buatan, hanya kata HSK 1; kata luar dicatat di outsideWords (maks 1 per baris). Bentuk sama dengan entri data/hsk1/word-sentences.json (sentence = baris yang memuat salam).",
+  "entries": [
+    {
+      "unit": "basics",
+      "wordId": "B0-ninhao",
+      "hanzi": "您好",
+      "sentence": {
+        "hanzi": "您好！您要什么？",
+        "pinyin": "Nín hǎo! Nín yào shénme?",
+        "id": "Halo, Bu! Mau beli apa?",
+        "en": "Hello! What would you like?",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "seller",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "您好 adalah \"halo\" yang sopan untuk orang yang lebih tua atau pembeli: penjual memakainya untuk Nenek.",
+          "en": "您好 is the polite \"hello\" for older people or customers: the seller uses it for Grandma."
+        },
+        "lines": [
+          { "who": "seller", "hanzi": "您好！您要什么？", "pinyin": "Nín hǎo! Nín yào shénme?", "id": "Halo, Bu! Mau beli apa?", "en": "Hello! What would you like?", "outsideWords": [] },
+          { "who": "nainai", "hanzi": "我要两个苹果。", "pinyin": "Wǒ yào liǎng ge píngguǒ.", "id": "Saya mau dua apel.", "en": "I'd like two apples.", "outsideWords": [] }
+        ]
+      },
+      "scene": { "fit": "new", "note": "Pasar: penjual buah menyapa Nenek dengan sopan; Nenek menunjuk apel." }
+    },
+    {
+      "unit": "basics",
+      "wordId": "B0-nimenhao",
+      "hanzi": "你们好",
+      "sentence": {
+        "hanzi": "你们好！几个人？",
+        "pinyin": "Nǐmen hǎo! Jǐ ge rén?",
+        "id": "Halo, semuanya! Berapa orang?",
+        "en": "Hello, everyone! How many of you?",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "waiter",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "你们好 menyapa beberapa orang sekaligus: pelayan menyapa satu keluarga.",
+          "en": "你们好 greets several people at once: the waiter greets a whole family."
+        },
+        "lines": [
+          { "who": "waiter", "hanzi": "你们好！几个人？", "pinyin": "Nǐmen hǎo! Jǐ ge rén?", "id": "Halo, semuanya! Berapa orang?", "en": "Hello, everyone! How many of you?", "outsideWords": [] },
+          { "who": "baba", "hanzi": "四个人。", "pinyin": "Sì ge rén.", "id": "Empat orang.", "en": "Four.", "outsideWords": [] }
+        ]
+      },
+      "scene": { "fit": "new", "note": "Restoran: keluarga Xiǎo masuk, pelayan menyapa mereka semua; Ayah mengacungkan empat jari." }
+    },
+    {
+      "unit": "basics",
+      "wordId": "B0-laoshihao",
+      "hanzi": "老师好",
+      "sentence": {
+        "hanzi": "老师好！",
+        "pinyin": "Lǎoshī hǎo!",
+        "id": "Halo, Bu Guru!",
+        "en": "Hello, teacher!",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "gege",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Di kelas, murid menyapa guru dengan 老师好 dan guru membalas semua murid.",
+          "en": "In class, students greet the teacher with 老师好 and the teacher answers the whole class."
+        },
+        "lines": [
+          { "who": "gege", "hanzi": "老师好！", "pinyin": "Lǎoshī hǎo!", "id": "Halo, Bu Guru!", "en": "Hello, teacher!", "outsideWords": [] },
+          { "who": "teacher", "hanzi": "同学们好！请坐。", "pinyin": "Tóngxuémen hǎo! Qǐng zuò.", "id": "Halo, anak-anak! Silakan duduk.", "en": "Hello, class! Please sit down.", "outsideWords": [] }
+        ]
+      },
+      "scene": { "fit": "new", "note": "Kelas: guru masuk, Kakak dan teman sekelas berdiri membungkuk; guru melambai." }
+    },
+    {
+      "unit": "basics",
+      "wordId": "B0-zaoshanghao",
+      "hanzi": "早上好",
+      "sentence": {
+        "hanzi": "妈妈，早上好！",
+        "pinyin": "Māma, zǎoshang hǎo!",
+        "id": "Selamat pagi, Ma!",
+        "en": "Good morning, Mom!",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "meimei",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Salam pagi lebih mudah dipahami bila terlihat dibalas.",
+          "en": "A morning greeting is easier to understand when you see it answered."
+        },
+        "lines": [
+          { "who": "meimei", "hanzi": "妈妈，早上好！", "pinyin": "Māma, zǎoshang hǎo!", "id": "Selamat pagi, Ma!", "en": "Good morning, Mom!", "outsideWords": [] },
+          { "who": "mama", "hanzi": "早上好！吃早饭吧！", "pinyin": "Zǎoshang hǎo! Chī zǎofàn ba!", "id": "Selamat pagi! Ayo sarapan!", "en": "Good morning! Come and have breakfast!", "outsideWords": [] }
+        ]
+      },
+      "scene": { "fit": "new", "note": "Dapur pagi hari: Adik baru bangun dan menyapa Ibu; Ibu menunjuk sarapan di meja." }
+    }
+  ]
+}

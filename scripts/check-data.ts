@@ -6,7 +6,9 @@
 // every word is in exactly one unit, and the files built from the data agree. Exits with code 1 on any problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { checkDataLinks, type DataSet } from '../src/lib/data-links.ts'
-import { buildOutputs, reviewGate, type ReviewFile } from '../src/lib/word-sentences.ts'
+import { buildOutputs, checkPinyin, reviewGate, segmentText, type ReviewFile } from '../src/lib/word-sentences.ts'
+import { buildSceneLines, MAX_OUTSIDE_PER_BASICS_LINE, type BasicsDialogsFile, type SceneLinksFile } from '../src/lib/basics-scenes.ts'
+import type { Speaker, UnitData } from '../src/lib/lesson-types.ts'
 import { fileUrl, loadWordSentencesInput, WORD_SENTENCES, WORD_SENTENCES_REPORT, WORD_SENTENCES_REVIEW } from './word-sentences-input.ts'
 
 const root = new URL('..', import.meta.url)
@@ -25,6 +27,7 @@ const data: DataSet = {
   dialogs: hsk1<{ dialogs: DataSet['dialogs'] }>('dialogs.json').dialogs,
   visuals: hsk1<{ items: DataSet['visuals'] }>('visuals.json').items,
   scenes: hsk1<{ scenes: DataSet['scenes'] }>('scenes.json').scenes,
+  basicsScenes: read<{ scenes: DataSet['basicsScenes'] }>('data/basics/scenes.json').scenes,
   lessonIndex: read('public/data/hsk1/index.json'),
   lessonUnits,
   sceneIndexIds: Object.keys(read<{ scenes: Record<string, unknown> }>('public/art/scenes/index.json').scenes),
@@ -85,6 +88,40 @@ if (existsSync(fileUrl(WORD_SENTENCES))) {
   console.log(`word sentences: ${result.file.entries.length} entries checked`)
 } else {
   console.log(`word sentences: ${WORD_SENTENCES} not built yet, skipped`)
+}
+// Tahap 0 scenes (task 6c stage 5): public/data/basics/scene-lines.json is up to date, and the 4 new greeting dialogs
+// use HSK 1 words only, with at most 1 outside word per line and every outside word recorded in outsideWords.
+{
+  const links = read<SceneLinksFile>('data/basics/scene-links.json')
+  const dialogs = read<BasicsDialogsFile>('data/basics/scene-dialogs.json')
+  const unitFiles = Object.keys(lessonUnits)
+    .sort()
+    .map((id) => lessonUnits[id] as unknown as UnitData)
+  let built = ''
+  try {
+    built = buildSceneLines(links, dialogs, unitFiles, hsk1<{ speakers: Record<string, Speaker> }>('dialogs-natural.json').speakers)
+  } catch (e) {
+    errors.push(`data/basics/scene-links.json: ${(e as Error).message}`)
+  }
+  const out = new URL('public/data/basics/scene-lines.json', root)
+  if (built && (!existsSync(out) || readFileSync(out, 'utf8') !== built)) {
+    errors.push('public/data/basics/scene-lines.json is out of date: run `npm run build:basics-scenes` (after `npm run build:lessons`)')
+  }
+  const { ctx } = loadWordSentencesInput()
+  let lines = 0
+  for (const e of dialogs.entries) {
+    for (const l of e.dialog.lines) {
+      lines++
+      const where = `data/basics/scene-dialogs.json ${e.wordId} "${l.hanzi}"`
+      const seg = segmentText(l.hanzi, ctx.lex, ctx.forms)
+      const outside = seg.segments.filter((x) => x.kind === 'outside').map((x) => x.text)
+      if (outside.length > MAX_OUTSIDE_PER_BASICS_LINE) errors.push(`${where}: ${outside.length} words outside HSK 1 (${outside.join(', ')}), max ${MAX_OUTSIDE_PER_BASICS_LINE}`)
+      if ([...outside].sort().join() !== [...l.outsideWords].sort().join()) errors.push(`${where}: outsideWords ${JSON.stringify(l.outsideWords)} but the line has ${JSON.stringify(outside)}`)
+      for (const issue of checkPinyin(l.pinyin, seg, ctx.words)) if (issue.level === 'error') errors.push(`${where}: pinyin ${issue.message}`)
+      if (!ctx.speakers[l.who]) errors.push(`${where}: unknown speaker ${l.who}`)
+    }
+  }
+  console.log(`Tahap 0 scenes: ${dialogs.entries.length} greeting dialogs (${lines} lines) checked, scene-lines.json ${built ? 'rebuilt and compared' : 'not built'}`)
 }
 console.log(
   `words ${data.words.length}, units ${data.units.length}, sentences ${data.sentences.length}, casual ${data.casual.length}, dialogs ${data.dialogs.length}, visuals ${data.visuals.length}, scenes ${data.scenes.length}, HSK 2 preview words ${data.preview.words.length}`,

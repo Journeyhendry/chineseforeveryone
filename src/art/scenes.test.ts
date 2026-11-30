@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import scenesData from '../../data/hsk1/scenes.json'
 import previewScenes from '../../data/hsk2-preview/scenes.json'
+import basicsScenesData from '../../data/basics/scenes.json'
+import basicsDialogsData from '../../data/basics/scene-dialogs.json'
 import unitsData from '../../data/hsk1/units.json'
 import wordsData from '../../data/hsk1/words.json'
 import wordSentencesData from '../../data/hsk1/word-sentences.json'
@@ -31,7 +33,10 @@ const committed = Object.fromEntries(
   ),
 )
 const preview = previewScenes as ScenesFile
-const built = buildScenes(data)
+// task 6c stage 5: Tahap 0 greeting scenes (ids B0-...), built into the same folder and index after the HSK 1 scenes
+const basics = basicsScenesData as ScenesFile
+const allScenes = [...data.scenes, ...basics.scenes]
+const built = buildScenes({ version: 1, scenes: allScenes })
 const previewBuilt = buildScenes(preview)
 const svgFiles = [...built].filter(([path]) => path.endsWith('.svg'))
 const KB = 1024
@@ -69,7 +74,7 @@ describe('scenes.json', () => {
 
   it('only uses known characters, poses, props, backgrounds and presets', () => {
     const charIds = [...CHARACTERS, ...SCENE_EXTRAS].map((c) => c.id)
-    for (const s of data.scenes) {
+    for (const s of allScenes) {
       const where = `${s.wordId} ${s.hanzi}`
       expect(BACKGROUND_IDS, where).toContain(s.background)
       expect(PLAY_PRESETS, where).toContain(s.play)
@@ -95,7 +100,7 @@ describe('scenes.json', () => {
   })
 
   it('keeps every position inside the 480x360 viewBox', () => {
-    for (const s of data.scenes) {
+    for (const s of allScenes) {
       for (const p of s.panels) {
         for (const c of p.characters) {
           expect(c.x, s.wordId).toBeGreaterThanOrEqual(0)
@@ -132,7 +137,7 @@ describe('scenes.json', () => {
   })
 
   it('puts the learned word, highlighted, in a balloon of every comic scene', () => {
-    for (const s of data.scenes) {
+    for (const s of allScenes) {
       const bubbles = s.panels.flatMap((p) => p.bubbles ?? [])
       for (const b of bubbles) {
         if (b.highlight) expect(b.text, `${s.hanzi}`).toContain(s.hanzi)
@@ -210,9 +215,54 @@ describe('task 6c: balloons say the sentence / dialog of the word', () => {
   })
 })
 
+describe('task 6c stage 5: Tahap 0 greeting scenes (data/basics/scenes.json)', () => {
+  const entries = (basicsDialogsData as { entries: (SceneLinesEntry & { hanzi: string })[] }).entries
+
+  it('draws the 4 greetings that are not word entries, each with a 2–3 line dialog', () => {
+    expect(basics.version).toBe(1)
+    expect(basics.scenes.map((s) => s.hanzi).sort()).toEqual(['你们好', '您好', '早上好', '老师好'].sort())
+    expect(entries.map((e) => e.wordId)).toEqual(basics.scenes.map((s) => s.wordId))
+    for (const s of basics.scenes) {
+      expect(s.wordId, s.hanzi).toMatch(/^B0-[a-z]+$/)
+      expect(words.has(s.wordId), s.wordId).toBe(false)
+      expect(s.unitId, s.wordId).toBe('basics')
+      expect(s.alt.id.trim().length, s.wordId).toBeGreaterThan(10)
+      expect(s.alt.en.trim().length, s.wordId).toBeGreaterThan(10)
+      const e = entries.find((x) => x.wordId === s.wordId)!
+      expect(e.hanzi).toBe(s.hanzi)
+      expect(e.dialog!.lines.length, s.hanzi).toBeGreaterThanOrEqual(2)
+      expect(e.dialog!.lines.length, s.hanzi).toBeLessThanOrEqual(3)
+      // the greeting itself is said (and highlighted) in the first line
+      expect(e.dialog!.lines[0].hanzi, s.hanzi).toContain(s.hanzi)
+      expect(e.sentence.hanzi).toBe(e.dialog!.lines[0].hanzi)
+    }
+  })
+
+  it('balloons say the dialog line by line, point at the speaker, fit their text and cover no face', () => {
+    expect(checkAllSceneLines(basics.scenes, entries)).toEqual([])
+    for (const s of basics.scenes) {
+      const lined = s.panels.flatMap((p) => p.bubbles ?? []).filter((b) => b.line !== undefined)
+      const e = entries.find((x) => x.wordId === s.wordId)!
+      expect(new Set(lined.map((b) => b.line)).size, s.hanzi).toBe(e.dialog!.lines.length)
+      // every speaker is drawn, so every balloon has a tail
+      for (const b of lined) expect(b.from, `${s.hanzi} line ${b.line}`).toBeTypeOf('number')
+    }
+  })
+
+  it('catches a Tahap 0 balloon that covers a face or says another text', () => {
+    const scene = structuredClone(basics.scenes[0])
+    const b = scene.panels[0].bubbles![0]
+    b.text = '你好！'
+    b.y = 150
+    const errors = checkAllSceneLines([scene], entries).join('\n')
+    expect(errors).toContain('expected')
+    expect(errors).toContain('covers the face')
+  })
+})
+
 describe('build-scenes', () => {
   it('is deterministic and matches the committed files (run npm run build:scenes)', () => {
-    expect([...buildScenes(data)]).toEqual([...built])
+    expect([...buildScenes({ version: 1, scenes: allScenes })]).toEqual([...built])
     // the SVG files of the HSK 2 preview scenes stay in the same folder (they are not in index.json)
     const expected = new Map(built)
     for (const [path, src] of previewBuilt) if (path !== 'index.json') expected.set(path, src)
@@ -223,8 +273,8 @@ describe('build-scenes', () => {
   it('writes a complete index', () => {
     const index = JSON.parse(built.get('index.json') as string) as SceneIndex
     expect(index.viewBox).toBe(SCENE_VIEWBOX)
-    expect(Object.keys(index.scenes)).toEqual(data.scenes.map((s) => s.wordId))
-    for (const s of data.scenes) {
+    expect(Object.keys(index.scenes)).toEqual(allScenes.map((s) => s.wordId))
+    for (const s of allScenes) {
       const e = index.scenes[s.wordId]
       expect(e.file).toBe(`${s.wordId}.svg`)
       expect(built.has(e.file)).toBe(true)
@@ -257,7 +307,7 @@ describe('scene SVG files', () => {
 
   it('marks the parts the animations use', () => {
     for (const [path, src] of svgFiles) {
-      const scene = data.scenes.find((s) => `${s.wordId}.svg` === path)
+      const scene = allScenes.find((s) => `${s.wordId}.svg` === path)
       if (scene?.panels.some((p) => p.characters.length)) {
         expect(src, path).toContain('class="char ')
         expect(src, path).toMatch(/class="[^"]*\beyes\b/)

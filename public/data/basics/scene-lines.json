@@ -1,0 +1,794 @@
+{
+  "version": 1,
+  "speakers": {
+    "baba": {
+      "name": {
+        "id": "Ayah",
+        "en": "Dad"
+      },
+      "gender": "male"
+    },
+    "friend": {
+      "name": {
+        "id": "Teman",
+        "en": "Friend"
+      },
+      "gender": "female"
+    },
+    "gege": {
+      "name": {
+        "id": "Kakak laki-laki",
+        "en": "Big brother"
+      },
+      "gender": "male"
+    },
+    "mama": {
+      "name": {
+        "id": "Ibu",
+        "en": "Mom"
+      },
+      "gender": "female"
+    },
+    "meimei": {
+      "name": {
+        "id": "Adik perempuan",
+        "en": "Little sister"
+      },
+      "gender": "female"
+    },
+    "nainai": {
+      "name": {
+        "id": "Nenek",
+        "en": "Grandma"
+      },
+      "gender": "female"
+    },
+    "seller": {
+      "name": {
+        "id": "Penjual",
+        "en": "Seller"
+      },
+      "gender": "female"
+    },
+    "teacher": {
+      "name": {
+        "id": "Guru",
+        "en": "Teacher"
+      },
+      "gender": "female"
+    },
+    "waiter": {
+      "name": {
+        "id": "Pelayan",
+        "en": "Waiter"
+      },
+      "gender": "male"
+    }
+  },
+  "scenes": {
+    "B0-laoshihao": {
+      "word": "老师好",
+      "sentence": {
+        "hanzi": "老师好！",
+        "pinyin": "Lǎoshī hǎo!",
+        "id": "Halo, Bu Guru!",
+        "en": "Hello, teacher!",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "gege",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Di kelas, murid menyapa guru dengan 老师好 dan guru membalas semua murid.",
+          "en": "In class, students greet the teacher with 老师好 and the teacher answers the whole class."
+        },
+        "lines": [
+          {
+            "who": "gege",
+            "hanzi": "老师好！",
+            "pinyin": "Lǎoshī hǎo!",
+            "id": "Halo, Bu Guru!",
+            "en": "Hello, teacher!",
+            "outsideWords": []
+          },
+          {
+            "who": "teacher",
+            "hanzi": "同学们好！请坐。",
+            "pinyin": "Tóngxuémen hǎo! Qǐng zuò.",
+            "id": "Halo, anak-anak! Silakan duduk.",
+            "en": "Hello, class! Please sit down.",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "B0-nimenhao": {
+      "word": "你们好",
+      "sentence": {
+        "hanzi": "你们好！几个人？",
+        "pinyin": "Nǐmen hǎo! Jǐ ge rén?",
+        "id": "Halo, semuanya! Berapa orang?",
+        "en": "Hello, everyone! How many of you?",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "waiter",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "你们好 menyapa beberapa orang sekaligus: pelayan menyapa satu keluarga.",
+          "en": "你们好 greets several people at once: the waiter greets a whole family."
+        },
+        "lines": [
+          {
+            "who": "waiter",
+            "hanzi": "你们好！几个人？",
+            "pinyin": "Nǐmen hǎo! Jǐ ge rén?",
+            "id": "Halo, semuanya! Berapa orang?",
+            "en": "Hello, everyone! How many of you?",
+            "outsideWords": []
+          },
+          {
+            "who": "baba",
+            "hanzi": "四个人。",
+            "pinyin": "Sì ge rén.",
+            "id": "Empat orang.",
+            "en": "Four.",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "B0-ninhao": {
+      "word": "您好",
+      "sentence": {
+        "hanzi": "您好！您要什么？",
+        "pinyin": "Nín hǎo! Nín yào shénme?",
+        "id": "Halo, Bu! Mau beli apa?",
+        "en": "Hello! What would you like?",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "seller",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "您好 adalah \"halo\" yang sopan untuk orang yang lebih tua atau pembeli: penjual memakainya untuk Nenek.",
+          "en": "您好 is the polite \"hello\" for older people or customers: the seller uses it for Grandma."
+        },
+        "lines": [
+          {
+            "who": "seller",
+            "hanzi": "您好！您要什么？",
+            "pinyin": "Nín hǎo! Nín yào shénme?",
+            "id": "Halo, Bu! Mau beli apa?",
+            "en": "Hello! What would you like?",
+            "outsideWords": []
+          },
+          {
+            "who": "nainai",
+            "hanzi": "我要两个苹果。",
+            "pinyin": "Wǒ yào liǎng ge píngguǒ.",
+            "id": "Saya mau dua apel.",
+            "en": "I'd like two apples.",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "B0-zaoshanghao": {
+      "word": "早上好",
+      "sentence": {
+        "hanzi": "妈妈，早上好！",
+        "pinyin": "Māma, zǎoshang hǎo!",
+        "id": "Selamat pagi, Ma!",
+        "en": "Good morning, Mom!",
+        "source": "buatan",
+        "sourceId": null,
+        "speaker": "meimei",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Salam pagi lebih mudah dipahami bila terlihat dibalas.",
+          "en": "A morning greeting is easier to understand when you see it answered."
+        },
+        "lines": [
+          {
+            "who": "meimei",
+            "hanzi": "妈妈，早上好！",
+            "pinyin": "Māma, zǎoshang hǎo!",
+            "id": "Selamat pagi, Ma!",
+            "en": "Good morning, Mom!",
+            "outsideWords": []
+          },
+          {
+            "who": "mama",
+            "hanzi": "早上好！吃早饭吧！",
+            "pinyin": "Zǎoshang hǎo! Chī zǎofàn ba!",
+            "id": "Selamat pagi! Ayo sarapan!",
+            "en": "Good morning! Come and have breakfast!",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0003": {
+      "word": "八",
+      "sentence": {
+        "hanzi": "爷爷八十岁了。",
+        "pinyin": "Yéye bāshí suì le.",
+        "id": "Kakek sudah delapan puluh tahun.",
+        "en": "Grandpa is eighty now.",
+        "speaker": "meimei",
+        "source": "buatan",
+        "sourceId": null,
+        "outsideWords": [
+          "爷爷"
+        ]
+      },
+      "dialog": null
+    },
+    "L1-0032": {
+      "word": "不客气",
+      "sentence": {
+        "hanzi": "不客气！",
+        "pinyin": "Búkèqi!",
+        "id": "Sama-sama!",
+        "en": "You're welcome!",
+        "speaker": "gege",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "不客气 adalah balasan untuk 谢谢, jadi perlu terlihat pasangannya.",
+          "en": "不客气 is the reply to 谢谢, so the pair needs to be shown."
+        },
+        "lines": [
+          {
+            "who": "meimei",
+            "hanzi": "谢谢！",
+            "pinyin": "Xièxie!",
+            "id": "Makasih!",
+            "en": "Thanks!",
+            "outsideWords": []
+          },
+          {
+            "who": "gege",
+            "hanzi": "不客气！",
+            "pinyin": "Búkèqi!",
+            "id": "Sama-sama!",
+            "en": "You're welcome!",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0036": {
+      "word": "茶",
+      "sentence": {
+        "hanzi": "请喝茶。",
+        "pinyin": "Qǐng hē chá.",
+        "id": "Silakan minum tehnya.",
+        "en": "Please have some tea.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0046": {
+      "word": "吃",
+      "sentence": {
+        "hanzi": "多吃一点儿！",
+        "pinyin": "Duō chī yìdiǎnr!",
+        "id": "Makan yang banyak, ya!",
+        "en": "Eat a bit more!",
+        "speaker": "nainai",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0058": {
+      "word": "打电话",
+      "sentence": {
+        "hanzi": "妈妈在给爸爸打电话。",
+        "pinyin": "Māma zài gěi bàba dǎ diànhuà.",
+        "id": "Ibu sedang menelepon Ayah.",
+        "en": "Mom is calling Dad.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0093": {
+      "word": "对不起",
+      "sentence": {
+        "hanzi": "爸爸，对不起！",
+        "pinyin": "Bàba, duìbuqǐ!",
+        "id": "Maaf, Yah!",
+        "en": "Sorry, Dad!",
+        "speaker": "gege",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Permintaan maaf dan jawabannya selalu berpasangan.",
+          "en": "An apology and its reply always come as a pair."
+        },
+        "lines": [
+          {
+            "who": "gege",
+            "hanzi": "爸爸，对不起！",
+            "pinyin": "Bàba, duìbuqǐ!",
+            "id": "Maaf, Yah!",
+            "en": "Sorry, Dad!",
+            "outsideWords": []
+          },
+          {
+            "who": "baba",
+            "hanzi": "没关系。",
+            "pinyin": "Méiguānxi.",
+            "id": "Nggak apa-apa.",
+            "en": "It's okay.",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0098": {
+      "word": "二",
+      "sentence": {
+        "hanzi": "我家在二楼。",
+        "pinyin": "Wǒ jiā zài èr lóu.",
+        "id": "Rumahku di lantai dua.",
+        "en": "We live on the second floor.",
+        "speaker": "meimei",
+        "source": "buatan",
+        "sourceId": null,
+        "outsideWords": [
+          "楼"
+        ]
+      },
+      "dialog": null
+    },
+    "L1-0101": {
+      "word": "房间",
+      "sentence": {
+        "hanzi": "这个房间是我的！",
+        "pinyin": "Zhège fángjiān shì wǒ de!",
+        "id": "Kamar ini punyaku!",
+        "en": "This room is mine!",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0169": {
+      "word": "家",
+      "sentence": {
+        "hanzi": "他不在家。",
+        "pinyin": "Tā bú zài jiā.",
+        "id": "Dia nggak ada di rumah.",
+        "en": "He's not home.",
+        "speaker": "mama",
+        "source": "tatoeba",
+        "sourceId": 765282,
+        "outsideWords": [],
+        "author": "Martha",
+        "license": "CC BY 2.0 FR"
+      },
+      "dialog": null
+    },
+    "L1-0185": {
+      "word": "九",
+      "sentence": {
+        "hanzi": "九点了，睡觉吧。",
+        "pinyin": "Jiǔ diǎn le, shuìjiào ba.",
+        "id": "Sudah jam sembilan, ayo tidur.",
+        "en": "It's nine o'clock. Time for bed.",
+        "speaker": "mama",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0217": {
+      "word": "六",
+      "sentence": {
+        "hanzi": "妈妈买了六个鸡蛋。",
+        "pinyin": "Māma mǎi le liù gè jīdàn.",
+        "id": "Ibu beli enam butir telur.",
+        "en": "Mom bought six eggs.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0224": {
+      "word": "妈妈",
+      "sentence": {
+        "hanzi": "妈妈，这是我朋友。",
+        "pinyin": "Māma, zhè shì wǒ péngyou.",
+        "id": "Ma, ini temanku.",
+        "en": "Mom, this is my friend.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0233": {
+      "word": "没关系",
+      "sentence": {
+        "hanzi": "没关系！",
+        "pinyin": "Méiguānxi!",
+        "id": "Nggak apa-apa!",
+        "en": "That's okay!",
+        "speaker": "nainai",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "没关系 adalah jawaban untuk 对不起, jadi perlu terlihat pasangannya.",
+          "en": "没关系 is the reply to 对不起, so the pair needs to be shown."
+        },
+        "lines": [
+          {
+            "who": "meimei",
+            "hanzi": "对不起！",
+            "pinyin": "Duìbuqǐ!",
+            "id": "Maaf!",
+            "en": "Sorry!",
+            "outsideWords": []
+          },
+          {
+            "who": "nainai",
+            "hanzi": "没关系！",
+            "pinyin": "Méiguānxi!",
+            "id": "Nggak apa-apa!",
+            "en": "That's okay!",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0236": {
+      "word": "没有",
+      "sentence": {
+        "hanzi": "家里没有牛奶了。",
+        "pinyin": "Jiā li méiyǒu niúnǎi le.",
+        "id": "Susu di rumah habis.",
+        "en": "We're out of milk.",
+        "speaker": "mama",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0248": {
+      "word": "明天",
+      "sentence": {
+        "hanzi": "明天是星期六！",
+        "pinyin": "Míngtiān shì xīngqīliù!",
+        "id": "Besok hari Sabtu!",
+        "en": "Tomorrow is Saturday!",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0286": {
+      "word": "七",
+      "sentence": {
+        "hanzi": "我吃了七个饺子！",
+        "pinyin": "Wǒ chī le qī gè jiǎozi!",
+        "id": "Aku makan tujuh pangsit!",
+        "en": "I ate seven dumplings!",
+        "speaker": "gege",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0311": {
+      "word": "三",
+      "sentence": {
+        "hanzi": "他有三个哥哥。",
+        "pinyin": "Tā yǒu sān gè gēge.",
+        "id": "Dia punya tiga kakak laki-laki.",
+        "en": "He has three older brothers.",
+        "speaker": "meimei",
+        "source": "tatoeba",
+        "sourceId": 2144004,
+        "outsideWords": [],
+        "author": "ydcok",
+        "license": "CC BY 2.0 FR"
+      },
+      "dialog": null
+    },
+    "L1-0332": {
+      "word": "十",
+      "sentence": {
+        "hanzi": "这儿有十个苹果。",
+        "pinyin": "Zhèr yǒu shí gè píngguǒ.",
+        "id": "Di sini ada sepuluh apel.",
+        "en": "There are ten apples here.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0350": {
+      "word": "说话",
+      "sentence": {
+        "hanzi": "不要说话了。",
+        "pinyin": "Búyào shuōhuà le.",
+        "id": "Sudah, jangan bicara lagi.",
+        "en": "Stop talking now.",
+        "speaker": "teacher",
+        "source": "tatoeba",
+        "sourceId": 5092251,
+        "outsideWords": [],
+        "author": "mirrorvan",
+        "license": "CC BY 2.0 FR"
+      },
+      "dialog": null
+    },
+    "L1-0351": {
+      "word": "四",
+      "sentence": {
+        "hanzi": "我们四个人。",
+        "pinyin": "Wǒmen sì gè rén.",
+        "id": "Kami berempat.",
+        "en": "There are four of us.",
+        "speaker": "baba",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0382": {
+      "word": "五",
+      "sentence": {
+        "hanzi": "我要五个包子。",
+        "pinyin": "Wǒ yào wǔ gè bāozi.",
+        "id": "Saya mau lima bakpao.",
+        "en": "Five buns, please.",
+        "speaker": "mama",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0400": {
+      "word": "想",
+      "sentence": {
+        "hanzi": "我想喝奶茶。",
+        "pinyin": "Wǒ xiǎng hē nǎichá.",
+        "id": "Aku mau minum teh susu.",
+        "en": "I want to drink milk tea.",
+        "speaker": "meimei",
+        "source": "buatan",
+        "sourceId": null,
+        "outsideWords": [
+          "奶茶"
+        ]
+      },
+      "dialog": null
+    },
+    "L1-0410": {
+      "word": "谢谢",
+      "sentence": {
+        "hanzi": "谢谢爸爸！",
+        "pinyin": "Xièxie bàba!",
+        "id": "Makasih, Yah!",
+        "en": "Thanks, Dad!",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Terima kasih diucapkan saat menerima sesuatu; dialog menunjukkan kapan dipakai.",
+          "en": "Thanks is said when receiving something; the dialog shows when to use it."
+        },
+        "lines": [
+          {
+            "who": "baba",
+            "hanzi": "给你。",
+            "pinyin": "Gěi nǐ.",
+            "id": "Ini buat kamu.",
+            "en": "Here you go.",
+            "outsideWords": []
+          },
+          {
+            "who": "meimei",
+            "hanzi": "谢谢爸爸！",
+            "pinyin": "Xièxie bàba!",
+            "id": "Makasih, Yah!",
+            "en": "Thanks, Dad!",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0417": {
+      "word": "休息",
+      "sentence": {
+        "hanzi": "我们休息一下吧。",
+        "pinyin": "Wǒmen xiūxi yíxià ba.",
+        "id": "Kita istirahat sebentar, yuk.",
+        "en": "Let's take a break.",
+        "speaker": "baba",
+        "source": "tatoeba",
+        "sourceId": 401011,
+        "outsideWords": [],
+        "author": "fucongcong",
+        "license": "CC BY 2.0 FR"
+      },
+      "dialog": null
+    },
+    "L1-0427": {
+      "word": "一",
+      "sentence": {
+        "hanzi": "我有一个哥哥。",
+        "pinyin": "Wǒ yǒu yí gè gēge.",
+        "id": "Aku punya satu kakak laki-laki.",
+        "en": "I have one big brother.",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0454": {
+      "word": "再见",
+      "sentence": {
+        "hanzi": "老师再见！",
+        "pinyin": "Lǎoshī zàijiàn!",
+        "id": "Sampai jumpa, Bu Guru!",
+        "en": "Bye, teacher!",
+        "speaker": "meimei",
+        "source": "unit",
+        "sourceId": "n-u01:1",
+        "outsideWords": []
+      },
+      "dialog": {
+        "reason": {
+          "id": "Salam pamit biasanya dibalas; dialog menunjukkan pemakaiannya.",
+          "en": "A goodbye is usually returned; the dialog shows how it is used."
+        },
+        "lines": [
+          {
+            "who": "meimei",
+            "hanzi": "老师再见！",
+            "pinyin": "Lǎoshī zàijiàn!",
+            "id": "Sampai jumpa, Bu Guru!",
+            "en": "Bye, teacher!",
+            "outsideWords": []
+          },
+          {
+            "who": "teacher",
+            "hanzi": "再见！明天见！",
+            "pinyin": "Zàijiàn! Míngtiān jiàn!",
+            "id": "Sampai jumpa! Sampai besok!",
+            "en": "Bye! See you tomorrow!",
+            "outsideWords": []
+          }
+        ]
+      }
+    },
+    "L1-0465": {
+      "word": "这边",
+      "sentence": {
+        "hanzi": "您好，这边请！",
+        "pinyin": "Nín hǎo, zhèbiān qǐng!",
+        "id": "Halo, silakan lewat sini!",
+        "en": "Hello, this way, please!",
+        "speaker": "waiter",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0487": {
+      "word": "桌子",
+      "sentence": {
+        "hanzi": "这是我的桌子。",
+        "pinyin": "Zhè shì wǒ de zhuōzi.",
+        "id": "Ini mejaku.",
+        "en": "This is my desk.",
+        "speaker": "gege",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0511": {
+      "word": "饺子",
+      "sentence": {
+        "hanzi": "我们吃饺子吧！",
+        "pinyin": "Wǒmen chī jiǎozi ba!",
+        "id": "Yuk, kita makan pangsit!",
+        "en": "Let's eat dumplings!",
+        "speaker": "nainai",
+        "source": "unit",
+        "sourceId": null,
+        "outsideWords": []
+      },
+      "dialog": null
+    },
+    "L1-0517": {
+      "word": "你好",
+      "sentence": {
+        "hanzi": "你好！请进！",
+        "pinyin": "Nǐ hǎo! Qǐng jìn!",
+        "id": "Halo! Silakan masuk!",
+        "en": "Hello! Come on in!",
+        "speaker": "mama",
+        "source": "buatan",
+        "sourceId": null,
+        "outsideWords": [
+          "请进"
+        ]
+      },
+      "dialog": {
+        "reason": {
+          "id": "Sapaan lebih mudah dipahami bila terlihat dibalas.",
+          "en": "A greeting is easier to understand when you see it answered."
+        },
+        "lines": [
+          {
+            "who": "friend",
+            "hanzi": "你好！",
+            "pinyin": "Nǐ hǎo!",
+            "id": "Halo!",
+            "en": "Hello!",
+            "outsideWords": []
+          },
+          {
+            "who": "mama",
+            "hanzi": "你好！请进！",
+            "pinyin": "Nǐ hǎo! Qǐng jìn!",
+            "id": "Halo! Silakan masuk!",
+            "en": "Hello! Come on in!",
+            "outsideWords": [
+              "请进"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

@@ -20,7 +20,6 @@ import { loadSceneIndex } from '../scene-loader'
 import { WordCard } from '../WordCard'
 import { WordScene } from '../WordScene'
 import { ChoiceStep, DialogStep, MatchStep, SentenceStep, WriteStep } from './steps'
-import '../quiz.css'
 import '../games/games.css'
 import './lesson.css'
 

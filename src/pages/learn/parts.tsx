@@ -7,7 +7,6 @@ import type { Tone } from '../../lib/pinyin'
 import { charTones, syllableColors, toneBadge } from '../../lib/tones'
 import { useAudio, useNativeRecordings } from './hooks'
 import { pinyinWords } from './text'
-import './learn.css'
 
 const toneStyle = (tone: Tone | null) => (tone ? { color: `var(--tone-${tone})` } : undefined)
 

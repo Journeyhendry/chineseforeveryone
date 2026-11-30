@@ -8,7 +8,6 @@ import { useSettings } from '../../lib/settings-context'
 import { isInteractiveTarget, useAudio, useFocusOnChange, useHotkeys } from './hooks'
 import { LessonBar, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
-import './quiz.css'
 
 export interface QuizResult {
   correct: number

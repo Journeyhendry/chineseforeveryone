@@ -35,17 +35,18 @@
   vertical-align: -0.15em;
   border: 3px dashed var(--btn-purple);
   border-radius: var(--radius-sm);
-  background: var(--surface-2);
 }
 
+/* Di dalam .tone-box (latar terang di kedua tema): warna dari token kotak nada. */
 .exam-fill-pinyin {
   font-weight: 800;
-  color: var(--text-soft);
+  color: var(--tone-label);
   overflow-wrap: anywhere;
 }
 
 .exam-fill-tr {
   max-width: 60ch;
+  font-weight: 700;
 }
 
 /* Pembuka ujian & lencana emas */

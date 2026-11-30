@@ -10,7 +10,6 @@ import { useSettings } from '../../../lib/settings-context'
 import { LessonBar } from '../parts'
 import { QuestionView } from '../QuizRunner'
 import { DialogStep, PicturePrompt } from '../lesson/steps'
-import '../quiz.css'
 import '../lesson/lesson.css'
 import './exam.css'
 

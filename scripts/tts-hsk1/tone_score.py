@@ -32,6 +32,7 @@ sys.path.insert(0, str(HERE))
 import tone_align as tal  # noqa: E402
 import tone_analysis as ta  # noqa: E402
 import tone_model as tm  # noqa: E402
+import tone_neutral as tn5  # noqa: E402
 
 DATA = ROOT / "data" / "hsk1"
 AUDIO = ROOT / "public" / "audio" / "hsk1"
@@ -158,10 +159,16 @@ def score_syllables(meas: dict, med: float, tpl: dict, judge: "Judge | None" = N
         elif t in (1, 2, 3, 4):
             rec["pred"], rec["p"], rec["g"] = 0, 0.0, -9.0  # tak ada bagian bersuara: dianggap salah
         out.append(rec)
+    # ronde 3: nada ringan dinilai terpisah (tone_neutral), tidak masuk akurasi/skor S nada 1-4
+    if tpl.get("neutral"):
+        for i, ns in tn5.score_syllables(meas["syl"], tpl["neutral"]).items():
+            out[i]["nn"] = ns["n"]
+            out[i]["nparts"] = [ns["dur"], ns["en"], ns["pitch"]]
     return out
 
 
-def file_summary(syl: list[dict], thr: float | None = None) -> dict:
+def file_summary(syl: list[dict], thr: float | None = None, neutral_thr: float | None = None) -> dict:
+    neutral_thr = NEUTRAL_THR if neutral_thr is None else neutral_thr
     tone_syl = [s for s in syl if s["exp"] in (1, 2, 3, 4)]
     n = len(tone_syl)
     wrong = sum(1 for s in tone_syl if s["pred"] != s["exp"])
@@ -182,8 +189,27 @@ def file_summary(syl: list[dict], thr: float | None = None) -> dict:
         flags.append("nada_salah")
     elif n and (conf < FLAG_CONF or rr < FLAG_RANGE):
         flags.append("nada_lemah")
+    neu = neutral_summary(syl, neutral_thr)
+    if neu["neuFlag"]:
+        flags.append("ringan_janggal")
+    rmax = max(rrs) if rrs else None
     return {"n": n, "wrong": wrong, "acc": round(acc, 3), "conf": round(conf, 3), "rr": round(rr, 3), "dist": round(dist, 2),
-            "short": short, "S": round(combined_score(acc, conf, rr, dist, short, len(syl)), 4), "flags": flags}
+            "short": short, "S": round(combined_score(acc, conf, rr, dist, short, len(syl)), 4), "flags": flags,
+            "neu": neu["neu"], "neuMin": neu["neuMin"], "nNeu": neu["nNeu"], "rrMax": rmax}
+
+
+NEUTRAL_THR: float | None = None  # diisi dari tone-templates.json (neutral.threshold) oleh set_neutral_threshold
+
+
+def set_neutral_threshold(tpl: dict) -> None:
+    global NEUTRAL_THR
+    NEUTRAL_THR = (tpl.get("neutral") or {}).get("threshold")
+
+
+def neutral_summary(syl: list[dict], thr: float | None = None) -> dict:
+    """Ringkasan nada ringan dari rekaman suku kata (kunci 'nn' dari score_syllables)."""
+    ns = {i: {"n": s.get("nn")} for i, s in enumerate(syl) if s["exp"] == 0 and "nn" in s}
+    return tn5.file_neutral(ns, thr)
 
 
 def combined_score(acc: float, conf: float, rr: float, dist: float, short: int, n_syl: int) -> float:
@@ -355,9 +381,16 @@ def group_metrics(files: list[dict], tpl: dict, thr: float) -> dict:
         out["perTone"] = {str(t): {"n": sum(1 for x in syl if x["exp"] == t),
                                    "acc": round(sum(1 for x in syl if x["exp"] == t and x["pred"] == t) / max(1, sum(1 for x in syl if x["exp"] == t)), 4)}
                           for t in (1, 2, 3, 4)}
+    neu = [x["nn"] for x in allsyl if x["exp"] == 0 and x.get("nn") is not None]
+    if neu:  # ronde 3: nada ringan terpisah
+        nthr = NEUTRAL_THR if NEUTRAL_THR is not None else 0.0
+        out["neutral"] = {"syl": len(neu), "mean": round(float(np.mean(neu)), 4), "pass": round(sum(1 for v in neu if v >= nthr) / len(neu), 4),
+                          "files": sum(1 for f in files if f.get("nNeu")), "flagged": sum(1 for f in files if "ringan_janggal" in f["flags"])}
+    if rr_all := [x["rr"] for x in syl if x.get("rr") is not None]:
+        out["rangeOver13"] = sum(1 for v in rr_all if v > 1.3)
     out["shortSyl"] = sum(1 for x in allsyl if x["short"])
     out["shortShare"] = round(out["shortSyl"] / max(1, len(allsyl)), 4)
-    out["flaggedFiles"] = {f: sum(1 for x in files if f in x["flags"]) for f in ("terlalu_pendek", "nada_salah", "nada_lemah")}
+    out["flaggedFiles"] = {f: sum(1 for x in files if f in x["flags"]) for f in ("terlalu_pendek", "nada_salah", "nada_lemah", "ringan_janggal")}
     techs = [x["tech"] for x in files if x.get("tech")]
     if techs:
         out["tech"] = {"n": len(techs), "ok": sum(1 for t in techs if tech_ok(t)),
@@ -408,7 +441,7 @@ def summarize(per_file: dict, manifest: dict) -> dict:
                      "shortSyl": sum(1 for s in syl if s["short"]), "filesShort": sum(1 for _, v in rows if v["short"]),
                      "rangeRatioMedian": round(float(np.median(rr)), 3) if rr else None,
                      "meanS": round(float(np.mean([v["S"] for _, v in rows])), 4) if rows else None,
-                     "flags": {f: sum(1 for _, v in rows if f in v["flags"]) for f in ("terlalu_pendek", "nada_salah", "nada_lemah")}}
+                     "flags": {f: sum(1 for _, v in rows if f in v["flags"]) for f in ("terlalu_pendek", "nada_salah", "nada_lemah", "ringan_janggal")}}
     return out
 
 
@@ -428,8 +461,8 @@ def build_file_records(meas: dict, cached: dict, manifest_files: dict, tpl: dict
 
 def report_files(per_file: dict) -> dict:
     return {k: {"S": v["S"], "acc": v["acc"], "conf": v["conf"], "rr": v["rr"], "dist": v["dist"], "short": v["short"],
-                "flags": v["flags"], "al": v["al"],
-                "syl": [[s["exp"], s["pred"], s["d"], s["r"], s.get("g")] for s in v["syl"]],
+                "flags": v["flags"], "al": v["al"], "neu": v.get("neu"), "neuMin": v.get("neuMin"), "rrMax": v.get("rrMax"),
+                "syl": [[s["exp"], s["pred"], s["d"], s["r"], s.get("g"), s.get("nn") if s["exp"] == 0 else s.get("rr")] for s in v["syl"]],
                 "tech": ([v["tech"]["lufs"], v["tech"]["tp"], int(tech_ok(v["tech"]))] if v.get("tech") else None)}
             for k, v in sorted(per_file.items())}
 
@@ -444,6 +477,7 @@ def classes_of(files: list[dict]) -> dict:
 
 def cmd_score(a):
     tpl = json.loads((DATA / "tone-templates.json").read_text(encoding="utf-8"))
+    set_neutral_threshold(tpl)
     cache = Path(a.cache) / "meas.json" if a.cache else None
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)
@@ -518,6 +552,7 @@ def basics_tones(hanzi: str, pinyin: str) -> tuple[list[int], list[str]] | None:
 
 def cmd_basics(a):
     tpl = json.loads((DATA / "tone-templates.json").read_text(encoding="utf-8"))
+    set_neutral_threshold(tpl)
     man = json.loads((BASICS_AUDIO / "manifest.json").read_text(encoding="utf-8"))
     cache = Path(a.cache) / "basics.json" if a.cache else None
     if cache:
@@ -580,6 +615,47 @@ def cmd_basics(a):
     log(f"[basics] {len(per_file)} file; ditandai {len(flagged_ids)}; tidak terukur {report['unmeasured']}")
 
 
+def cmd_pairs(a):
+    """Ronde 3: ukur 25 pasangan uji A/B pemilik (data/hsk1/4c-r3/owner-ab-r2.json) dengan pengukur lama (Judge + nada ringan)
+    -> data/hsk1/4c-r3/pairs-old.json (kalibrasi bersama tone_m2.py calib)."""
+    tpl = json.loads((DATA / "tone-templates.json").read_text(encoding="utf-8"))
+    set_neutral_threshold(tpl)
+    pairs = json.loads((DATA / "4c-r3" / "owner-ab-r2.json").read_text(encoding="utf-8"))["pairs"]
+    man = json.loads((AUDIO / "manifest.json").read_text(encoding="utf-8"))["files"]
+    bman = json.loads((BASICS_AUDIO / "manifest.json").read_text(encoding="utf-8"))["files"]
+    items = {i["key"]: i for i in json.loads((DATA / "audio-items.json").read_text(encoding="utf-8"))["items"]}
+    words, casual = load_lookup()
+    med_h = json.loads((DATA / "audio-tone-report.json").read_text(encoding="utf-8"))["voiceMedianSt"]
+    med_b = json.loads((BASICS_DATA / "audio-tone-report.json").read_text(encoding="utf-8"))["voiceMedianSt"]
+    judge = Judge(tpl)
+    out = {}
+    with tempfile.TemporaryDirectory() as d:
+        for pr in pairs:
+            k = pr["id"]
+            if pr["coll"] == "basics":
+                e = bman[k]
+                tones, letters = basics_tones(e["hanzi"], e["pinyin"])
+                after, med = BASICS_AUDIO / e["path"], med_b["P3"]
+            else:
+                e = man[k]
+                tones, letters = item_tones(items[k], words, casual), item_letters(items[k], words, casual)
+                after, med = AUDIO / e["path"], med_h[e["voice"]]
+            for side, path in (("before", ROOT / pr["before"]), ("after", after)):
+                m = ta.analyze_file(path, tones, Path(d) / "x.wav", letters=letters)
+                if m is None:
+                    out[f"{side}:{k}"] = {"S": None}
+                    continue
+                syl = score_syllables(m, med, tpl, judge)
+                out[f"{side}:{k}"] = {**file_summary(syl, judge.thr), "al": m.get("al", 0),
+                                      "syl": [[x["exp"], x["pred"], x["d"], x["r"], x.get("g"), x.get("nn"), x.get("rr")] for x in syl]}
+            log(f"[pairs] {k}: S {out['before:' + k].get('S')} -> {out['after:' + k].get('S')}, "
+                f"ringan {out['before:' + k].get('neu')} -> {out['after:' + k].get('neu')}")
+    dst = Path(a.out)
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps({"version": 1, "scorer": SCORER_VERSION + "+neutral", "files": out}, ensure_ascii=False, indent=1) + "\n",
+                   encoding="utf-8")
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -600,6 +676,9 @@ def main():
         p.add_argument("--shard", type=int, default=0)
         p.add_argument("--shards", type=int, default=1)
         p.add_argument("--measure-only", action="store_true", help="hanya ukur (isi cache shard), tanpa laporan")
+    pp = sub.add_parser("pairs")
+    pp.add_argument("--out", default=str(DATA / "4c-r3" / "pairs-old.json"))
+    pp.set_defaults(fn=cmd_pairs)
     mc = sub.add_parser("merge-cache")
     mc.add_argument("--inputs", nargs="+")
     mc.add_argument("--out", required=True)

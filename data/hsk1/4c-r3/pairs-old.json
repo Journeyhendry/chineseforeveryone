@@ -1,0 +1,1633 @@
+{
+ "version": 1,
+ "scorer": "r2+neutral",
+ "files": {
+  "before:word-slow-L1-0212": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.022,
+   "rr": 0.32,
+   "dist": 2.49,
+   "short": 1,
+   "S": 0.128,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.32,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     1,
+     0.33,
+     1.9,
+     -3.803,
+     null,
+     0.32
+    ]
+   ]
+  },
+  "after:word-slow-L1-0212": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.95,
+   "rr": 0.76,
+   "dist": 0.45,
+   "short": 0,
+   "S": 0.9321,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.76,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.42,
+     4.48,
+     2.95,
+     null,
+     0.76
+    ]
+   ]
+  },
+  "before:dialog-n-u03-03": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.004,
+   "rr": 0.58,
+   "dist": 2.49,
+   "short": 1,
+   "S": 0.2256,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": 0.985,
+   "neuMin": 0.985,
+   "nNeu": 1,
+   "rrMax": 0.58,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     4,
+     0.17,
+     2.72,
+     -5.46,
+     null,
+     0.58
+    ],
+    [
+     0,
+     null,
+     0.24,
+     2.72,
+     null,
+     0.985,
+     null
+    ]
+   ]
+  },
+  "after:dialog-n-u03-03": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.955,
+   "rr": 0.88,
+   "dist": 0.24,
+   "short": 0,
+   "S": 0.9608,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.88,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     3,
+     0.21,
+     4.12,
+     3.063,
+     null,
+     0.88
+    ],
+    [
+     0,
+     null,
+     0.26,
+     3.72,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:word-L1-0119": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.159,
+   "rr": 3.3,
+   "dist": 3.23,
+   "short": 1,
+   "S": 0.2859,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 3.3,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     2,
+     0.29,
+     3.37,
+     -1.666,
+     null,
+     3.3
+    ]
+   ]
+  },
+  "after:word-L1-0119": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 1.0,
+   "rr": 0.84,
+   "dist": 0.88,
+   "short": 0,
+   "S": 0.9533,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.84,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     1,
+     0.36,
+     0.86,
+     8.628,
+     null,
+     0.84
+    ]
+   ]
+  },
+  "before:ph-n9": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.002,
+   "rr": 0.61,
+   "dist": 2.25,
+   "short": 1,
+   "S": 0.1851,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.61,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     2,
+     0.29,
+     3.57,
+     -6.026,
+     null,
+     0.61
+    ]
+   ]
+  },
+  "after:ph-n9": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.933,
+   "rr": 0.93,
+   "dist": 0.5,
+   "short": 0,
+   "S": 0.9609,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.93,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.39,
+     5.47,
+     2.632,
+     null,
+     0.93
+    ]
+   ]
+  },
+  "before:sentence-4956714": {
+   "n": 3,
+   "wrong": 2,
+   "acc": 0.333,
+   "conf": 0.333,
+   "rr": 0.46,
+   "dist": 3.19,
+   "short": 3,
+   "S": 0.3637,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah",
+    "ringan_janggal"
+   ],
+   "neu": 0.551,
+   "neuMin": 0.551,
+   "nNeu": 1,
+   "rrMax": 0.57,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     1,
+     0.19,
+     2.14,
+     -5.695,
+     null,
+     0.46
+    ],
+    [
+     4,
+     2,
+     0.18,
+     2.23,
+     -6.494,
+     null,
+     0.28
+    ],
+    [
+     4,
+     4,
+     0.2,
+     4.59,
+     4.977,
+     null,
+     0.57
+    ],
+    [
+     0,
+     null,
+     0.31,
+     4.75,
+     null,
+     0.551,
+     null
+    ]
+   ]
+  },
+  "after:sentence-4956714": {
+   "n": 3,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.997,
+   "rr": 0.87,
+   "dist": 0.57,
+   "short": 0,
+   "S": 0.9638,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 1.07,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     3,
+     0.24,
+     4.04,
+     5.58,
+     null,
+     0.87
+    ],
+    [
+     4,
+     4,
+     0.24,
+     6.74,
+     5.987,
+     null,
+     0.84
+    ],
+    [
+     4,
+     4,
+     0.26,
+     8.6,
+     5.875,
+     null,
+     1.07
+    ],
+    [
+     0,
+     null,
+     0.19,
+     3.69,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:py-i-n": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.003,
+   "rr": 0.27,
+   "dist": 1.98,
+   "short": 1,
+   "S": 0.1216,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.27,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     1,
+     0.33,
+     1.84,
+     -5.98,
+     null,
+     0.27
+    ]
+   ]
+  },
+  "after:py-i-n": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.994,
+   "rr": 0.93,
+   "dist": 0.53,
+   "short": 0,
+   "S": 0.9756,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.93,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     2,
+     0.43,
+     6.32,
+     5.055,
+     null,
+     0.93
+    ]
+   ]
+  },
+  "before:casual-c-u07-07": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.29,
+   "rr": 0.2,
+   "dist": 1.39,
+   "short": 1,
+   "S": 0.1894,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.2,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     1,
+     0.36,
+     1.33,
+     -0.894,
+     null,
+     0.2
+    ]
+   ]
+  },
+  "after:casual-c-u07-07": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.996,
+   "rr": 0.92,
+   "dist": 0.48,
+   "short": 0,
+   "S": 0.9751,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.92,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     2,
+     0.45,
+     6.24,
+     5.623,
+     null,
+     0.92
+    ]
+   ]
+  },
+  "before:py-i-g": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.114,
+   "rr": 4.76,
+   "dist": 3.06,
+   "short": 1,
+   "S": 0.2776,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 4.76,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     2,
+     0.29,
+     4.86,
+     -2.048,
+     null,
+     4.76
+    ]
+   ]
+  },
+  "after:py-i-g": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 1.0,
+   "rr": 0.75,
+   "dist": 0.77,
+   "short": 0,
+   "S": 0.9371,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.75,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     1,
+     0.36,
+     0.77,
+     9.005,
+     null,
+     0.75
+    ]
+   ]
+  },
+  "before:tn-ma3": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.002,
+   "rr": 0.31,
+   "dist": 4.17,
+   "short": 1,
+   "S": 0.0929,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.31,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     1,
+     0.27,
+     1.83,
+     -6.416,
+     null,
+     0.31
+    ]
+   ]
+  },
+  "after:tn-ma3": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.965,
+   "rr": 1.0,
+   "dist": 0.47,
+   "short": 0,
+   "S": 0.9834,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 1.0,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.39,
+     5.88,
+     3.315,
+     null,
+     1.0
+    ]
+   ]
+  },
+  "before:ph-n5": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.027,
+   "rr": 1.26,
+   "dist": 2.57,
+   "short": 0,
+   "S": 0.3639,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 1.26,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     4,
+     0.44,
+     7.44,
+     -3.59,
+     null,
+     1.26
+    ]
+   ]
+  },
+  "after:ph-n5": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.917,
+   "rr": 0.62,
+   "dist": 0.44,
+   "short": 0,
+   "S": 0.896,
+   "flags": [
+    "nada_lemah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.62,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.44,
+     3.68,
+     2.406,
+     null,
+     0.62
+    ]
+   ]
+  },
+  "before:word-L1-0325": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.031,
+   "rr": 0.23,
+   "dist": 1.29,
+   "short": 1,
+   "S": 0.1322,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.23,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     1,
+     0.39,
+     1.57,
+     -3.451,
+     null,
+     0.23
+    ]
+   ]
+  },
+  "after:word-L1-0325": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.942,
+   "rr": 0.76,
+   "dist": 0.34,
+   "short": 0,
+   "S": 0.9318,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.76,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     2,
+     0.43,
+     5.2,
+     2.789,
+     null,
+     0.76
+    ]
+   ]
+  },
+  "before:dialog-n-u05-05": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.137,
+   "rr": 9.87,
+   "dist": 3.14,
+   "short": 0,
+   "S": 0.3819,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 9.87,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     4,
+     0.4,
+     10.07,
+     -1.841,
+     null,
+     9.87
+    ]
+   ]
+  },
+  "after:dialog-n-u05-05": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.999,
+   "rr": 1.76,
+   "dist": 0.5,
+   "short": 0,
+   "S": 0.9915,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 1.76,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     1,
+     0.39,
+     1.8,
+     7.261,
+     null,
+     1.76
+    ]
+   ]
+  },
+  "before:word-L1-0381": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.011,
+   "rr": 0.61,
+   "dist": 2.2,
+   "short": 1,
+   "S": 0.2382,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": 0.998,
+   "neuMin": 0.998,
+   "nNeu": 1,
+   "rrMax": 0.61,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     4,
+     0.19,
+     2.84,
+     -4.464,
+     null,
+     0.61
+    ],
+    [
+     0,
+     null,
+     0.24,
+     1.92,
+     null,
+     0.998,
+     null
+    ]
+   ]
+  },
+  "after:word-L1-0381": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.979,
+   "rr": 0.79,
+   "dist": 0.33,
+   "short": 0,
+   "S": 0.9473,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.79,
+   "al": 1,
+   "syl": [
+    [
+     3,
+     3,
+     0.22,
+     3.71,
+     3.855,
+     null,
+     0.79
+    ],
+    [
+     0,
+     null,
+     0.25,
+     2.16,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:word-L1-0118": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.084,
+   "rr": 3.8,
+   "dist": 3.66,
+   "short": 1,
+   "S": 0.3101,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": 0.973,
+   "neuMin": 0.973,
+   "nNeu": 1,
+   "rrMax": 3.8,
+   "al": 1,
+   "syl": [
+    [
+     1,
+     4,
+     0.21,
+     3.91,
+     -2.385,
+     null,
+     3.8
+    ],
+    [
+     0,
+     null,
+     0.22,
+     3.47,
+     null,
+     0.973,
+     null
+    ]
+   ]
+  },
+  "after:word-L1-0118": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.998,
+   "rr": 1.02,
+   "dist": 0.81,
+   "short": 0,
+   "S": 0.9861,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 1.02,
+   "al": 1,
+   "syl": [
+    [
+     1,
+     1,
+     0.26,
+     1.05,
+     6.438,
+     null,
+     1.02
+    ],
+    [
+     0,
+     null,
+     0.2,
+     3.17,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:word-L1-0245": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.148,
+   "rr": 0.41,
+   "dist": 1.81,
+   "short": 0,
+   "S": 0.2889,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.41,
+   "al": 1,
+   "syl": [
+    [
+     2,
+     3,
+     0.33,
+     2.3,
+     -1.748,
+     null,
+     0.41
+    ],
+    [
+     0,
+     null,
+     0.23,
+     0.83,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "after:word-L1-0245": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 1.0,
+   "rr": 0.97,
+   "dist": 0.2,
+   "short": 0,
+   "S": 0.9906,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.97,
+   "al": 1,
+   "syl": [
+    [
+     2,
+     2,
+     0.33,
+     5.46,
+     8.04,
+     null,
+     0.97
+    ],
+    [
+     0,
+     null,
+     0.23,
+     0.86,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:py-f-e": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.001,
+   "rr": 0.27,
+   "dist": 1.87,
+   "short": 1,
+   "S": 0.123,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.27,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     1,
+     0.34,
+     1.82,
+     -7.101,
+     null,
+     0.27
+    ]
+   ]
+  },
+  "after:py-f-e": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.995,
+   "rr": 0.92,
+   "dist": 0.53,
+   "short": 0,
+   "S": 0.9739,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.92,
+   "al": 0,
+   "syl": [
+    [
+     2,
+     2,
+     0.44,
+     6.27,
+     5.255,
+     null,
+     0.92
+    ]
+   ]
+  },
+  "before:word-slow-L1-0245": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.017,
+   "rr": 0.49,
+   "dist": 11.51,
+   "short": 0,
+   "S": 0.2023,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.49,
+   "al": 1,
+   "syl": [
+    [
+     2,
+     1,
+     0.53,
+     2.75,
+     -4.045,
+     null,
+     0.49
+    ],
+    [
+     0,
+     null,
+     0.18,
+     0.0,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "after:word-slow-L1-0245": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.999,
+   "rr": 0.99,
+   "dist": 0.13,
+   "short": 0,
+   "S": 0.9956,
+   "flags": [],
+   "neu": 1.0,
+   "neuMin": 1.0,
+   "nNeu": 1,
+   "rrMax": 0.99,
+   "al": 1,
+   "syl": [
+    [
+     2,
+     2,
+     0.54,
+     5.57,
+     7.13,
+     null,
+     0.99
+    ],
+    [
+     0,
+     null,
+     0.18,
+     0.0,
+     null,
+     1.0,
+     null
+    ]
+   ]
+  },
+  "before:rd-ji1-673a": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.001,
+   "rr": 7.12,
+   "dist": 3.1,
+   "short": 1,
+   "S": 0.2486,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 7.12,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     4,
+     0.28,
+     7.26,
+     -6.723,
+     null,
+     7.12
+    ]
+   ]
+  },
+  "after:rd-ji1-673a": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 1.0,
+   "rr": 0.43,
+   "dist": 0.04,
+   "short": 0,
+   "S": 0.8853,
+   "flags": [
+    "nada_lemah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.43,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     1,
+     0.45,
+     0.44,
+     8.518,
+     null,
+     0.43
+    ]
+   ]
+  },
+  "before:word-L1-0425": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.02,
+   "rr": 0.4,
+   "dist": 1.71,
+   "short": 1,
+   "S": 0.1565,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.4,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     1,
+     0.29,
+     2.35,
+     -3.888,
+     null,
+     0.4
+    ]
+   ]
+  },
+  "after:word-L1-0425": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.97,
+   "rr": 0.82,
+   "dist": 0.42,
+   "short": 0,
+   "S": 0.9494,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.82,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.41,
+     4.82,
+     3.467,
+     null,
+     0.82
+    ]
+   ]
+  },
+  "before:py-f-u": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.007,
+   "rr": 0.76,
+   "dist": 2.29,
+   "short": 0,
+   "S": 0.3155,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.76,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     4,
+     0.43,
+     4.47,
+     -5.024,
+     null,
+     0.76
+    ]
+   ]
+  },
+  "after:py-f-u": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.9,
+   "rr": 0.69,
+   "dist": 0.36,
+   "short": 0,
+   "S": 0.9069,
+   "flags": [
+    "nada_lemah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.69,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     3,
+     0.45,
+     4.09,
+     2.195,
+     null,
+     0.69
+    ]
+   ]
+  },
+  "before:word-L1-0199": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.396,
+   "rr": 1.3,
+   "dist": 2.86,
+   "short": 0,
+   "S": 0.4514,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 1.3,
+   "al": 0,
+   "syl": [
+    [
+     4,
+     3,
+     0.44,
+     12.5,
+     -0.42,
+     null,
+     1.3
+    ]
+   ]
+  },
+  "after:word-L1-0199": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.965,
+   "rr": 0.87,
+   "dist": 1.46,
+   "short": 0,
+   "S": 0.9409,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.87,
+   "al": 0,
+   "syl": [
+    [
+     4,
+     4,
+     0.44,
+     8.37,
+     3.319,
+     null,
+     0.87
+    ]
+   ]
+  },
+  "before:sentence-4147188": {
+   "n": 3,
+   "wrong": 3,
+   "acc": 0.0,
+   "conf": 0.211,
+   "rr": 0.68,
+   "dist": 3.54,
+   "short": 2,
+   "S": 0.2798,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah",
+    "ringan_janggal"
+   ],
+   "neu": 0.691,
+   "neuMin": 0.691,
+   "nNeu": 1,
+   "rrMax": 3.54,
+   "al": 1,
+   "syl": [
+    [
+     4,
+     1,
+     0.16,
+     0.8,
+     -1.249,
+     null,
+     0.1
+    ],
+    [
+     0,
+     null,
+     0.15,
+     4.76,
+     null,
+     0.691,
+     null
+    ],
+    [
+     1,
+     2,
+     0.32,
+     3.65,
+     -0.409,
+     null,
+     3.54
+    ],
+    [
+     4,
+     2,
+     0.32,
+     5.49,
+     -4.474,
+     null,
+     0.68
+    ]
+   ]
+  },
+  "after:sentence-4147188": {
+   "n": 3,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.996,
+   "rr": 0.98,
+   "dist": 0.7,
+   "short": 0,
+   "S": 0.9834,
+   "flags": [
+    "ringan_janggal"
+   ],
+   "neu": 0.805,
+   "neuMin": 0.805,
+   "nNeu": 1,
+   "rrMax": 1.76,
+   "al": 1,
+   "syl": [
+    [
+     4,
+     4,
+     0.22,
+     6.76,
+     5.278,
+     null,
+     0.84
+    ],
+    [
+     0,
+     null,
+     0.18,
+     4.07,
+     null,
+     0.805,
+     null
+    ],
+    [
+     1,
+     1,
+     0.32,
+     1.81,
+     5.692,
+     null,
+     1.76
+    ],
+    [
+     4,
+     4,
+     0.32,
+     7.89,
+     5.76,
+     null,
+     0.98
+    ]
+   ]
+  },
+  "before:rd-bian1-8fb9": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.069,
+   "rr": 2.74,
+   "dist": 2.69,
+   "short": 1,
+   "S": 0.2724,
+   "flags": [
+    "terlalu_pendek",
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 2.74,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     2,
+     0.31,
+     2.79,
+     -2.606,
+     null,
+     2.74
+    ]
+   ]
+  },
+  "after:rd-bian1-8fb9": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.998,
+   "rr": 1.37,
+   "dist": 1.39,
+   "short": 0,
+   "S": 0.9763,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 1.37,
+   "al": 0,
+   "syl": [
+    [
+     1,
+     1,
+     0.35,
+     1.4,
+     6.085,
+     null,
+     1.37
+    ]
+   ]
+  },
+  "before:casual-slow-c-u03-07": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.003,
+   "rr": 0.18,
+   "dist": 2.0,
+   "short": 0,
+   "S": 0.2034,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.18,
+   "al": 0,
+   "syl": [
+    [
+     4,
+     1,
+     0.34,
+     1.77,
+     -5.79,
+     null,
+     0.18
+    ]
+   ]
+  },
+  "after:casual-slow-c-u03-07": {
+   "n": 1,
+   "wrong": 0,
+   "acc": 1.0,
+   "conf": 0.999,
+   "rr": 0.82,
+   "dist": 0.95,
+   "short": 0,
+   "S": 0.9479,
+   "flags": [],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.82,
+   "al": 0,
+   "syl": [
+    [
+     4,
+     4,
+     0.34,
+     7.87,
+     6.889,
+     null,
+     0.82
+    ]
+   ]
+  },
+  "before:tn-yi3": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.002,
+   "rr": 0.56,
+   "dist": 4.38,
+   "short": 0,
+   "S": 0.2395,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.56,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     4,
+     0.41,
+     3.3,
+     -6.228,
+     null,
+     0.56
+    ]
+   ]
+  },
+  "after:tn-yi3": {
+   "n": 1,
+   "wrong": 1,
+   "acc": 0.0,
+   "conf": 0.242,
+   "rr": 0.45,
+   "dist": 1.18,
+   "short": 0,
+   "S": 0.3307,
+   "flags": [
+    "nada_salah"
+   ],
+   "neu": null,
+   "neuMin": null,
+   "nNeu": 0,
+   "rrMax": 0.45,
+   "al": 0,
+   "syl": [
+    [
+     3,
+     1,
+     0.42,
+     2.63,
+     -1.144,
+     null,
+     0.45
+    ]
+   ]
+  }
+ }
+}

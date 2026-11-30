@@ -1,0 +1,293 @@
+{
+ "version": 1,
+ "source": "docs/tasks/task-4c-ab-pemilik.md (uji A/B pemilik 2026-11-30, ronde 2)",
+ "note": "before = public/audio/tone-samples/before/<id>.mp3 (versi 4b sebelum penyetelan, yang didengar pemilik); after = file sekarang di manifest (tidak berubah sejak uji)",
+ "pairs": [
+  {
+   "id": "word-slow-L1-0212",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "冷",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/word-slow-L1-0212.mp3"
+  },
+  {
+   "id": "dialog-n-u03-03",
+   "owner": "sama",
+   "coll": "hsk1",
+   "text": "我呢？",
+   "tones": [
+    3,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/dialog-n-u03-03.mp3"
+  },
+  {
+   "id": "word-L1-0119",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "歌",
+   "tones": [
+    1
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/word-L1-0119.mp3"
+  },
+  {
+   "id": "ph-n9",
+   "owner": "sama",
+   "coll": "basics",
+   "text": "九",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/ph-n9.mp3"
+  },
+  {
+   "id": "sentence-4956714",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "你不热吗？",
+   "tones": [
+    3,
+    4,
+    4,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/sentence-4956714.mp3"
+  },
+  {
+   "id": "py-i-n",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "拿",
+   "tones": [
+    2
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/py-i-n.mp3"
+  },
+  {
+   "id": "casual-c-u07-07",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "明儿",
+   "tones": [
+    2
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/casual-c-u07-07.mp3"
+  },
+  {
+   "id": "py-i-g",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "哥",
+   "tones": [
+    1
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/py-i-g.mp3"
+  },
+  {
+   "id": "tn-ma3",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "马",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/tn-ma3.mp3"
+  },
+  {
+   "id": "ph-n5",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "五",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/ph-n5.mp3"
+  },
+  {
+   "id": "word-L1-0325",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "谁",
+   "tones": [
+    2
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/word-L1-0325.mp3"
+  },
+  {
+   "id": "dialog-n-u05-05",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "它？",
+   "tones": [
+    1
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/dialog-n-u05-05.mp3"
+  },
+  {
+   "id": "word-L1-0381",
+   "owner": "sama",
+   "coll": "hsk1",
+   "text": "我们",
+   "tones": [
+    3,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/word-L1-0381.mp3"
+  },
+  {
+   "id": "word-L1-0118",
+   "owner": "sebelum",
+   "coll": "hsk1",
+   "text": "哥哥",
+   "tones": [
+    1,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/word-L1-0118.mp3"
+  },
+  {
+   "id": "word-L1-0245",
+   "owner": "sama",
+   "coll": "hsk1",
+   "text": "名字",
+   "tones": [
+    2,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/word-L1-0245.mp3"
+  },
+  {
+   "id": "py-f-e",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "鹅",
+   "tones": [
+    2
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/py-f-e.mp3"
+  },
+  {
+   "id": "word-slow-L1-0245",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "名字",
+   "tones": [
+    2,
+    0
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/word-slow-L1-0245.mp3"
+  },
+  {
+   "id": "rd-ji1-673a",
+   "owner": "sebelum",
+   "coll": "basics",
+   "text": "机",
+   "tones": [
+    1
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/rd-ji1-673a.mp3"
+  },
+  {
+   "id": "word-L1-0425",
+   "owner": "sesudah",
+   "coll": "hsk1",
+   "text": "也",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/word-L1-0425.mp3"
+  },
+  {
+   "id": "py-f-u",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "五",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/py-f-u.mp3"
+  },
+  {
+   "id": "word-L1-0199",
+   "owner": "sama",
+   "coll": "hsk1",
+   "text": "课",
+   "tones": [
+    4
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/word-L1-0199.mp3"
+  },
+  {
+   "id": "sentence-4147188",
+   "owner": "sebelum",
+   "coll": "hsk1",
+   "text": "去了超市。",
+   "tones": [
+    4,
+    0,
+    1,
+    4
+   ],
+   "neutral": true,
+   "before": "public/audio/tone-samples/before/sentence-4147188.mp3"
+  },
+  {
+   "id": "rd-bian1-8fb9",
+   "owner": "sesudah",
+   "coll": "basics",
+   "text": "边",
+   "tones": [
+    1
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/rd-bian1-8fb9.mp3"
+  },
+  {
+   "id": "casual-slow-c-u03-07",
+   "owner": "sebelum",
+   "coll": "hsk1",
+   "text": "嗯",
+   "tones": [
+    4
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/casual-slow-c-u03-07.mp3"
+  },
+  {
+   "id": "tn-yi3",
+   "owner": "sama",
+   "coll": "basics",
+   "text": "椅",
+   "tones": [
+    3
+   ],
+   "neutral": false,
+   "before": "public/audio/tone-samples/before/tn-yi3.mp3"
+  }
+ ]
+}

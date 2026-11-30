@@ -1,0 +1,4145 @@
+{
+ "version": 1,
+ "replaced": 117,
+ "results": [
+  {
+   "key": "rd-yi3-6905",
+   "kind": "basics-rd",
+   "round": 3,
+   "source": "sekarang",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.2877,
+    "acc": 0.0,
+    "conf": 0.082,
+    "rr": 0.45,
+    "rrMax": 0.45,
+    "dist": 1.36,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "psola-0.5": {
+     "S": 0.8187,
+     "acc": 1.0,
+     "conf": 0.662,
+     "rr": 0.57,
+     "rrMax": 0.57,
+     "dist": 0.64,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.867,
+     "acc": 1.0,
+     "conf": 0.747,
+     "rr": 0.67,
+     "rrMax": 0.67,
+     "dist": 0.23,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9192,
+     "acc": 1.0,
+     "conf": 0.916,
+     "rr": 0.73,
+     "rrMax": 0.73,
+     "dist": 0.35,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.3686,
+     "acc": 0.0,
+     "conf": 0.316,
+     "rr": 0.53,
+     "rrMax": 0.53,
+     "dist": 0.98,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.0035,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.491
+   },
+   "decision": "tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang membaik (M2 / nada ringan); psola-0.5: tidak ada yang membaik (M2 / nada ringan); transplant-sekarang: tidak ada yang membaik (M2 / nada ringan))",
+   "control": false
+  },
+  {
+   "key": "tn-yi3",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sekarang",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.2877,
+    "acc": 0.0,
+    "conf": 0.082,
+    "rr": 0.45,
+    "rrMax": 0.45,
+    "dist": 1.36,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "psola-0.5": {
+     "S": 0.8187,
+     "acc": 1.0,
+     "conf": 0.662,
+     "rr": 0.57,
+     "rrMax": 0.57,
+     "dist": 0.64,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.867,
+     "acc": 1.0,
+     "conf": 0.747,
+     "rr": 0.67,
+     "rrMax": 0.67,
+     "dist": 0.23,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9192,
+     "acc": 1.0,
+     "conf": 0.916,
+     "rr": 0.73,
+     "rrMax": 0.73,
+     "dist": 0.35,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.3686,
+     "acc": 0.0,
+     "conf": 0.316,
+     "rr": 0.53,
+     "rrMax": 0.53,
+     "dist": 0.98,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.0035,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.491
+   },
+   "decision": "tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang membaik (M2 / nada ringan); psola-0.5: tidak ada yang membaik (M2 / nada ringan); transplant-sekarang: tidak ada yang membaik (M2 / nada ringan))",
+   "control": false
+  },
+  {
+   "key": "ph-n5",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.8809,
+    "acc": 1.0,
+    "conf": 0.842,
+    "rr": 0.63,
+    "rrMax": 0.63,
+    "dist": 0.33,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3567,
+     "acc": 0.0,
+     "conf": 0.014,
+     "rr": 1.26,
+     "rrMax": 1.26,
+     "dist": 2.81,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.3549,
+     "acc": 0.0,
+     "conf": 0.237,
+     "rr": 0.61,
+     "rrMax": 0.61,
+     "dist": 1.58,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.2988,
+     "acc": 0.0,
+     "conf": 0.215,
+     "rr": 0.29,
+     "rrMax": 0.29,
+     "dist": 0.78,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8768,
+     "acc": 1.0,
+     "conf": 0.846,
+     "rr": 0.6,
+     "rrMax": 0.6,
+     "dist": 0.28,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.4129,
+     "acc": 0.0,
+     "conf": 0.463,
+     "rr": 0.54,
+     "rrMax": 0.54,
+     "dist": 0.65,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sumber": {
+     "S": 0.8226,
+     "acc": 1.0,
+     "conf": 0.7,
+     "rr": 0.54,
+     "rrMax": 0.54,
+     "dist": 0.62,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.2477,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.353
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "无。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "无。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.49,
+      "e": 1.22,
+      "mn": -0.03,
+      "mx": 1.65,
+      "pmn": 0.26,
+      "mean": 0.43,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-1.0",
+   "strength": 1.0,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.8877,
+    "acc": 1.0,
+    "conf": 0.878,
+    "rr": 0.62,
+    "rrMax": 0.62,
+    "dist": 0.34,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.6982,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.382
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "control": false
+  },
+  {
+   "key": "py-f-u",
+   "kind": "basics-py",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.8809,
+    "acc": 1.0,
+    "conf": 0.842,
+    "rr": 0.63,
+    "rrMax": 0.63,
+    "dist": 0.33,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3111,
+     "acc": 0.0,
+     "conf": 0.006,
+     "rr": 0.76,
+     "rrMax": 0.76,
+     "dist": 2.54,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.2759,
+     "acc": 0.0,
+     "conf": 0.081,
+     "rr": 0.37,
+     "rrMax": 0.37,
+     "dist": 1.1,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.393,
+     "acc": 0.0,
+     "conf": 0.44,
+     "rr": 0.46,
+     "rrMax": 0.46,
+     "dist": 0.54,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9271,
+     "acc": 1.0,
+     "conf": 0.952,
+     "rr": 0.73,
+     "rrMax": 0.73,
+     "dist": 0.42,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.4129,
+     "acc": 0.0,
+     "conf": 0.463,
+     "rr": 0.54,
+     "rrMax": 0.54,
+     "dist": 0.65,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sumber": {
+     "S": 0.8053,
+     "acc": 1.0,
+     "conf": 0.654,
+     "rr": 0.51,
+     "rrMax": 0.51,
+     "dist": 0.61,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.2477,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.353
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "无。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "无。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.67,
+      "e": 1.22,
+      "mn": -0.02,
+      "mx": 1.69,
+      "pmn": 0.48,
+      "mean": 0.47,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-1.0",
+   "strength": 1.0,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9173,
+    "acc": 1.0,
+    "conf": 0.942,
+    "rr": 0.69,
+    "rrMax": 0.69,
+    "dist": 0.38,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.4152,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 1.4
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "control": false
+  },
+  {
+   "key": "py-i-j",
+   "kind": "basics-py",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.8818,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.43,
+    "rrMax": 0.43,
+    "dist": 0.25,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8549,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.29,
+     "rrMax": 0.29,
+     "dist": 0.18,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.8764,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.39,
+     "rrMax": 0.39,
+     "dist": 0.09,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.8709,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.36,
+     "rrMax": 0.36,
+     "dist": 0.06,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8856,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.43,
+     "rrMax": 0.43,
+     "dist": 0.02,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.8441,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.25,
+     "rrMax": 0.25,
+     "dist": 0.35,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sumber": {
+     "S": 0.8546,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.3,
+     "rrMax": 0.3,
+     "dist": 0.32,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9623,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.558
+   },
+   "decision": "tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.5: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang membaik (M2 / nada ringan))",
+   "control": false
+  },
+  {
+   "key": "rd-ji1-673a",
+   "kind": "basics-rd",
+   "round": 3,
+   "source": "sekarang (versi sebelum penyetelan tidak ditemukan di git)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.8818,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.43,
+    "rrMax": 0.43,
+    "dist": 0.25,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "psola-0.5": {
+     "S": 0.9023,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.52,
+     "rrMax": 0.52,
+     "dist": 0.1,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.8888,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.45,
+     "rrMax": 0.45,
+     "dist": 0.07,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8991,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.5,
+     "rrMax": 0.5,
+     "dist": 0.05,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "transplant-sekarang": {
+     "S": 0.8441,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.25,
+     "rrMax": 0.25,
+     "dist": 0.35,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9623,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.558
+   },
+   "decision": "tetap (psola-0.5: tidak ada yang membaik (M2 / nada ringan); psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang membaik (M2 / nada ringan))",
+   "control": false
+  },
+  {
+   "key": "ph-zaoshanghao",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sekarang",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.3723,
+    "acc": 0.0,
+    "conf": 0.003,
+    "rr": 1.01,
+    "rrMax": 1.09,
+    "dist": 1.71,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ],
+    "neu": 0.904,
+    "neuMin": 0.904,
+    "nNeu": 1
+   },
+   "candidates": {
+    "psola-0.5-rel": {
+     "S": 0.3661,
+     "acc": 0.0,
+     "conf": 0.109,
+     "rr": 0.75,
+     "rrMax": 0.78,
+     "dist": 0.67,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 0.956,
+     "neuMin": 0.956,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.3665,
+     "acc": 0.0,
+     "conf": 0.092,
+     "rr": 0.775,
+     "rrMax": 0.79,
+     "dist": 0.69,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.6354,
+     "acc": 0.5,
+     "conf": 0.433,
+     "rr": 0.785,
+     "rrMax": 0.81,
+     "dist": 0.29,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.6404,
+     "acc": 0.5,
+     "conf": 0.431,
+     "rr": 0.815,
+     "rrMax": 0.82,
+     "dist": 0.33,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.69,
+     "acc": 0.5,
+     "conf": 0.589,
+     "rr": 0.86,
+     "rrMax": 0.93,
+     "dist": 0.25,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 0.948,
+     "neuMin": 0.948,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.6843,
+     "acc": 0.5,
+     "conf": 0.525,
+     "rr": 0.905,
+     "rrMax": 0.94,
+     "dist": 0.17,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.6949,
+    "m2acc": 0.6667,
+    "m2neu": null,
+    "n": 3,
+    "nNeu": 0,
+    "mos": 3.242
+   },
+   "decision": "tetap (psola-1.0-tpl: M2 turun / tak terukur; psola-0.75-tpl: M2 turun / tak terukur; psola-1.0-rel: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': -2.5, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}); psola-0.75-rel: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': -2.4, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}))",
+   "control": false
+  },
+  {
+   "key": "ph-nimenhao",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.333,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.8401,
+    "acc": 1.0,
+    "conf": 0.784,
+    "rr": 0.67,
+    "rrMax": 0.77,
+    "dist": 0.4,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ],
+    "neu": 0.905,
+    "neuMin": 0.905,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.5129,
+     "acc": 0.5,
+     "conf": 0.397,
+     "rr": 0.545,
+     "rrMax": 0.58,
+     "dist": 2.22,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.4903,
+     "acc": 0.5,
+     "conf": 0.315,
+     "rr": 0.465,
+     "rrMax": 0.5,
+     "dist": 1.39,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 0.901,
+     "neuMin": 0.901,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.7425,
+     "acc": 1.0,
+     "conf": 0.622,
+     "rr": 0.465,
+     "rrMax": 0.47,
+     "dist": 1.35,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ],
+     "neu": 0.934,
+     "neuMin": 0.934,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.6428,
+     "acc": 0.5,
+     "conf": 0.603,
+     "rr": 0.825,
+     "rrMax": 1.01,
+     "dist": 0.88,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 0.926,
+     "neuMin": 0.926,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.8182,
+     "acc": 1.0,
+     "conf": 0.783,
+     "rr": 0.59,
+     "rrMax": 0.67,
+     "dist": 0.74,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ],
+     "neu": 0.925,
+     "neuMin": 0.925,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.6944,
+     "acc": 0.5,
+     "conf": 0.68,
+     "rr": 1.095,
+     "rrMax": 1.5,
+     "dist": 1.04,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah",
+      "ringan_janggal"
+     ],
+     "neu": 0.826,
+     "neuMin": 0.826,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.8119,
+     "acc": 1.0,
+     "conf": 0.717,
+     "rr": 0.615,
+     "rrMax": 0.67,
+     "dist": 0.43,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah",
+      "ringan_janggal"
+     ],
+     "neu": 0.777,
+     "neuMin": 0.777,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.999,
+    "m2acc": 1.0,
+    "m2neu": 0.9995,
+    "n": 3,
+    "nNeu": 1,
+    "mos": 2.358
+   },
+   "decision": "tetap (kembali-4b: kembali-4b: M2 turun)",
+   "control": false
+  },
+  {
+   "key": "tn-n-haoma",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.8946,
+    "acc": 1.0,
+    "conf": 0.672,
+    "rr": 0.94,
+    "rrMax": 0.94,
+    "dist": 0.68,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3455,
+     "acc": 0.0,
+     "conf": 0.003,
+     "rr": 1.12,
+     "rrMax": 1.12,
+     "dist": 3.31,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.3861,
+     "acc": 0.0,
+     "conf": 0.051,
+     "rr": 0.98,
+     "rrMax": 0.98,
+     "dist": 1.36,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.3821,
+     "acc": 0.0,
+     "conf": 0.035,
+     "rr": 0.98,
+     "rrMax": 0.98,
+     "dist": 1.36,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.939,
+     "acc": 1.0,
+     "conf": 0.828,
+     "rr": 0.95,
+     "rrMax": 0.95,
+     "dist": 0.48,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9622,
+     "acc": 1.0,
+     "conf": 0.921,
+     "rr": 0.95,
+     "rrMax": 0.95,
+     "dist": 0.48,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9574,
+     "acc": 1.0,
+     "conf": 0.921,
+     "rr": 0.9,
+     "rrMax": 0.9,
+     "dist": 0.17,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9664,
+     "acc": 1.0,
+     "conf": 0.957,
+     "rr": 0.9,
+     "rrMax": 0.9,
+     "dist": 0.17,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.9149,
+    "m2acc": 1.0,
+    "m2neu": 0.8753,
+    "n": 2,
+    "nNeu": 1,
+    "mos": 3.132
+   },
+   "decision": "tetap (psola-1.0-tpl: M2 turun / tak terukur; psola-0.75-tpl: M2 turun / tak terukur; psola-1.0-rel: M2 turun / tak terukur; psola-0.75-rel: M2 turun / tak terukur)",
+   "control": true
+  },
+  {
+   "key": "ph-duibuqi",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.389,
+   "neutralGainDb": [
+    -6.0
+   ],
+   "neutralDur": [
+    0.7
+   ],
+   "before": {
+    "S": 0.9041,
+    "acc": 1.0,
+    "conf": 0.717,
+    "rr": 0.955,
+    "rrMax": 0.99,
+    "dist": 0.97,
+    "short": 0,
+    "flags": [
+     "ringan_janggal"
+    ],
+    "neu": 0.805,
+    "neuMin": 0.805,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.6092,
+     "acc": 0.5,
+     "conf": 0.534,
+     "rr": 0.8,
+     "rrMax": 0.87,
+     "dist": 1.56,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah",
+      "ringan_janggal"
+     ],
+     "neu": 0.7,
+     "neuMin": 0.7,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.6351,
+     "acc": 0.5,
+     "conf": 0.599,
+     "rr": 0.76,
+     "rrMax": 0.88,
+     "dist": 0.49,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.6421,
+     "acc": 0.5,
+     "conf": 0.628,
+     "rr": 0.76,
+     "rrMax": 0.88,
+     "dist": 0.52,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.6418,
+     "acc": 0.5,
+     "conf": 0.585,
+     "rr": 0.81,
+     "rrMax": 1.0,
+     "dist": 0.49,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.6531,
+     "acc": 0.5,
+     "conf": 0.627,
+     "rr": 0.805,
+     "rrMax": 1.0,
+     "dist": 0.38,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.6507,
+     "acc": 0.5,
+     "conf": 0.585,
+     "rr": 0.845,
+     "rrMax": 1.06,
+     "dist": 0.37,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.6559,
+     "acc": 0.5,
+     "conf": 0.599,
+     "rr": 0.85,
+     "rrMax": 1.06,
+     "dist": 0.33,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.9965,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 3,
+    "nNeu": 0,
+    "mos": 3.424
+   },
+   "decision": "tetap (kembali-4b: kembali-4b: kealamian tidak naik cukup)",
+   "control": false
+  },
+  {
+   "key": "tn-n-wode",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.043,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9525,
+    "acc": 1.0,
+    "conf": 0.925,
+    "rr": 0.88,
+    "rrMax": 0.88,
+    "dist": 0.29,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3272,
+     "acc": 0.0,
+     "conf": 0.003,
+     "rr": 0.79,
+     "rrMax": 0.79,
+     "dist": 1.89,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.4731,
+     "acc": 0.0,
+     "conf": 0.478,
+     "rr": 0.82,
+     "rrMax": 0.82,
+     "dist": 0.63,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.4456,
+     "acc": 0.0,
+     "conf": 0.369,
+     "rr": 0.82,
+     "rrMax": 0.82,
+     "dist": 0.63,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9587,
+     "acc": 1.0,
+     "conf": 0.956,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 0.26,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9589,
+     "acc": 1.0,
+     "conf": 0.955,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 0.23,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9717,
+     "acc": 1.0,
+     "conf": 0.959,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 0.12,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.975,
+     "acc": 1.0,
+     "conf": 0.972,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 0.12,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.9439,
+    "m2acc": 1.0,
+    "m2neu": 0.8882,
+    "n": 2,
+    "nNeu": 1,
+    "mos": 1.865
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "我的。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "我的。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-1.0-tpl",
+   "strength": 1.0,
+   "nmode": "tpl",
+   "why": "M2 naik",
+   "after": {
+    "S": 0.971,
+    "acc": 1.0,
+    "conf": 0.963,
+    "rr": 0.91,
+    "rrMax": 0.91,
+    "dist": 0.1,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.9515,
+    "m2acc": 1.0,
+    "m2neu": 0.9031,
+    "n": 2,
+    "nNeu": 1,
+    "mos": 2.713
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-1.0-rel: M2 turun / tak terukur",
+    "psola-0.75-tpl: M2 turun / tak terukur",
+    "psola-0.75-rel: M2 turun / tak terukur"
+   ],
+   "control": true
+  },
+  {
+   "key": "ph-xiexie",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9621,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.91,
+    "rrMax": 0.91,
+    "dist": 1.11,
+    "short": 0,
+    "flags": [],
+    "neu": 0.897,
+    "neuMin": 0.897,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.9325,
+     "acc": 1.0,
+     "conf": 0.926,
+     "rr": 1.12,
+     "rrMax": 1.12,
+     "dist": 2.94,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.936,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.81,
+     "rrMax": 0.81,
+     "dist": 1.42,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9378,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.82,
+     "rrMax": 0.82,
+     "dist": 1.44,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9595,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.9,
+     "rrMax": 0.9,
+     "dist": 1.1,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9569,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.89,
+     "rrMax": 0.89,
+     "dist": 1.19,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9562,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.88,
+     "rrMax": 0.88,
+     "dist": 1.06,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.954,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 1.11,
+     "short": 0,
+     "flags": [],
+     "neu": 0.94,
+     "neuMin": 0.94,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.8767,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.149
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "谢谢。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "谢谢。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-1.0-rel",
+   "strength": 1.0,
+   "nmode": "rel",
+   "why": "M2 naik",
+   "after": {
+    "S": 0.944,
+    "acc": 1.0,
+    "conf": 0.99,
+    "rr": 0.85,
+    "rrMax": 0.85,
+    "dist": 1.41,
+    "short": 0,
+    "flags": [],
+    "neu": 0.94,
+    "neuMin": 0.94,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.9925,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 2.937
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-0.75-tpl: tidak ada yang membaik (M2 / nada ringan)",
+    "kembali-4b: kembali-4b: kealamian tidak naik cukup"
+   ],
+   "control": true
+  },
+  {
+   "key": "ph-bukeqi",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.5,
+   "neutralGainDb": [
+    -6.0
+   ],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9783,
+    "acc": 1.0,
+    "conf": 0.991,
+    "rr": 0.945,
+    "rrMax": 1.08,
+    "dist": 0.5,
+    "short": 0,
+    "flags": [],
+    "neu": 0.94,
+    "neuMin": 0.94,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8134,
+     "acc": 1.0,
+     "conf": 0.811,
+     "rr": 0.565,
+     "rrMax": 0.82,
+     "dist": 1.14,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ],
+     "neu": 0.931,
+     "neuMin": 0.931,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.931,
+     "acc": 1.0,
+     "conf": 0.979,
+     "rr": 0.73,
+     "rrMax": 0.89,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9309,
+     "acc": 1.0,
+     "conf": 0.978,
+     "rr": 0.73,
+     "rrMax": 0.89,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9562,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.84,
+     "rrMax": 0.96,
+     "dist": 0.47,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.956,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.835,
+     "rrMax": 0.95,
+     "dist": 0.45,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9867,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 1.03,
+     "rrMax": 1.2,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9784,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.95,
+     "rrMax": 1.04,
+     "dist": 0.53,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.8783,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 3,
+    "nNeu": 0,
+    "mos": 3.708
+   },
+   "decision": "tetap (psola-1.0-rel: M2 turun / tak terukur; psola-1.0-tpl: M2 turun / tak terukur; kembali-4b: kembali-4b: kealamian tidak naik cukup)",
+   "control": true
+  },
+  {
+   "key": "sd-yige",
+   "kind": "basics-sd",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.042,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.987,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.96,
+    "rrMax": 0.96,
+    "dist": 0.29,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8595,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.36,
+     "rrMax": 0.36,
+     "dist": 0.65,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": 0.997,
+     "neuMin": 0.997,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.9538,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.79,
+     "rrMax": 0.79,
+     "dist": 0.24,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9458,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.75,
+     "rrMax": 0.75,
+     "dist": 0.24,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9782,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.9,
+     "rrMax": 0.9,
+     "dist": 0.1,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9739,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.88,
+     "rrMax": 0.88,
+     "dist": 0.12,
+     "short": 0,
+     "flags": [],
+     "neu": 0.99,
+     "neuMin": 0.99,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9942,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.98,
+     "rrMax": 0.98,
+     "dist": 0.1,
+     "short": 0,
+     "flags": [],
+     "neu": 0.99,
+     "neuMin": 0.99,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9867,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.94,
+     "rrMax": 0.94,
+     "dist": 0.07,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.9571,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.517
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一个。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一个。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75-rel",
+   "strength": 0.75,
+   "nmode": "rel",
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9784,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.9,
+    "rrMax": 0.9,
+    "dist": 0.09,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.9995,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.264
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-1.0-tpl: M2 turun / tak terukur",
+    "psola-1.0-rel: M2 turun / tak terukur",
+    "psola-0.75-tpl: M2 turun / tak terukur"
+   ],
+   "control": true
+  },
+  {
+   "key": "tn-n-baba",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [
+    -6.0
+   ],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9904,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 1.0,
+    "rrMax": 1.0,
+    "dist": 0.52,
+    "short": 0,
+    "flags": [
+     "ringan_janggal"
+    ],
+    "neu": 0.766,
+    "neuMin": 0.766,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.9029,
+     "acc": 1.0,
+     "conf": 0.987,
+     "rr": 0.62,
+     "rrMax": 0.62,
+     "dist": 1.07,
+     "short": 0,
+     "flags": [
+      "nada_lemah",
+      "ringan_janggal"
+     ],
+     "neu": 0.734,
+     "neuMin": 0.734,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.9641,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.88,
+     "rrMax": 0.88,
+     "dist": 0.56,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9641,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.88,
+     "rrMax": 0.88,
+     "dist": 0.56,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9914,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 1.01,
+     "rrMax": 1.01,
+     "dist": 0.4,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9914,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 1.0,
+     "rrMax": 1.0,
+     "dist": 0.41,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9939,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 1.07,
+     "rrMax": 1.07,
+     "dist": 0.28,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9933,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.07,
+     "rrMax": 1.07,
+     "dist": 0.33,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.0619,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.079
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "Baba。",
+    "check": "text(latin)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "Baba。",
+     "check": "text(latin)",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75-rel",
+   "strength": 0.75,
+   "nmode": "rel",
+   "why": "M2 naik",
+   "after": {
+    "S": 0.993,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 1.02,
+    "rrMax": 1.02,
+    "dist": 0.34,
+    "short": 0,
+    "flags": [],
+    "neu": 0.996,
+    "neuMin": 0.996,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.1255,
+    "m2acc": 0.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.018
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.2,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-1.0-tpl: M2 turun / tak terukur",
+    "psola-1.0-rel: Whisper tidak lolos ('Berber')"
+   ],
+   "control": false
+  },
+  {
+   "key": "tn-n-xiexie",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9917,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.05,
+    "rrMax": 1.05,
+    "dist": 0.45,
+    "short": 0,
+    "flags": [],
+    "neu": 0.94,
+    "neuMin": 0.94,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8973,
+     "acc": 1.0,
+     "conf": 0.968,
+     "rr": 0.71,
+     "rrMax": 0.71,
+     "dist": 2.2,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.9482,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.83,
+     "rrMax": 0.83,
+     "dist": 0.95,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9471,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.83,
+     "rrMax": 0.83,
+     "dist": 1.06,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9739,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.93,
+     "rrMax": 0.93,
+     "dist": 0.66,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9704,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 0.77,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9941,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 1.04,
+     "rrMax": 1.04,
+     "dist": 0.3,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9943,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.03,
+     "rrMax": 1.03,
+     "dist": 0.31,
+     "short": 0,
+     "flags": [],
+     "neu": 0.975,
+     "neuMin": 0.975,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.8214,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.029
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "谢谢。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "谢谢。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "kembali-4b",
+   "strength": 0.0,
+   "nmode": null,
+   "why": "kembali-4b: M2 tidak turun, kealamian naik",
+   "after": {
+    "S": 0.8973,
+    "acc": 1.0,
+    "conf": 0.968,
+    "rr": 0.71,
+    "rrMax": 0.71,
+    "dist": 2.2,
+    "short": 0,
+    "flags": [],
+    "neu": 0.996,
+    "neuMin": 0.996,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.9945,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.348
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-0.75-rel: pengukur lama turun",
+    "psola-1.0-tpl: pengukur lama turun"
+   ],
+   "control": true
+  },
+  {
+   "key": "ph-n8",
+   "kind": "basics-ph",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9798,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 2.37,
+    "rrMax": 2.37,
+    "dist": 1.16,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3747,
+     "acc": 0.0,
+     "conf": 0.083,
+     "rr": 5.35,
+     "rrMax": 5.35,
+     "dist": 2.76,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9606,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.91,
+     "rrMax": 0.91,
+     "dist": 1.27,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9651,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 0.53,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9273,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.64,
+     "rrMax": 0.64,
+     "dist": 0.04,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.6634,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.435
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吧。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吧。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.09,
+      "e": 4.09,
+      "mn": 3.98,
+      "mx": 4.42,
+      "pmn": 0.0,
+      "mean": 4.2,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75",
+   "strength": 0.75,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9678,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.88,
+    "rrMax": 0.88,
+    "dist": 0.49,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.7252,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.215
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-0.5: pengukur lama turun"
+   ],
+   "control": true
+  },
+  {
+   "key": "py-i-b",
+   "kind": "basics-py",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9798,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 2.37,
+    "rrMax": 2.37,
+    "dist": 1.16,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3747,
+     "acc": 0.0,
+     "conf": 0.083,
+     "rr": 5.35,
+     "rrMax": 5.35,
+     "dist": 2.76,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9606,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.91,
+     "rrMax": 0.91,
+     "dist": 1.27,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9651,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 0.53,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9273,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.64,
+     "rrMax": 0.64,
+     "dist": 0.04,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.6634,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.435
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吧。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吧。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.09,
+      "e": 4.09,
+      "mn": 3.98,
+      "mx": 4.42,
+      "pmn": 0.0,
+      "mean": 4.2,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75",
+   "strength": 0.75,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9678,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.88,
+    "rrMax": 0.88,
+    "dist": 0.49,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.7252,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.215
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-0.5: pengukur lama turun"
+   ],
+   "control": true
+  },
+  {
+   "key": "tn-ba1",
+   "kind": "basics-tn",
+   "round": 3,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9929,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 2.79,
+    "rrMax": 2.79,
+    "dist": 0.42,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.45,
+     "acc": 0.0,
+     "conf": 0.372,
+     "rr": 3.98,
+     "rrMax": 3.98,
+     "dist": 2.57,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9757,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.41,
+     "rrMax": 1.41,
+     "dist": 1.45,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9856,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.62,
+     "rrMax": 1.62,
+     "dist": 0.86,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.996,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.35,
+     "rrMax": 1.35,
+     "dist": 0.24,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.87,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.417
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嗯吧。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嗯吧。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.07,
+      "e": 4.08,
+      "mn": 3.95,
+      "mx": 4.41,
+      "pmn": 0.0,
+      "mean": 4.19,
+      "frames": 39
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75",
+   "strength": 0.75,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9854,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 1.69,
+    "rrMax": 1.69,
+    "dist": 0.87,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.9523,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.197
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-1.0: M2 turun / tak terukur",
+    "psola-0.5: M2 turun / tak terukur"
+   ],
+   "control": true
+  },
+  {
+   "key": "tn-n-gege",
+   "kind": "basics-tn",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sekarang",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.238,
+   "neutralGainDb": [
+    -6.0
+   ],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.3147,
+    "acc": 0.0,
+    "conf": 0.023,
+    "rr": 4.05,
+    "rrMax": 4.05,
+    "dist": 2.46,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ],
+    "neu": 0.973,
+    "neuMin": 0.973,
+    "nNeu": 1
+   },
+   "candidates": {
+    "psola-0.5-rel": {
+     "S": 0.9513,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.89,
+     "rrMax": 0.89,
+     "dist": 1.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9513,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.89,
+     "rrMax": 0.89,
+     "dist": 1.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.978,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.94,
+     "rrMax": 0.94,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9632,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.87,
+     "rrMax": 0.87,
+     "dist": 0.62,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.939,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.7,
+     "rrMax": 0.7,
+     "dist": 0.05,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9569,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.79,
+     "rrMax": 0.79,
+     "dist": 0.05,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.5359,
+    "m2acc": 0.5,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.442
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "哥哥。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "哥哥。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75-rel",
+   "strength": 0.75,
+   "nmode": "rel",
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9906,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.03,
+    "rrMax": 1.03,
+    "dist": 0.55,
+    "short": 0,
+    "flags": [],
+    "neu": 1.0,
+    "neuMin": 1.0,
+    "nNeu": 1
+   },
+   "m2After": {
+    "m2": 0.9981,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 3.208
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-1.0-tpl: M2 turun / tak terukur",
+    "psola-0.5-rel: M2 turun / tak terukur"
+   ],
+   "control": false
+  },
+  {
+   "key": "ph-meiguanxi",
+   "kind": "basics-ph",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [
+    1.0
+   ],
+   "before": {
+    "S": 0.9889,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 1.27,
+    "rrMax": 1.74,
+    "dist": 0.58,
+    "short": 0,
+    "flags": [],
+    "neu": 0.996,
+    "neuMin": 0.996,
+    "nNeu": 1
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.6583,
+     "acc": 0.5,
+     "conf": 0.497,
+     "rr": 3.38,
+     "rrMax": 6.34,
+     "dist": 2.45,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 0.86,
+     "neuMin": 0.86,
+     "nNeu": 1
+    },
+    "psola-0.5-rel": {
+     "S": 0.9355,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.8,
+     "rrMax": 0.92,
+     "dist": 1.35,
+     "short": 0,
+     "flags": [],
+     "neu": 0.867,
+     "neuMin": 0.867,
+     "nNeu": 1
+    },
+    "psola-0.5-tpl": {
+     "S": 0.9478,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.86,
+     "rrMax": 1.04,
+     "dist": 1.42,
+     "short": 0,
+     "flags": [],
+     "neu": 0.977,
+     "neuMin": 0.977,
+     "nNeu": 1
+    },
+    "psola-0.75-rel": {
+     "S": 0.9492,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.81,
+     "rrMax": 0.83,
+     "dist": 0.7,
+     "short": 0,
+     "flags": [],
+     "neu": 0.875,
+     "neuMin": 0.875,
+     "nNeu": 1
+    },
+    "psola-0.75-tpl": {
+     "S": 0.9675,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.9,
+     "rrMax": 0.97,
+     "dist": 0.72,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "psola-1.0-rel": {
+     "S": 0.9135,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.61,
+     "rrMax": 0.93,
+     "dist": 0.47,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": 0.855,
+     "neuMin": 0.855,
+     "nNeu": 1
+    },
+    "psola-1.0-tpl": {
+     "S": 0.9688,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.88,
+     "rrMax": 0.94,
+     "dist": 0.4,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    }
+   },
+   "m2Before": {
+    "m2": 0.9969,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 3,
+    "nNeu": 0,
+    "mos": 3.605
+   },
+   "decision": "tetap (kembali-4b: kembali-4b: M2 turun)",
+   "control": true
+  },
+  {
+   "key": "ph-laoshihao",
+   "kind": "basics-ph",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.182,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9468,
+    "acc": 1.0,
+    "conf": 0.814,
+    "rr": 1.06,
+    "rrMax": 1.83,
+    "dist": 0.4,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.7108,
+     "acc": 0.667,
+     "conf": 0.605,
+     "rr": 0.99,
+     "rrMax": 1.07,
+     "dist": 2.31,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.6382,
+     "acc": 0.333,
+     "conf": 0.573,
+     "rr": 1.01,
+     "rrMax": 1.83,
+     "dist": 1.3,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9538,
+     "acc": 1.0,
+     "conf": 0.865,
+     "rr": 1.05,
+     "rrMax": 2.22,
+     "dist": 0.75,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9597,
+     "acc": 1.0,
+     "conf": 0.87,
+     "rr": 1.12,
+     "rrMax": 2.33,
+     "dist": 0.47,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.8064,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 3,
+    "nNeu": 0,
+    "mos": 2.986
+   },
+   "decision": "tetap (psola-1.0: rentang 1.98 > 1.30 x rujukan; psola-0.75: rentang 1.63 > 1.30 x rujukan)",
+   "control": true
+  },
+  {
+   "key": "sd-yitian",
+   "kind": "basics-sd",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.042,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9738,
+    "acc": 1.0,
+    "conf": 0.968,
+    "rr": 1.465,
+    "rrMax": 2.19,
+    "dist": 1.09,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.6711,
+     "acc": 0.5,
+     "conf": 0.514,
+     "rr": 1.565,
+     "rrMax": 2.78,
+     "dist": 1.94,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9793,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 1.41,
+     "rrMax": 2.07,
+     "dist": 1.1,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9821,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 1.6,
+     "rrMax": 2.31,
+     "dist": 0.79,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9887,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 1.535,
+     "rrMax": 2.1,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9802,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 2.69
+   },
+   "decision": "tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan / rentang); psola-0.75: rentang 4.49 > 2.78 x rujukan; psola-0.5: rentang 3.44 > 2.78 x rujukan)",
+   "control": true
+  },
+  {
+   "key": "py-f-ei",
+   "kind": "basics-py",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9771,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 1.4,
+    "rrMax": 1.4,
+    "dist": 1.28,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8447,
+     "acc": 1.0,
+     "conf": 0.568,
+     "rr": 3.42,
+     "rrMax": 3.42,
+     "dist": 2.84,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9187,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.72,
+     "rrMax": 0.72,
+     "dist": 1.43,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9799,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.97,
+     "rrMax": 0.97,
+     "dist": 0.82,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8868,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.45,
+     "rrMax": 0.45,
+     "dist": 0.17,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9893,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.716
+   },
+   "decision": "tetap (psola-0.75: pengukur lama turun)",
+   "control": true
+  },
+  {
+   "key": "ph-n3",
+   "kind": "basics-ph",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9812,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.79,
+    "rrMax": 1.79,
+    "dist": 1.11,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.3703,
+     "acc": 0.0,
+     "conf": 0.055,
+     "rr": 3.82,
+     "rrMax": 3.82,
+     "dist": 2.61,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9269,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.74,
+     "rrMax": 0.74,
+     "dist": 1.25,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9428,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.77,
+     "rrMax": 0.77,
+     "dist": 0.66,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.905,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.53,
+     "rrMax": 0.53,
+     "dist": 0.05,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9999,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.851
+   },
+   "decision": "tetap (semua kandidat menurunkan pengukur lama)",
+   "control": true
+  },
+  {
+   "key": "py-i-h",
+   "kind": "basics-py",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9817,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.67,
+    "rrMax": 1.67,
+    "dist": 1.09,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8644,
+     "acc": 1.0,
+     "conf": 0.623,
+     "rr": 3.71,
+     "rrMax": 3.71,
+     "dist": 2.49,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9642,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 1.18,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9436,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.77,
+     "rrMax": 0.77,
+     "dist": 0.62,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8814,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.41,
+     "rrMax": 0.41,
+     "dist": 0.03,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.6545,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.299
+   },
+   "decision": "tetap (psola-0.5: pengukur lama turun)",
+   "control": true
+  },
+  {
+   "key": "rd-bian1-8fb9",
+   "kind": "basics-rd",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.161,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9818,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 1.37,
+    "rrMax": 1.37,
+    "dist": 1.07,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.2906,
+     "acc": 0.0,
+     "conf": 0.122,
+     "rr": 2.74,
+     "rrMax": 2.74,
+     "dist": 2.4,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9793,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.03,
+     "rrMax": 1.03,
+     "dist": 1.21,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9454,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "rrMax": 0.78,
+     "dist": 0.62,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8714,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.36,
+     "rrMax": 0.36,
+     "dist": 0.03,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9689,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 3.277
+   },
+   "decision": "tetap (psola-0.5: tidak ada yang membaik (M2 / nada ringan / rentang))",
+   "control": true
+  },
+  {
+   "key": "py-f-ian",
+   "kind": "basics-py",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.0,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9828,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.5,
+    "rrMax": 1.5,
+    "dist": 1.01,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.8723,
+     "acc": 1.0,
+     "conf": 0.642,
+     "rr": 3.54,
+     "rrMax": 3.54,
+     "dist": 2.3,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9798,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.01,
+     "rrMax": 1.01,
+     "dist": 1.19,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9722,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.91,
+     "rrMax": 0.91,
+     "dist": 0.58,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8715,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.36,
+     "rrMax": 0.36,
+     "dist": 0.02,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.9995,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.743
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "天。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "天。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.23,
+      "e": 4.18,
+      "mn": 3.9,
+      "mx": 4.31,
+      "pmn": 0.35,
+      "mean": 4.08,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75",
+   "strength": 0.75,
+   "nmode": null,
+   "why": "batas rentang (rentang berlebih dikurangi)",
+   "after": {
+    "S": 0.964,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.87,
+    "rrMax": 0.87,
+    "dist": 0.59,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.9996,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.599
+   },
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "triedBefore": [
+    "psola-0.5: M2 turun / tak terukur"
+   ],
+   "control": true
+  },
+  {
+   "key": "sd-diyi",
+   "kind": "basics-sd",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 1,
+   "mode": "level",
+   "stretch": 1.182,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.987,
+    "acc": 1.0,
+    "conf": 0.981,
+    "rr": 2.105,
+    "rrMax": 3.31,
+    "dist": 0.5,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.6428,
+     "acc": 0.5,
+     "conf": 0.611,
+     "rr": 1.515,
+     "rrMax": 2.27,
+     "dist": 2.1,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9738,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 1.64,
+     "rrMax": 2.49,
+     "dist": 1.17,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9834,
+     "acc": 1.0,
+     "conf": 0.98,
+     "rr": 1.365,
+     "rrMax": 1.83,
+     "dist": 0.69,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.9943,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 1.235,
+     "rrMax": 1.5,
+     "dist": 0.22,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.7376,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 2,
+    "nNeu": 0,
+    "mos": 1.897
+   },
+   "decision": "tetap (psola-1.0: rentang 3.06 > 2.27 x rujukan; psola-0.75: rentang 3.16 > 2.27 x rujukan; psola-0.5: rentang 2.77 > 2.27 x rujukan)",
+   "control": true
+  },
+  {
+   "key": "rd-zhuo1-684c",
+   "kind": "basics-rd",
+   "round": 3,
+   "rangeRule": true,
+   "source": "sebelum penyetelan 4c (git e76f54fb22)",
+   "al": 0,
+   "mode": "level",
+   "stretch": 1.029,
+   "neutralGainDb": [],
+   "neutralDur": [],
+   "before": {
+    "S": 0.9917,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.38,
+    "rrMax": 1.38,
+    "dist": 0.49,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "candidates": {
+    "kembali-4b": {
+     "S": 0.4006,
+     "acc": 0.0,
+     "conf": 0.211,
+     "rr": 5.5,
+     "rrMax": 5.5,
+     "dist": 3.13,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.5": {
+     "S": 0.9586,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 1.52,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-0.75": {
+     "S": 0.9813,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.97,
+     "rrMax": 0.97,
+     "dist": 0.76,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "psola-1.0": {
+     "S": 0.8653,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.33,
+     "rrMax": 0.33,
+     "dist": 0.04,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    }
+   },
+   "m2Before": {
+    "m2": 0.6425,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.555
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "桌。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "桌。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.21,
+      "e": 4.06,
+      "mn": 4.01,
+      "mx": 4.27,
+      "pmn": 0.44,
+      "mean": 4.08,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "choice": "psola-0.75",
+   "strength": 0.75,
+   "nmode": null,
+   "why": "M2 naik",
+   "after": {
+    "S": 0.9875,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 1.0,
+    "rrMax": 1.0,
+    "dist": 0.75,
+    "short": 0,
+    "flags": [],
+    "neu": null,
+    "neuMin": null,
+    "nNeu": 0
+   },
+   "m2After": {
+    "m2": 0.6734,
+    "m2acc": 1.0,
+    "m2neu": null,
+    "n": 1,
+    "nNeu": 0,
+    "mos": 2.842
+   },
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "control": true
+  }
+ ]
+}

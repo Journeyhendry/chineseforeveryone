@@ -27,6 +27,14 @@ export function digits(x: number, y: number, value: string, size: number, fill =
 }
 
 /** Coloured band along a polyline: a filled shape (ink outline unless outline=false). */
+/** A picture character (月, 日 ...) from GLYPH_STROKES as filled paths, `size` tall, sitting on baseline y. */
+function glyphText(ch: string, x: number, y: number, size: number, fill: string): string {
+  const strokes = GLYPH_STROKES[ch]
+  if (!strokes) throw new Error(`no glyph ${ch}`)
+  const s = size / 1024
+  return el('g', { transform: `matrix(${s.toFixed(5)} 0 0 ${(-s).toFixed(5)} ${num(x - 512 * s)} ${num(y + 3 - 124 * s)})` }, strokes.map((p) => el('path', { d: p, fill, stroke: 'none' })).join(''))
+}
+
 function band(pts: [number, number][], w: number, fill: string, outline = true, sw?: number): string {
   const P = pts.map(([x, y]): Pt => ({ x, y }))
   const out: string[] = []
@@ -40,6 +48,12 @@ function band(pts: [number, number][], w: number, fill: string, outline = true, 
 
 /** Group whose local origin is (x, y): the CSS idle animations (blink, wag) pivot there. */
 const pivot = (x: number, y: number, body: string) => el('g', { transform: `translate(${num(x)} ${num(y)})` }, body)
+
+/** One slanted rain streak from (x, y), `len` long and 2·w wide, as a closed path (filled, not stroked). */
+function rainStreak(x: number, y: number, len: number, w: number): string {
+  const dx = -len * 0.3
+  return `M${num(x - w)} ${num(y)}L${num(x + w)} ${num(y)}L${num(x + dx + w)} ${num(y + len)}L${num(x + dx - w)} ${num(y + len)}Z`
+}
 
 const RED = '#E5484D'
 const LEAF = '#4CAF50'
@@ -442,6 +456,8 @@ export const PROPS: Record<string, Draw> = {
       line(d('M', -50, -84, 'L', 50, -84), 3.5),
       circle(-26, -110, 4, WHITE, { sw: 2.5 }), circle(26, -110, 4, WHITE, { sw: 2.5 }),
       ...Array.from({ length: 12 }, (_, i) => circle(-33 + (i % 4) * 22, -70 + Math.floor(i / 4) * 26, 3.5, '#D8D2E4', { stroke: false })),
+      // variant: the month number, written in the red top as "5月"
+      o.variant ? [digits(-8, -91, o.variant, 20, WHITE), glyphText('月', 14, -91, 18, WHITE)].join('') : '',
       o.value ? digits(11, -18, o.value, 30) : '',
       o.value ? el('path', { d: d('M', -12, -30, 'A', 23, 18, 0, 1, 1, -6, -16), fill: 'none', 'stroke-width': 3.5 }) : '',
     ].join(''),
@@ -457,6 +473,7 @@ export const PROPS: Record<string, Draw> = {
         const x = x0 + i * step
         if (ch === '+') content.push(band([[x - 10, -70], [x + 10, -70]], 2.4, chalk, false) + band([[x, -80], [x, -60]], 2.4, chalk, false))
         else if (ch === '=') content.push(band([[x - 10, -75], [x + 10, -75]], 2.4, chalk, false) + band([[x - 10, -65], [x + 10, -65]], 2.4, chalk, false))
+        else if (GLYPH_STROKES[ch]) content.push(glyphText(ch, x, -57, 36, chalk))
         else content.push(digits(x, -57, ch, 40, chalk))
       })
     }
@@ -1264,6 +1281,766 @@ export const PROPS: Record<string, Draw> = {
       rect(-54, -30, 108, 10, 4, WOOD),
       rect(-44, -20, 8, 20, 2, '#5C5470', 2.5),
       rect(36, -20, 8, 20, 2, '#5C5470', 2.5),
+    ].join(''),
+  // ---------- town, transport, daily life, school (tahap 4, u13–u16) ----------
+  /** Small shop front: striped awning, open front with a lit back wall (the seller stands in it; put a counter in front). */
+  shopfront: (o) => {
+    const c = o.color ?? '#E5484D'
+    return [
+      rect(-130, -236, 260, 236, 4, '#FFE8CC'),
+      rect(-104, -186, 208, 186, 4, '#FFF6E2', 3),
+      rect(-104, -150, 208, 8, 2, WOOD, 2.5),
+      ...Array.from({ length: 7 }, (_, i) => shape(d('M', -140 + i * 40, -250, 'L', -100 + i * 40, -250, 'L', -100 + i * 40, -222, 'Q', -120 + i * 40, -206, -140 + i * 40, -222, 'Z'), i % 2 ? WHITE : c, { sw: 3 })),
+      rect(-144, -262, 288, 14, 4, c, 3),
+    ].join('')
+  },
+  /** Shop counter (draw in front of the seller); variant 'qr': a payment code stand on top (squares, no writing). */
+  counter: (o) => {
+    const out = [rect(-110, -92, 220, 92, 6, o.color ?? '#7AA6D8'), rect(-118, -100, 236, 14, 5, '#5E88BB', 3)]
+    if (o.variant === 'qr') {
+      out.push(rect(54, -150, 48, 52, 5, WHITE, 3), rect(74, -100, 8, 4, 1, '#BDB6C9', 2))
+      for (const [x, y] of [[60, -144], [84, -144], [60, -120]]) out.push(el('rect', { x, y, width: 12, height: 12, fill: 'none', 'stroke-width': 3 }), flat(x + 4, y + 4, 4, 4, '#231942'))
+      for (const [x, y] of [[86, -122], [92, -116], [80, -112], [76, -126], [92, -128]]) out.push(flat(x, y, 5, 5, '#231942'))
+    }
+    return out.join('')
+  },
+  /** Shop shelf, 3 boards; variant 'snacks' | 'groceries' | 'books'. */
+  'shop-shelf': (o) => {
+    const v = o.variant ?? 'snacks'
+    const out = [rect(-74, -200, 148, 200, 6, '#E2C29E'), rect(-66, -192, 132, 184, 3, '#F8EBD8', 2.5)]
+    const boards = [-136, -72, -8]
+    const cols = ['#E5484D', '#4C9BE8', '#FFD43B', '#2F9E44', '#F06595', '#FF922B', '#9775FA']
+    boards.forEach((by, r) => {
+      if (v === 'books') {
+        let x = -62
+        let i = r * 3
+        while (x < 56) {
+          const w = 10 + ((i * 7) % 3) * 3
+          const h = 38 + ((i * 11) % 4) * 4
+          out.push(rect(x, by - h, w, h, 2, cols[i % cols.length], 2.5))
+          x += w + 2
+          i++
+        }
+      } else if (v === 'groceries') {
+        if (r === 0) for (let i = 0; i < 5; i++) out.push(circle(-48 + i * 24, by - 11, 11, i % 2 ? '#F59F00' : RED, { sw: 2.5 }))
+        if (r === 1) for (let i = 0; i < 5; i++) out.push(rect(-58 + i * 24, by - 40, 20, 40, 3, WHITE, 2.5), el('path', { d: d('M', -58 + i * 24, by - 40, 'L', -48 + i * 24, by - 50, 'L', -38 + i * 24, by - 40, 'Z'), fill: '#4C9BE8', 'stroke-width': 2.5 }), circle(-48 + i * 24, by - 22, 4, '#4C9BE8', { stroke: false }))
+        if (r === 2) for (let i = 0; i < 4; i++) out.push(rect(-60 + i * 31, by - 34, 28, 34, 5, '#FFD43B', 2.5), line(d('M', -54 + i * 31, by - 24, 'Q', -46 + i * 31, by - 30, -38 + i * 31, by - 24, 'M', -54 + i * 31, by - 16, 'Q', -46 + i * 31, by - 22, -38 + i * 31, by - 16), 2, 0.6))
+      } else {
+        for (let i = 0; i < 5; i++) {
+          const h = 30 + ((i + r) % 3) * 6
+          out.push(shape(d('M', -60 + i * 25, by, 'L', -60 + i * 25, by - h + 4, 'L', -56 + i * 25, by - h, 'L', -40 + i * 25, by - h, 'L', -36 + i * 25, by - h + 4, 'L', -36 + i * 25, by, 'Z'), cols[(i + r * 2) % cols.length], { sw: 2.5 }), circle(-48 + i * 25, by - h / 2, 5, WHITE, { stroke: false, opacity: 0.8 }))
+        }
+      }
+      out.push(rect(-70, by, 140, 8, 3, WOOD, 2.5))
+    })
+    return out.join('')
+  },
+  /** Shopping trolley (handle on the left); variant 'full': things in the basket. */
+  cart: (o) => {
+    const out: string[] = []
+    if (o.variant === 'full') out.push(circle(-6, -96, 12, RED, { sw: 2.5 }), rect(12, -112, 20, 30, 3, WHITE, 2.5), circle(34, -94, 11, '#F59F00', { sw: 2.5 }))
+    out.push(
+      shape(d('M', -40, -90, 'L', 60, -90, 'L', 50, -38, 'L', -30, -38, 'Z'), '#DDE7F5'),
+      line(d('M', -18, -90, 'L', -10, -38, 'M', 6, -90, 'L', 10, -38, 'M', 30, -90, 'L', 30, -38, 'M', -36, -64, 'L', 56, -64), 2.5, 0.6),
+      band([[-40, -90], [-58, -112], [-74, -112]], 4, '#868E96', true, 2.5),
+      band([[-30, -38], [-34, -18], [52, -18]], 3.5, '#868E96', true, 2.5),
+      circle(-28, -9, 8, '#4A4458', { sw: 2.5 }),
+      circle(42, -9, 8, '#4A4458', { sw: 2.5 }),
+    )
+    return out.join('')
+  },
+  /** Round restaurant table with a turntable and dishes (front view, cloth to the floor). */
+  'round-table': () =>
+    [
+      shape(d('M', -120, -78, 'L', 120, -78, 'L', 112, 0, 'L', -112, 0, 'Z'), '#FFF6E6'),
+      line(d('M', -60, -78, 'L', -58, 0, 'M', 0, -78, 'L', 0, 0, 'M', 60, -78, 'L', 58, 0), 2.5, 0.2),
+      ellipse(0, -80, 124, 20, '#E5484D'),
+      ellipse(0, -84, 64, 10, '#F2C4A0', { sw: 3 }),
+      ellipse(-72, -86, 22, 6, WHITE, { sw: 2.5 }),
+      ...[-82, -72, -62].map((x) => ellipse(x, -91, 7, 5, '#FFF6E6', { sw: 2 })),
+      ellipse(0, -92, 24, 6, WHITE, { sw: 2.5 }),
+      shape(d('M', -14, -94, 'Q', 0, -106, 16, -96, 'Q', 8, -92, -14, -94, 'Z'), '#F59F00', { sw: 2.5 }),
+      ellipse(72, -86, 22, 6, WHITE, { sw: 2.5 }),
+      circle(66, -92, 6, '#3E9B4F', { sw: 2 }), circle(78, -92, 6, '#3E9B4F', { sw: 2 }),
+    ].join(''),
+  /** Cinema screen glowing in the dark, showing a simple landscape. */
+  'cinema-screen': () =>
+    [
+      flat(-200, -170, 400, 170, '#FFF3BF', 8, 0.35),
+      rect(-186, -158, 372, 146, 6, '#FFF9DB'),
+      shape(d('M', -186, -40, 'Q', -110, -110, -30, -50, 'Q', 40, -100, 120, -46, 'Q', 160, -70, 186, -52, 'L', 186, -12, 'L', -186, -12, 'Z'), '#8CC97E', { sw: 3 }),
+      circle(110, -116, 18, '#FFD43B', { sw: 3 }),
+      shape(d('M', -120, -120, 'Q', -110, -132, -96, -124, 'Q', -84, -134, -72, -120, 'Z'), WHITE, { sw: 2.5 }),
+    ].join(''),
+  /** One row of cinema seat backs (draw in front of the people sitting in them). */
+  'cinema-seats': () =>
+    Array.from({ length: 6 }, (_, i) => [rect(-235 + i * 80, -70, 70, 70, 14, '#C92A2A'), rect(-227 + i * 80, -62, 54, 10, 5, '#E5484D', 2.5)].join('')).join(''),
+  popcorn: () =>
+    [
+      ...[[-12, -52], [0, -58], [12, -52], [-6, -46], [8, -46]].map(([x, y]) => circle(x, y, 8, '#FFF3BF', { sw: 2.5 })),
+      shape(d('M', -20, -46, 'L', 20, -46, 'L', 14, 0, 'L', -14, 0, 'Z'), WHITE),
+      el('path', { d: d('M', -11, -46, 'L', -8, 0, 'L', -3, 0, 'L', -4, -46, 'Z', 'M', 4, -46, 'L', 3, 0, 'L', 8, 0, 'L', 11, -46, 'Z'), fill: '#E5484D', stroke: 'none' }),
+      shape(d('M', -20, -46, 'L', 20, -46, 'L', 14, 0, 'L', -14, 0, 'Z'), 'none'),
+    ].join(''),
+  /** Tall office building with glass windows and a glass door. */
+  'office-building': () => {
+    const wins: string[] = []
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 4; c++) wins.push(rect(-74 + c * 38, -300 + r * 34, 34, 26, 2, r % 2 ? '#A5D8FF' : '#CFE8F7', 2.5))
+    return [rect(-90, -320, 180, 320, 6, '#748FC9'), rect(-98, -330, 196, 14, 4, '#4C6EF5', 3), ...wins, rect(-44, -62, 88, 62, 3, '#A5D8FF', 3), line(d('M', 0, -62, 'L', 0, 0), 3)].join('')
+  },
+  briefcase: () => [shape(d('M', -10, -34, 'L', -10, -42, 'L', 10, -42, 'L', 10, -34), 'none', { sw: 4 }), rect(-24, -36, 48, 36, 5, '#8A5A3B'), line(d('M', -24, -22, 'L', 24, -22), 2.5, 0.5), rect(-4, -26, 8, 8, 2, YELLOW, 2)].join(''),
+  /** Car seen from the side, facing right; see-through windows (a driver drawn before it shows inside). variant 'taxi': yellow with a roof light (no writing). */
+  car: (o) => {
+    const taxi = o.variant === 'taxi'
+    const c = o.color ?? (taxi ? '#FFD43B' : '#4C9BE8')
+    const body = 'M-110 -24L-110 -56Q-110 -66 -98 -68L-62 -70L-36 -108Q-30 -114 -20 -114L46 -114Q56 -114 62 -106L84 -72L104 -68Q114 -64 114 -52L114 -24Q114 -16 106 -16L-102 -16Q-110 -16 -110 -24Z M-28 -104L-4 -104L-4 -74L-50 -74Z M6 -104L44 -104Q50 -104 54 -98L70 -74L6 -74Z'
+    return [
+      taxi ? rect(-6, -128, 36, 16, 5, '#FFF3BF') : '',
+      el('path', { d: body, fill: c, 'fill-rule': 'evenodd' }),
+      line(d('M', 2, -70, 'L', 2, -30), 2.5, 0.5),
+      rect(-4, -60, 14, 5, 2, '#4A4458', 2),
+      rect(100, -60, 12, 9, 3, '#FFF3BF', 2.5),
+      taxi ? el('path', { d: 'M-110 -44L114 -44L114 -36L-110 -36Z', fill: '#231942', opacity: 0.25, stroke: 'none' }) : '',
+      circle(-66, -16, 20, '#4A4458'), circle(-66, -16, 8, '#BDB6C9', { sw: 2.5 }),
+      circle(70, -16, 20, '#4A4458'), circle(70, -16, 8, '#BDB6C9', { sw: 2.5 }),
+    ].join('')
+  },
+  bus: (o) =>
+    [
+      rect(-150, -150, 300, 130, 16, o.color ?? '#2F9E44'),
+      ...[-130, -82, -34, 14, 62].map((x) => rect(x, -136, 40, 46, 5, '#CFE8F7', 3)),
+      rect(110, -136, 30, 92, 5, '#CFE8F7', 3),
+      rect(-150, -70, 300, 12, 0, '#FFD43B', 3),
+      circle(-96, -20, 22, '#4A4458'), circle(-96, -20, 8, '#BDB6C9', { sw: 2.5 }),
+      circle(96, -20, 22, '#4A4458'), circle(96, -20, 8, '#BDB6C9', { sw: 2.5 }),
+    ].join(''),
+  /** High-speed train, nose to the right. */
+  train: () =>
+    [
+      shape(d('M', -230, -84, 'L', 120, -84, 'Q', 190, -82, 226, -30, 'Q', 230, -16, 214, -16, 'L', -230, -16, 'Z'), '#F8F9FA'),
+      el('path', { d: d('M', -230, -44, 'L', 222, -44, 'Q', 226, -36, 222, -30, 'L', -230, -30, 'Z'), fill: '#4C9BE8', stroke: 'none' }),
+      shape(d('M', 150, -76, 'Q', 186, -70, 204, -50, 'L', 150, -50, 'Z'), '#4A4458', { sw: 3 }),
+      ...[-210, -170, -130, -90, -50, -10, 30, 70, 110].map((x) => rect(x, -72, 28, 20, 5, '#A5D8FF', 2.5)),
+      line(d('M', -60, -84, 'L', -60, -16, 'M', 80, -84, 'L', 80, -16), 2.5, 0.35),
+    ].join(''),
+  /** Long railway bridge on pillars over green rice fields. */
+  bridge: () =>
+    [
+      ...Array.from({ length: 8 }, (_, i) => line(d('M', -240, -8 - i * 9, 'Q', 0, -14 - i * 9, 240, -8 - i * 9), 3, 0.25)),
+      ...[-180, -60, 60, 180].map((x) => rect(x - 12, -90, 24, 90, 3, '#CED4DA')),
+      rect(-240, -104, 480, 18, 0, '#ADB5BD'),
+      line(d('M', -240, -104, 'L', 240, -104, 'M', -240, -86, 'L', 240, -86), 3.5),
+    ].join(''),
+  /** Contrail behind a plane: dashed white line. */
+  contrail: () => el('path', { d: 'M0 0Q-90 6 -200 36', fill: 'none', 'stroke-width': 9, 'stroke-dasharray': '22 12', opacity: 0.55, stroke: '#231942' }),
+  /** Train seat: high blue back and cushion (a character can sit on it). */
+  'train-seat': () => [rect(-50, -170, 100, 130, 16, '#4C6EF5'), rect(-42, -162, 84, 22, 8, WHITE, 2.5), rect(-58, -56, 116, 24, 10, '#5C7CFA'), rect(-46, -34, 10, 34, 3, '#4A4458', 2.5), rect(36, -34, 10, 34, 3, '#4A4458', 2.5)].join(''),
+  /** Train window with hills going by. */
+  'train-window': () =>
+    [
+      rect(-90, -110, 180, 110, 18, '#CFE8F7'),
+      shape(d('M', -86, -30, 'Q', -40, -80, 0, -40, 'Q', 40, -70, 86, -36, 'L', 86, -16, 'Q', 86, -4, 74, -4, 'L', -74, -4, 'Q', -86, -4, -86, -16, 'Z'), '#8CC97E', { sw: 3 }),
+      circle(-50, -84, 6, WHITE, { stroke: false }),
+      rect(-90, -110, 180, 110, 18, 'none', 6),
+    ].join(''),
+  'steering-wheel': () => [circle(0, -26, 26, 'none', { sw: 6 }), line(d('M', -24, -26, 'L', 24, -26, 'M', 0, -26, 'L', 0, 0), 4), circle(0, -26, 6, '#4A4458', { sw: 2.5 })].join(''),
+  // breakfast / dinner food
+  youtiao: () =>
+    [
+      shape(d('M', -36, -10, 'Q', -40, -20, -30, -22, 'L', 30, -24, 'Q', 40, -22, 36, -12, 'Q', 30, -8, -30, -6, 'Z'), '#F4B350'),
+      shape(d('M', -36, -24, 'Q', -40, -34, -30, -36, 'L', 30, -38, 'Q', 40, -36, 36, -26, 'Q', 30, -22, -30, -20, 'Z'), '#F0A23A'),
+      line(d('M', -22, -29, 'L', 22, -31, 'M', -22, -15, 'L', 22, -17), 2, 0.35),
+    ].join(''),
+  'fish-plate': () =>
+    [
+      ellipse(0, -9, 54, 11, WHITE),
+      shape(d('M', -36, -14, 'Q', -10, -34, 22, -16, 'L', 40, -28, 'L', 36, -12, 'L', 40, 2, 'L', 22, -10, 'Q', -10, 2, -36, -14, 'Z'), '#F59F00', { sw: 3 }),
+      circle(-24, -16, 2.5, '#231942', { stroke: false }),
+      line(d('M', -6, -20, 'Q', 0, -14, -6, -8, 'M', 6, -20, 'Q', 12, -14, 6, -8), 2, 0.4),
+      shape(d('M', -10, -26, 'L', -6, -32, 'M', 4, -26, 'L', 8, -32), 'none', { sw: 2.5 }),
+    ].join(''),
+  // clothes
+  /** Jacket held open (front view); variant 'half': the left half only, worn on one arm. */
+  jacket: (o) => {
+    const c = o.color ?? '#4C9BE8'
+    return [
+      shape(d('M', -30, -96, 'Q', -16, -86, -4, -94, 'L', -4, 0, 'L', -40, 0, 'L', -40, -60, 'L', -66, -14, 'L', -80, -24, 'L', -50, -90, 'Z'), c),
+      shape(d('M', 30, -96, 'Q', 16, -86, 4, -94, 'L', 4, 0, 'L', 40, 0, 'L', 40, -60, 'L', 66, -14, 'L', 80, -24, 'L', 50, -90, 'Z'), c),
+      line(d('M', -20, -40, 'L', -10, -40, 'M', 20, -40, 'L', 10, -40), 3, 0.5),
+    ].join('')
+  },
+  /** A piece of clothing on a hanger; variant 'shirt' | 'dress' | 'flower-dress' | 'trousers'. Origin: hook top. */
+  garment: (o) => {
+    const v = o.variant ?? 'shirt'
+    const c = o.color ?? (v === 'dress' ? '#F06595' : v === 'trousers' ? '#3B5BDB' : '#74C0FC')
+    const hanger = [shape(d('M', 0, -4, 'Q', 0, -14, 6, -12), 'none', { sw: 3 }), line(d('M', -26, 10, 'L', 0, -2, 'L', 26, 10), 3.5)].join('')
+    let g = ''
+    if (v === 'dress') g = shape(d('M', -12, 6, 'Q', 0, 12, 12, 6, 'L', 16, 40, 'L', 34, 96, 'L', -34, 96, 'L', -16, 40, 'Z'), c)
+    else if (v === 'flower-dress') {
+      // a dress with little flowers (task 6c stage 4)
+      const flower = (x: number, y: number, p: string) => [...[0, 72, 144, 216, 288].map((a) => circle(x + 4.5 * Math.cos((a * Math.PI) / 180), y + 4.5 * Math.sin((a * Math.PI) / 180), 3.6, p, { sw: 1.5 })), circle(x, y, 2.6, YELLOW, { sw: 1.5 })].join('')
+      g = [
+        shape(d('M', -12, 6, 'Q', 0, 12, 12, 6, 'L', 16, 40, 'L', 34, 96, 'L', -34, 96, 'L', -16, 40, 'Z'), o.color ?? '#A5D8FF'),
+        rect(-17, 36, 34, 8, 3, '#F06595', 2.5),
+        flower(-4, 22, WHITE), flower(-18, 62, '#F783AC'), flower(10, 58, WHITE), flower(-4, 82, '#FFD43B'), flower(20, 84, '#F783AC'),
+      ].join('')
+    }
+    else if (v === 'trousers') g = [rect(-24, 8, 48, 10, 3, c), shape(d('M', -24, 16, 'L', 24, 16, 'L', 28, 100, 'L', 6, 100, 'L', 0, 40, 'L', -6, 100, 'L', -28, 100, 'Z'), c)].join('')
+    else g = shape(d('M', -14, 6, 'Q', 0, 12, 14, 6, 'L', 34, 16, 'L', 28, 34, 'L', 20, 30, 'L', 20, 76, 'L', -20, 76, 'L', -20, 30, 'L', -28, 34, 'L', -34, 16, 'Z'), c)
+    return g + hanger
+  },
+  armchair: (o) =>
+    [
+      rect(-66, -150, 132, 120, 26, o.color ?? '#B5651D'),
+      rect(-84, -86, 34, 86, 12, o.color ?? '#B5651D'),
+      rect(50, -86, 34, 86, 12, o.color ?? '#B5651D'),
+      rect(-52, -54, 104, 28, 10, '#D08C4A'),
+      rect(-60, -26, 120, 26, 6, '#8A4B14'),
+    ].join(''),
+  /** Window opened wide: both panes swung out, a curtain blowing in. */
+  'window-open': () =>
+    [
+      rect(-56, -120, 112, 120, 6, '#BFE6FA'),
+      circle(26, -86, 12, YELLOW, { sw: 2.5 }),
+      shape(d('M', -56, -120, 'L', -92, -132, 'L', -92, 12, 'L', -56, 0, 'Z'), '#CFE8F7', { sw: 3.5 }),
+      shape(d('M', 56, -120, 'L', 92, -132, 'L', 92, 12, 'L', 56, 0, 'Z'), '#CFE8F7', { sw: 3.5 }),
+      shape(d('M', -50, -118, 'Q', -20, -100, -8, -70, 'Q', 10, -50, 4, -30, 'Q', -20, -40, -30, -60, 'Q', -44, -80, -50, -80, 'Z'), '#FFC9C9', { sw: 3 }),
+      rect(-62, -4, 124, 10, 4, WHITE, 3),
+      rect(-56, -120, 112, 120, 6, 'none', 5),
+    ].join(''),
+  'toy-panda': () =>
+    [
+      circle(-17, -66, 9, '#231942'), circle(17, -66, 9, '#231942'),
+      ellipse(0, -22, 22, 22, WHITE),
+      circle(-18, -10, 8, '#231942'), circle(18, -10, 8, '#231942'),
+      circle(0, -54, 20, WHITE),
+      ellipse(-8, -56, 5, 6.5, '#231942', { stroke: false }), ellipse(8, -56, 5, 6.5, '#231942', { stroke: false }),
+      circle(-7, -57, 1.6, WHITE, { stroke: false }), circle(9, -57, 1.6, WHITE, { stroke: false }),
+      ellipse(0, -46, 3.5, 2.5, '#231942', { stroke: false }),
+    ].join(''),
+  /** Thinking cloud with small puffs trailing down-left (flip for down-right); put a prop inside it. */
+  'thought-cloud': () =>
+    [
+      circle(-70, -6, 6, WHITE, { sw: 3 }),
+      circle(-54, -22, 9, WHITE, { sw: 3 }),
+      shape(d('M', -36, -40, 'Q', -56, -46, -50, -66, 'Q', -54, -92, -26, -94, 'Q', -14, -114, 12, -108, 'Q', 36, -118, 50, -96, 'Q', 72, -92, 66, -66, 'Q', 72, -42, 46, -38, 'Q', 30, -26, 6, -34, 'Q', -14, -26, -36, -40, 'Z'), WHITE, { sw: 3.5 }),
+    ].join(''),
+  /** Class timetable: digits 1–3 and a picture for each lesson (book, ball, music note). */
+  timetable: () => {
+    const rows = [-124, -84, -44]
+    return [
+      rect(-70, -160, 140, 160, 8, WHITE),
+      rect(-70, -160, 140, 22, 8, '#4C9BE8', 3),
+      ...rows.map((y, i) => line(d('M', -64, y + 38, 'L', 64, y + 38), 2, i < 2 ? 0.3 : 0)),
+      line(d('M', -32, -136, 'L', -32, -6), 2, 0.3),
+      ...rows.map((y, i) => digits(-50, y + 30, String(i + 1), 22)),
+      rect(4, -128, 24, 28, 3, '#4C9BE8', 2.5),
+      line(d('M', 16, -128, 'L', 16, -100), 2, 0.6),
+      circle(16, -66, 13, '#FF922B', { sw: 2.5 }),
+      line(d('M', 3, -66, 'L', 29, -66, 'M', 16, -79, 'Q', 10, -66, 16, -53), 2, 0.6),
+      ellipse(10, -14, 6, 5, '#231942', { stroke: false }),
+      ellipse(28, -18, 6, 5, '#231942', { stroke: false }),
+      shape(d('M', 16, -14, 'L', 16, -36, 'L', 34, -40, 'L', 34, -18), 'none', { sw: 3 }),
+    ].join('')
+  },
+  /** Bright one-storey primary school with a slide beside it (no writing). */
+  'school-small': () =>
+    [
+      rect(-120, -120, 240, 120, 8, '#FFE066'),
+      shape(d('M', -134, -116, 'L', 0, -170, 'L', 134, -116, 'Z'), '#F06595'),
+      circle(0, -136, 14, WHITE, { sw: 3 }),
+      shape(star5(0, -136, 9, 4), '#E5484D', { sw: 2 }),
+      ...[-96, -60, 32, 68].map((x) => rect(x, -96, 28, 28, 6, '#CFE8F7', 2.5)),
+      rect(-20, -66, 40, 66, 6, '#4C9BE8', 3),
+      ...[-96, -60, 32, 68].map((x, i) => rect(x, -50, 28, 8, 3, ['#E5484D', '#2F9E44', '#FF922B', '#9775FA'][i], 2.5)),
+    ].join(''),
+  /** Slide for the playground. */
+  slide: () =>
+    [
+      rect(36, -110, 8, 110, 3, '#868E96', 2.5),
+      line(d('M', 36, -90, 'L', 44, -90, 'M', 36, -70, 'L', 44, -70, 'M', 36, -50, 'L', 44, -50, 'M', 36, -30, 'L', 44, -30), 3),
+      band([[40, -110], [-10, -50], [-50, -6]], 8, '#E5484D', true, 3),
+    ].join(''),
+  /** Tall secondary school: four storeys, a flag (no writing). */
+  'school-tall': () =>
+    [
+      rect(-2, -300, 5, 70, 2, '#868E96', 2.5),
+      shape(d('M', 3, -298, 'L', 40, -290, 'L', 3, -276, 'Z'), '#E5484D', { sw: 2.5 }),
+      rect(-120, -232, 240, 232, 6, '#D0EBFF'),
+      rect(-128, -242, 256, 14, 4, '#1C7ED6', 3),
+      ...[-200, -150, -100].flatMap((y) => [-100, -62, -24, 14, 52, 90].map((x) => rect(x - 4, y, 22, 26, 3, WHITE, 2.5))),
+      ...[-100, -62, 52, 90].map((x) => rect(x - 4, -50, 22, 26, 3, WHITE, 2.5)),
+      rect(-22, -60, 44, 60, 4, '#8A5A3B', 3),
+    ].join(''),
+  /** Basketball hoop on a pole. */
+  hoop: () =>
+    [
+      rect(-4, -200, 8, 200, 3, '#868E96', 2.5),
+      rect(-40, -236, 64, 46, 5, WHITE, 3),
+      rect(-24, -222, 32, 22, 2, 'none', 2.5),
+      rect(-28, -196, 40, 7, 3, '#F76707', 2.5),
+      line(d('M', -24, -190, 'L', -18, -168, 'M', -8, -188, 'L', -8, -166, 'M', 8, -190, 'L', 2, -168), 2, 0.5),
+    ].join(''),
+  basketball: () => [circle(0, -16, 16, '#F76707'), shape(d('M', -16, -16, 'L', 16, -16, 'M', 0, -32, 'L', 0, 0, 'M', -11, -28, 'Q', -4, -16, -11, -4, 'M', 11, -28, 'Q', 4, -16, 11, -4), 'none', { sw: 2.5 })].join(''),
+  /** University main building: wide steps, columns, a dome (no writing). */
+  university: () =>
+    [
+      shape(d('M', -40, -206, 'Q', 0, -258, 40, -206, 'Z'), '#94D82D'),
+      rect(-4, -268, 8, 14, 2, '#868E96', 2.5),
+      rect(-200, -200, 400, 30, 4, '#F1E3C8'),
+      shape(d('M', -210, -196, 'L', 0, -226, 'L', 210, -196, 'Z'), '#E9D8B4'),
+      rect(-190, -170, 380, 140, 2, '#FFF1DC'),
+      ...[-170, -120, -70, 50, 100, 150].map((x) => rect(x, -166, 20, 136, 3, WHITE, 3)),
+      rect(-40, -120, 80, 90, 6, '#8A5A3B', 3),
+      rect(-220, -30, 440, 14, 3, '#E9D8B4', 3),
+      rect(-236, -16, 472, 16, 3, '#DCC9A3', 3),
+    ].join(''),
+  /** The blanket of the bed (same place and size as on `bed`): draw it in front of someone lying in that bed. */
+  blanket: (o) =>
+    [
+      shape(d('M', -26, -66, 'L', 76, -66, 'Q', 82, -66, 82, -58, 'L', 82, -20, 'L', -26, -20, 'Z'), o.color ?? '#F7A1C4'),
+      line(d('M', -10, -66, 'L', -10, -20), 3, 0.35),
+    ].join(''),
+  /** Clothes rail: two poles and a bar at y -230 (hang garments from y -226). */
+  'clothes-rail': () => [rect(-134, -236, 10, 236, 3, '#868E96', 2.5), rect(124, -236, 10, 236, 3, '#868E96', 2.5), rect(-140, -240, 280, 10, 4, '#ADB5BD', 3), rect(-150, -8, 40, 8, 3, '#4A4458', 2.5), rect(110, -8, 40, 8, 3, '#4A4458', 2.5)].join(''),
+  /** Fridge; variant 'open': the door swung out to the right, a lit inside with shelves, a few jars and an egg box (no milk). */
+  fridge: (o) => {
+    const body = [rect(-54, -210, 108, 210, 12, '#E7F1F8'), line(d('M', -54, -146, 'L', 54, -146), 3.5)]
+    if (o.variant !== 'open') return [...body, rect(38, -196, 7, 36, 3, '#ADB5BD', 2.5), rect(38, -132, 7, 50, 3, '#ADB5BD', 2.5)].join('')
+    return [
+      ...body,
+      rect(-46, -202, 92, 50, 6, '#FFF9DB', 2.5),
+      rect(-46, -140, 92, 132, 6, '#FFF9DB', 2.5),
+      line(d('M', -46, -96, 'L', 46, -96, 'M', -46, -52, 'L', 46, -52), 3, 0.7),
+      rect(-38, -126, 18, 30, 4, '#FFA8A8', 2.5), rect(-14, -120, 18, 24, 4, '#B2F2BB', 2.5),
+      rect(10, -70, 30, 18, 4, '#F3D9B5', 2.5), circle(-26, -62, 9, RED, { sw: 2.5 }),
+      shape(d('M', 54, -208, 'L', 92, -222, 'L', 92, 12, 'L', 54, 0, 'Z'), '#D0E3F0'),
+      rect(80, -150, 6, 40, 3, '#ADB5BD', 2.5),
+    ].join('')
+  },
+  laptop: () => [rect(-26, -40, 52, 34, 4, '#4A4458'), rect(-21, -35, 42, 24, 2, '#A5D8FF', 2), rect(-32, -8, 64, 8, 3, '#868E96', 2.5)].join(''),
+
+  // ---------- task 6c stage 4 (u17–u21) ----------
+  /** Desktop computer on a desk: monitor (a bar chart on the screen, no writing) and a keyboard in front. */
+  computer: () =>
+    [
+      rect(-9, -44, 18, 30, 3, '#868E96', 2.5),
+      rect(-32, -18, 64, 8, 3, '#868E96', 2.5),
+      rect(-66, -126, 132, 88, 8, '#4A4458'),
+      rect(-58, -118, 116, 72, 4, '#E7F5FF', 2.5),
+      rect(-46, -70, 16, 16, 2, '#4C9BE8', 2.5),
+      rect(-24, -86, 16, 32, 2, '#FFD43B', 2.5),
+      rect(-2, -78, 16, 24, 2, '#40C057', 2.5),
+      rect(20, -100, 16, 46, 2, '#F06595', 2.5),
+      line(d('M', -50, -106, 'L', -10, -106), 3, 0.35),
+      rect(-56, -8, 112, 8, 3, '#E9E4F0', 2.5),
+    ].join(''),
+  /** A stack of papers (a busy desk). */
+  'paper-stack': () =>
+    [0, 1, 2, 3, 4]
+      .map((i) => rect(-30 + ((i * 7) % 5) - 2, -10 - i * 9, 60, 10, 2, i % 2 ? '#F8F9FA' : WHITE, 2.5))
+      .join(''),
+  /** Price tag with digits; variant 'old': the price is crossed out in red (a bargain). */
+  'price-tag': (o) => {
+    const v = o.value ?? '10'
+    const w = 40 + v.length * 22
+    const l = -w / 2
+    const out = [
+      shape(d('M', l + 16, -50, 'L', -l, -50, 'L', -l, 0, 'L', l + 16, 0, 'L', l, -25, 'Z'), o.color ?? WHITE),
+      circle(l + 14, -25, 4.5, '#FFF7E8', { sw: 2.5 }),
+      digits(8, -11, v, 38),
+    ]
+    if (o.variant === 'old') out.push(band([[l + 18, -10], [-l - 6, -40]], 3.2, '#FA5252', true, 2))
+    return out.join('')
+  },
+  /** A banknote (flat green, a circle pattern, the value as digits). */
+  banknote: (o) =>
+    [
+      rect(-44, -46, 88, 46, 4, o.color ?? '#B2F2BB'),
+      rect(-38, -40, 76, 34, 3, 'none', 2),
+      circle(-20, -23, 11, '#8CE99A', { sw: 2.5 }),
+      o.value ? digits(18, -11, o.value, 30) : '',
+    ].join(''),
+  /** Hospital: a pale building with a big red cross (no writing). */
+  hospital: () =>
+    [
+      rect(-120, -210, 240, 210, 6, '#F1F3F5'),
+      rect(-128, -220, 256, 14, 4, '#74C0FC', 3),
+      ...[-98, -62, 38, 74].flatMap((x) => [rect(x, -186, 24, 26, 3, '#CFE8F7', 2.5), rect(x, -138, 24, 26, 3, '#CFE8F7', 2.5)]),
+      rect(-34, -196, 68, 68, 10, WHITE, 3),
+      shape(d('M', -9, -184, 'L', 9, -184, 'L', 9, -171, 'L', 22, -171, 'L', 22, -153, 'L', 9, -153, 'L', 9, -140, 'L', -9, -140, 'L', -9, -153, 'L', -22, -153, 'L', -22, -171, 'L', -9, -171, 'Z'), '#E03131', { sw: 3 }),
+      rect(-40, -76, 80, 76, 4, '#A5D8FF', 3),
+      line(d('M', 0, -76, 'L', 0, 0), 3),
+      rect(-48, -86, 96, 12, 4, '#74C0FC', 3),
+    ].join(''),
+  /** Shop sign board with a picture of what the shop sells; variant 'dumpling' (default). No writing. */
+  'shop-sign': () =>
+    [
+      rect(-104, -70, 208, 70, 10, '#E5484D'),
+      rect(-94, -60, 188, 50, 6, '#FFF3BF', 3),
+      ...[-48, 0, 48].map((x) => group('dumpling', PROPS.dumpling({}), { transform: `translate(${x} -16) scale(1.5)` })),
+    ].join(''),
+  /** Family photo in a frame: six people (grandparents, parents, two children), counted easily. */
+  'family-photo': () => {
+    const person = (x: number, y: number, r: number, hair: string, shirt: string, grey = false) =>
+      [
+        shape(d('M', x - r * 1.5, y + r * 2.6, 'Q', x - r * 1.5, y + r * 1.1, x, y + r * 1.1, 'Q', x + r * 1.5, y + r * 1.1, x + r * 1.5, y + r * 2.6, 'Z'), shirt, { sw: 2.5 }),
+        circle(x, y, r, '#F6D3B3', { sw: 2.5 }),
+        shape(d('M', x - r, y - r * 0.05, 'Q', x - r, y - r * 1.15, x, y - r * 1.1, 'Q', x + r, y - r * 1.15, x + r, y - r * 0.05, 'Q', x, y - r * 0.6, x - r, y - r * 0.05, 'Z'), grey ? '#CED4DA' : hair, { sw: 2 }),
+        circle(x - r * 0.36, y + r * 0.15, 1.6, '#231942', { stroke: false }),
+        circle(x + r * 0.36, y + r * 0.15, 1.6, '#231942', { stroke: false }),
+        line(d('M', x - r * 0.3, y + r * 0.45, 'Q', x, y + r * 0.72, x + r * 0.3, y + r * 0.45), 2),
+      ].join('')
+    return [
+      rect(-112, -150, 224, 150, 8, '#C98B5B'),
+      rect(-100, -138, 200, 126, 4, '#FFF3DA', 3),
+      // back row: grandpa, grandma, dad, mom; front row: big brother, little sister
+      person(-72, -106, 13, '#2B2233', '#2F7D6B', true),
+      person(-26, -106, 13, '#2B2233', '#8E5BA8', true),
+      person(22, -108, 14, '#2B2233', '#74C0FC'),
+      person(70, -106, 13, '#2B2233', '#E5484D'),
+      person(-24, -56, 12, '#4A3328', '#F59F00'),
+      person(26, -52, 11, '#2B2233', '#FFD43B'),
+    ].join('')
+  },
+  /** Open exercise book with 田字格 squares; `value`: picture characters written in the first squares (人 日 月 家). */
+  'grid-book': (o) => {
+    const cells = [-62, -28, 6, 40]
+    const out = [
+      shape(d('M', 0, -4, 'Q', -40, -12, -78, -6, 'L', -78, -74, 'Q', -40, -80, 0, -72, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', 0, -4, 'Q', 40, -12, 78, -6, 'L', 78, -74, 'Q', 40, -80, 0, -72, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', -80, -4, 'Q', -40, -8, 0, 0, 'Q', 40, -8, 80, -4, 'L', 80, -1, 'Q', 40, -4, 0, 3, 'Q', -40, -4, -80, -1, 'Z'), o.color ?? '#2F9E44', { sw: 2.5 }),
+    ]
+    const chars = [...(o.value ?? '')]
+    cells.forEach((x, i) => {
+      const cx = x + 11
+      const y = -60
+      out.push(el('rect', { x: x - 6, y, width: 34, height: 34, fill: 'none', 'stroke-width': 2, opacity: 0.6, stroke: '#231942' }))
+      out.push(el('path', { d: `M${x - 6} ${y + 17}h34M${x + 11} ${y}v34`, fill: 'none', 'stroke-width': 1.5, 'stroke-dasharray': '3 3', opacity: 0.4 }))
+      if (chars[i]) out.push(glyphText(chars[i], cx, y + 30, 28, '#231942'))
+    })
+    return out.join('')
+  },
+  /** A card with one big, hard character (made-up strokes, not a real character) in a 田字格 square. */
+  'hard-char': () =>
+    [
+      rect(-50, -100, 100, 100, 8, WHITE),
+      el('path', { d: 'M-50 -50H50M0 -100V0', fill: 'none', 'stroke-width': 2, 'stroke-dasharray': '6 6', opacity: 0.3 }),
+      band([[-34, -84], [-20, -84]], 3.4, '#231942', false),
+      band([[-38, -72], [-14, -72]], 3.4, '#231942', false),
+      band([[-26, -88], [-26, -40], [-34, -30]], 3.4, '#231942', false),
+      band([[-38, -54], [-14, -60]], 3.4, '#231942', false),
+      band([[-6, -86], [34, -86], [30, -70]], 3.4, '#231942', false),
+      band([[-2, -72], [-2, -46]], 3.4, '#231942', false),
+      band([[-2, -72], [30, -72], [30, -46], [-2, -46]], 3.4, '#231942', false),
+      band([[-2, -59], [30, -59]], 3.4, '#231942', false),
+      band([[-36, -22], [36, -22]], 3.4, '#231942', false),
+      band([[-10, -36], [-24, -10]], 3.4, '#231942', false),
+      band([[10, -36], [28, -12]], 3.4, '#231942', false),
+    ].join(''),
+  /** A sheet held up proudly: a name written in big wobbly pencil loops (scribbles, no real writing) and a star. */
+  'name-paper': () =>
+    [
+      rect(-56, -84, 112, 84, 5, WHITE),
+      line(d('M', -42, -48, 'Q', -36, -74, -28, -50, 'Q', -22, -30, -16, -56, 'Q', -10, -76, -4, -50, 'Q', 2, -32, 8, -58, 'Q', 14, -76, 20, -50, 'Q', 26, -34, 34, -56, 'L', 42, -60), 4),
+      line(d('M', -40, -28, 'L', 18, -28), 3, 0.35),
+      shape(star5(34, -18, 12, 5.5), YELLOW, { sw: 2.5 }),
+    ].join(''),
+  /** Pencil standing on its tip (rotate it in a hand). */
+  pencil: () =>
+    [
+      rect(-5, -70, 10, 56, 2, '#FFD43B', 2.5),
+      rect(-5, -78, 10, 10, 3, '#F783AC', 2.5),
+      shape(d('M', -5, -14, 'L', 5, -14, 'L', 0, 0, 'Z'), '#F3D9B5', { sw: 2.5 }),
+    ].join(''),
+  /** Standing mirror (shop): oval glass on a wooden stand. */
+  mirror: () =>
+    [
+      rect(-30, -12, 60, 12, 5, WOOD_D),
+      rect(-5, -60, 10, 52, 3, WOOD),
+      ellipse(0, -150, 52, 94, WOOD),
+      ellipse(0, -150, 42, 84, '#DDF0FA', { sw: 3 }),
+      line(d('M', -24, -190, 'L', -6, -214, 'M', -26, -168, 'L', 8, -212), 3.5, 0.5),
+    ].join(''),
+  /** Cool cloth folded on a sick forehead. */
+  towel: () => [rect(-26, -14, 52, 14, 5, '#A5D8FF', 3), line(d('M', -14, -14, 'L', -14, 0, 'M', 10, -14, 'L', 10, 0), 2.5, 0.4)].join(''),
+  /** Thermometer (red bulb, scale without digits). */
+  thermometer: () =>
+    [rect(-6, -70, 12, 64, 6, WHITE, 3), circle(0, -8, 9, '#FA5252', { sw: 3 }), rect(-2.5, -50, 5, 40, 2, '#FA5252', 0), line(d('M', 6, -60, 'L', 2, -60, 'M', 6, -50, 'L', 2, -50, 'M', 6, -40, 'L', 2, -40, 'M', 6, -30, 'L', 2, -30), 2, 0.5)].join(''),
+  /** School / park gate: two brick pillars and a low railing. */
+  gate: () =>
+    [
+      rect(-130, -150, 36, 150, 4, '#D9734E'),
+      rect(94, -150, 36, 150, 4, '#D9734E'),
+      rect(-136, -162, 48, 14, 4, '#B5543A', 3),
+      rect(88, -162, 48, 14, 4, '#B5543A', 3),
+      line(d('M', -94, -100, 'L', -60, -100, 'M', 60, -100, 'L', 94, -100, 'M', -94, -40, 'L', -60, -40, 'M', 60, -40, 'L', 94, -40), 4),
+      line(d('M', -82, -100, 'L', -82, 0, 'M', -70, -100, 'L', -70, 0, 'M', 70, -100, 'L', 70, 0, 'M', 82, -100, 'L', 82, 0), 3.5),
+    ].join(''),
+  /** Doctor's desk with a medicine box (red cross) on it. */
+  'medicine-box': () =>
+    [
+      rect(-30, -40, 60, 40, 6, WHITE),
+      shape(d('M', -5, -32, 'L', 5, -32, 'L', 5, -25, 'L', 12, -25, 'L', 12, -15, 'L', 5, -15, 'L', 5, -8, 'L', -5, -8, 'L', -5, -15, 'L', -12, -15, 'L', -12, -25, 'L', -5, -25, 'Z'), '#E03131', { sw: 2.5 }),
+    ].join(''),
+
+  // ---------- task 6c stage 4 part B (u20 fun & technology, u21 describing & weather) ----------
+  /** Television on a low wooden cabinet; the screen shows a cartoon landscape (no writing). */
+  tv: () =>
+    [
+      rect(-92, -52, 184, 52, 6, WOOD),
+      line(d('M', 0, -52, 'L', 0, 0), 3, 0.4),
+      circle(-12, -26, 3.5, WOOD_D, { sw: 2 }),
+      circle(12, -26, 3.5, WOOD_D, { sw: 2 }),
+      rect(-14, -66, 28, 16, 3, '#4A4458', 2.5),
+      rect(-84, -170, 168, 108, 10, '#4A4458'),
+      rect(-74, -160, 148, 88, 4, '#BFE6FA', 3),
+      shape(d('M', -74, -100, 'Q', -40, -132, -6, -104, 'Q', 26, -128, 74, -98, 'L', 74, -72, 'L', -74, -72, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(44, -136, 12, YELLOW, { sw: 2.5 }),
+      // a cartoon panda on the screen
+      circle(-28, -114, 5, '#231942', { stroke: false }),
+      circle(-12, -114, 5, '#231942', { stroke: false }),
+      circle(-20, -104, 11, WHITE, { sw: 2.5 }),
+      circle(-24, -105, 2.6, '#231942', { stroke: false }),
+      circle(-16, -105, 2.6, '#231942', { stroke: false }),
+      ellipse(-20, -86, 12, 11, WHITE, { sw: 2.5 }),
+    ].join(''),
+  /** TV remote control. */
+  remote: () =>
+    [rect(-8, -40, 16, 40, 6, '#4A4458', 2.5), circle(0, -31, 3.5, '#FA5252', { stroke: false }), ...[-20, -12].flatMap((y) => [circle(-3.5, y, 2, '#BDB6C9', { stroke: false }), circle(3.5, y, 2, '#BDB6C9', { stroke: false })])].join(''),
+  /** Toy microphone: pink handle, grey grille ball. */
+  microphone: () =>
+    [
+      shape(d('M', -5, 0, 'L', -7, -34, 'L', 7, -34, 'L', 5, 0, 'Z'), '#F06595', { sw: 3 }),
+      rect(-9, -40, 18, 8, 3, '#FFD43B', 2.5),
+      circle(0, -52, 13, '#CED4DA', { sw: 3 }),
+      line(d('M', -9, -58, 'L', 9, -58, 'M', -12, -51, 'L', 12, -51, 'M', -9, -44, 'L', 9, -44, 'M', -4, -64, 'L', -4, -40, 'M', 4, -64, 'L', 4, -40), 1.8, 0.45),
+    ].join(''),
+  /** Two floating music notes (a single note and a beamed pair). */
+  'music-notes': (o) => {
+    const c1 = o.color ?? '#7C5CDB'
+    const c2 = '#F06595'
+    const head = (x: number, y: number, c: string) => el('ellipse', { cx: x, cy: y, rx: 8, ry: 6, fill: c, 'stroke-width': 2.5, transform: `rotate(-20 ${x} ${y})` })
+    return [
+      line(d('M', -22, -12, 'L', -22, -48, 'Q', -12, -42, -10, -32), 3),
+      head(-29, -12, c1),
+      line(d('M', 14, -24, 'L', 14, -62, 'L', 40, -68, 'L', 40, -30), 3),
+      band([[14, -60], [40, -66]], 3, '#231942', false),
+      head(7, -24, c2),
+      head(33, -30, c2),
+    ].join('')
+  },
+  /** Two cinema tickets fanned out (a star, a perforated edge, no writing). */
+  tickets: () => {
+    const t = (rot: number, c: string) =>
+      el('g', { transform: `rotate(${rot} 0 -20)` }, [
+        shape(d('M', -34, -40, 'L', 34, -40, 'L', 34, -26, 'A', 6, 6, 0, 0, 0, 34, -14, 'L', 34, 0, 'L', -34, 0, 'L', -34, -14, 'A', 6, 6, 0, 0, 0, -34, -26, 'Z'), c, { sw: 3 }),
+        el('path', { d: 'M14 -36V-4', fill: 'none', 'stroke-width': 2.5, 'stroke-dasharray': '4 4', opacity: 0.5 }),
+        shape(star5(-8, -20, 11, 5), WHITE, { sw: 2.5 }),
+      ].join(''))
+    return [t(-14, '#FFD43B'), t(10, '#FF8787')].join('')
+  },
+  /** Tablet held landscape, playing a cartoon film (hills, sun, a rocket). */
+  tablet: () =>
+    [
+      rect(-46, -64, 92, 64, 7, '#4A4458'),
+      rect(-39, -57, 78, 50, 3, '#BFE6FA', 2.5),
+      shape(d('M', -39, -20, 'Q', -14, -40, 8, -22, 'Q', 24, -34, 39, -24, 'L', 39, -7, 'L', -39, -7, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(24, -45, 7, YELLOW, { sw: 2.5 }),
+      shape(d('M', -18, -26, 'Q', -20, -44, -12, -52, 'Q', -4, -44, -6, -26, 'Z'), '#FF6B6B', { sw: 2.5 }),
+      circle(-12, -40, 3, WHITE, { sw: 2 }),
+    ].join(''),
+  /** Old-style radio with a speaker grille, a dial, a handle and an antenna. */
+  radio: () =>
+    [
+      line(d('M', 30, -66, 'L', 56, -118), 3.5),
+      circle(56, -118, 3.5, '#4A4458', { sw: 2 }),
+      shape(d('M', -26, -66, 'Q', -26, -84, 0, -84, 'Q', 26, -84, 26, -66), 'none', { sw: 5 }),
+      rect(-58, -68, 116, 68, 12, '#E8590C'),
+      circle(-22, -34, 22, '#FFE8CC', { sw: 3 }),
+      line(d('M', -38, -40, 'L', -6, -40, 'M', -42, -32, 'L', -2, -32, 'M', -40, -24, 'L', -4, -24), 2.5, 0.5),
+      rect(10, -54, 38, 18, 4, '#FFF3BF', 2.5),
+      line(d('M', 18, -54, 'L', 18, -46, 'M', 26, -54, 'L', 26, -46, 'M', 34, -54, 'L', 34, -46, 'M', 42, -54, 'L', 42, -46), 2, 0.5),
+      circle(18, -18, 7, '#4A4458', { sw: 2.5 }),
+      circle(40, -18, 7, '#4A4458', { sw: 2.5 }),
+    ].join(''),
+  /** Board game on the floor (seen slightly from above): a path of coloured squares, two pawns and a die. */
+  'board-game': () => {
+    const cells: string[] = []
+    const cols = ['#FF8787', '#FFD43B', '#69DB7C', '#74C0FC']
+    for (let i = 0; i < 8; i++) {
+      const x = -70 + i * 17.5
+      cells.push(shape(d('M', x, -10, 'L', x + 15, -10, 'L', x + 14, -18, 'L', x + 1, -18, 'Z'), cols[i % 4], { sw: 1.8 }))
+      cells.push(shape(d('M', x + 3, -40, 'L', x + 16, -40, 'L', x + 15, -46, 'L', x + 4, -46, 'Z'), cols[(i + 2) % 4], { sw: 1.8 }))
+    }
+    const pawn = (x: number, y: number, c: string) => [shape(d('M', x - 7, y, 'L', x - 3, y - 14, 'L', x + 3, y - 14, 'L', x + 7, y, 'Z'), c, { sw: 2.5 }), circle(x, y - 17, 5.5, c, { sw: 2.5 })].join('')
+    return [
+      shape(d('M', -88, 0, 'L', 88, 0, 'L', 72, -56, 'L', -72, -56, 'Z'), '#FFF3BF'),
+      ...cells,
+      pawn(-30, -22, '#E5484D'),
+      pawn(22, -24, '#4C6EF5'),
+      // die
+      shape(d('M', 96, -2, 'L', 120, -2, 'L', 120, -24, 'L', 96, -24, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', 96, -24, 'L', 102, -32, 'L', 126, -32, 'L', 120, -24, 'Z'), '#F1F3F5', { sw: 3 }),
+      shape(d('M', 120, -2, 'L', 126, -10, 'L', 126, -32, 'L', 120, -24, 'Z'), '#DEE2E6', { sw: 3 }),
+      circle(102, -18, 2.5, '#231942', { stroke: false }),
+      circle(108, -13, 2.5, '#231942', { stroke: false }),
+      circle(114, -8, 2.5, '#231942', { stroke: false }),
+    ].join('')
+  },
+  /** Rain: slanted blue streaks over a 220x240 area (origin: bottom centre); variant 'heavy' is denser. */
+  rain: (o) => {
+    const heavy = o.variant === 'heavy'
+    const n = heavy ? 46 : 24
+    const out: string[] = []
+    const len = heavy ? 22 : 16
+    const w = heavy ? 2 : 1.75
+    for (let i = 0; i < n; i++) {
+      const x = -110 + ((i * 53) % 220)
+      const y = -240 + ((i * 89) % 220)
+      out.push(rainStreak(x, y, len, w))
+    }
+    // streaks are thin filled bands (scene strokes are always ink)
+    return el('path', { d: out.join(''), fill: o.color ?? '#4C9BE8', stroke: 'none' })
+  },
+  /** Falling snow: white flakes with a thin outline over a 220x240 area (origin: bottom centre). */
+  snow: () => {
+    const out: string[] = []
+    for (let i = 0; i < 26; i++) {
+      const x = -104 + ((i * 47) % 208)
+      const y = -232 + ((i * 71) % 224)
+      out.push(circle(x, y, 4 + (i % 3) * 1.6, WHITE, { sw: 2 }))
+    }
+    return out.join('')
+  },
+  /** Gusts of cold wind (curly lines). */
+  wind: () =>
+    [
+      line(d('M', -60, -40, 'L', 20, -40, 'Q', 40, -40, 40, -54, 'Q', 40, -66, 28, -66, 'Q', 18, -66, 20, -56), 3.5, 0.55),
+      line(d('M', -40, -20, 'L', 44, -20, 'Q', 60, -20, 60, -8, 'Q', 60, 2, 50, 2), 3.5, 0.55),
+      line(d('M', -70, -2, 'L', 0, -2), 3.5, 0.55),
+    ].join(''),
+  /** A thick knitted scarf wrapped around a neck (origin: under the chin), one end hanging down. */
+  scarf: (o) => {
+    const c = o.color ?? '#E5484D'
+    return [
+      rect(8, -6, 18, 50, 6, c),
+      line(d('M', 8, 34, 'L', 26, 34, 'M', 8, 22, 'L', 26, 22), 2.5, 0.4),
+      line(d('M', 11, 44, 'L', 11, 50, 'M', 17, 44, 'L', 17, 50, 'M', 23, 44, 'L', 23, 50), 2.5),
+      rect(-32, -16, 64, 22, 11, c),
+      line(d('M', -14, -16, 'L', -14, 6, 'M', 4, -16, 'L', 4, 6, 'M', 20, -16, 'L', 20, 6), 2.5, 0.35),
+    ].join('')
+  },
+  /** Folding hand fan (origin: the end of the handle). */
+  'hand-fan': () => {
+    const ribs: (string | number)[] = []
+    for (let i = 0; i <= 6; i++) {
+      const a = ((-150 + i * 20) * Math.PI) / 180
+      ribs.push('M', 0, -6, 'L', 44 * Math.cos(a), -6 + 44 * Math.sin(a))
+    }
+    const a0 = (-150 * Math.PI) / 180
+    const a1 = (-30 * Math.PI) / 180
+    return [
+      rect(-3, -8, 6, 14, 3, WOOD_D, 2.5),
+      shape(d('M', 0, -6, 'L', 46 * Math.cos(a0), -6 + 46 * Math.sin(a0), 'A', 46, 46, 0, 0, 1, 46 * Math.cos(a1), -6 + 46 * Math.sin(a1), 'Z'), '#74C0FC'),
+      line(d(...ribs), 2, 0.45),
+    ].join('')
+  },
+  /**
+   * Big window with the weather outside and pink curtains; variant 'rain' (grey sky, dark cloud,
+   * heavy rain), 'snow' (snow falling on white roofs) or 'sun' (blue sky, sun, a white cloud).
+   */
+  'window-weather': (o) => {
+    const v = o.variant ?? 'sun'
+    const sky = v === 'rain' ? '#AEB8C8' : v === 'snow' ? '#C9D6EA' : '#BFE6FA'
+    const inside: string[] = [rect(-80, -170, 160, 160, 6, sky, 0)]
+    if (v === 'sun') {
+      inside.push(`<g transform="translate(36 -100)">${PROPS.sun({})}</g>`)
+      inside.push(`<g transform="translate(-34 -56) scale(0.7)">${PROPS.cloud({})}</g>`)
+      inside.push(shape(d('M', -80, -28, 'Q', -40, -50, 0, -34, 'Q', 40, -50, 80, -30, 'L', 80, -10, 'L', -80, -10, 'Z'), '#8CC97E', { sw: 3 }))
+    } else if (v === 'rain') {
+      inside.push(`<g transform="translate(-8 -118) scale(1.25)">${PROPS.cloud({ color: '#868E96' })}</g>`)
+      const streaks: string[] = []
+      for (let c = 0; c < 8; c++) for (let r = 0; r < 4; r++) streaks.push(rainStreak(-64 + c * 19 + (r % 2) * 9, -110 + r * 24 + (c % 3) * 5, 18, 2.2))
+      inside.push(el('path', { d: streaks.join(''), fill: '#1C7ED6', stroke: 'none' }))
+      inside.push(flat(-80, -24, 160, 14, '#8E9AAF'))
+    } else {
+      inside.push(shape(d('M', -80, -44, 'L', -40, -70, 'L', 0, -44, 'L', 0, -10, 'L', -80, -10, 'Z'), '#E9ECEF', { sw: 3 }))
+      inside.push(shape(d('M', 10, -36, 'L', 44, -58, 'L', 80, -36, 'L', 80, -10, 'L', 10, -10, 'Z'), '#E9ECEF', { sw: 3 }))
+      for (let i = 0; i < 22; i++) inside.push(circle(-70 + ((i * 41) % 142), -160 + ((i * 59) % 110), 4 + (i % 3) * 1.4, WHITE, { sw: 2 }))
+    }
+    return [
+      rect(-92, -182, 184, 184, 8, WHITE),
+      ...inside,
+      line(d('M', 0, -170, 'L', 0, -10, 'M', -80, -90, 'L', 80, -90), 5),
+      rect(-80, -170, 160, 160, 6, 'none', 3.5),
+      rect(-100, -6, 200, 12, 4, WHITE, 3),
+      shape(d('M', -112, -196, 'Q', -84, -150, -96, -100, 'Q', -104, -60, -112, -40, 'Z'), '#FFC9C9', { sw: 3 }),
+      shape(d('M', 112, -196, 'Q', 84, -150, 96, -100, 'Q', 104, -60, 112, -40, 'Z'), '#FFC9C9', { sw: 3 }),
+      rect(-124, -204, 248, 10, 5, WOOD, 3),
+    ].join('')
+  },
+  /**
+   * The side of a house seen from the yard, with an open window: draw it in front of a character
+   * standing behind it, who then looks out of the window (hole at about y -260..-150).
+   */
+  'house-wall': (o) => {
+    const c = o.color ?? '#FFE8CC'
+    const wall = 'M-80 -300L80 -300L80 0L-80 0Z M-46 -262L46 -262L46 -150L-46 -150Z'
+    return [
+      el('path', { d: wall, fill: c, 'fill-rule': 'evenodd' }),
+      line(d('M', -80, -100, 'L', 80, -100, 'M', -80, -50, 'L', 80, -50), 2.5, 0.12),
+      rect(-52, -268, 104, 124, 6, 'none', 6),
+      line(d('M', -46, -262, 'L', -46, -150, 'M', 46, -262, 'L', 46, -150), 3),
+      rect(-58, -150, 116, 12, 4, WHITE, 3),
+      shape(d('M', -92, -296, 'L', 92, -296, 'L', 92, -320, 'L', -92, -320, 'Z'), '#D9480F'),
+      rect(-30, -100, 60, 100, 4, '#8A5A3B'),
+      circle(20, -50, 4, YELLOW, { sw: 2 }),
+      ...[-24, 24].map((x) => circle(x, -128, 14, '#8CC97E', { sw: 3 })),
+      rect(-44, -128, 88, 18, 4, '#E8590C', 3),
+    ].join('')
+  },
+  /** Cinema front: a dark entrance, a marquee with light bulbs and two film posters (pictures only, no writing). */
+  'cinema-front': () =>
+    [
+      rect(-170, -250, 340, 250, 6, '#7048E8'),
+      rect(-178, -262, 356, 20, 6, '#5F3DC4', 3),
+      rect(-120, -236, 240, 50, 8, '#FFF3BF'),
+      ...Array.from({ length: 11 }, (_, i) => circle(-110 + i * 22, -244, 5, YELLOW, { sw: 2 })),
+      ...Array.from({ length: 11 }, (_, i) => circle(-110 + i * 22, -178, 5, YELLOW, { sw: 2 })),
+      shape(star5(-60, -211, 15, 7), '#FFD43B', { sw: 2.5 }),
+      shape(star5(0, -211, 15, 7), '#FF8787', { sw: 2.5 }),
+      shape(star5(60, -211, 15, 7), '#74C0FC', { sw: 2.5 }),
+      // posters
+      rect(-156, -150, 66, 96, 4, '#FFF9DB'),
+      shape(d('M', -156, -84, 'Q', -134, -104, -116, -88, 'Q', -100, -100, -90, -90, 'L', -90, -54, 'L', -156, -54, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(-110, -126, 9, YELLOW, { sw: 2.5 }),
+      rect(90, -150, 66, 96, 4, '#FFE3E3'),
+      circle(123, -112, 18, '#F6D3B3', { sw: 2.5 }),
+      circle(116, -114, 2.5, '#231942', { stroke: false }),
+      circle(130, -114, 2.5, '#231942', { stroke: false }),
+      shape(d('M', 116, -104, 'Q', 123, -97, 130, -104, 'Z'), '#E5484D', { sw: 2 }),
+      shape(d('M', 105, -112, 'Q', 104, -136, 123, -134, 'Q', 142, -136, 141, -112, 'Q', 130, -124, 105, -112, 'Z'), '#2B2233', { sw: 2.5 }),
+      // entrance
+      rect(-60, -150, 120, 150, 6, '#2B2540'),
+      line(d('M', 0, -150, 'L', 0, 0), 3, 0.5),
+      rect(-70, -160, 140, 14, 4, '#5F3DC4', 3),
+    ].join(''),
+  /** Round "on the phone" inset showing Dad's face, with puffs trailing down-left (flip for down-right). */
+  'call-face': () =>
+    [
+      circle(-56, -8, 5, WHITE, { sw: 3 }),
+      circle(-44, -22, 8, WHITE, { sw: 3 }),
+      circle(0, -66, 44, WHITE, { sw: 3.5 }),
+      shape(d('M', -26, -26, 'Q', -26, -46, 0, -46, 'Q', 26, -46, 26, -26, 'Z'), '#9FD3F5', { sw: 3 }),
+      shape(d('M', -8, -45, 'L', 0, -36, 'L', 8, -45), WHITE, { sw: 2.5 }),
+      ellipse(0, -72, 20, 22, '#F0C29A', { sw: 3 }),
+      shape(d('M', -21, -74, 'Q', -24, -100, 2, -98, 'Q', 22, -98, 21, -78, 'Q', 8, -88, -6, -84, 'Q', -14, -82, -21, -74, 'Z'), '#2B2233', { sw: 2.5 }),
+      circle(-7, -70, 2.6, '#231942', { stroke: false }),
+      circle(7, -70, 2.6, '#231942', { stroke: false }),
+      shape(d('M', -7, -60, 'Q', 0, -52, 7, -60, 'Z'), '#E5484D', { sw: 2 }),
+      // a little phone at his ear
+      rect(18, -90, 12, 22, 3, '#4A4458', 2.5),
     ].join(''),
 }
 

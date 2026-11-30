@@ -3,7 +3,9 @@ import scenesData from '../../data/hsk1/scenes.json'
 import previewScenes from '../../data/hsk2-preview/scenes.json'
 import unitsData from '../../data/hsk1/units.json'
 import wordsData from '../../data/hsk1/words.json'
-import { CHARACTERS, EXPRESSIONS, INK, POSE_IDS, VIEWS } from './characters/index.ts'
+import wordSentencesData from '../../data/hsk1/word-sentences.json'
+import { checkAllSceneLines, LINE_FITS, mustSayLines, SCENE_UNITS_DONE, type SceneLinesEntry } from '../lib/scene-lines.ts'
+import { CHARACTERS, EXPRESSIONS, SCENE_EXTRAS, INK, POSE_IDS, SCENE_EXPRESSIONS, VIEWS } from './characters/index.ts'
 import {
   ACT_TARGETS,
   BACKGROUND_IDS,
@@ -17,7 +19,6 @@ import {
   type SceneIndex,
   type ScenesFile,
 } from './scenes/index.ts'
-import { GLYPH_STROKES } from './scenes/glyphs.ts'
 import { checkXml } from './xml-check.ts'
 
 const data = scenesData as ScenesFile
@@ -37,6 +38,9 @@ const KB = 1024
 
 /** Number shown by counting words (零 = nothing to count). */
 const NUMBERS: Record<string, number> = { 零: 0, 一: 1, 二: 2, 两: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9, 十: 10 }
+// task 6c: in these sentences the number is a floor (二楼), an age (八十岁) or a clock time (九点, 十点零五分),
+// so nothing is counted; a digit badge, the cake candle or the clock shows the number instead
+const NOT_COUNTED = new Set(['二', '八', '九', '零'])
 
 describe('scenes.json', () => {
   it('has at most one scene per HSK 1 word, listed in unit order with the unit the word is in now', () => {
@@ -64,7 +68,7 @@ describe('scenes.json', () => {
   })
 
   it('only uses known characters, poses, props, backgrounds and presets', () => {
-    const charIds = CHARACTERS.map((c) => c.id)
+    const charIds = [...CHARACTERS, ...SCENE_EXTRAS].map((c) => c.id)
     for (const s of data.scenes) {
       const where = `${s.wordId} ${s.hanzi}`
       expect(BACKGROUND_IDS, where).toContain(s.background)
@@ -75,7 +79,7 @@ describe('scenes.json', () => {
         for (const c of p.characters) {
           expect(charIds, where).toContain(c.id)
           if (c.pose) expect(POSE_IDS, where).toContain(c.pose)
-          if (c.expression) expect(['neutral', ...EXPRESSIONS], where).toContain(c.expression)
+          if (c.expression) expect(['neutral', ...EXPRESSIONS, ...SCENE_EXPRESSIONS], where).toContain(c.expression)
           if (c.view) expect(VIEWS, where).toContain(c.view)
           if (c.act) expect(ACT_TARGETS, where).toContain(c.act)
           for (const r of c.roles ?? []) expect(PROP_ROLES, where).toContain(r)
@@ -115,6 +119,11 @@ describe('scenes.json', () => {
   it('shows exactly the right number of things for number words', () => {
     for (const s of data.scenes) {
       if (!(s.hanzi in NUMBERS)) continue
+      if (NOT_COUNTED.has(s.hanzi)) {
+        const shown = s.panels.flatMap((p) => p.props).some((p) => (p.value ?? '').includes(String(NUMBERS[s.hanzi])))
+        expect(shown, `${s.hanzi} shows its number`).toBe(true)
+        continue
+      }
       const counted = s.panels.flatMap((p) => p.props).reduce((n, p) => n + (p.count ?? 0), 0)
       expect(counted, `${s.hanzi}`).toBe(NUMBERS[s.hanzi])
       const digit = s.panels.flatMap((p) => p.props).find((p) => p.id === 'digit')
@@ -131,6 +140,73 @@ describe('scenes.json', () => {
       }
       if (s.type === 'comic') expect(bubbles.some((b) => b.highlight), s.hanzi).toBe(true)
     }
+  })
+})
+
+describe('task 6c: balloons say the sentence / dialog of the word', () => {
+  const entries = (wordSentencesData as { entries: SceneLinesEntry[] }).entries
+
+  it('every scene says its sentence or dialog, line by line, without covering a face', () => {
+    expect(checkAllSceneLines(data.scenes, entries)).toEqual([])
+    const lineScenes = data.scenes.filter((s) => s.panels.some((p) => (p.bubbles ?? []).some((b) => b.line !== undefined)))
+    // every scene that exists is line-based, and every word that must have one (old scenes + finished units) has one
+    expect(lineScenes).toHaveLength(data.scenes.length)
+    expect(lineScenes.length).toBeGreaterThanOrEqual(entries.filter(mustSayLines).length)
+  })
+
+  it('gives every word of the finished units (SCENE_UNITS_DONE) exactly one scene', () => {
+    const done = units.filter((u) => SCENE_UNITS_DONE.includes(u.id))
+    expect(done.map((u) => u.id)).toEqual([...SCENE_UNITS_DONE])
+    for (const u of done) {
+      for (const w of u.words) expect(data.scenes.filter((s) => s.wordId === w), `${u.id} ${words.get(w)?.hanzi}`).toHaveLength(1)
+    }
+    // scenes exist only for finished units (a unit is added to SCENE_UNITS_DONE when all its scenes are drawn)
+    for (const s of data.scenes) expect(SCENE_UNITS_DONE, `${s.wordId} ${s.hanzi}`).toContain(s.unitId)
+    expect(data.scenes).toHaveLength(done.reduce((n, u) => n + u.words.length, 0))
+  })
+
+  it('gives all 300 HSK 1 words a scene that says its sentence / dialog (stage 4 complete)', () => {
+    expect(SCENE_UNITS_DONE).toEqual(units.map((u) => u.id))
+    expect(words.size).toBe(300)
+    const sceneIds = new Set(data.scenes.map((s) => s.wordId))
+    expect([...words.keys()].filter((id) => !sceneIds.has(id))).toEqual([])
+    expect(data.scenes).toHaveLength(300)
+  })
+
+  it('catches a finished-unit word without a scene', () => {
+    const e = entries.find((x) => x.scene.fit === 'new' && SCENE_UNITS_DONE.includes(x.unit))!
+    expect(e).toBeTruthy()
+    const errors = checkAllSceneLines(data.scenes.filter((s) => s.wordId !== e.wordId), entries)
+    expect(errors.join('\n')).toContain(`${e.wordId} (${e.unit}): fit new but no scene`)
+  })
+
+  it('catches a balloon too small for its text', () => {
+    const e = entries.find((x) => !x.dialog && SCENE_UNITS_DONE.includes(x.unit))!
+    const scene = structuredClone(data.scenes.find((s) => s.wordId === e.wordId)!)
+    const b = scene.panels.flatMap((p) => p.bubbles ?? [])[0]
+    b.w = 24
+    expect(checkAllSceneLines([scene], [e]).join('\n')).toContain('too small')
+  })
+
+  it('writes line and speaker into index.json so the app can play the lines one by one', () => {
+    const index = JSON.parse(built.get('index.json') as string) as SceneIndex
+    const dialog = entries.find((e) => e.dialog && LINE_FITS.includes(e.scene.fit))!
+    const bubbles = index.scenes[dialog.wordId].bubbles
+    expect(bubbles.every((b) => b.line !== undefined)).toBe(true)
+    expect(new Set(bubbles.map((b) => b.line)).size).toBe(dialog.dialog!.lines.length)
+    const svg = built.get(`${dialog.wordId}.svg`) as string
+    for (const b of bubbles) {
+      expect(svg).toContain(`line-${b.line}`)
+      if (b.char !== undefined) expect(svg).toContain(`c-${b.char} `)
+    }
+  })
+
+  it('catches a balloon whose text is not the sentence', () => {
+    const e = entries.find((x) => !x.dialog && LINE_FITS.includes(x.scene.fit))!
+    const scene = structuredClone(data.scenes.find((s) => s.wordId === e.wordId)!)
+    const b = scene.panels.flatMap((p) => p.bubbles ?? [])[0]
+    b.text = `${b.text}了`
+    expect(checkAllSceneLines([scene], [e]).join('\n')).toContain('expected')
   })
 })
 
@@ -210,32 +286,26 @@ describe('tahap 2: units u01–u08', () => {
     }
   })
 
-  it('puts the family words of u08 in the same Xiǎo family living room, full for 家 and 家人', () => {
+  it('puts the family words of u08 in the same Xiǎo family living room, full for 家人', () => {
     for (const h of FAMILY) {
       const s = byHanzi(h)
       expect(s, h).toBeTruthy()
       expect(s?.background, h).toBe('living')
       expect(s?.panels.every((p) => (p.background ?? 'living') === 'living'), h).toBe(true)
     }
-    for (const h of ['家', '家人']) {
-      const ids = byHanzi(h)?.panels.flatMap((p) => p.characters.map((c) => c.id)) ?? []
-      expect([...new Set(ids)].sort(), h).toEqual([...XIAO].sort())
-    }
+    const ids = byHanzi('家人')?.panels.flatMap((p) => p.characters.map((c) => c.id)) ?? []
+    expect([...new Set(ids)].sort()).toEqual([...XIAO].sort())
   })
 
-  it('plays the origin animation for 人 and 家: the picture next to the character drawn stroke by stroke', () => {
-    for (const h of ['人', '家']) {
-      const s = byHanzi(h)
-      expect(s?.play, h).toBe('origin')
-      const props = s?.panels.flatMap((p) => p.props) ?? []
-      expect(props.some((p) => p.roles?.includes('morph-from')), h).toBe(true)
-      const glyph = props.find((p) => p.id === 'glyph')
-      expect(glyph?.value, h).toBe(h)
-      expect(glyph?.roles, h).toContain('morph-to')
-      const svg = built.get(`${s?.wordId}.svg`) as string
-      const strokes = [...svg.matchAll(/class="stroke stroke-(\d+)"/g)].map((m) => Number(m[1]))
-      expect(strokes, h).toEqual(GLYPH_STROKES[h].map((_, i) => i + 1))
-    }
+  // task 6c: 人 and 家 no longer play the picture-to-character origin animation; they show their
+  // sentence (这儿人很多。 in a crowded station, 他不在家。 at the front door)
+  it('shows a crowd for 人 and the front door with an empty room for 家', () => {
+    const ren = byHanzi('人')
+    expect(ren?.background).toBe('metro')
+    expect(ren?.panels.flatMap((p) => p.characters).length).toBeGreaterThanOrEqual(6)
+    const jia = byHanzi('家')
+    expect(jia?.panels.flatMap((p) => p.props).some((p) => p.id === 'door')).toBe(true)
+    expect(jia?.panels.flatMap((p) => p.characters).some((c) => c.id === 'gege')).toBe(false)
   })
 
   it('shows three animals and the digit 3 for 只, and the number 1000 for 千', () => {
@@ -243,8 +313,8 @@ describe('tahap 2: units u01–u08', () => {
     expect(zhi.reduce((n, p) => n + (p.count ?? 0), 0)).toBe(3)
     expect(zhi.find((p) => p.id === 'digit')?.value).toBe('3')
     const qian = byHanzi('千')?.panels.flatMap((p) => p.props) ?? []
+    // task 6c: 千 now shows its sentence (a phone priced 1000 in a shop): the price label, no counted boards
     expect(qian.find((p) => p.id === 'badge')?.value).toBe('1000')
-    expect(qian.reduce((n, p) => n + (p.count ?? 0), 0)).toBe(10)
   })
 })
 
@@ -263,43 +333,38 @@ describe('tahap 3: units u09–u12', () => {
       for (const w of u.words) expect(data.scenes.filter((s) => s.wordId === w), `${u.id} ${words.get(w)?.hanzi}`).toHaveLength(1)
     }
     expect(units.filter((u) => UNITS.includes(u.id)).flatMap((u) => u.words)).toHaveLength(176)
-    // 176 words of u01–u12 + 一下 (u14, drawn in tahap 1)
-    expect(data.scenes).toHaveLength(177)
+    // 176 words of u01–u12 + 一下 (u14, drawn in tahap 1) = 177 scenes after tahap 3; tahap 4 adds u13–u16
+    expect(data.scenes.filter((s) => UNITS.includes(s.unitId) || s.hanzi === '一下')).toHaveLength(177)
   })
 
-  it('plays the origin animation for 日 and 月: the picture next to the character drawn stroke by stroke', () => {
-    for (const h of ['日', '月']) {
-      const s = byHanzi(h)
-      expect(s.play, h).toBe('origin')
-      expect(props(h).some((p) => p.roles?.includes('morph-from')), h).toBe(true)
-      const glyph = prop(h, 'glyph')[0]
-      expect(glyph?.value, h).toBe(h)
-      expect(glyph?.roles, h).toContain('morph-to')
-      const svg = built.get(`${s.wordId}.svg`) as string
-      const strokes = [...svg.matchAll(/class="stroke stroke-(\d+)"/g)].map((m) => Number(m[1]))
-      expect(strokes, h).toEqual(GLYPH_STROKES[h].map((_, i) => i + 1))
-      expect(svg, h).not.toContain('<text')
-    }
-    expect(prop('日', 'sun-dot')).toHaveLength(1)
-    expect(prop('月', 'moon-old')).toHaveLength(1)
+  // task 6c: 日 and 月 show their sentences (今天是十月一日。 on the blackboard, 今天是五月一号。 on a May
+  // calendar) instead of the picture-to-character origin animation
+  it('writes the date of 日 on the blackboard and the month of 月 on the calendar', () => {
+    expect(prop('日', 'blackboard')[0]?.value).toBe('10月1日')
+    expect(byHanzi('日').background).toBe('classroom')
+    expect(prop('月', 'calendar')[0]).toMatchObject({ variant: '5', value: '1' })
+    // the picture characters are drawn as filled outlines, never as SVG text
+    for (const h of ['日', '月']) expect(built.get(`${byHanzi(h).wordId}.svg`), h).toMatch(/<g transform="matrix\(0\.0\d+ 0 0 -0\.0\d+/)
   })
 
   it('shows the right time on the clocks of the time words', () => {
     const TIMES: Record<string, string> = {
-      现在: '0800', 点: '0700', 分: '0305', 分钟: '0310', 小时: '0400', 时间: '0755', 时候: '0600',
+      现在: '0800', 分: '0305', 分钟: '0405', 小时: '0400', 时间: '0755', 时候: '0300',
       早上: '0600', 上午: '1000', 中午: '1200', 下午: '0300', 晚上: '0800', 早: '0700', 晚: '0820',
     }
     for (const [h, t] of Object.entries(TIMES)) {
       const clocks = prop(h, 'clock')
       expect(clocks.map((c) => c.value), h).toEqual([t])
     }
+    // 点 (task 6c): the question at five, the answer 六点 at six
+    expect(prop('点', 'clock').map((c) => c.value)).toEqual(['0500', '0600'])
     // the sun / moon dial puts the parts of the day in order
     const hours = ['早上', '上午', '中午', '下午', '晚上'].map((h) => Number(prop(h, 'day-dial')[0]?.value))
     expect(hours).toEqual([...hours].sort((a, b) => a - b))
     expect(prop('分', 'clock')[0].variant).toBe('m5')
     expect(prop('分', 'digit')[0].value).toBe('5')
-    expect(prop('分钟', 'clock')[0].variant).toBe('m10')
-    expect(prop('分钟', 'digit')[0].value).toBe('10')
+    expect(prop('分钟', 'clock')[0].variant).toBe('m5')
+    expect(prop('分钟', 'digit')[0].value).toBe('5')
     expect(prop('小时', 'clock')[0].variant).toBe('hour')
     for (const h of ['分', '分钟', '小时']) expect(byHanzi(h).play, h).toBe('clock')
   })
@@ -325,7 +390,9 @@ describe('tahap 3: units u09–u12', () => {
   })
 
   it('draws the position pairs with the same things in different places', () => {
-    for (const [a, b] of [['上', '下'], ['前', '后'], ['里', '外']]) {
+    // 里 / 外 (task 6c) show their own sentences (water in the cup, someone outside the door); each still has one arrow
+    for (const h of ['里', '外']) expect(prop(h, 'marker'), h).toHaveLength(1)
+    for (const [a, b] of [['上', '下'], ['前', '后']]) {
       const ids = (h: string) => [...new Set(props(h).map((p) => p.id))].sort()
       expect(ids(a), `${a}/${b}`).toEqual(ids(b))
       expect(byHanzi(a).background, `${a}/${b}`).toBe(byHanzi(b).background)
@@ -337,5 +404,161 @@ describe('tahap 3: units u09–u12', () => {
       expect(s.play, h).toBe('move-to')
       expect(s.panels.some((p) => p.characters.some((c) => c.roles?.includes('mover'))), h).toBe(true)
     }
+  })
+})
+
+describe('tahap 4: units u13–u16', () => {
+  const UNITS = ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10', 'u11', 'u12', 'u13', 'u14', 'u15', 'u16']
+  const byHanzi = (h: string) => {
+    const s = data.scenes.find((s) => s.hanzi === h && UNITS.includes(s.unitId))
+    if (!s) throw new Error(`no scene for ${h}`)
+    return s
+  }
+  const props = (h: string) => byHanzi(h).panels.flatMap((p) => p.props)
+  const prop = (h: string, id: string) => props(h).filter((p) => p.id === id)
+  const chars = (h: string) => byHanzi(h).panels.flatMap((p) => p.characters)
+  const charIds = (h: string) => chars(h).map((c) => c.id)
+  const texts = (h: string) => byHanzi(h).panels.flatMap((p) => p.bubbles ?? []).map((b) => b.text ?? '')
+  const svg = (h: string) => built.get(`${byHanzi(h).wordId}.svg`) as string
+
+  it('gives every word of units u01–u16 exactly one scene (233 HSK 1 scenes in all)', () => {
+    for (const u of units.filter((u) => UNITS.includes(u.id))) {
+      for (const w of u.words) expect(data.scenes.filter((s) => s.wordId === w), `${u.id} ${words.get(w)?.hanzi}`).toHaveLength(1)
+    }
+    expect(units.filter((u) => UNITS.includes(u.id)).flatMap((u) => u.words)).toHaveLength(233)
+    expect(data.scenes.filter((s) => UNITS.includes(s.unitId))).toHaveLength(233)
+    // every scene of the 56 new words is its own picture
+    const fresh = data.scenes.filter((s) => ['u13', 'u14', 'u15', 'u16'].includes(s.unitId) && s.hanzi !== '一下')
+    expect(fresh).toHaveLength(56)
+    expect(new Set(fresh.map((s) => built.get(`${s.wordId}.svg`))).size).toBe(56)
+  })
+
+  it('tells places apart by what is in them, and draws the vehicles without writing', () => {
+    expect(prop('店', 'shopfront')).toHaveLength(1)
+    expect(prop('商店', 'counter')[0]?.variant).toBe('qr')
+    expect(prop('书店', 'shop-shelf').every((p) => p.variant === 'books')).toBe(true)
+    expect(prop('超市', 'cart')).toHaveLength(1)
+    expect(prop('饭店', 'round-table')).toHaveLength(1)
+    expect(charIds('饭店')).toContain('waiter')
+    expect(prop('电影院', 'cinema-screen')).toHaveLength(1)
+    expect(prop('公司', 'office-building')).toHaveLength(1)
+    const vehicles = props('车').filter((p) => ['car', 'bus', 'bicycle'].includes(p.id))
+    expect(new Set(vehicles.map((p) => p.id)).size).toBe(3)
+    expect(prop('出租车', 'car')[0]?.variant).toBe('taxi')
+    expect(prop('火车', 'train')).toHaveLength(1)
+    expect(prop('飞机', 'plane')).toHaveLength(1)
+    for (const h of ['店', '商店', '书店', '超市', '饭店', '电影院', '公司', '车', '出租车', '火车', '飞机']) expect(svg(h), h).not.toContain('<text')
+  })
+
+  it('draws 上课 and 下课 differently: sitting down at the desks vs running out of the door', () => {
+    const shang = byHanzi('上课')
+    const xia = byHanzi('下课')
+    expect(shang.background).toBe('classroom')
+    expect(xia.background).toBe('classroom')
+    expect(prop('上课', 'desk').length).toBeGreaterThan(0)
+    expect(chars('上课').filter((c) => c.pose === 'sit').length).toBeGreaterThanOrEqual(2)
+    expect(prop('上课', 'door')).toHaveLength(0)
+    expect(prop('下课', 'door')[0]?.variant).toBe('open')
+    expect(chars('下课').some((c) => c.pose === 'sit')).toBe(false)
+    expect(chars('下课').filter((c) => c.roles?.includes('mover')).length).toBeGreaterThanOrEqual(2)
+    expect(xia.play).toBe('move-to')
+    expect(texts('上课').join('')).toContain('上课了！')
+    expect(texts('下课').join('')).toContain('下课了！')
+  })
+
+  it('draws 睡 (a nap in the armchair) and 睡觉 (lying in bed at night) differently', () => {
+    expect(prop('睡', 'armchair')).toHaveLength(1)
+    expect(prop('睡', 'bed')).toHaveLength(0)
+    // task 6c: 他睡了。 Grandpa naps in the armchair while Grandma whispers to Little Sister
+    expect(chars('睡').find((c) => c.id === 'yeye')?.expression).toBe('sleep')
+    expect(chars('睡').find((c) => c.id === 'nainai')?.pose).toBe('shush')
+    expect(prop('睡觉', 'bed')).toHaveLength(1)
+    expect(prop('睡觉', 'blanket')[0]?.front).toBe(true)
+    const sleeper = chars('睡觉')[0]
+    expect(sleeper.expression).toBe('sleep')
+    expect(sleeper.rotate).toBe(-90)
+    expect(byHanzi('睡觉').background).toBe('room-night')
+    expect(charIds('睡')).not.toEqual(charIds('睡觉'))
+    // 起床 uses the same bed, sitting up
+    expect(prop('起床', 'bed')).toHaveLength(1)
+    expect(chars('起床')[0].rotate).toBeUndefined()
+    expect(prop('起床', 'clock')[0]?.variant).toBe('alarm')
+  })
+
+  it('tells breakfast, lunch and dinner apart by the food, the clock and the sun / moon', () => {
+    const meals = ['早饭', '午饭', '晚饭']
+    expect(meals.map((h) => prop(h, 'clock')[0]?.value)).toEqual(['0730', '1200', '0700'])
+    const hours = meals.map((h) => Number(prop(h, 'day-dial')[0]?.value))
+    expect(hours).toEqual([7, 12, 19])
+    expect(prop('早饭', 'youtiao')).toHaveLength(1)
+    expect(prop('午饭', 'noodle-bowl')).toHaveLength(1)
+    expect(prop('晚饭', 'fish-plate')).toHaveLength(1)
+    const food = (h: string) => new Set(props(h).filter((p) => p.front && !['table'].includes(p.id)).map((p) => p.id))
+    expect(food('早饭')).not.toEqual(food('午饭'))
+    expect(food('午饭')).not.toEqual(food('晚饭'))
+    for (const h of meals) expect(texts(h).join(''), h).toContain(h)
+  })
+
+  it('shows 了 as before → after, 正在 as in the middle of it, 再 as asking for more and 还 as still up at night', () => {
+    expect(byHanzi('了').panels).toHaveLength(2)
+    expect(byHanzi('了').play).toBe('panels')
+    expect(prop('了', 'bowl').map((p) => p.variant)).toEqual(['rice', undefined])
+    expect(texts('正在').join('')).toContain('我正在吃饭')
+    expect(texts('再').join('')).toContain('再来')
+    // task 6c: 十点了，还不起床？ ten in the morning and Big Brother is still in bed
+    expect(prop('还', 'clock')[0]?.value).toBe('1000')
+    expect(prop('还', 'bed')).toHaveLength(1)
+    expect(texts('还').join('')).toContain('还不起床')
+  })
+
+  it('keeps 爱 (a family hug) and 喜欢 (liking a thing) apart', () => {
+    expect(charIds('爱').sort()).toEqual(['mama', 'meimei'])
+    expect(chars('爱').every((c) => c.pose === 'hug')).toBe(true)
+    expect(charIds('喜欢')).toEqual(['meimei'])
+    expect(prop('喜欢', 'toy-panda')).toHaveLength(1)
+    expect(prop('爱', 'toy-panda')).toHaveLength(0)
+    expect(texts('爱').join('')).toContain('我爱你')
+    expect(texts('喜欢').join('')).toContain('喜欢')
+  })
+
+  it('keeps 要 / 不要 and 会 / 能 clearly apart', () => {
+    expect(texts('要').join('')).toContain('我要')
+    expect(texts('要').join('')).not.toContain('不要')
+    expect(texts('不要').join('')).toContain('不要')
+    expect(prop('不要', 'cross')).toHaveLength(1)
+    expect(prop('要', 'cross')).toHaveLength(0)
+    expect(byHanzi('要').play).not.toBe(byHanzi('不要').play)
+    expect(byHanzi('不要').play).toBe('shake-head')
+    // task 6c: 会 = a learned skill (哥哥会开车。 Big Brother drives); 能 = able to (我能吃三个包子！)
+    expect(prop('会', 'car')).toHaveLength(1)
+    expect(charIds('会')).toContain('gege')
+    expect(prop('能', 'baozi').reduce((n, p) => n + (p.count ?? 1), 0)).toBe(3)
+    expect(prop('能', 'car')).toHaveLength(0)
+    expect(texts('会').join('')).toContain('会开车')
+    expect(texts('能').join('')).toContain('我能')
+    // 学 = still learning (哥哥在学做饭。 Mom shows Big Brother how to cook)
+    expect(charIds('学')).toEqual(expect.arrayContaining(['mama', 'gege']))
+    expect(prop('学', 'wok')).toHaveLength(1)
+  })
+
+  it('draws 高兴 as one happy panel (task 6c: the sentence is 我很高兴。)', () => {
+    const s = byHanzi('高兴')
+    expect(s.panels).toHaveLength(1)
+    expect(chars('高兴').map((c) => c.expression)).toEqual(['happy'])
+    expect(prop('高兴', 'balloon')).toHaveLength(1)
+    expect(texts('高兴')).toEqual(['我很高兴。'])
+  })
+
+  it('gives each school level a matching age: Little Sister at primary, never Big Brother at secondary, Big Brother at university', () => {
+    for (const h of ['小学', '小学生']) expect(charIds(h), h).toContain('meimei')
+    for (const h of ['中学', '中学生']) expect(charIds(h), h).not.toContain('gege')
+    expect(charIds('中学生')).toContain('classmate')
+    // task 6c: 妹妹明年上中学。 Mom and Little Sister look at the middle school she starts next year
+    expect(charIds('中学')).toEqual(expect.arrayContaining(['mama', 'meimei']))
+    for (const h of ['大学', '大学生']) expect(charIds(h), h).toContain('gege')
+    expect(prop('小学', 'school-small')).toHaveLength(1)
+    expect(prop('中学', 'school-tall')).toHaveLength(1)
+    expect(prop('大学', 'university')).toHaveLength(1)
+    for (const [h, t] of [['小学生', '我是小学生'], ['中学生', '我是中学生'], ['大学生', '我是大学生']]) expect(texts(h).join(''), h).toContain(t)
   })
 })

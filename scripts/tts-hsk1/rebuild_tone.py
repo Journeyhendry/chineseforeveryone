@@ -448,7 +448,10 @@ def make_plan_basics(report: dict, manifest: dict, control: int) -> list[str]:
 def plan_for(a, env_like: dict | None = None) -> list[str]:
     if fix_round() >= 3:
         man = load_json((BASICS_AUDIO if a.collection == "basics" else AUDIO) / "manifest.json")
-        plan = make_plan_r3(load_json(report_path(a.collection, 3)), man, a.sentences, a.collection)
+        done = processed_r3(a.collection)
+        plan = [k for k in make_plan_r3(load_json(report_path(a.collection, 3)), man, a.sentences + len(done), a.collection) if k not in done]
+        sent = [k for k in plan if man["files"][k].get("kind") in SENTENCE_KINDS][:a.sentences]
+        plan = [k for k in plan if man["files"][k].get("kind") not in SENTENCE_KINDS] + sent
         limit = int(os.environ.get("FIX_LIMIT", "0"))
         return plan[:: max(1, len(plan) // limit)][:limit] if limit else plan
     if a.collection == "basics":
@@ -973,7 +976,7 @@ def merge_basics(inputs: list[str]) -> None:
     iss_p.write_text(json.dumps(iss, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (fix_log_path("basics")).write_text(json.dumps(
         {"version": 1, "replaced": manifest["tuning"]["replaced"],
-         "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+         "results": log_results("basics", rows)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"[merge basics] diganti {replaced}; Whisper {passed}/{len(files)}; manifest versi {manifest.get('version')}")
 
 
@@ -988,6 +991,23 @@ def fix_log_path(collection: str) -> Path:
         R3.mkdir(parents=True, exist_ok=True)
         return R3 / f"tone-fix-log-{collection}.json"
     return (BASICS_DATA if collection == "basics" else DATA) / "tone-fix-log.json"
+
+
+def log_results(collection: str, rows: list[dict]) -> list[dict]:
+    """Baris log. Ronde 3 bisa dijalankan beberapa kali (jatah kalimat): baris lama di log ronde 3 dipertahankan, baris baru
+    untuk kunci yang sama menggantikannya."""
+    new = [{k: v for k, v in r.items() if k in LOG_KEYS} for r in rows]
+    p = fix_log_path(collection)
+    if fix_round() < 3 or not p.exists():
+        return new
+    keys = {r["key"] for r in new}
+    return [r for r in load_json(p)["results"] if r["key"] not in keys] + new
+
+
+def processed_r3(collection: str) -> set[str]:
+    """Kunci yang sudah diproses ronde 3 (diganti atau tidak), dari log ronde 3: tidak direncanakan lagi."""
+    p = R3 / f"tone-fix-log-{collection}.json"
+    return {r["key"] for r in load_json(p)["results"]} if p.exists() else set()
 
 
 def tuning_entry(r: dict, dst: Path, before_size: int, prev: dict | None) -> dict:
@@ -1089,7 +1109,7 @@ def cmd_merge(a):
     n_issues = write_issues(files)
     fix_log_path("hsk1").write_text(json.dumps(
         {"version": 1, "replaced": sum(1 for e in files.values() if e.get("tuning")),
-         "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in log_rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+         "results": log_results("hsk1", log_rows)}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"[merge] diganti {replaced}, tetap {kept}; manifest versi {manifest['version']}; Whisper {wh['passed']}/{wh['total']}; masalah {n_issues}")
 
 

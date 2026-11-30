@@ -1,5 +1,5 @@
 {
- "version": 5,
+ "version": 6,
  "settingsVersion": 1,
  "format": {
   "codec": "mp3",
@@ -27,7 +27,7 @@
   "repo": "Systran/faster-whisper-large-v3",
   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
   "checkVersion": 5,
-  "passed": 2684,
+  "passed": 2688,
   "total": 2756,
   "wordsPassed": 292,
   "wordsTotal": 300,
@@ -38,7 +38,7 @@
     "total": 300
    },
    "word-slow": {
-    "passed": 286,
+    "passed": 288,
     "total": 300
    },
    "sentence": {
@@ -46,7 +46,7 @@
     "total": 1579
    },
    "casual": {
-    "passed": 67,
+    "passed": 68,
     "total": 72
    },
    "casual-slow": {
@@ -58,7 +58,7 @@
     "total": 125
    },
    "scene": {
-    "passed": 303,
+    "passed": 304,
     "total": 308
    }
   },
@@ -387,7 +387,7 @@
    "text": "杯子",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.96,
+   "durationSec": 0.97,
    "transcript": "杯子",
    "ok": true,
    "check": "exact",
@@ -395,7 +395,33 @@
    "attempts": 1,
    "hash": "ed73141cea77481b",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8905,
+     "acc": 1.0,
+     "conf": 0.858,
+     "rr": 3.8,
+     "dist": 4.45,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9801,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 1.38,
+     "dist": 1.08,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f4c5cb3368",
+    "bytesBefore": 8300
+   }
   },
   "word-L1-0022": {
    "path": "word/L1-0022.mp3",
@@ -1164,15 +1190,41 @@
    "voice": "P3",
    "speed": 1.0,
    "durationSec": 0.8,
-   "transcript": "地",
+   "transcript": "第",
    "ok": true,
-   "check": "sound+tone",
+   "check": "exact",
    "via": "carrier",
    "attempts": 3,
    "hash": "075525051951d29a",
    "checkVersion": 2,
    "tone": 4,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9336,
+     "acc": 1.0,
+     "conf": 0.971,
+     "rr": 0.76,
+     "dist": 0.67,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.955,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.86,
+     "dist": 0.89,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ab21753a51",
+    "bytesBefore": 7148
+   }
   },
   "word-L1-0506": {
    "path": "word/L1-0506.mp3",
@@ -1867,14 +1919,40 @@
    "text": "饭",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.69,
-   "transcript": "饭饭饭",
+   "durationSec": 0.73,
+   "transcript": "饭。",
    "ok": true,
    "check": "exact",
-   "via": "x3",
+   "via": "plain",
    "attempts": 3,
    "hash": "66ab63417df68670",
-   "checkVersion": 3
+   "checkVersion": 3,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9023,
+     "acc": 1.0,
+     "conf": 0.851,
+     "rr": 0.77,
+     "dist": 0.87,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9647,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.9,
+     "dist": 0.88,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f0f871cd10",
+    "bytesBefore": 6188
+   }
   },
   "word-L1-0100": {
    "path": "word/L1-0100.mp3",
@@ -2727,14 +2805,44 @@
    "text": "好",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.7,
+   "durationSec": 0.76,
    "transcript": "好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "0f5d8bbaf985e34f",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.135,
+    "before": {
+     "S": 0.3701,
+     "acc": 0.0,
+     "conf": 0.01,
+     "rr": 1.06,
+     "dist": 1.94,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8389,
+     "acc": 1.0,
+     "conf": 0.716,
+     "rr": 0.58,
+     "dist": 0.36,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "35cb53ed79",
+    "bytesBefore": 6380
+   }
   },
   "word-L1-0139": {
    "path": "word/L1-0139.mp3",
@@ -2958,15 +3066,41 @@
    "text": "喝",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.68,
-   "transcript": "和",
+   "durationSec": 0.72,
+   "transcript": "喝。",
    "ok": true,
-   "check": "sound+tone",
+   "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "4f29bfcb2bcb3b2f",
    "checkVersion": 2,
-   "tone": 1
+   "tone": 1,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.029,
+    "before": {
+     "S": 0.8757,
+     "acc": 1.0,
+     "conf": 0.697,
+     "rr": 3.77,
+     "dist": 2.92,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9754,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.81,
+     "dist": 1.45,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "b31b225c18",
+    "bytesBefore": 6188
+   }
   },
   "word-L1-0146": {
    "path": "word/L1-0146.mp3",
@@ -3949,7 +4083,7 @@
    "text": "块",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.79,
    "transcript": "会。",
    "ok": true,
    "check": "sound+tone",
@@ -3957,7 +4091,33 @@
    "attempts": 1,
    "hash": "ea0a156fb3939cc9",
    "checkVersion": 2,
-   "tone": 4
+   "tone": 4,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8218,
+     "acc": 1.0,
+     "conf": 0.839,
+     "rr": 0.81,
+     "dist": 10.64,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.8974,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.76,
+     "dist": 3.18,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "11f7843332",
+    "bytesBefore": 6764
+   }
   },
   "word-L1-0205": {
    "path": "word/L1-0205.mp3",
@@ -5246,7 +5406,7 @@
    "text": "哪儿",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.78,
    "transcript": "哪儿",
    "ok": true,
    "check": "exact",
@@ -5254,7 +5414,37 @@
    "attempts": 5,
    "hash": "b969f006d8aaabbb",
    "checkVersion": 3,
-   "variant": "seru"
+   "variant": "seru",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.252,
+     "acc": 0.0,
+     "conf": 0.005,
+     "rr": 0.47,
+     "dist": 2.6,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.3388,
+     "acc": 0.0,
+     "conf": 0.241,
+     "rr": 0.45,
+     "dist": 0.68,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "1d39fdaa33",
+    "bytesBefore": 6764
+   }
   },
   "word-L1-0258": {
    "path": "word/L1-0258.mp3",
@@ -5930,14 +6120,40 @@
    "text": "漂亮",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.81,
+   "durationSec": 0.84,
    "transcript": "漂亮。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "e14558e49e54a8fe",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9409,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.78,
+     "dist": 0.88,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9936,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.03,
+     "dist": 0.36,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "faf4bb0597",
+    "bytesBefore": 7148
+   }
   },
   "word-L1-0521": {
    "path": "word/L1-0521.mp3",
@@ -7936,14 +8152,43 @@
    "text": "晚饭",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.86,
-   "transcript": "晚饭,晚饭,晚饭。",
+   "durationSec": 0.93,
+   "transcript": "晚饭。",
    "ok": true,
    "check": "exact",
-   "via": "x3",
+   "via": "plain",
    "attempts": 3,
    "hash": "7584df3793a367ef",
-   "checkVersion": 3
+   "checkVersion": 3,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.25,
+    "before": {
+     "S": 0.5604,
+     "acc": 0.5,
+     "conf": 0.534,
+     "rr": 0.61,
+     "dist": 1.21,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9825,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.97,
+     "dist": 0.59,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "5f2cc8b0b5",
+    "bytesBefore": 7532
+   }
   },
   "word-L1-0374": {
    "path": "word/L1-0374.mp3",
@@ -9494,7 +9739,7 @@
    "text": "衣服",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.96,
+   "durationSec": 0.98,
    "transcript": "衣服。",
    "ok": true,
    "check": "exact",
@@ -9502,7 +9747,33 @@
    "attempts": 1,
    "hash": "4b052cc391fd8061",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9231,
+     "acc": 1.0,
+     "conf": 0.96,
+     "rr": 1.94,
+     "dist": 4.01,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9916,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 2.84,
+     "dist": 0.32,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "573a334a99",
+    "bytesBefore": 8300
+   }
   },
   "word-L1-0429": {
    "path": "word/L1-0429.mp3",
@@ -9598,7 +9869,7 @@
    "text": "一些",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.83,
+   "durationSec": 0.87,
    "transcript": "一些",
    "ok": true,
    "check": "exact",
@@ -9606,7 +9877,33 @@
    "attempts": 3,
    "hash": "23037fccff9c3791",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.083,
+    "before": {
+     "S": 0.9074,
+     "acc": 1.0,
+     "conf": 0.983,
+     "rr": 0.725,
+     "dist": 2.0,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9347,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.73,
+     "dist": 0.64,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "b1fb917dbb",
+    "bytesBefore": 7340
+   }
   },
   "word-L1-0430": {
    "path": "word/L1-0430.mp3",
@@ -9910,15 +10207,41 @@
    "text": "月",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.82,
-   "transcript": "粤",
+   "durationSec": 0.85,
+   "transcript": "月",
    "ok": true,
-   "check": "homophone",
-   "via": "plain",
+   "check": "exact",
+   "via": "carrier",
    "attempts": 1,
    "hash": "d132f7057ef69031",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9101,
+     "acc": 1.0,
+     "conf": 0.968,
+     "rr": 0.71,
+     "dist": 1.43,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9388,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.75,
+     "dist": 0.64,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "8173bb2309",
+    "bytesBefore": 7148
+   }
   },
   "word-L1-0453": {
    "path": "word/L1-0453.mp3",
@@ -10622,14 +10945,40 @@
    "text": "中国",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.82,
-   "transcript": "中国",
+   "durationSec": 0.86,
+   "transcript": "中国。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "76e149f6f7f311f2",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.042,
+    "before": {
+     "S": 0.9602,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 1.15,
+     "dist": 2.27,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9931,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 1.54,
+     "dist": 0.38,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "9f3d711946",
+    "bytesBefore": 7340
+   }
   },
   "word-L1-0479": {
    "path": "word/L1-0479.mp3",
@@ -10809,14 +11158,40 @@
    "text": "住",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.66,
-   "transcript": "注。",
+   "durationSec": 0.68,
+   "transcript": "祝。",
    "ok": true,
    "check": "homophone",
    "via": "plain",
    "attempts": 1,
    "hash": "f1eff6f9f066ade0",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9191,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.75,
+     "dist": 1.79,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9408,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.76,
+     "dist": 0.66,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ffc24db64f",
+    "bytesBefore": 5996
+   }
   },
   "word-L1-0487": {
    "path": "word/L1-0487.mp3",
@@ -11080,15 +11455,41 @@
    "text": "爸爸",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.99,
-   "transcript": "爸爸",
+   "durationSec": 1.01,
+   "transcript": "爸爸。",
    "ok": true,
    "check": "exact",
-   "via": "carrier",
+   "via": "plain",
    "attempts": 3,
    "hash": "7ac72685902ba123",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9028,
+     "acc": 1.0,
+     "conf": 0.978,
+     "rr": 0.72,
+     "dist": 2.14,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9943,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.15,
+     "dist": 0.26,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4ff8a5a685",
+    "bytesBefore": 8684
+   }
   },
   "word-slow-L1-0008": {
    "path": "word-slow/L1-0008.mp3",
@@ -11228,7 +11629,7 @@
    "text": "包子",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.18,
+   "durationSec": 1.2,
    "transcript": "包子",
    "ok": true,
    "check": "exact",
@@ -11236,7 +11637,33 @@
    "attempts": 2,
    "hash": "fc90ecc759cda58c",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8524,
+     "acc": 1.0,
+     "conf": 0.672,
+     "rr": 2.72,
+     "dist": 3.93,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9835,
+     "acc": 1.0,
+     "conf": 0.987,
+     "rr": 1.06,
+     "dist": 0.8,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "7c8136ac49",
+    "bytesBefore": 10028
+   }
   },
   "word-slow-L1-0018": {
    "path": "word-slow/L1-0018.mp3",
@@ -11244,7 +11671,7 @@
    "text": "杯子",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.17,
+   "durationSec": 1.19,
    "transcript": "杯子",
    "ok": true,
    "check": "exact",
@@ -11252,7 +11679,33 @@
    "attempts": 2,
    "hash": "44b84d6717b89d5e",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8951,
+     "acc": 1.0,
+     "conf": 0.858,
+     "rr": 1.88,
+     "dist": 4.17,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9471,
+     "acc": 1.0,
+     "conf": 0.983,
+     "rr": 0.84,
+     "dist": 1.0,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f8ca1cc27b",
+    "bytesBefore": 10028
+   }
   },
   "word-slow-L1-0022": {
    "path": "word-slow/L1-0022.mp3",
@@ -11347,14 +11800,40 @@
    "text": "病",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.8,
+   "durationSec": 0.82,
    "transcript": "病",
    "ok": true,
    "check": "exact",
    "via": "carrier",
    "attempts": 1,
    "hash": "b152a204ef795a06",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8877,
+     "acc": 1.0,
+     "conf": 0.847,
+     "rr": 0.8,
+     "dist": 2.05,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9337,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.72,
+     "dist": 0.51,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "eb09c7c5c5",
+    "bytesBefore": 7148
+   }
   },
   "word-slow-L1-0034": {
    "path": "word-slow/L1-0034.mp3",
@@ -11661,17 +12140,41 @@
    "text": "吃",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.84,
-   "transcript": "饮吃。",
-   "ok": false,
-   "check": "beda",
-   "via": "plain",
+   "durationSec": 0.86,
+   "transcript": "痴",
+   "ok": true,
+   "check": "homophone",
+   "via": "carrier",
    "attempts": 12,
    "hash": "ebe7fc7f310dd7d4",
    "checkVersion": 5,
-   "carrierTranscript": "这个词是映尘。",
-   "x3Transcript": "音痴,音痴,音痴。",
-   "variant": "bingkai-awal"
+   "variant": "bingkai-awal",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9131,
+     "acc": 1.0,
+     "conf": 0.769,
+     "rr": 2.68,
+     "dist": 1.75,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9937,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.98,
+     "dist": 0.12,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a5b5eac5df",
+    "bytesBefore": 7532
+   }
   },
   "word-slow-L1-0051": {
    "path": "word-slow/L1-0051.mp3",
@@ -12343,16 +12846,46 @@
    "text": "都",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.89,
-   "transcript": "斗",
+   "durationSec": 0.92,
+   "transcript": "都",
    "ok": true,
-   "check": "sound+tone",
+   "check": "exact",
    "via": "carrier",
    "attempts": 2,
    "hash": "c4e36384fdc3f204",
    "checkVersion": 2,
    "tone": 3,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.3987,
+     "acc": 0.0,
+     "conf": 0.182,
+     "rr": 3.22,
+     "dist": 2.81,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9032,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.52,
+     "dist": 0.04,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "e11d9449b2",
+    "bytesBefore": 7916
+   }
   },
   "word-slow-L1-0090": {
    "path": "word-slow/L1-0090.mp3",
@@ -12779,15 +13312,41 @@
    "text": "非常",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.05,
-   "transcript": "非常",
+   "durationSec": 1.07,
+   "transcript": "非常,非常,非常。",
    "ok": true,
    "check": "exact",
-   "via": "carrier",
+   "via": "x3",
    "attempts": 1,
    "hash": "79daa17dca5526e0",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9119,
+     "acc": 1.0,
+     "conf": 0.815,
+     "rr": 2.395,
+     "dist": 2.51,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9738,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.325,
+     "dist": 1.54,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ece8d94a32",
+    "bytesBefore": 9068
+   }
   },
   "word-slow-L1-0107": {
    "path": "word-slow/L1-0107.mp3",
@@ -14433,7 +14992,7 @@
    "text": "看",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.95,
+   "durationSec": 0.97,
    "transcript": "看",
    "ok": true,
    "check": "exact",
@@ -14441,7 +15000,33 @@
    "attempts": 2,
    "hash": "daba04e4cea60db9",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8702,
+     "acc": 1.0,
+     "conf": 0.819,
+     "rr": 0.7,
+     "dist": 1.47,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9405,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.77,
+     "dist": 0.6,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a4a5572207",
+    "bytesBefore": 8300
+   }
   },
   "word-slow-L1-0193": {
    "path": "word-slow/L1-0193.mp3",
@@ -14988,15 +15573,41 @@
    "text": "六",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.81,
-   "transcript": "6.",
+   "durationSec": 0.82,
+   "transcript": "流。",
    "ok": true,
-   "check": "exact",
+   "check": "sound+tone",
    "via": "plain",
    "attempts": 1,
    "hash": "a9164bb0aed9fc9b",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9194,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.74,
+     "dist": 1.55,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9505,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.82,
+     "dist": 0.75,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ea60150cf7",
+    "bytesBefore": 7148
+   }
   },
   "word-slow-L1-0227": {
    "path": "word-slow/L1-0227.mp3",
@@ -15201,14 +15812,40 @@
    "text": "妹妹",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.91,
+   "durationSec": 0.95,
    "transcript": "妹妹",
    "ok": true,
    "check": "exact",
    "via": "carrier",
    "attempts": 1,
    "hash": "9f953e3ee402732f",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.062,
+    "before": {
+     "S": 0.9137,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.76,
+     "dist": 2.14,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9779,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.96,
+     "dist": 0.77,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "2a1a2e45eb",
+    "bytesBefore": 8108
+   }
   },
   "word-slow-L1-0235": {
    "path": "word-slow/L1-0235.mp3",
@@ -15583,15 +16220,41 @@
    "text": "那边",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.03,
-   "transcript": "那边",
+   "durationSec": 1.05,
+   "transcript": "那边。",
    "ok": true,
    "check": "exact",
-   "via": "carrier",
+   "via": "plain",
    "attempts": 1,
    "hash": "4fc2ab7c90b7f6fc",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9313,
+     "acc": 1.0,
+     "conf": 0.873,
+     "rr": 1.575,
+     "dist": 2.21,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9888,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 1.2,
+     "dist": 0.61,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "022926a6f1",
+    "bytesBefore": 9068
+   }
   },
   "word-slow-L1-0515": {
    "path": "word-slow/L1-0515.mp3",
@@ -16484,14 +17147,40 @@
    "text": "漂亮",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.03,
+   "durationSec": 1.05,
    "transcript": "漂亮",
    "ok": true,
    "check": "exact",
    "via": "carrier",
    "attempts": 1,
    "hash": "377c52b881760632",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.9011,
+     "acc": 1.0,
+     "conf": 0.934,
+     "rr": 0.75,
+     "dist": 1.95,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.992,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 1.13,
+     "dist": 0.19,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "38764b7f9b",
+    "bytesBefore": 8876
+   }
   },
   "word-slow-L1-0521": {
    "path": "word-slow/L1-0521.mp3",
@@ -18784,14 +19473,40 @@
    "text": "问",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.84,
-   "transcript": "问",
+   "durationSec": 0.85,
+   "transcript": "文",
    "ok": true,
-   "check": "exact",
+   "check": "sound+tone",
    "via": "carrier",
    "attempts": 1,
    "hash": "400caa223314fe47",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8755,
+     "acc": 1.0,
+     "conf": 0.835,
+     "rr": 0.73,
+     "dist": 1.75,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.95,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.83,
+     "dist": 0.91,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4ae022faec",
+    "bytesBefore": 7340
+   }
   },
   "word-slow-L1-0526": {
    "path": "word-slow/L1-0526.mp3",
@@ -20173,7 +20888,7 @@
    "text": "医生",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.02,
+   "durationSec": 1.04,
    "transcript": "医生",
    "ok": true,
    "check": "exact",
@@ -20181,7 +20896,33 @@
    "attempts": 1,
    "hash": "1446d1df280d826d",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8789,
+     "acc": 1.0,
+     "conf": 0.745,
+     "rr": 2.7,
+     "dist": 3.45,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9699,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 1.125,
+     "dist": 1.71,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f79b4f2b0f",
+    "bytesBefore": 8876
+   }
   },
   "word-slow-L1-0434": {
    "path": "word-slow/L1-0434.mp3",
@@ -20294,16 +21035,42 @@
    "text": "椅子",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.99,
-   "transcript": "音译字。",
-   "ok": false,
-   "check": "beda",
+   "durationSec": 1.0,
+   "transcript": "椅子",
+   "ok": true,
+   "check": "exact",
    "via": "plain",
    "attempts": 9,
    "hash": "409e629df5d464d5",
    "checkVersion": 5,
-   "carrierTranscript": "这个词是一字。",
-   "x3Transcript": "音译字,音译字,音译字。"
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.3238,
+     "acc": 0.0,
+     "conf": 0.047,
+     "rr": 0.72,
+     "dist": 1.92,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9723,
+     "acc": 1.0,
+     "conf": 0.974,
+     "rr": 0.91,
+     "dist": 0.19,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "67a5fa423c",
+    "bytesBefore": 8684
+   }
   },
   "word-slow-L1-0441": {
    "path": "word-slow/L1-0441.mp3",
@@ -20664,14 +21431,40 @@
    "text": "在",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 0.82,
-   "transcript": "在",
+   "durationSec": 0.86,
+   "transcript": "才",
    "ok": true,
-   "check": "exact",
+   "check": "sound+tone",
    "via": "carrier",
    "attempts": 1,
    "hash": "2eddddf5e44351c7",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8857,
+     "acc": 1.0,
+     "conf": 0.803,
+     "rr": 0.84,
+     "dist": 1.98,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9413,
+     "acc": 1.0,
+     "conf": 0.976,
+     "rr": 0.81,
+     "dist": 0.88,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4f52c0c20c",
+    "bytesBefore": 7340
+   }
   },
   "word-slow-L1-0454": {
    "path": "word-slow/L1-0454.mp3",
@@ -20723,7 +21516,7 @@
    "voice": "P3",
    "speed": 0.75,
    "durationSec": 0.94,
-   "transcript": "早!早!早!",
+   "transcript": "早 早 早",
    "ok": true,
    "check": "exact",
    "via": "x3",
@@ -20731,7 +21524,37 @@
    "hash": "5dec3e51888cc236",
    "checkVersion": 4,
    "devoiced": true,
-   "variant": "titik+pelan+desah"
+   "variant": "titik+pelan+desah",
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.3306,
+     "acc": 0.0,
+     "conf": 0.021,
+     "rr": 0.79,
+     "dist": 1.96,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8647,
+     "acc": 1.0,
+     "conf": 0.81,
+     "rr": 0.6,
+     "dist": 0.47,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "4cd2e9dd90",
+    "bytesBefore": 8300
+   }
   },
   "word-slow-L1-0458": {
    "path": "word-slow/L1-0458.mp3",
@@ -24932,14 +25755,45 @@
    "text": "我觉得冷。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.24,
+   "durationSec": 1.33,
    "transcript": "我觉得冷。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "8beef6a04a569e9a",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.263,
+    "before": {
+     "S": 0.4518,
+     "acc": 0.333,
+     "conf": 0.261,
+     "rr": 0.69,
+     "dist": 2.59,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7536,
+     "acc": 0.667,
+     "conf": 0.668,
+     "rr": 0.82,
+     "dist": 0.64,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "6d58d752d0",
+    "bytesBefore": 10604
+   }
   },
   "sentence-352933": {
    "path": "sentence/352933.mp3",
@@ -29835,14 +30689,44 @@
    "text": "你可以去了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.39,
+   "durationSec": 1.41,
    "transcript": "你可以去了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "34f235b819e9b319",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5583,
+     "acc": 0.5,
+     "conf": 0.462,
+     "rr": 0.465,
+     "dist": 1.51,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.743,
+     "acc": 0.75,
+     "conf": 0.651,
+     "rr": 0.69,
+     "dist": 1.21,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "26460b7583",
+    "bytesBefore": 11948
+   }
   },
   "sentence-476600": {
    "path": "sentence/476600.mp3",
@@ -53904,14 +54788,45 @@
    "text": "我真的冷。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.24,
+   "durationSec": 1.33,
    "transcript": "我真的冷。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dfadd7d3682d0ee6",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.182,
+    "before": {
+     "S": 0.5208,
+     "acc": 0.333,
+     "conf": 0.332,
+     "rr": 0.91,
+     "dist": 2.16,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7316,
+     "acc": 0.667,
+     "conf": 0.554,
+     "rr": 0.89,
+     "dist": 1.09,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "bb92313805",
+    "bytesBefore": 10604
+   }
   },
   "sentence-6075514": {
    "path": "sentence/6075514.mp3",
@@ -68014,16 +68929,46 @@
    "text": "馋",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.65,
-   "transcript": "人。",
-   "ok": false,
-   "check": "beda",
-   "via": "plain",
+   "durationSec": 0.77,
+   "transcript": "产,产,产。",
+   "ok": true,
+   "check": "sound+tone",
+   "via": "x3",
    "attempts": 12,
    "hash": "a6f07ec8431443bd",
    "checkVersion": 5,
-   "carrierTranscript": "这个词是,臣。",
-   "x3Transcript": "然、然、然。"
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.303,
+    "before": {
+     "S": 0.1372,
+     "acc": 0.0,
+     "conf": 0.021,
+     "rr": 0.66,
+     "dist": 12.68,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.1885,
+     "acc": 0.0,
+     "conf": 0.002,
+     "rr": 0.94,
+     "dist": 6.13,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "c3b360e03b",
+    "bytesBefore": 5996
+   }
   },
   "casual-c-u16-07": {
    "path": "casual/c-u16-07.mp3",
@@ -68649,14 +69594,42 @@
    "text": "刷手机",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.07,
+   "durationSec": 1.16,
    "transcript": "刷手机。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d0cb8be35c5bb1ae",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.368,
+    "before": {
+     "S": 0.8603,
+     "acc": 1.0,
+     "conf": 0.694,
+     "rr": 1.37,
+     "dist": 1.8,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "after": {
+     "S": 0.9481,
+     "acc": 1.0,
+     "conf": 0.851,
+     "rr": 1.17,
+     "dist": 0.88,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a2beab9851",
+    "bytesBefore": 9260
+   }
   },
   "casual-c-u19-03": {
    "path": "casual/c-u19-03.mp3",
@@ -70235,14 +71208,40 @@
    "text": "后头",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.08,
+   "durationSec": 1.1,
    "transcript": "后头",
    "ok": true,
    "check": "exact",
    "via": "carrier",
    "attempts": 1,
    "hash": "09c67810eb9cb795",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8829,
+     "acc": 1.0,
+     "conf": 0.91,
+     "rr": 0.72,
+     "dist": 2.32,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9754,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.95,
+     "dist": 0.78,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f2c26ce42d",
+    "bytesBefore": 9260
+   }
   },
   "casual-slow-c-u09-05": {
    "path": "casual-slow/c-u09-05.mp3",
@@ -72483,14 +73482,40 @@
    "text": "是它！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.89,
+   "durationSec": 0.92,
    "transcript": "是他",
    "ok": true,
    "check": "homophone",
    "via": "carrier",
    "attempts": 1,
    "hash": "d974419fcd949cab",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.04,
+    "before": {
+     "S": 0.8765,
+     "acc": 1.0,
+     "conf": 0.7,
+     "rr": 1.495,
+     "dist": 2.92,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9405,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 0.785,
+     "dist": 0.81,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ad4a418591",
+    "bytesBefore": 7916
+   }
   },
   "dialog-n-u05-05": {
    "path": "dialog/n-u05-05.mp3",
@@ -73745,14 +74770,46 @@
    "text": "请问，这边有超市吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.11,
+   "durationSec": 2.15,
    "transcript": "请问这边有超市吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "8ece4d973f90ffe8",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.2,
+    "before": {
+     "S": 0.6904,
+     "acc": 0.571,
+     "conf": 0.602,
+     "rr": 0.965,
+     "dist": 2.44,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7271,
+     "acc": 0.714,
+     "conf": 0.612,
+     "rr": 0.88,
+     "dist": 2.37,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "effa2a718b",
+    "bytesBefore": 17516
+   }
   },
   "dialog-n-u12-02": {
    "path": "dialog/n-u12-02.mp3",
@@ -74415,14 +75472,42 @@
    "text": "我喜欢饺子！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.57,
+   "durationSec": 1.59,
    "transcript": "我喜欢饺子。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5fcb6966f4f8ad82",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7424,
+     "acc": 0.667,
+     "conf": 0.714,
+     "rr": 0.75,
+     "dist": 1.16,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9351,
+     "acc": 1.0,
+     "conf": 0.853,
+     "rr": 0.93,
+     "dist": 0.85,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "02307f1f3d",
+    "bytesBefore": 13292
+   }
   },
   "dialog-n-u15-05": {
    "path": "dialog/n-u15-05.mp3",
@@ -75144,14 +76229,40 @@
    "text": "五块？有点儿贵。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.6,
-   "transcript": "五块有点贵。",
+   "durationSec": 1.61,
+   "transcript": "5块有点贵。",
    "ok": true,
    "check": "erhua",
    "via": "plain",
    "attempts": 1,
    "hash": "c72190312363f187",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7932,
+     "acc": 0.8,
+     "conf": 0.791,
+     "rr": 0.71,
+     "dist": 1.6,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.8397,
+     "acc": 0.8,
+     "conf": 0.793,
+     "rr": 0.93,
+     "dist": 1.47,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "5772d3ca70",
+    "bytesBefore": 13484
+   }
   },
   "dialog-n-u19-04": {
    "path": "dialog/n-u19-04.mp3",
@@ -75875,14 +76986,44 @@
    "text": "爷爷，您好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.39,
-   "transcript": "爷爷您好。",
+   "durationSec": 1.44,
+   "transcript": "爺爺您好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dd4ee125e6cf8424",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.087,
+    "before": {
+     "S": 0.5141,
+     "acc": 0.333,
+     "conf": 0.379,
+     "rr": 0.6,
+     "dist": 1.04,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7841,
+     "acc": 0.667,
+     "conf": 0.667,
+     "rr": 0.95,
+     "dist": 0.36,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "9983f5b482",
+    "bytesBefore": 11756
+   }
   },
   "scene-L1-0272-s": {
    "path": "scene/L1-0272-s.mp3",
@@ -75890,14 +77031,45 @@
    "text": "你们好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.03,
+   "durationSec": 1.1,
    "transcript": "你们好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "56783c17a33aaa8b",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.263,
+    "before": {
+     "S": 0.5105,
+     "acc": 0.5,
+     "conf": 0.339,
+     "rr": 0.59,
+     "dist": 2.03,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8829,
+     "acc": 1.0,
+     "conf": 0.814,
+     "rr": 0.835,
+     "dist": 0.26,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "a0ca52d349",
+    "bytesBefore": 8876
+   }
   },
   "scene-L1-0296-s": {
    "path": "scene/L1-0296-s.mp3",
@@ -75950,14 +77122,43 @@
    "text": "不客气！",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.05,
+   "durationSec": 1.16,
    "transcript": "不客气。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "1c482fde15a14331",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.316,
+    "before": {
+     "S": 0.5518,
+     "acc": 0.667,
+     "conf": 0.506,
+     "rr": 0.45,
+     "dist": 3.88,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9623,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.88,
+     "dist": 0.7,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "b0bcce1426",
+    "bytesBefore": 9068
+   }
   },
   "scene-L1-0032-d01": {
    "path": "scene/L1-0032-d01.mp3",
@@ -75980,14 +77181,42 @@
    "text": "爸爸，对不起！",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.59,
+   "durationSec": 1.61,
    "transcript": "爸爸对不起。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "665fc794cb4ef6fb",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7746,
+     "acc": 0.75,
+     "conf": 0.818,
+     "rr": 0.73,
+     "dist": 2.31,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9262,
+     "acc": 1.0,
+     "conf": 0.954,
+     "rr": 0.86,
+     "dist": 2.06,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "70e560e3d4",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0093-d02": {
    "path": "scene/L1-0093-d02.mp3",
@@ -75995,14 +77224,42 @@
    "text": "没关系。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.14,
+   "durationSec": 1.19,
    "transcript": "没关系。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "8c5ac1b1c3e5af9b",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.083,
+    "before": {
+     "S": 0.5558,
+     "acc": 0.333,
+     "conf": 0.348,
+     "rr": 1.45,
+     "dist": 2.87,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9631,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.87,
+     "dist": 0.58,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "027e090ac6",
+    "bytesBefore": 9836
+   }
   },
   "scene-L1-0233-s": {
    "path": "scene/L1-0233-s.mp3",
@@ -76017,7 +77274,35 @@
    "via": "plain",
    "attempts": 1,
    "hash": "454743ef50ef8e0e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.4444,
+     "acc": 0.333,
+     "conf": 0.338,
+     "rr": 0.43,
+     "dist": 2.57,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9718,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.91,
+     "dist": 0.52,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ab9f6ab069",
+    "bytesBefore": 9644
+   }
   },
   "scene-L1-0233-d01": {
    "path": "scene/L1-0233-d01.mp3",
@@ -76025,14 +77310,45 @@
    "text": "对不起！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.98,
+   "durationSec": 1.13,
    "transcript": "对不起。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "97a74c3b4c628d4b",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.389,
+    "before": {
+     "S": 0.4503,
+     "acc": 0.333,
+     "conf": 0.353,
+     "rr": 0.69,
+     "dist": 1.56,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7787,
+     "acc": 0.667,
+     "conf": 0.681,
+     "rr": 0.91,
+     "dist": 0.41,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "0e110bf915",
+    "bytesBefore": 8492
+   }
   },
   "scene-L1-0227-s": {
    "path": "scene/L1-0227-s.mp3",
@@ -76040,14 +77356,44 @@
    "text": "你吃包子吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.41,
+   "durationSec": 1.42,
    "transcript": "你吃包子吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d39ccc8bf7989f5e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5215,
+     "acc": 0.333,
+     "conf": 0.21,
+     "rr": 1.51,
+     "dist": 2.86,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.6904,
+     "acc": 0.667,
+     "conf": 0.584,
+     "rr": 0.81,
+     "dist": 3.05,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "7730f621c7",
+    "bytesBefore": 11948
+   }
   },
   "scene-L1-0227-d02": {
    "path": "scene/L1-0227-d02.mp3",
@@ -76085,14 +77431,44 @@
    "text": "我喝茶，你呢？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.47,
-   "transcript": "我喝茶,你呢?",
+   "durationSec": 1.49,
+   "transcript": "我喝茶你呢?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ad47bdea00c5dd91",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5299,
+     "acc": 0.25,
+     "conf": 0.321,
+     "rr": 1.025,
+     "dist": 2.27,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7624,
+     "acc": 0.75,
+     "conf": 0.63,
+     "rr": 0.905,
+     "dist": 2.32,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "ac892a8d55",
+    "bytesBefore": 12524
+   }
   },
   "scene-L1-0269-d02": {
    "path": "scene/L1-0269-d02.mp3",
@@ -76100,14 +77476,42 @@
    "text": "我也喝茶。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.31,
+   "durationSec": 1.47,
    "transcript": "我也喝茶。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f754484057db79d9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.368,
+    "before": {
+     "S": 0.88,
+     "acc": 1.0,
+     "conf": 0.746,
+     "rr": 1.745,
+     "dist": 1.89,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "after": {
+     "S": 0.9892,
+     "acc": 1.0,
+     "conf": 0.985,
+     "rr": 1.1,
+     "dist": 0.42,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ae986d07ad",
+    "bytesBefore": 11180
+   }
   },
   "scene-L1-0005-s": {
    "path": "scene/L1-0005-s.mp3",
@@ -76130,14 +77534,42 @@
    "text": "好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.7,
+   "durationSec": 0.76,
    "transcript": "好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "32cd5b436633abff",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.135,
+    "before": {
+     "S": 0.3668,
+     "acc": 0.0,
+     "conf": 0.008,
+     "rr": 1.05,
+     "dist": 2.12,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9373,
+     "acc": 1.0,
+     "conf": 0.932,
+     "rr": 0.8,
+     "dist": 0.34,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4f91651a9a",
+    "bytesBefore": 6188
+   }
   },
   "scene-L1-0380-s": {
    "path": "scene/L1-0380-s.mp3",
@@ -76145,14 +77577,42 @@
    "text": "我是学生。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.37,
+   "durationSec": 1.44,
    "transcript": "我是学生。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f5c715d9117d6330",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.136,
+    "before": {
+     "S": 0.6611,
+     "acc": 0.667,
+     "conf": 0.665,
+     "rr": 0.51,
+     "dist": 2.43,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9662,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.87,
+     "dist": 0.35,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "2b68fb6d9b",
+    "bytesBefore": 11756
+   }
   },
   "scene-L1-0354-s": {
    "path": "scene/L1-0354-s.mp3",
@@ -76175,14 +77635,42 @@
    "text": "她是我奶奶。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.54,
+   "durationSec": 1.57,
    "transcript": "她是我奶奶。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ccd7b76008342f24",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8141,
+     "acc": 0.75,
+     "conf": 0.705,
+     "rr": 1.44,
+     "dist": 1.48,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9347,
+     "acc": 1.0,
+     "conf": 0.809,
+     "rr": 1.095,
+     "dist": 1.04,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "51bfcc2e59",
+    "bytesBefore": 13100
+   }
   },
   "scene-L1-0523-s": {
    "path": "scene/L1-0523-s.mp3",
@@ -76250,14 +77738,43 @@
    "text": "你看它们！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.3,
-   "transcript": "你看他们。",
+   "durationSec": 1.41,
+   "transcript": "你看它们。",
    "ok": true,
-   "check": "homophone",
+   "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b70445778a4e024d",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.263,
+    "before": {
+     "S": 0.6194,
+     "acc": 0.667,
+     "conf": 0.52,
+     "rr": 0.76,
+     "dist": 2.76,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9539,
+     "acc": 1.0,
+     "conf": 0.976,
+     "rr": 0.9,
+     "dist": 1.21,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "7a8484c062",
+    "bytesBefore": 11180
+   }
   },
   "scene-L1-0337-s": {
    "path": "scene/L1-0337-s.mp3",
@@ -76280,14 +77797,43 @@
    "text": "我也要！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.93,
+   "durationSec": 1.09,
    "transcript": "我也要。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5a5ea17d2d9286bd",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.333,
+    "before": {
+     "S": 0.811,
+     "acc": 1.0,
+     "conf": 0.953,
+     "rr": 0.53,
+     "dist": 1.0,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9666,
+     "acc": 1.0,
+     "conf": 0.969,
+     "rr": 0.91,
+     "dist": 0.46,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f7f6d1a67b",
+    "bytesBefore": 8108
+   }
   },
   "scene-L1-0176-s": {
    "path": "scene/L1-0176-s.mp3",
@@ -76295,14 +77841,43 @@
    "text": "小朋友，你叫什么名字？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.32,
-   "transcript": "小朋友,你叫什么名字?",
+   "durationSec": 2.36,
+   "transcript": "小朋友你叫什么名字?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5c006ab4a0874445",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.145,
+    "before": {
+     "S": 0.6034,
+     "acc": 0.571,
+     "conf": 0.583,
+     "rr": 0.56,
+     "dist": 2.59,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8288,
+     "acc": 0.857,
+     "conf": 0.759,
+     "rr": 0.86,
+     "dist": 1.98,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "afd0eb8025",
+    "bytesBefore": 19244
+   }
   },
   "scene-L1-0245-s": {
    "path": "scene/L1-0245-s.mp3",
@@ -76310,14 +77885,42 @@
    "text": "你的名字很好听。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.95,
+   "durationSec": 1.96,
    "transcript": "你的名字很好听。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "511aeb8932563233",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6862,
+     "acc": 0.6,
+     "conf": 0.61,
+     "rr": 0.79,
+     "dist": 2.06,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8087,
+     "acc": 0.8,
+     "conf": 0.741,
+     "rr": 0.89,
+     "dist": 2.07,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "643f0f15be",
+    "bytesBefore": 16364
+   }
   },
   "scene-L1-0067-s": {
    "path": "scene/L1-0067-s.mp3",
@@ -76370,14 +77973,44 @@
    "text": "我们四个人。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.36,
+   "durationSec": 1.39,
    "transcript": "我们四个人。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dd23e8fb8dbcd3d6",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5226,
+     "acc": 0.25,
+     "conf": 0.373,
+     "rr": 1.015,
+     "dist": 3.48,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7405,
+     "acc": 0.75,
+     "conf": 0.595,
+     "rr": 0.925,
+     "dist": 3.34,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "2e3044d241",
+    "bytesBefore": 11564
+   }
   },
   "scene-L1-0382-s": {
    "path": "scene/L1-0382-s.mp3",
@@ -76385,14 +78018,46 @@
    "text": "我要五个包子。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.51,
+   "durationSec": 1.55,
    "transcript": "我要五个包子。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ad2b25a9b69ce8ad",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.1,
+    "before": {
+     "S": 0.4579,
+     "acc": 0.4,
+     "conf": 0.327,
+     "rr": 0.49,
+     "dist": 2.71,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.5663,
+     "acc": 0.4,
+     "conf": 0.486,
+     "rr": 0.81,
+     "dist": 2.44,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "6196c4658e",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0217-s": {
    "path": "scene/L1-0217-s.mp3",
@@ -76400,14 +78065,42 @@
    "text": "妈妈买了六个鸡蛋。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.98,
+   "durationSec": 1.99,
    "transcript": "妈妈买了6个鸡蛋。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "80e15b7977715cfd",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5502,
+     "acc": 0.333,
+     "conf": 0.444,
+     "rr": 0.81,
+     "dist": 2.37,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8068,
+     "acc": 0.833,
+     "conf": 0.723,
+     "rr": 0.865,
+     "dist": 2.31,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4d29fa6b3f",
+    "bytesBefore": 16556
+   }
   },
   "scene-L1-0286-s": {
    "path": "scene/L1-0286-s.mp3",
@@ -76505,14 +78198,45 @@
    "text": "你要几个？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.25,
+   "durationSec": 1.33,
    "transcript": "你要几个?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "681dadd1d6204f5e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.263,
+    "before": {
+     "S": 0.5289,
+     "acc": 0.5,
+     "conf": 0.48,
+     "rr": 0.47,
+     "dist": 2.11,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8338,
+     "acc": 0.75,
+     "conf": 0.766,
+     "rr": 0.94,
+     "dist": 0.49,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "998067cad3",
+    "bytesBefore": 10604
+   }
   },
   "scene-L1-0165-d02": {
    "path": "scene/L1-0165-d02.mp3",
@@ -76520,14 +78244,42 @@
    "text": "三个！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.89,
+   "durationSec": 0.95,
    "transcript": "三个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "8531236753a821a9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.19,
+    "before": {
+     "S": 0.85,
+     "acc": 1.0,
+     "conf": 0.76,
+     "rr": 1.635,
+     "dist": 2.4,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "after": {
+     "S": 0.9687,
+     "acc": 1.0,
+     "conf": 0.958,
+     "rr": 0.99,
+     "dist": 1.12,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ecacfe27c8",
+    "bytesBefore": 7916
+   }
   },
   "scene-L1-0095-s": {
    "path": "scene/L1-0095-s.mp3",
@@ -76550,14 +78302,42 @@
    "text": "三块钱一个。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.61,
+   "durationSec": 1.62,
    "transcript": "三块钱一个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "0a7950d60bed5399",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7138,
+     "acc": 0.6,
+     "conf": 0.656,
+     "rr": 0.82,
+     "dist": 1.45,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9618,
+     "acc": 1.0,
+     "conf": 0.98,
+     "rr": 0.94,
+     "dist": 1.28,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "fc36649770",
+    "bytesBefore": 13676
+   }
   },
   "scene-L1-0464-s": {
    "path": "scene/L1-0464-s.mp3",
@@ -76580,14 +78360,42 @@
    "text": "那是我们的学校。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.73,
+   "durationSec": 1.74,
    "transcript": "那是我们的学校。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "121385acb72ca75b",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7592,
+     "acc": 0.75,
+     "conf": 0.723,
+     "rr": 0.72,
+     "dist": 1.68,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9219,
+     "acc": 1.0,
+     "conf": 0.867,
+     "rr": 0.865,
+     "dist": 1.07,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "1c9e049c16",
+    "bytesBefore": 14636
+   }
   },
   "scene-L1-0532-s": {
    "path": "scene/L1-0532-s.mp3",
@@ -76595,14 +78403,45 @@
    "text": "我要这个！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.19,
+   "durationSec": 1.34,
    "transcript": "我要这个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "91c3968a9bb1fd26",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.5513,
+     "acc": 0.5,
+     "conf": 0.512,
+     "rr": 0.675,
+     "dist": 2.21,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9402,
+     "acc": 1.0,
+     "conf": 0.977,
+     "rr": 0.92,
+     "dist": 0.79,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "f73afa17ba",
+    "bytesBefore": 10220
+   }
   },
   "scene-L1-0515-s": {
    "path": "scene/L1-0515-s.mp3",
@@ -76610,14 +78449,42 @@
    "text": "这个是我的，那个是你的。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 2.46,
+   "durationSec": 2.49,
    "transcript": "这个是我的,那个是你的。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "655ffd0517a2e131",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7863,
+     "acc": 0.75,
+     "conf": 0.801,
+     "rr": 0.81,
+     "dist": 2.31,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9153,
+     "acc": 1.0,
+     "conf": 0.904,
+     "rr": 0.87,
+     "dist": 2.08,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "97351aeca1",
+    "bytesBefore": 20396
+   }
   },
   "scene-L1-0468-s": {
    "path": "scene/L1-0468-s.mp3",
@@ -76640,14 +78507,43 @@
    "text": "那些是你的吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.53,
+   "durationSec": 1.58,
    "transcript": "那些是你的吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "de39971bfd6c0e60",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.371,
+    "before": {
+     "S": 0.7306,
+     "acc": 0.75,
+     "conf": 0.798,
+     "rr": 0.58,
+     "dist": 1.84,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9105,
+     "acc": 1.0,
+     "conf": 0.832,
+     "rr": 0.905,
+     "dist": 1.7,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "dc368d8d39",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0467-s": {
    "path": "scene/L1-0467-s.mp3",
@@ -76745,14 +78641,42 @@
    "text": "我有很多朋友。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.67,
+   "durationSec": 1.68,
    "transcript": "我有很多朋友。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "90c4beb9b49081bc",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6027,
+     "acc": 0.6,
+     "conf": 0.534,
+     "rr": 0.48,
+     "dist": 2.21,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7854,
+     "acc": 0.8,
+     "conf": 0.753,
+     "rr": 0.74,
+     "dist": 1.84,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "b95db6d4fe",
+    "bytesBefore": 14060
+   }
   },
   "scene-L1-0236-s": {
    "path": "scene/L1-0236-s.mp3",
@@ -76775,14 +78699,42 @@
    "text": "我在这儿！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.08,
+   "durationSec": 1.09,
    "transcript": "我在这儿。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d05b2bf93a9680c7",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6833,
+     "acc": 0.667,
+     "conf": 0.63,
+     "rr": 0.61,
+     "dist": 1.77,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9373,
+     "acc": 1.0,
+     "conf": 0.952,
+     "rr": 0.83,
+     "dist": 1.0,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f2462f83ed",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0328-s": {
    "path": "scene/L1-0328-s.mp3",
@@ -76790,14 +78742,45 @@
    "text": "这是什么？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.24,
+   "durationSec": 1.43,
    "transcript": "这是什么?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f52973bb29666224",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.7845,
+     "acc": 1.0,
+     "conf": 0.883,
+     "rr": 0.49,
+     "dist": 2.05,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9425,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 0.91,
+     "dist": 0.47,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "913782acec",
+    "bytesBefore": 10604
+   }
   },
   "scene-L1-0328-d02": {
    "path": "scene/L1-0328-d02.mp3",
@@ -76812,7 +78795,38 @@
    "via": "plain",
    "attempts": 1,
    "hash": "7039f7e158b2c8ff",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.015,
+    "before": {
+     "S": 0.5028,
+     "acc": 0.4,
+     "conf": 0.416,
+     "rr": 0.62,
+     "dist": 2.92,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7381,
+     "acc": 0.8,
+     "conf": 0.688,
+     "rr": 0.75,
+     "dist": 2.84,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "8b5fee5b15",
+    "bytesBefore": 13676
+   }
   },
   "scene-L1-0325-d03": {
    "path": "scene/L1-0325-d03.mp3",
@@ -76865,14 +78879,45 @@
    "text": "哪个好？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.07,
+   "durationSec": 1.16,
    "transcript": "哪个好?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "bb1d79e60d047a55",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.5121,
+     "acc": 0.333,
+     "conf": 0.331,
+     "rr": 0.87,
+     "dist": 1.68,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7778,
+     "acc": 0.667,
+     "conf": 0.695,
+     "rr": 0.9,
+     "dist": 0.56,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "60ac3f0717",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0516-d02": {
    "path": "scene/L1-0516-d02.mp3",
@@ -76880,14 +78925,45 @@
    "text": "这个很好。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.34,
+   "durationSec": 1.51,
    "transcript": "这个很好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dee0f980908fe8e1",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.471,
+    "before": {
+     "S": 0.7322,
+     "acc": 0.75,
+     "conf": 0.725,
+     "rr": 0.79,
+     "dist": 1.18,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.841,
+     "acc": 0.75,
+     "conf": 0.792,
+     "rr": 0.945,
+     "dist": 0.52,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "d7c8bc82e7",
+    "bytesBefore": 11372
+   }
   },
   "scene-L1-0253-s": {
    "path": "scene/L1-0253-s.mp3",
@@ -76912,14 +78988,43 @@
    "text": "这些都是。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.3,
+   "durationSec": 1.39,
    "transcript": "这些都是",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "c57dd3919f19877d",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.182,
+    "before": {
+     "S": 0.7224,
+     "acc": 0.75,
+     "conf": 0.586,
+     "rr": 2.045,
+     "dist": 3.7,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9602,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.895,
+     "dist": 0.89,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "6fef807e8f",
+    "bytesBefore": 11180
+   }
   },
   "scene-L1-0252-s": {
    "path": "scene/L1-0252-s.mp3",
@@ -76957,14 +79062,45 @@
    "text": "你在哪里？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.33,
+   "durationSec": 1.5,
    "transcript": "你在哪里?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "e78dc5c7d2b7a5e9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.5489,
+     "acc": 0.5,
+     "conf": 0.484,
+     "rr": 0.715,
+     "dist": 2.4,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8546,
+     "acc": 1.0,
+     "conf": 0.774,
+     "rr": 0.65,
+     "dist": 1.13,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "263c7108f8",
+    "bytesBefore": 11372
+   }
   },
   "scene-L1-0251-d02": {
    "path": "scene/L1-0251-d02.mp3",
@@ -76972,14 +79108,42 @@
    "text": "我在学校。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.39,
+   "durationSec": 1.44,
    "transcript": "我在学校。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "0bd599b37836244c",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.043,
+    "before": {
+     "S": 0.6563,
+     "acc": 0.5,
+     "conf": 0.519,
+     "rr": 1.045,
+     "dist": 2.91,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9767,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.925,
+     "dist": 0.4,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "7e72c9e232",
+    "bytesBefore": 11948
+   }
   },
   "scene-L1-0460-s": {
    "path": "scene/L1-0460-s.mp3",
@@ -77002,14 +79166,42 @@
    "text": "我看看。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.14,
+   "durationSec": 1.21,
    "transcript": "我看看。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "04c44a501da99f8e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.2,
+    "before": {
+     "S": 0.6538,
+     "acc": 0.667,
+     "conf": 0.486,
+     "rr": 0.74,
+     "dist": 2.94,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9694,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.88,
+     "dist": 0.36,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "716feee611",
+    "bytesBefore": 9836
+   }
   },
   "scene-L1-0531-s": {
    "path": "scene/L1-0531-s.mp3",
@@ -77047,14 +79239,43 @@
    "text": "你问她吧。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.25,
+   "durationSec": 1.36,
    "transcript": "你问他吧。",
    "ok": true,
    "check": "homophone",
    "via": "plain",
    "attempts": 1,
    "hash": "abfa62db94016612",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.25,
+    "before": {
+     "S": 0.5455,
+     "acc": 0.333,
+     "conf": 0.37,
+     "rr": 1.69,
+     "dist": 2.32,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9764,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 1.11,
+     "dist": 1.01,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "d4309ee595",
+    "bytesBefore": 10796
+   }
   },
   "scene-L1-0526-s": {
    "path": "scene/L1-0526-s.mp3",
@@ -77062,14 +79283,46 @@
    "text": "有问题吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.26,
+   "durationSec": 1.43,
    "transcript": "有问题吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "9479bc9f778fa9eb",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.4347,
+     "acc": 0.333,
+     "conf": 0.388,
+     "rr": 0.55,
+     "dist": 2.35,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7308,
+     "acc": 0.667,
+     "conf": 0.622,
+     "rr": 0.9,
+     "dist": 0.78,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "73c64e46ca",
+    "bytesBefore": 10796
+   }
   },
   "scene-L1-0092-s": {
    "path": "scene/L1-0092-s.mp3",
@@ -77126,14 +79379,42 @@
    "text": "我有一个问题。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.58,
+   "durationSec": 1.59,
    "transcript": "我有一个问题。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b61148d44487f5b4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7604,
+     "acc": 0.833,
+     "conf": 0.762,
+     "rr": 0.51,
+     "dist": 1.43,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.878,
+     "acc": 0.833,
+     "conf": 0.846,
+     "rr": 0.97,
+     "dist": 1.15,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "85d4caad12",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0008-s": {
    "path": "scene/L1-0008-s.mp3",
@@ -77171,14 +79452,43 @@
    "text": "我是第一！",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.29,
+   "durationSec": 1.4,
    "transcript": "我是第一。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "243c2a8f69ad99c3",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.316,
+    "before": {
+     "S": 0.6159,
+     "acc": 0.5,
+     "conf": 0.526,
+     "rr": 1.52,
+     "dist": 3.93,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9553,
+     "acc": 1.0,
+     "conf": 0.896,
+     "rr": 1.02,
+     "dist": 1.12,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "d14210f638",
+    "bytesBefore": 10988
+   }
   },
   "scene-L1-0143-s": {
    "path": "scene/L1-0143-s.mp3",
@@ -77201,14 +79511,42 @@
    "text": "我六岁！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.08,
+   "durationSec": 1.11,
    "transcript": "我六岁。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "6397f20fc7d4e3b3",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.143,
+    "before": {
+     "S": 0.7053,
+     "acc": 0.667,
+     "conf": 0.689,
+     "rr": 0.64,
+     "dist": 1.7,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9718,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.91,
+     "dist": 0.51,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "87fc967fd4",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0094-s": {
    "path": "scene/L1-0094-s.mp3",
@@ -77246,14 +79584,42 @@
    "text": "现在七点半。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.58,
+   "durationSec": 1.6,
    "transcript": "现在7点半。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5a98b23eeeed37cb",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8299,
+     "acc": 1.0,
+     "conf": 0.866,
+     "rr": 0.43,
+     "dist": 1.35,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9652,
+     "acc": 1.0,
+     "conf": 0.941,
+     "rr": 1.03,
+     "dist": 1.21,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "b10022180b",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0431-s": {
    "path": "scene/L1-0431-s.mp3",
@@ -77276,14 +79642,42 @@
    "text": "我会说一点儿汉语。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.98,
+   "durationSec": 2.0,
    "transcript": "我会说一点汉语。",
    "ok": true,
    "check": "erhua",
    "via": "plain",
    "attempts": 1,
    "hash": "273ed818b7091d35",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5513,
+     "acc": 0.286,
+     "conf": 0.355,
+     "rr": 1.48,
+     "dist": 2.25,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8303,
+     "acc": 0.857,
+     "conf": 0.686,
+     "rr": 0.96,
+     "dist": 1.99,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ea0ad74d45",
+    "bytesBefore": 16556
+   }
   },
   "scene-L1-0530-s": {
    "path": "scene/L1-0530-s.mp3",
@@ -77291,14 +79685,43 @@
    "text": "茶有点儿热。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.47,
+   "durationSec": 1.54,
    "transcript": "茶有点热。",
    "ok": true,
    "check": "erhua",
    "via": "plain",
    "attempts": 1,
    "hash": "2267a8e76308042f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.316,
+    "before": {
+     "S": 0.8583,
+     "acc": 1.0,
+     "conf": 0.916,
+     "rr": 0.605,
+     "dist": 1.0,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9706,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.935,
+     "dist": 0.9,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a4e34a5450",
+    "bytesBefore": 12524
+   }
   },
   "scene-L1-0439-s": {
    "path": "scene/L1-0439-s.mp3",
@@ -77351,14 +79774,42 @@
    "text": "有些菜我不吃。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.74,
+   "durationSec": 1.75,
    "transcript": "有些菜我不吃。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "501fe65608a5ba4e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6665,
+     "acc": 0.667,
+     "conf": 0.627,
+     "rr": 0.575,
+     "dist": 2.32,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8113,
+     "acc": 0.833,
+     "conf": 0.749,
+     "rr": 0.84,
+     "dist": 2.13,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "043f8ee28f",
+    "bytesBefore": 14636
+   }
   },
   "scene-L1-0305-s": {
    "path": "scene/L1-0305-s.mp3",
@@ -77366,14 +79817,42 @@
    "text": "这儿人很多。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.34,
+   "durationSec": 1.41,
    "transcript": "这儿人很多。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "96162dc17d4a00c9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.19,
+    "before": {
+     "S": 0.8292,
+     "acc": 0.75,
+     "conf": 0.826,
+     "rr": 1.715,
+     "dist": 2.39,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9852,
+     "acc": 1.0,
+     "conf": 0.985,
+     "rr": 1.04,
+     "dist": 0.67,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "eba0fa5f94",
+    "bytesBefore": 11372
+   }
   },
   "scene-L1-0284-s": {
    "path": "scene/L1-0284-s.mp3",
@@ -77396,14 +79875,44 @@
    "text": "我们是同学。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.54,
+   "durationSec": 1.57,
    "transcript": "我们是同学。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ca7c89dc32221916",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.613,
+     "acc": 0.5,
+     "conf": 0.482,
+     "rr": 0.86,
+     "dist": 3.26,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7665,
+     "acc": 0.75,
+     "conf": 0.678,
+     "rr": 0.89,
+     "dist": 2.6,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "ce9792100b",
+    "bytesBefore": 13100
+   }
   },
   "scene-L1-0505-s": {
    "path": "scene/L1-0505-s.mp3",
@@ -77411,14 +79920,45 @@
    "text": "大家好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.08,
+   "durationSec": 1.16,
    "transcript": "大家好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "4cc21f1903dec0f7",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.19,
+    "before": {
+     "S": 0.6805,
+     "acc": 0.667,
+     "conf": 0.586,
+     "rr": 1.09,
+     "dist": 1.96,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7931,
+     "acc": 0.667,
+     "conf": 0.681,
+     "rr": 1.0,
+     "dist": 0.62,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "ba305e26b6",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0398-s": {
    "path": "scene/L1-0398-s.mp3",
@@ -77456,14 +79996,42 @@
    "text": "男同学在这边，女同学在那边。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 3.44,
+   "durationSec": 3.46,
    "transcript": "男同学在这边,女同学在那边。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "1cb12a851f67d3d4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6854,
+     "acc": 0.667,
+     "conf": 0.641,
+     "rr": 0.635,
+     "dist": 2.11,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8003,
+     "acc": 0.833,
+     "conf": 0.684,
+     "rr": 0.845,
+     "dist": 1.88,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a4f072d93f",
+    "bytesBefore": 28268
+   }
   },
   "scene-L1-0135-s": {
    "path": "scene/L1-0135-s.mp3",
@@ -77471,14 +80039,45 @@
    "text": "我有两个孩子。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.67,
+   "durationSec": 1.68,
    "transcript": "我有两个孩子。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "05268449bc549e9d",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.015,
+    "before": {
+     "S": 0.6492,
+     "acc": 0.8,
+     "conf": 0.613,
+     "rr": 0.33,
+     "dist": 2.0,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9363,
+     "acc": 1.0,
+     "conf": 0.964,
+     "rr": 0.93,
+     "dist": 1.44,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "a8bb5ef219",
+    "bytesBefore": 14060
+   }
   },
   "scene-L1-0404-s": {
    "path": "scene/L1-0404-s.mp3",
@@ -77486,14 +80085,44 @@
    "text": "小朋友，你好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.59,
+   "durationSec": 1.62,
    "transcript": "小朋友你好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f727f4ea88fccef5",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6002,
+     "acc": 0.4,
+     "conf": 0.422,
+     "rr": 0.93,
+     "dist": 1.88,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7112,
+     "acc": 0.6,
+     "conf": 0.605,
+     "rr": 0.87,
+     "dist": 1.44,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "93e587d901",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0263-s": {
    "path": "scene/L1-0263-s.mp3",
@@ -77531,14 +80160,43 @@
    "text": "他们都是我的朋友。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.96,
+   "durationSec": 2.02,
    "transcript": "他们都是我的朋友。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "0a6323c8a3ddb62c",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.6774,
+     "acc": 0.6,
+     "conf": 0.657,
+     "rr": 0.73,
+     "dist": 1.82,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8216,
+     "acc": 0.8,
+     "conf": 0.857,
+     "rr": 0.77,
+     "dist": 1.6,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "5cf6016449",
+    "bytesBefore": 16364
+   }
   },
   "scene-L1-0145-s": {
    "path": "scene/L1-0145-s.mp3",
@@ -77546,14 +80204,44 @@
    "text": "他和她是好朋友。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.95,
+   "durationSec": 1.98,
    "transcript": "他和她是好朋友。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "62acad67135b1120",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7682,
+     "acc": 0.833,
+     "conf": 0.702,
+     "rr": 0.65,
+     "dist": 1.73,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.8856,
+     "acc": 1.0,
+     "conf": 0.957,
+     "rr": 0.61,
+     "dist": 1.54,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "0c4059ba7c",
+    "bytesBefore": 16364
+   }
   },
   "scene-L1-0171-s": {
    "path": "scene/L1-0171-s.mp3",
@@ -77651,14 +80339,44 @@
    "text": "我妹妹六岁。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.51,
+   "durationSec": 1.54,
    "transcript": "我妹妹六岁。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "9f5369fd1bed96da",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6233,
+     "acc": 0.5,
+     "conf": 0.565,
+     "rr": 0.805,
+     "dist": 3.23,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7893,
+     "acc": 0.75,
+     "conf": 0.741,
+     "rr": 0.93,
+     "dist": 2.66,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "6e02600c5b",
+    "bytesBefore": 12716
+   }
   },
   "scene-L1-0097-s": {
    "path": "scene/L1-0097-s.mp3",
@@ -77696,14 +80414,42 @@
    "text": "我住这儿！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.07,
+   "durationSec": 1.09,
    "transcript": "我住这儿。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "617407c062bdbf97",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.043,
+    "before": {
+     "S": 0.7101,
+     "acc": 0.667,
+     "conf": 0.616,
+     "rr": 0.76,
+     "dist": 1.76,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9625,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 0.91,
+     "dist": 0.99,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "699b25d44d",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0101-s": {
    "path": "scene/L1-0101-s.mp3",
@@ -77786,14 +80532,45 @@
    "text": "多吃一点儿！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.38,
+   "durationSec": 1.54,
    "transcript": "多吃一点。",
    "ok": true,
    "check": "erhua",
    "via": "plain",
    "attempts": 1,
    "hash": "abebe014b3536267",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.368,
+    "before": {
+     "S": 0.61,
+     "acc": 0.5,
+     "conf": 0.487,
+     "rr": 1.585,
+     "dist": 2.2,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8056,
+     "acc": 0.75,
+     "conf": 0.775,
+     "rr": 0.765,
+     "dist": 0.22,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "c437fa9937",
+    "bytesBefore": 11756
+   }
   },
   "scene-L1-0144-s": {
    "path": "scene/L1-0144-s.mp3",
@@ -77801,14 +80578,45 @@
    "text": "你喝什么？",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.15,
+   "durationSec": 1.33,
    "transcript": "你喝什么?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "e7d870ace19dff2d",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.471,
+    "before": {
+     "S": 0.3195,
+     "acc": 0.0,
+     "conf": 0.08,
+     "rr": 1.585,
+     "dist": 3.04,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.751,
+     "acc": 0.667,
+     "conf": 0.606,
+     "rr": 1.23,
+     "dist": 2.03,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "eee51ed68d",
+    "bytesBefore": 9836
+   }
   },
   "scene-L1-0099-s": {
    "path": "scene/L1-0099-s.mp3",
@@ -77846,14 +80654,43 @@
    "text": "菜来了！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.07,
+   "durationSec": 1.19,
    "transcript": "菜来了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "38bb2fc8bdd62fa2",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.471,
+    "before": {
+     "S": 0.6182,
+     "acc": 0.5,
+     "conf": 0.718,
+     "rr": 0.675,
+     "dist": 2.27,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9507,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.815,
+     "dist": 0.59,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "59b9d90b33",
+    "bytesBefore": 9260
+   }
   },
   "scene-L1-0345-s": {
    "path": "scene/L1-0345-s.mp3",
@@ -77861,14 +80698,42 @@
    "text": "妈妈，有水吗？",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.61,
+   "durationSec": 1.65,
    "transcript": "妈妈有水吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "bd2e443c170459ab",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7733,
+     "acc": 0.667,
+     "conf": 0.648,
+     "rr": 1.51,
+     "dist": 1.32,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9811,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 1.02,
+     "dist": 0.73,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "6066bd8f4a",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0036-s": {
    "path": "scene/L1-0036-s.mp3",
@@ -77876,14 +80741,43 @@
    "text": "请喝茶。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.11,
+   "durationSec": 1.19,
    "transcript": "请喝茶。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ae175a57622708f1",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.3,
+    "before": {
+     "S": 0.5063,
+     "acc": 0.333,
+     "conf": 0.268,
+     "rr": 1.33,
+     "dist": 2.65,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.949,
+     "acc": 1.0,
+     "conf": 0.924,
+     "rr": 0.95,
+     "dist": 1.32,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "af6435afe9",
+    "bytesBefore": 9644
+   }
   },
   "scene-L1-0018-s": {
    "path": "scene/L1-0018-s.mp3",
@@ -77921,14 +80815,42 @@
    "text": "我有两个苹果！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.7,
+   "durationSec": 1.72,
    "transcript": "我有两个苹果。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "73c7c6f683dcbe04",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7395,
+     "acc": 0.833,
+     "conf": 0.673,
+     "rr": 0.52,
+     "dist": 1.46,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.8414,
+     "acc": 0.833,
+     "conf": 0.797,
+     "rr": 0.845,
+     "dist": 1.1,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "9a893e88e1",
+    "bytesBefore": 14252
+   }
   },
   "scene-L1-0164-s": {
    "path": "scene/L1-0164-s.mp3",
@@ -77936,14 +80858,42 @@
    "text": "吃一个鸡蛋吧！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.57,
+   "durationSec": 1.59,
    "transcript": "吃一个鸡蛋吧。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "9499cebabcfd102f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6026,
+     "acc": 0.6,
+     "conf": 0.385,
+     "rr": 0.62,
+     "dist": 1.65,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7863,
+     "acc": 0.8,
+     "conf": 0.611,
+     "rr": 0.9,
+     "dist": 1.59,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "9e6cdb63af",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0243-s": {
    "path": "scene/L1-0243-s.mp3",
@@ -77951,14 +80901,46 @@
    "text": "面包好吃吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.49,
+   "durationSec": 1.51,
    "transcript": "面包好吃吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "afc13200aeeb9352",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.062,
+    "before": {
+     "S": 0.665,
+     "acc": 0.5,
+     "conf": 0.557,
+     "rr": 1.11,
+     "dist": 1.75,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7744,
+     "acc": 0.75,
+     "conf": 0.656,
+     "rr": 0.97,
+     "dist": 1.57,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "168dd23044",
+    "bytesBefore": 12716
+   }
   },
   "scene-L1-0511-s": {
    "path": "scene/L1-0511-s.mp3",
@@ -77996,14 +80978,44 @@
    "text": "饺子很好吃！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.62,
+   "durationSec": 1.64,
    "transcript": "饺子很好吃。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5bd72dbfa0b4ef69",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6872,
+     "acc": 0.5,
+     "conf": 0.612,
+     "rr": 0.96,
+     "dist": 1.96,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7873,
+     "acc": 0.75,
+     "conf": 0.701,
+     "rr": 0.905,
+     "dist": 1.88,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "60de83b9cc",
+    "bytesBefore": 13676
+   }
   },
   "scene-L1-0359-s": {
    "path": "scene/L1-0359-s.mp3",
@@ -78056,14 +81068,42 @@
    "text": "一个星期有七天。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.94,
+   "durationSec": 1.95,
    "transcript": "一个星期有七天。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "bffb0e8197e8fcad",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6425,
+     "acc": 0.429,
+     "conf": 0.576,
+     "rr": 0.94,
+     "dist": 2.37,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8394,
+     "acc": 0.857,
+     "conf": 0.782,
+     "rr": 0.92,
+     "dist": 2.4,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "a4560fa07c",
+    "bytesBefore": 16172
+   }
   },
   "scene-L1-0415-s": {
    "path": "scene/L1-0415-s.mp3",
@@ -78146,14 +81186,42 @@
    "text": "明年我七岁！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.52,
-   "transcript": "明年我七岁。",
+   "durationSec": 1.54,
+   "transcript": "明年我7岁。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "2fd60f045c797145",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5526,
+     "acc": 0.4,
+     "conf": 0.508,
+     "rr": 0.6,
+     "dist": 2.07,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.855,
+     "acc": 1.0,
+     "conf": 0.77,
+     "rr": 0.71,
+     "dist": 1.77,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "d4edb0df3f",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0303-s": {
    "path": "scene/L1-0303-s.mp3",
@@ -78161,14 +81229,42 @@
    "text": "去年我五岁。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.58,
+   "durationSec": 1.59,
    "transcript": "去年我五岁。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "4fb8b5078960b5b6",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7739,
+     "acc": 0.8,
+     "conf": 0.826,
+     "rr": 0.54,
+     "dist": 1.24,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.956,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.86,
+     "dist": 0.88,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "85b15a838e",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0007-s": {
    "path": "scene/L1-0007-s.mp3",
@@ -78176,14 +81272,42 @@
    "text": "猫白天睡觉。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.6,
+   "durationSec": 1.61,
    "transcript": "猫白天睡觉。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "83254513b4004539",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7781,
+     "acc": 0.8,
+     "conf": 0.797,
+     "rr": 0.67,
+     "dist": 2.11,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9236,
+     "acc": 1.0,
+     "conf": 0.924,
+     "rr": 0.9,
+     "dist": 2.24,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "c387ce4067",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0399-s": {
    "path": "scene/L1-0399-s.mp3",
@@ -78266,14 +81390,42 @@
    "text": "一个小时有六十分钟。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.3,
+   "durationSec": 2.32,
    "transcript": "一个小时有60分钟。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "609919fc2b4ecd8a",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6868,
+     "acc": 0.667,
+     "conf": 0.624,
+     "rr": 0.7,
+     "dist": 2.55,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.83,
+     "acc": 0.889,
+     "conf": 0.82,
+     "rr": 0.76,
+     "dist": 2.29,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "06aae978c2",
+    "bytesBefore": 19052
+   }
   },
   "scene-L1-0334-s": {
    "path": "scene/L1-0334-s.mp3",
@@ -78281,14 +81433,42 @@
    "text": "对不起，我今天没有时间。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 2.59,
+   "durationSec": 2.61,
    "transcript": "对不起,我今天没有时间。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b8bd129ad58815bf",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5589,
+     "acc": 0.3,
+     "conf": 0.408,
+     "rr": 1.155,
+     "dist": 2.89,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7954,
+     "acc": 0.8,
+     "conf": 0.753,
+     "rr": 0.865,
+     "dist": 2.74,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "bab96572cb",
+    "bytesBefore": 21356
+   }
   },
   "scene-L1-0333-s": {
    "path": "scene/L1-0333-s.mp3",
@@ -78311,14 +81491,44 @@
    "text": "明天下午。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.39,
+   "durationSec": 1.44,
    "transcript": "明天下午。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b64629a7226fd679",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.083,
+    "before": {
+     "S": 0.6731,
+     "acc": 0.5,
+     "conf": 0.55,
+     "rr": 1.54,
+     "dist": 2.37,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8404,
+     "acc": 0.75,
+     "conf": 0.791,
+     "rr": 1.04,
+     "dist": 1.19,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "a12483fc7d",
+    "bytesBefore": 11756
+   }
   },
   "scene-L1-0459-s": {
    "path": "scene/L1-0459-s.mp3",
@@ -78356,14 +81566,44 @@
    "text": "中午吃什么？",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.48,
+   "durationSec": 1.51,
    "transcript": "中午吃什么?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d72c2bdc6d4de7cf",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6877,
+     "acc": 0.5,
+     "conf": 0.605,
+     "rr": 1.83,
+     "dist": 2.32,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7937,
+     "acc": 0.75,
+     "conf": 0.57,
+     "rr": 1.18,
+     "dist": 0.68,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "c1e98b9dda",
+    "bytesBefore": 12524
+   }
   },
   "scene-L1-0395-s": {
    "path": "scene/L1-0395-s.mp3",
@@ -78386,16 +81626,44 @@
    "text": "晚上好！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.18,
-   "transcript": "问神吼。",
-   "ok": false,
-   "check": "beda",
+   "durationSec": 1.23,
+   "transcript": "晚上好。",
+   "ok": true,
+   "check": "exact",
    "via": "plain",
    "attempts": 6,
    "hash": "d010f0a1760bf0a1",
    "checkVersion": 5,
-   "carrierTranscript": "这个词是问神猴。",
-   "x3Transcript": "温生猴,温生猴,温生猴。"
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.136,
+    "before": {
+     "S": 0.3471,
+     "acc": 0.0,
+     "conf": 0.005,
+     "rr": 0.93,
+     "dist": 2.41,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.78,
+     "acc": 0.667,
+     "conf": 0.685,
+     "rr": 0.91,
+     "dist": 0.39,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "f35a56c3b2",
+    "bytesBefore": 10220
+   }
   },
   "scene-L1-0457-s": {
    "path": "scene/L1-0457-s.mp3",
@@ -78418,14 +81686,45 @@
    "text": "你来晚了！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.23,
+   "durationSec": 1.4,
    "transcript": "你来晚了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5888a77ae30742ad",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.412,
+    "before": {
+     "S": 0.616,
+     "acc": 0.667,
+     "conf": 0.553,
+     "rr": 0.66,
+     "dist": 2.26,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7631,
+     "acc": 0.667,
+     "conf": 0.629,
+     "rr": 0.9,
+     "dist": 0.45,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "0c8860603f",
+    "bytesBefore": 10604
+   }
   },
   "scene-L1-0315-s": {
    "path": "scene/L1-0315-s.mp3",
@@ -78433,14 +81732,42 @@
    "text": "猫在桌子上。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.47,
+   "durationSec": 1.48,
    "transcript": "猫在桌子上。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dd417e9582362ddc",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7399,
+     "acc": 0.75,
+     "conf": 0.729,
+     "rr": 0.645,
+     "dist": 2.03,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9092,
+     "acc": 1.0,
+     "conf": 0.916,
+     "rr": 0.82,
+     "dist": 2.03,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "7452851d0a",
+    "bytesBefore": 12524
+   }
   },
   "scene-L1-0389-s": {
    "path": "scene/L1-0389-s.mp3",
@@ -78485,7 +81812,37 @@
    "via": "plain",
    "attempts": 1,
    "hash": "1145399591111202",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7177,
+     "acc": 0.75,
+     "conf": 0.713,
+     "rr": 0.545,
+     "dist": 1.92,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8226,
+     "acc": 0.75,
+     "conf": 0.759,
+     "rr": 0.99,
+     "dist": 1.66,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "9eb6fefe5e",
+    "bytesBefore": 14828
+   }
   },
   "scene-L1-0367-s": {
    "path": "scene/L1-0367-s.mp3",
@@ -78493,14 +81850,44 @@
    "text": "门外有人。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.29,
+   "durationSec": 1.35,
    "transcript": "门外有人。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5de27518b2faa92a",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.091,
+    "before": {
+     "S": 0.6451,
+     "acc": 0.5,
+     "conf": 0.575,
+     "rr": 0.73,
+     "dist": 1.17,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.814,
+     "acc": 0.75,
+     "conf": 0.758,
+     "rr": 0.84,
+     "dist": 0.36,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "c1a1c8c6bc",
+    "bytesBefore": 10988
+   }
   },
   "scene-L1-0368-s": {
    "path": "scene/L1-0368-s.mp3",
@@ -78553,14 +81940,44 @@
    "text": "我去朋友家。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.56,
+   "durationSec": 1.59,
    "transcript": "我去朋友家。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "6bcb7a9a251503d9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5612,
+     "acc": 0.5,
+     "conf": 0.481,
+     "rr": 0.735,
+     "dist": 4.86,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7168,
+     "acc": 0.75,
+     "conf": 0.68,
+     "rr": 0.84,
+     "dist": 5.02,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "263d0758bc",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0154-s": {
    "path": "scene/L1-0154-s.mp3",
@@ -78583,14 +82000,42 @@
    "text": "奶奶到了！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.31,
+   "durationSec": 1.33,
    "transcript": "奶奶到了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5a002b0b0a24e2f4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5357,
+     "acc": 0.5,
+     "conf": 0.266,
+     "rr": 0.645,
+     "dist": 2.09,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9935,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.04,
+     "dist": 0.35,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "3791421685",
+    "bytesBefore": 11180
+   }
   },
   "scene-L1-0506-s": {
    "path": "scene/L1-0506-s.mp3",
@@ -78628,14 +82073,42 @@
    "text": "书店在超市后边。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.02,
+   "durationSec": 2.04,
    "transcript": "书店在超市后边。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "fea5d32dbcd271b3",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7254,
+     "acc": 0.667,
+     "conf": 0.7,
+     "rr": 0.735,
+     "dist": 1.8,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9271,
+     "acc": 1.0,
+     "conf": 0.924,
+     "rr": 0.86,
+     "dist": 1.56,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "29df4cb201",
+    "bytesBefore": 16940
+   }
   },
   "scene-L1-0503-s": {
    "path": "scene/L1-0503-s.mp3",
@@ -78703,14 +82176,42 @@
    "text": "那是我家的车！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.61,
+   "durationSec": 1.62,
    "transcript": "那是我家的车。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "7d21a5becf22bf26",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.517,
+     "acc": 0.25,
+     "conf": 0.303,
+     "rr": 1.975,
+     "dist": 2.77,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.913,
+     "acc": 1.0,
+     "conf": 0.818,
+     "rr": 1.05,
+     "dist": 2.5,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "01c82469f0",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0504-s": {
    "path": "scene/L1-0504-s.mp3",
@@ -78748,14 +82249,44 @@
    "text": "我第一次坐飞机！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.9,
+   "durationSec": 1.91,
    "transcript": "我第一次坐飞机。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "bd3e5917c3c78d7f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5316,
+     "acc": 0.429,
+     "conf": 0.397,
+     "rr": 0.65,
+     "dist": 2.86,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7286,
+     "acc": 0.714,
+     "conf": 0.615,
+     "rr": 0.86,
+     "dist": 2.82,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "c1a9f52908",
+    "bytesBefore": 15980
+   }
   },
   "scene-L1-0498-s": {
    "path": "scene/L1-0498-s.mp3",
@@ -78793,14 +82324,42 @@
    "text": "我七点起床。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.6,
+   "durationSec": 1.62,
    "transcript": "我七点起床。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "74df158f3b535d03",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6809,
+     "acc": 0.6,
+     "conf": 0.565,
+     "rr": 0.8,
+     "dist": 1.82,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8118,
+     "acc": 0.8,
+     "conf": 0.758,
+     "rr": 0.86,
+     "dist": 1.77,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "844f75f13d",
+    "bytesBefore": 13484
+   }
   },
   "scene-L1-0051-s": {
    "path": "scene/L1-0051-s.mp3",
@@ -78808,14 +82367,43 @@
    "text": "穿这个吧！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.3,
+   "durationSec": 1.44,
    "transcript": "穿这个吧。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "7410c91832967bd8",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.6867,
+     "acc": 0.667,
+     "conf": 0.69,
+     "rr": 0.84,
+     "dist": 2.22,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9723,
+     "acc": 1.0,
+     "conf": 0.966,
+     "rr": 0.96,
+     "dist": 0.67,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "19e8380a27",
+    "bytesBefore": 11180
+   }
   },
   "scene-L1-0428-s": {
    "path": "scene/L1-0428-s.mp3",
@@ -78898,14 +82486,42 @@
    "text": "他睡了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.08,
+   "durationSec": 1.12,
    "transcript": "他睡了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "065640bc2f1fdb50",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.04,
+    "before": {
+     "S": 0.7017,
+     "acc": 0.5,
+     "conf": 0.656,
+     "rr": 1.17,
+     "dist": 2.24,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9753,
+     "acc": 1.0,
+     "conf": 0.983,
+     "rr": 1.205,
+     "dist": 1.23,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "01b77c18f5",
+    "bytesBefore": 9452
+   }
   },
   "scene-L1-0348-s": {
    "path": "scene/L1-0348-s.mp3",
@@ -78913,14 +82529,42 @@
    "text": "妹妹在睡觉。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.62,
+   "durationSec": 1.65,
    "transcript": "妹妹在睡觉。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "c2d1f11017f5a300",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8221,
+     "acc": 0.75,
+     "conf": 0.815,
+     "rr": 1.005,
+     "dist": 2.66,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9459,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 0.96,
+     "dist": 2.37,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "11f287f698",
+    "bytesBefore": 13676
+   }
   },
   "scene-L1-0500-s": {
    "path": "scene/L1-0500-s.mp3",
@@ -78973,14 +82617,43 @@
    "text": "我吃完了！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.29,
+   "durationSec": 1.44,
    "transcript": "我吃完了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "413e5e00392c8530",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.389,
+    "before": {
+     "S": 0.3676,
+     "acc": 0.0,
+     "conf": 0.26,
+     "rr": 1.13,
+     "dist": 2.85,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9704,
+     "acc": 1.0,
+     "conf": 0.968,
+     "rr": 0.94,
+     "dist": 0.58,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4e4af3b13d",
+    "bytesBefore": 10988
+   }
   },
   "scene-L1-0473-s": {
    "path": "scene/L1-0473-s.mp3",
@@ -78988,14 +82661,42 @@
    "text": "我正在吃饭。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.5,
+   "durationSec": 1.51,
    "transcript": "我正在吃饭。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ac7e840713e3e60a",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6662,
+     "acc": 0.6,
+     "conf": 0.611,
+     "rr": 0.7,
+     "dist": 2.2,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7928,
+     "acc": 0.8,
+     "conf": 0.75,
+     "rr": 0.82,
+     "dist": 2.32,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "8e71daafc1",
+    "bytesBefore": 12716
+   }
   },
   "scene-L1-0473-d01": {
    "path": "scene/L1-0473-d01.mp3",
@@ -79003,14 +82704,46 @@
    "text": "你在做什么？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.41,
+   "durationSec": 1.44,
    "transcript": "你在做什么?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "7e06591d7ace295c",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.05,
+    "before": {
+     "S": 0.4999,
+     "acc": 0.4,
+     "conf": 0.423,
+     "rr": 0.55,
+     "dist": 2.15,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.6724,
+     "acc": 0.6,
+     "conf": 0.594,
+     "rr": 0.82,
+     "dist": 1.8,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "951160cced",
+    "bytesBefore": 11948
+   }
   },
   "scene-L1-0434-s": {
    "path": "scene/L1-0434-s.mp3",
@@ -79018,14 +82751,45 @@
    "text": "你来一下！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.18,
-   "transcript": "你来一下。",
+   "durationSec": 1.32,
+   "transcript": "你来一下,你来一下,你来一下。",
    "ok": true,
    "check": "exact",
-   "via": "plain",
+   "via": "x3",
    "attempts": 1,
    "hash": "0562ffd6f3211ad7",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.5363,
+     "acc": 0.5,
+     "conf": 0.497,
+     "rr": 0.71,
+     "dist": 3.3,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9633,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 1.02,
+     "dist": 0.52,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ]
+    },
+    "sha": "c099c2b8ed",
+    "bytesBefore": 10220
+   }
   },
   "scene-L1-0388-s": {
    "path": "scene/L1-0388-s.mp3",
@@ -79033,14 +82797,42 @@
    "text": "我很喜欢这个！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.72,
+   "durationSec": 1.74,
    "transcript": "我很喜欢这个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f2d30c0916f0aa1d",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5451,
+     "acc": 0.4,
+     "conf": 0.437,
+     "rr": 0.62,
+     "dist": 1.69,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.961,
+     "acc": 1.0,
+     "conf": 0.959,
+     "rr": 0.95,
+     "dist": 1.13,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "04118bcbea",
+    "bytesBefore": 14444
+   }
   },
   "scene-L1-0001-s": {
    "path": "scene/L1-0001-s.mp3",
@@ -79063,14 +82855,42 @@
    "text": "我想喝奶茶。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.61,
+   "durationSec": 1.63,
    "transcript": "我想喝奶茶。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f1ec89332713a7d4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5865,
+     "acc": 0.4,
+     "conf": 0.54,
+     "rr": 1.16,
+     "dist": 5.31,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7657,
+     "acc": 0.8,
+     "conf": 0.693,
+     "rr": 0.95,
+     "dist": 4.65,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "d2360a593d",
+    "bytesBefore": 13676
+   }
   },
   "scene-L1-0423-s": {
    "path": "scene/L1-0423-s.mp3",
@@ -79078,14 +82898,42 @@
    "text": "爸爸，我要这个！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.64,
+   "durationSec": 1.66,
    "transcript": "爸爸我要这个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "9b5b6cf8a598bc95",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5556,
+     "acc": 0.4,
+     "conf": 0.512,
+     "rr": 0.62,
+     "dist": 2.18,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8279,
+     "acc": 0.8,
+     "conf": 0.785,
+     "rr": 0.88,
+     "dist": 1.45,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "f6d77a421e",
+    "bytesBefore": 13868
+   }
   },
   "scene-L1-0502-s": {
    "path": "scene/L1-0502-s.mp3",
@@ -79198,14 +83046,42 @@
    "text": "你好！认识你很高兴。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.16,
-   "transcript": "你好,认识你很高兴。",
+   "durationSec": 2.18,
+   "transcript": "你好认识你很高兴。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "a8431769cdf3ea6b",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6703,
+     "acc": 0.5,
+     "conf": 0.526,
+     "rr": 1.025,
+     "dist": 2.18,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8435,
+     "acc": 0.875,
+     "conf": 0.766,
+     "rr": 0.89,
+     "dist": 1.94,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "557c4fcdb3",
+    "bytesBefore": 18092
+   }
   },
   "scene-L1-0306-d02": {
    "path": "scene/L1-0306-d02.mp3",
@@ -79213,14 +83089,43 @@
    "text": "我也很高兴认识你！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.07,
+   "durationSec": 2.1,
    "transcript": "我也很高兴认识你。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "ab1485491f556825",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.145,
+    "before": {
+     "S": 0.6304,
+     "acc": 0.625,
+     "conf": 0.532,
+     "rr": 0.59,
+     "dist": 1.61,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8606,
+     "acc": 0.875,
+     "conf": 0.811,
+     "rr": 0.89,
+     "dist": 1.58,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4488fcfdbb",
+    "bytesBefore": 17324
+   }
   },
   "scene-L1-0421-s": {
    "path": "scene/L1-0421-s.mp3",
@@ -79228,14 +83133,42 @@
    "text": "我喜欢我的学校。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.81,
+   "durationSec": 1.82,
    "transcript": "我喜欢我的学校。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "76d49921b88c6cc3",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6623,
+     "acc": 0.6,
+     "conf": 0.627,
+     "rr": 0.58,
+     "dist": 1.23,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8169,
+     "acc": 0.8,
+     "conf": 0.718,
+     "rr": 0.88,
+     "dist": 1.12,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "db4b9bcf83",
+    "bytesBefore": 15212
+   }
   },
   "scene-L1-0419-s": {
    "path": "scene/L1-0419-s.mp3",
@@ -79243,14 +83176,44 @@
    "text": "我们是学生。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.47,
+   "durationSec": 1.48,
    "transcript": "我们是学生。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "4e0c4b686b8c8cfc",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.4619,
+     "acc": 0.333,
+     "conf": 0.313,
+     "rr": 0.55,
+     "dist": 2.58,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.6581,
+     "acc": 0.667,
+     "conf": 0.413,
+     "rr": 0.8,
+     "dist": 2.31,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "561bccd76c",
+    "bytesBefore": 12524
+   }
   },
   "scene-L1-0209-s": {
    "path": "scene/L1-0209-s.mp3",
@@ -79288,14 +83251,40 @@
    "text": "妹妹在房间里学习。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.23,
+   "durationSec": 2.24,
    "transcript": "妹妹在房间里学习。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "7e56416265e2458e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8104,
+     "acc": 0.857,
+     "conf": 0.785,
+     "rr": 0.71,
+     "dist": 1.68,
+     "short": 0,
+     "flags": []
+    },
+    "after": {
+     "S": 0.9439,
+     "acc": 1.0,
+     "conf": 0.944,
+     "rr": 0.9,
+     "dist": 1.32,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "e8f465c592",
+    "bytesBefore": 18476
+   }
   },
   "scene-L1-0323-s": {
    "path": "scene/L1-0323-s.mp3",
@@ -79303,14 +83292,44 @@
    "text": "我去上学了！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.54,
+   "durationSec": 1.55,
    "transcript": "我去上学了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b708f0da3e848b29",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5828,
+     "acc": 0.5,
+     "conf": 0.519,
+     "rr": 0.575,
+     "dist": 2.21,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7643,
+     "acc": 0.75,
+     "conf": 0.733,
+     "rr": 0.77,
+     "dist": 2.12,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "a48e55c66b",
+    "bytesBefore": 13100
+   }
   },
   "scene-L1-0199-s": {
    "path": "scene/L1-0199-s.mp3",
@@ -79363,14 +83382,42 @@
    "text": "这是我的小学。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.57,
+   "durationSec": 1.58,
    "transcript": "这是我的小学。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "081fecb1c949b856",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6474,
+     "acc": 0.6,
+     "conf": 0.616,
+     "rr": 0.52,
+     "dist": 1.24,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9242,
+     "acc": 1.0,
+     "conf": 0.886,
+     "rr": 0.85,
+     "dist": 1.05,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "1902886895",
+    "bytesBefore": 13292
+   }
   },
   "scene-L1-0481-s": {
    "path": "scene/L1-0481-s.mp3",
@@ -79408,14 +83455,42 @@
    "text": "哥哥今年上大学了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.22,
+   "durationSec": 2.24,
    "transcript": "哥哥今年上大学了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "5829b0cb1694a621",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5907,
+     "acc": 0.5,
+     "conf": 0.497,
+     "rr": 0.63,
+     "dist": 2.07,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8257,
+     "acc": 0.833,
+     "conf": 0.822,
+     "rr": 0.775,
+     "dist": 1.59,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "9c85c82273",
+    "bytesBefore": 18476
+   }
   },
   "scene-L1-0063-s": {
    "path": "scene/L1-0063-s.mp3",
@@ -79423,14 +83498,42 @@
    "text": "我是大学生。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.51,
+   "durationSec": 1.54,
    "transcript": "我是大学生。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "cc11ba62bfd82b69",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6113,
+     "acc": 0.6,
+     "conf": 0.534,
+     "rr": 0.62,
+     "dist": 3.37,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7337,
+     "acc": 0.8,
+     "conf": 0.611,
+     "rr": 0.78,
+     "dist": 3.31,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "10d4e4ef37",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0477-s": {
    "path": "scene/L1-0477-s.mp3",
@@ -79543,14 +83646,42 @@
    "text": "妈妈喜欢在家读书。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.19,
+   "durationSec": 2.2,
    "transcript": "妈妈喜欢在家读书。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f3fa00ed1ee794ae",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7162,
+     "acc": 0.667,
+     "conf": 0.681,
+     "rr": 0.775,
+     "dist": 2.55,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8673,
+     "acc": 1.0,
+     "conf": 0.787,
+     "rr": 0.8,
+     "dist": 2.37,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "24a23b8f56",
+    "bytesBefore": 18284
+   }
   },
   "scene-L1-0409-s": {
    "path": "scene/L1-0409-s.mp3",
@@ -79663,14 +83794,42 @@
    "text": "妈妈今天很忙。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.92,
+   "durationSec": 1.95,
    "transcript": "妈妈今天很忙。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "eddada6bd0ddefe7",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5832,
+     "acc": 0.4,
+     "conf": 0.302,
+     "rr": 3.095,
+     "dist": 1.93,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9584,
+     "acc": 1.0,
+     "conf": 0.918,
+     "rr": 1.03,
+     "dist": 1.27,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "038b73a7a0",
+    "bytesBefore": 15980
+   }
   },
   "scene-L1-0417-s": {
    "path": "scene/L1-0417-s.mp3",
@@ -79708,14 +83867,43 @@
    "text": "你没事吧？",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.19,
+   "durationSec": 1.33,
    "transcript": "你没事吧?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f6256bc7ad9fef1e",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "level",
+    "stretch": 1.263,
+    "before": {
+     "S": 0.5136,
+     "acc": 0.333,
+     "conf": 0.404,
+     "rr": 1.16,
+     "dist": 3.24,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9155,
+     "acc": 1.0,
+     "conf": 0.753,
+     "rr": 0.94,
+     "dist": 0.64,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "58c7656d5f",
+    "bytesBefore": 10220
+   }
   },
   "scene-L1-0235-d02": {
    "path": "scene/L1-0235-d02.mp3",
@@ -79723,14 +83911,43 @@
    "text": "没事，没事！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.46,
+   "durationSec": 1.53,
    "transcript": "没事没事。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "27f4b856f0e2d43c",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.316,
+    "before": {
+     "S": 0.8445,
+     "acc": 1.0,
+     "conf": 0.894,
+     "rr": 0.59,
+     "dist": 1.32,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9805,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.95,
+     "dist": 0.53,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "ffe9453d5d",
+    "bytesBefore": 12332
+   }
   },
   "scene-L1-0028-s": {
    "path": "scene/L1-0028-s.mp3",
@@ -79768,14 +83985,42 @@
    "text": "妈妈，我不想去看病！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.08,
-   "transcript": "妈妈,我不想去看病。",
+   "durationSec": 2.1,
+   "transcript": "妈妈我不想去看病。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "c8dda9e256087b1f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6645,
+     "acc": 0.714,
+     "conf": 0.609,
+     "rr": 0.48,
+     "dist": 2.03,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9175,
+     "acc": 1.0,
+     "conf": 0.928,
+     "rr": 0.81,
+     "dist": 1.6,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "5d2cd9ce8d",
+    "bytesBefore": 17324
+   }
   },
   "scene-L1-0429-s": {
    "path": "scene/L1-0429-s.mp3",
@@ -79828,14 +84073,44 @@
    "text": "我买了两件衣服。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.83,
+   "durationSec": 1.84,
    "transcript": "我买了两件衣服。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "a82fe77546acf2a7",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5867,
+     "acc": 0.333,
+     "conf": 0.409,
+     "rr": 1.025,
+     "dist": 1.94,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7981,
+     "acc": 0.833,
+     "conf": 0.597,
+     "rr": 0.94,
+     "dist": 1.84,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "sha": "0fd36d3f42",
+    "bytesBefore": 15404
+   }
   },
   "scene-L1-0513-s": {
    "path": "scene/L1-0513-s.mp3",
@@ -79858,14 +84133,42 @@
    "text": "这个多少钱？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.52,
+   "durationSec": 1.53,
    "transcript": "这个多少钱?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "1fd9d062d4bafdf2",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7822,
+     "acc": 0.8,
+     "conf": 0.796,
+     "rr": 0.65,
+     "dist": 1.6,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9437,
+     "acc": 1.0,
+     "conf": 0.95,
+     "rr": 0.9,
+     "dist": 1.42,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4094a53597",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0294-d02": {
    "path": "scene/L1-0294-d02.mp3",
@@ -79888,14 +84191,42 @@
    "text": "好，我买一个。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.53,
-   "transcript": "好,我买一个。",
+   "durationSec": 1.55,
+   "transcript": "好我买一个。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "dad0977aa09ae3f4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7548,
+     "acc": 0.8,
+     "conf": 0.757,
+     "rr": 0.55,
+     "dist": 1.46,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9512,
+     "acc": 1.0,
+     "conf": 0.943,
+     "rr": 0.91,
+     "dist": 0.99,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4d0a6d26e5",
+    "bytesBefore": 12908
+   }
   },
   "scene-L1-0203-s": {
    "path": "scene/L1-0203-s.mp3",
@@ -79933,14 +84264,42 @@
    "text": "能便宜一点儿吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.71,
+   "durationSec": 1.72,
    "transcript": "能便宜一点吗?",
    "ok": true,
    "check": "erhua",
    "via": "plain",
    "attempts": 1,
    "hash": "6ce97c645ca3946f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5943,
+     "acc": 0.5,
+     "conf": 0.537,
+     "rr": 0.8,
+     "dist": 4.49,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9093,
+     "acc": 1.0,
+     "conf": 0.79,
+     "rr": 0.915,
+     "dist": 1.27,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "14c8182ed5",
+    "bytesBefore": 14444
+   }
   },
   "scene-L1-0519-d01": {
    "path": "scene/L1-0519-d01.mp3",
@@ -79948,14 +84307,43 @@
    "text": "这个十块。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.29,
-   "transcript": "这个石块",
+   "durationSec": 1.47,
+   "transcript": "这个石块。",
    "ok": true,
    "check": "homophone",
    "via": "plain",
    "attempts": 1,
    "hash": "aac1117522ae8a1f",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.7925,
+     "acc": 1.0,
+     "conf": 0.967,
+     "rr": 0.405,
+     "dist": 1.81,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9772,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.94,
+     "dist": 0.49,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "4f3183a5ac",
+    "bytesBefore": 10988
+   }
   },
   "scene-L1-0519-d03": {
    "path": "scene/L1-0519-d03.mp3",
@@ -80085,14 +84473,42 @@
    "text": "爸爸在看电视。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.83,
+   "durationSec": 1.84,
    "transcript": "爸爸在看电视。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "e9adab2187ce6863",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.8303,
+     "acc": 1.0,
+     "conf": 0.863,
+     "rr": 0.46,
+     "dist": 1.65,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9551,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.9,
+     "dist": 1.28,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "9852e484a4",
+    "bytesBefore": 15404
+   }
   },
   "scene-L1-0079-s": {
    "path": "scene/L1-0079-s.mp3",
@@ -80167,7 +84583,35 @@
    "via": "plain",
    "attempts": 1,
    "hash": "876acec6e92a6211",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7535,
+     "acc": 0.857,
+     "conf": 0.788,
+     "rr": 0.42,
+     "dist": 1.65,
+     "short": 0,
+     "flags": [
+      "nada_lemah"
+     ]
+    },
+    "after": {
+     "S": 0.9334,
+     "acc": 1.0,
+     "conf": 0.962,
+     "rr": 0.82,
+     "dist": 1.26,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "5bc5b9280c",
+    "bytesBefore": 20396
+   }
   },
   "scene-L1-0141-s": {
    "path": "scene/L1-0141-s.mp3",
@@ -80220,14 +84664,46 @@
    "text": "这只猫很小。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.55,
+   "durationSec": 1.59,
    "transcript": "这只猫很小。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "f3ffaabeb14f47d4",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.2,
+    "before": {
+     "S": 0.5595,
+     "acc": 0.4,
+     "conf": 0.444,
+     "rr": 0.83,
+     "dist": 2.26,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.6728,
+     "acc": 0.6,
+     "conf": 0.556,
+     "rr": 0.895,
+     "dist": 2.11,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "c78e1d1416",
+    "bytesBefore": 13100
+   }
   },
   "scene-L1-0411-s": {
    "path": "scene/L1-0411-s.mp3",
@@ -80235,14 +84711,46 @@
    "text": "我有一个新朋友！",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.75,
+   "durationSec": 1.77,
    "transcript": "我有一个新朋友。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "7bb7b77b557d6917",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.05,
+    "before": {
+     "S": 0.514,
+     "acc": 0.5,
+     "conf": 0.463,
+     "rr": 0.375,
+     "dist": 2.26,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.669,
+     "acc": 0.667,
+     "conf": 0.591,
+     "rr": 0.69,
+     "dist": 2.14,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "sha": "9ea32069b0",
+    "bytesBefore": 14828
+   }
   },
   "scene-L1-0212-s": {
    "path": "scene/L1-0212-s.mp3",
@@ -80250,14 +84758,43 @@
    "text": "今天很冷。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.39,
+   "durationSec": 1.5,
    "transcript": "今天很冷。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "a0e58de8d2b3d837",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "level",
+    "stretch": 1.389,
+    "before": {
+     "S": 0.6719,
+     "acc": 0.5,
+     "conf": 0.577,
+     "rr": 2.47,
+     "dist": 1.34,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.9453,
+     "acc": 1.0,
+     "conf": 0.909,
+     "rr": 0.91,
+     "dist": 0.84,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "d1b08ba946",
+    "bytesBefore": 11756
+   }
   },
   "scene-L1-0304-s": {
    "path": "scene/L1-0304-s.mp3",
@@ -80280,14 +84817,44 @@
    "text": "外边雨很大。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.55,
+   "durationSec": 1.59,
    "transcript": "外边雨很大。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "14985a450f5d87b9",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.5,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.5943,
+     "acc": 0.5,
+     "conf": 0.482,
+     "rr": 0.74,
+     "dist": 2.96,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.7843,
+     "acc": 0.75,
+     "conf": 0.653,
+     "rr": 1.13,
+     "dist": 2.49,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "b7d6ecf093",
+    "bytesBefore": 13100
+   }
   },
   "scene-L1-0358-s": {
    "path": "scene/L1-0358-s.mp3",
@@ -80310,14 +84877,42 @@
    "text": "这个真好吃。",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.58,
+   "durationSec": 1.6,
    "transcript": "这个真好吃!",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d5eb95aea6e9eace",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.7413,
+     "acc": 0.6,
+     "conf": 0.685,
+     "rr": 1.0,
+     "dist": 2.4,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.905,
+     "acc": 1.0,
+     "conf": 0.874,
+     "rr": 0.88,
+     "dist": 2.37,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "27b97cf610",
+    "bytesBefore": 13292
+   }
   },
   "scene-B0-ninhao-s": {
    "path": "scene/B0-ninhao-s.mp3",
@@ -80325,14 +84920,42 @@
    "text": "您好！您要什么？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.66,
+   "durationSec": 1.68,
    "transcript": "您好,您要什么?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d37607a2ae00ea2a",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 0.75,
+    "mode": "shape",
+    "stretch": 1.0,
+    "before": {
+     "S": 0.6613,
+     "acc": 0.6,
+     "conf": 0.674,
+     "rr": 0.56,
+     "dist": 1.75,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8295,
+     "acc": 0.8,
+     "conf": 0.822,
+     "rr": 0.84,
+     "dist": 1.44,
+     "short": 0,
+     "flags": []
+    },
+    "sha": "268683e309",
+    "bytesBefore": 14060
+   }
   },
   "scene-B0-ninhao-d02": {
    "path": "scene/B0-ninhao-d02.mp3",
@@ -80340,14 +84963,45 @@
    "text": "我要苹果。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.32,
+   "durationSec": 1.47,
    "transcript": "我要苹果。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "a4bb30aec0a61413",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.5,
+    "before": {
+     "S": 0.5648,
+     "acc": 0.5,
+     "conf": 0.51,
+     "rr": 0.715,
+     "dist": 1.85,
+     "short": 2,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8302,
+     "acc": 0.75,
+     "conf": 0.766,
+     "rr": 0.92,
+     "dist": 0.48,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "20ecc104de",
+    "bytesBefore": 11372
+   }
   },
   "scene-B0-nimenhao-s": {
    "path": "scene/B0-nimenhao-s.mp3",
@@ -80385,14 +85039,45 @@
    "text": "老师好！",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 1.2,
+   "durationSec": 1.27,
    "transcript": "老师好。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "d778470f71551d37",
-   "checkVersion": 5
+   "checkVersion": 5,
+   "tuning": {
+    "method": "psola-tone-4c",
+    "strength": 1.0,
+    "mode": "level",
+    "stretch": 1.238,
+    "before": {
+     "S": 0.3464,
+     "acc": 0.0,
+     "conf": 0.08,
+     "rr": 1.54,
+     "dist": 2.42,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ]
+    },
+    "after": {
+     "S": 0.8025,
+     "acc": 0.667,
+     "conf": 0.702,
+     "rr": 1.2,
+     "dist": 0.38,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ]
+    },
+    "sha": "e1c29f0fce",
+    "bytesBefore": 10220
+   }
   },
   "scene-B0-laoshihao-d02": {
    "path": "scene/B0-laoshihao-d02.mp3",
@@ -80442,7 +85127,7 @@
  },
  "tuning": {
   "task": "4c",
-  "replaced": 1330,
+  "replaced": 1494,
   "note": "file ber-`tuning` disetel nadanya (PSOLA) oleh tone-fix.yml; build-audio.yml dengan retry_failed/recheck dapat menimpa hanya file yang gagal Whisper."
  }
 }

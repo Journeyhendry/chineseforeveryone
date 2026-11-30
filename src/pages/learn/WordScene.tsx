@@ -1,18 +1,17 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { PlayPreset, SceneIndex, SceneIndexBubble, SceneIndexEntry } from '../../art/scenes/types'
+import type { PlayPreset, SceneIndexBubble } from '../../art/scenes/types'
 import { SpeakerIcon, SpeakerSlowIcon } from '../../components/icons'
 import { useT } from '../../i18n/context'
 import { audioToken, SLOW_RATE, speak, stopAudio, type Voice } from '../../lib/audio'
 import type { Speaker, WordDialog, WordSentence } from '../../lib/lessons'
 import { playLines, type PlayerLine } from '../../lib/line-player'
-import { layoutBubbleText, sanitizeSvg, splitHighlight } from '../../lib/scene-svg'
+import { layoutBubbleText, splitHighlight } from '../../lib/scene-svg'
 import { useSettings } from '../../lib/settings-context'
 import { useAudio, useReducedMotion } from './hooks'
+import { useSceneSvg } from './scene-loader'
 import { TonePinyin } from './parts'
 import { tatoebaUrl } from './text'
 import './scene.css'
-
-const sceneUrl = (file: string) => `${import.meta.env.BASE_URL}art/scenes/${file}`
 
 /** How long each action preset plays (ms); must cover the longest animation in scene.css. */
 const PLAY_MS: Record<PlayPreset, number> = {
@@ -32,21 +31,6 @@ const PLAY_MS: Record<PlayPreset, number> = {
   origin: 3200,
   clock: 2600,
 }
-
-let indexPromise: Promise<SceneIndex | null> | null = null
-
-function loadIndex(): Promise<SceneIndex | null> {
-  indexPromise ??= fetch(sceneUrl('index.json'))
-    .then((r) => (r.ok ? (r.json() as Promise<SceneIndex>) : null))
-    .catch(() => null)
-    .then((idx) => {
-      if (!idx) indexPromise = null
-      return idx
-    })
-  return indexPromise
-}
-
-type Loaded = { wordId: string; entry: SceneIndexEntry; svg: string }
 
 /** One line of the word's sentence / dialog, as shown under the picture and played. */
 interface ShownLine {
@@ -102,32 +86,13 @@ export function WordScene({ wordId, hanzi, sentence, dialog, speakers }: WordSce
   const lang = settings.lang
   const { sourceFor } = useAudio()
   const reduced = useReducedMotion()
-  const [loaded, setLoaded] = useState<Loaded | null>(null)
+  const scene = useSceneSvg(wordId)
   const [current, setCurrent] = useState<number | null>(null)
   const [played, setPlayed] = useState(false)
   const stage = useRef<HTMLButtonElement>(null)
   const timer = useRef<number | undefined>(undefined)
   const stopper = useRef<(() => void) | null>(null)
 
-  useEffect(() => {
-    let alive = true
-    loadIndex()
-      .then(async (idx) => {
-        const entry = idx?.scenes[wordId]
-        if (!entry) return null
-        const r = await fetch(sceneUrl(entry.file))
-        if (!r.ok) return null
-        const svg = sanitizeSvg(await r.text())
-        return svg ? { wordId, entry, svg } : null
-      })
-      .catch(() => null)
-      .then((res) => {
-        if (alive) setLoaded(res)
-      })
-    return () => {
-      alive = false
-    }
-  }, [wordId])
 
   // leaving the word (or the page) stops the sentence
   useEffect(
@@ -142,7 +107,6 @@ export function WordScene({ wordId, hanzi, sentence, dialog, speakers }: WordSce
     [],
   )
 
-  const scene = loaded && loaded.wordId === wordId ? loaded : null
   const lines = sentence ? shownLines(sentence, dialog) : []
   const lineBubbles = scene && !isLegacy(scene.entry.bubbles) ? scene.entry.bubbles : []
   const animate = !reduced && current !== null

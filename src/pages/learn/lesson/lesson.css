@@ -1,0 +1,267 @@
+/* Pelajaran kecil (task 11 stage B). Hanya token dari src/styles/theme.css. */
+
+.learn-lesson {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.lesson-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.lesson-intro > .lesson-badges {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--space-3);
+}
+
+.lesson-hint {
+  margin: 0;
+  max-width: 60ch;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+/* Kenalan kata: kartu kata + kartu adegan berdampingan di layar lebar */
+.lesson-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.lesson-intro-grid > .card {
+  margin: 0;
+}
+
+@media (min-width: 1100px) {
+  .lesson-intro-grid {
+    grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  }
+}
+
+/* Langkah latihan memakai lebar konten yang lentur, bukan kolom sempit */
+.lesson-step.question,
+.lesson-step .question {
+  max-width: min(1200px, 100%);
+}
+
+/* Tebak gambar */
+.prompt-custom {
+  width: 100%;
+}
+
+.prompt-custom .prompt-body {
+  width: 100%;
+}
+
+.lesson-picture {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.lesson-picture-frame {
+  width: min(100%, 560px);
+  aspect-ratio: 4 / 3;
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.lesson-picture-svg,
+.lesson-picture-svg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lesson-picture-tr {
+  margin: 0;
+  font-weight: 700;
+  max-width: 60ch;
+}
+
+.lesson-picture-label {
+  color: var(--tone-label);
+}
+
+/* Pasang pasangan */
+.lesson-match {
+  width: min(100%, 900px);
+  margin: 0 auto;
+}
+
+/* Tulis huruf */
+.lesson-write {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.lesson-write-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  min-width: min(100%, 220px);
+  text-align: center;
+}
+
+.lesson-write-box {
+  width: min(100%, 320px);
+  margin: 0;
+  touch-action: none;
+}
+
+.lesson-write-skip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.lesson-write-skip p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+/* Mini dialog */
+.lesson-dialog-prompt .prompt-body {
+  gap: var(--space-1);
+}
+
+.lesson-dialog-who {
+  font-weight: 800;
+  color: var(--tone-label);
+}
+
+.lesson-dialog-line {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lesson-dialog-hanzi {
+  font-family: var(--font-hanzi);
+  font-weight: 700;
+  font-size: clamp(32px, 7vw, 48px);
+  line-height: 1.2;
+}
+
+.lesson-dialog-pinyin {
+  font-size: 20px;
+}
+
+.lesson-dialog-tr {
+  font-weight: 700;
+}
+
+.lesson-reply {
+  font-size: clamp(22px, 4vw, 30px);
+  overflow-wrap: anywhere;
+}
+
+/* Ringkasan: tokoh keluarga Xiǎo + kartu nilai */
+.lesson-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .lesson-summary {
+    grid-template-columns: minmax(200px, 1fr) minmax(0, 3fr);
+  }
+}
+
+.lesson-summary .result-card {
+  margin: 0;
+}
+
+.lesson-cheer {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.lesson-cheer-img {
+  width: clamp(110px, 18vw, 200px);
+  height: auto;
+  animation: cheer-bounce 900ms ease-in-out 2;
+}
+
+.lesson-cheer-bubble {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--border-w) solid var(--ink);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-btn);
+  background: var(--yellow);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  text-align: center;
+  order: -1;
+}
+
+.lesson-cheer-name {
+  font-size: 14px;
+  font-family: var(--font-body);
+}
+
+@keyframes cheer-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-14px) rotate(-2deg);
+  }
+  70% {
+    transform: translateY(0) rotate(1deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-cheer-img {
+    animation: none;
+  }
+}
+
+/* Balasan dialog (kalimat) butuh baris lebar: 1 kolom di layar sempit, 2 kolom di layar lebar */
+.question .lesson-dialog-choices {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.lesson-dialog-choices .choice-body {
+  align-items: flex-start;
+  text-align: left;
+}
+
+@container (min-width: 640px) {
+  .question .lesson-dialog-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

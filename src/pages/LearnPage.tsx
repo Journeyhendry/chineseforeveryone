@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { NotFoundPage } from './NotFoundPage'
 import { useT } from '../i18n/context'
 import { loadIndex, loadUnit, type LessonIndex, type LessonUnitInfo } from '../lib/lessons'
+import { lessonsOfUnit } from '../lib/lesson-list'
 import { isUnitUnlocked } from '../lib/progress'
 import { parseLearnRoute, useRoute, type LearnRoute } from '../lib/router'
 import { useDocumentTitle, useProgress, useResource } from './learn/hooks'
@@ -16,8 +17,10 @@ import { WordScreen } from './learn/WordScreen'
 const BasicsRoute = lazy(() => import('./learn/basics/BasicsScreens').then((m) => ({ default: m.BasicsRoute })))
 // Game (task 7) dimuat malas supaya bundel awal tidak membengkak.
 const GamesRoute = lazy(() => import('./learn/games/GamesRoute'))
+// Pelajaran kecil (task 11) juga dimuat malas.
+const LessonRoute = lazy(() => import('./learn/lesson/LessonScreen'))
 
-/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, latihan, tes loncat. */
+/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, pelajaran kecil, latihan, tes loncat. */
 export function LearnPage() {
   const route = parseLearnRoute(useRoute().segments)
   const index = useResource('index', loadIndex)
@@ -51,6 +54,16 @@ function UnitRoute({ route, index, info }: { route: LearnRoute; index: LessonInd
       return <WordScreen info={info} data={data.data} n={route.index} />
     case 'practice':
       return <PracticeScreen index={index} info={info} data={data.data} />
+    case 'lesson': {
+      const lessons = lessonsOfUnit(info.id)
+      const lesson = lessons.find((l) => l.order === route.n)
+      if (!lesson) return <LearnNotFound />
+      return (
+        <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
+          <LessonRoute info={info} data={data.data} lesson={lesson} lessonCount={lessons.length} />
+        </Suspense>
+      )
+    }
     case 'games':
     case 'game':
       return (

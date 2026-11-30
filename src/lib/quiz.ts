@@ -119,7 +119,8 @@ const soundKey = (w: QuizWord) => norm(w.pinyin).replace(/[\s'-]/g, '')
 
 // ---------- pembuat soal ----------
 
-function wordQuestion(kind: QuestionKind, answer: QuizWord, group: QuizWord[], rng: () => number): Question {
+/** Satu soal pilihan kata; pengecoh dari `group` (tanpa hanzi/arti kembar, homofon di soal suara). */
+export function wordQuestion(kind: QuestionKind, answer: QuizWord, group: QuizWord[], rng: () => number): Question {
   const picked: QuizWord[] = [answer]
   const clash = (w: QuizWord) =>
     picked.some(

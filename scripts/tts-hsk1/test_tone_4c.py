@@ -414,3 +414,60 @@ def test_relabel_refs_only_untrusted_texts():
     out, n = tt.relabel_refs(refs, trusted={"一个"})
     assert n == 1 and out[0]["tones"] == [4, 2, 3, 2] and out[0]["tonesRaw"] == [1, 2, 3, 2]
     assert out[1]["tones"] == [1, 4]            # kata data HSK 1 dipercaya apa adanya
+
+
+# ---- ronde 2 lanjutan: dua pemotongan, rencana Tahap 0, teknis, pengenal kedua, shard -------------
+
+def test_dp_features_fallback_and_use():
+    import tone_model as tm
+
+    s = {"tone": 2, "c_rel": [float(x) for x in range(10)], "d": 0.3, "vd": 0.25, "r": 5.0}
+    a = tm._dp(s)
+    b = tm._dp({**s, "c0_rel": [0.0] * 10, "d0": 0.4, "vd0": 0.3})
+    assert len(a) == len(b) == tm.GROUPS["dp"]
+    assert a[:10] == s["c_rel"] and b[:10] == [0.0] * 10 and b[-2:] == [0.4, 0.3]
+
+
+def test_dp_fields_from_measurement():
+    assert ts.dp_fields({"c": [1.0]}, 0.0) == {}
+    out = ts.dp_fields({"dp": {"c": [12.0, 14.0], "d": 0.3, "vd": 0.2}}, 10.0)
+    assert out == {"c0_rel": [2.0, 4.0], "d0": 0.3, "vd0": 0.2}
+
+
+def test_make_plan_basics_failures_first_then_flagged_then_control():
+    import rebuild_tone as rb
+
+    manifest = {"files": {"a": {"ok": True}, "b": {"ok": False}, "c": {"ok": True}, "d": {"ok": True, "tuning": {"method": "x"}}, "e": {"ok": True}}}
+    report = {"files": {"a": {"S": 0.2, "flags": ["nada_salah"]}, "b": {"S": 0.9, "flags": []}, "c": {"S": 0.9, "flags": []},
+                        "d": {"S": 0.1, "flags": ["nada_salah"]}, "e": {"S": 0.8, "flags": []}}}
+    plan = rb.make_plan_basics(report, manifest, control=1)
+    assert plan[:2] == ["b", "a"] and "d" not in plan and len(plan) == 3 and plan[2] in ("c", "e")
+
+
+def test_tech_not_worse():
+    import rebuild_tone as rb
+
+    good = {"lufs": -16.1, "tp": -2.0, "clip": 0, "click": False, "cutStart": False, "cutEnd": False}
+    assert rb.tech_not_worse(good, good)
+    assert not rb.tech_not_worse({**good, "lufs": -18.0}, good)
+    assert not rb.tech_not_worse({**good, "tp": -1.0}, good)
+    assert not rb.tech_not_worse({**good, "click": True}, good)          # klik baru
+    assert rb.tech_not_worse({**good, "click": True}, {**good, "click": True})  # klik sudah ada di file lama
+
+
+def test_asr2_edit_distance_and_shards():
+    import asr2
+
+    assert asr2.edit_distance("你好", "你好") == 0 and asr2.edit_distance("你好", "你") == 1 and asr2.edit_distance("", "ab") == 2
+    keys = [f"k{i}" for i in range(200)]
+    parts = [{k for k in keys if asr2.shard_of(k, 4) == s} for s in range(4)]
+    assert set().union(*parts) == set(keys) and all(parts) and sum(map(len, parts)) == 200
+    assert all(asr2.shard_of(k, 4) == ts.shard_of(k, 4) for k in keys)   # pembagian sama di kedua skrip
+
+
+def test_merge_caches(tmp_path):
+    a, b = tmp_path / "a.json", tmp_path / "b.json"
+    a.write_text('{"x": {"sig": 1}}')
+    b.write_text('{"y": {"sig": 2}}')
+    dst = tmp_path / "out" / "m.json"
+    assert ts.merge_caches([a, b], dst) == 2

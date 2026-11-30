@@ -387,6 +387,15 @@ def whisper_check(env: Env, ctx, key: str, mp3: Path) -> dict:
     return {"ok": cand["ok"], "transcript": cand["transcript"], "check": cand["check"], "via": cand["via"], "dur": cand["dur"]}
 
 
+def tech_not_worse(new: dict, old: dict) -> bool:
+    """Standar 1g untuk file pengganti: volume -16 LUFS +-1 dan puncak <= -1.5 dBTP wajib; klik / potong mendadak / klip hanya
+    ditolak bila file lama tidak memilikinya (pendeteksi klik sederhana juga menandai sebagian file asli Kokoro)."""
+    base = {**new, "click": False, "cutStart": False, "cutEnd": False, "clip": 0}
+    if not ts.tech_ok(base):
+        return False
+    return all(not new.get(k) or bool(old.get(k)) for k in ("click", "cutStart", "cutEnd", "clip"))
+
+
 def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
     """Satu file: kandidat -> (urut) encode -> ukur ulang -> volume/puncak -> Whisper; kandidat pertama yang lolos semuanya
     dipakai. File yang sebelumnya gagal Whisper hanya diganti bila penggantinya LOLOS."""
@@ -402,6 +411,7 @@ def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
         res["decision"] = "tetap (tidak ada kandidat yang lebih baik)"
         return res
     notes = []
+    src_tech = ts.technical(tg["src"])
     for s, wav, _ in ranked[:3]:
         mp3 = out_dir / (key + ".mp3")
         mp3.parent.mkdir(parents=True, exist_ok=True)
@@ -416,7 +426,7 @@ def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
             notes.append(f"{s}: setelah enkode skor tidak lebih baik")
             continue
         tech = ts.technical(mp3)
-        if not ts.tech_ok(tech):
+        if not tech_not_worse(tech, src_tech):
             mp3.unlink(missing_ok=True)
             notes.append(f"{s}: volume/puncak/klik tidak lolos ({tech})")
             continue

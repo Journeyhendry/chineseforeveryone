@@ -728,6 +728,15 @@ def neu_gain(after: dict, before: dict) -> float:
 MOS_REVERT = 0.3  # kembali ke versi 4b hanya bila kealamian (UTMOS) naik jelas dan GOP nada M2 tidak turun
 
 
+RANGE_FIX_MIN = 0.3  # batas rentang "diperbaiki": rentang terlebar turun >= 0,3 x rujukan (file sekarang > RANGE_CAP)
+
+
+def range_fixed(old_a: dict, old_b: dict) -> bool:
+    """File sekarang melanggar batas rentang (rentang suku kata terlebar > RANGE_CAP x rujukan) dan kandidat menurunkannya jelas."""
+    b, a = old_b.get("rrMax"), old_a.get("rrMax")
+    return b is not None and a is not None and b > RANGE_CAP and a <= b - RANGE_FIX_MIN
+
+
 def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None, revert: bool = False) -> tuple[bool, str]:
     """Aturan ronde 3: ganti hanya bila pengukur lama TIDAK lebih buruk, M2 TIDAK lebih buruk, dan (M2 membaik ATAU nada
     ringan membaik). revert=True (kembali ke file 4b sebelum penyetelan, khusus butir bernada ringan yang dirusak penyetelan
@@ -753,7 +762,9 @@ def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None, reve
         return True, "M2 naik"
     if neu_gain(old_a, old_b) >= NEU_GAIN:
         return True, "nada ringan naik"
-    return False, "tidak ada yang membaik (M2 / nada ringan)"
+    if range_fixed(old_a, old_b):
+        return True, "batas rentang (rentang berlebih dikurangi)"
+    return False, "tidak ada yang membaik (M2 / nada ringan / rentang)"
 
 
 def transplant_contours(env: Env, key: str, natives: dict, native_ref, p3_ref) -> list[tuple[str, np.ndarray]]:
@@ -851,7 +862,7 @@ def process_r3(env: Env, key: str, out_dir: Path, ctx=None, m2=None, transplant=
     gate_r3 -> volume/puncak -> Whisper. Pembanding = file SEKARANG."""
     before, cands, info = candidates_r3(env, key, transplant)
     tg = env.target(key)
-    res = {"key": key, "collection": env.collection, "kind": tg["kind"], "round": 3, **info,
+    res = {"key": key, "collection": env.collection, "kind": tg["kind"], "round": 3, "rangeRule": True, **info,
            "before": r3_summary(before), "candidates": {c["name"]: r3_summary(c["sm"]) for c in cands}}
     rd = readings_for(env, key)
     m2_b = m2.score(tg["src"], rd) if m2 is not None else None
@@ -982,7 +993,7 @@ def merge_basics(inputs: list[str]) -> None:
 
 LOG_KEYS = ("key", "kind", "control", "decision", "strength", "mode", "stretch", "al", "before", "after", "whisper", "whisper2",
             "candidates", "tech", "round", "choice", "nmode", "why", "source", "m2Before", "m2After", "neutralGainDb", "neutralDur",
-            "triedBefore")
+            "triedBefore", "rangeRule")
 
 
 def fix_log_path(collection: str) -> Path:
@@ -1007,7 +1018,11 @@ def log_results(collection: str, rows: list[dict]) -> list[dict]:
 def processed_r3(collection: str) -> set[str]:
     """Kunci yang sudah diproses ronde 3 (diganti atau tidak), dari log ronde 3: tidak direncanakan lagi."""
     p = R3 / f"tone-fix-log-{collection}.json"
-    return {r["key"] for r in load_json(p)["results"]} if p.exists() else set()
+    if not p.exists():
+        return set()
+    # yang ditolak padahal melanggar batas rentang diproses lagi (aturan "batas rentang" ditambahkan setelah putaran pertama)
+    return {r["key"] for r in load_json(p)["results"]
+            if r.get("decision") == "ganti" or not ((r.get("before") or {}).get("rrMax") or 0) > RANGE_CAP or r.get("rangeRule")}
 
 
 def tuning_entry(r: dict, dst: Path, before_size: int, prev: dict | None) -> dict:

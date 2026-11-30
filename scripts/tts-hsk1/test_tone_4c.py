@@ -724,3 +724,14 @@ def test_gate_r3_revert_rules():
     assert not rb.gate_r3(a, b, {"m2": 0.4, "mos": 2.9}, m2b, revert=True)[0]   # GOP nada turun
     assert not rb.gate_r3({**a, "short": 1}, b, m2a, m2b, revert=True)[0]       # suku kata pendek bertambah
     assert not rb.gate_r3({**a, "neu": 0.7}, b, m2a, m2b, revert=True)[0]       # nada ringan turun
+
+
+def test_gate_r3_range_fix_counts_as_improvement():
+    import rebuild_tone as rb
+
+    b = {"S": 0.96, "acc": 1.0, "short": 0, "neu": None, "rrMax": 4.0}
+    m2 = {"m2": 0.99, "mos": 1.5}
+    assert rb.gate_r3({**b, "S": 0.99, "rrMax": 1.2}, b, m2, m2) == (True, "batas rentang (rentang berlebih dikurangi)")
+    assert not rb.gate_r3({**b, "rrMax": 3.9}, b, m2, m2)[0]                       # hampir tidak berkurang
+    ok = {**b, "rrMax": 1.2}
+    assert not rb.gate_r3(ok, {**b, "rrMax": 1.25}, m2, m2)[0]                      # sekarang tidak melanggar

@@ -4,7 +4,7 @@ import previewScenes from '../../data/hsk2-preview/scenes.json'
 import unitsData from '../../data/hsk1/units.json'
 import wordsData from '../../data/hsk1/words.json'
 import wordSentencesData from '../../data/hsk1/word-sentences.json'
-import { checkAllSceneLines, LINE_FITS, type SceneLinesEntry } from '../lib/scene-lines.ts'
+import { checkAllSceneLines, LINE_FITS, mustSayLines, SCENE_UNITS_DONE, type SceneLinesEntry } from '../lib/scene-lines.ts'
 import { CHARACTERS, EXPRESSIONS, SCENE_EXTRAS, INK, POSE_IDS, SCENE_EXPRESSIONS, VIEWS } from './characters/index.ts'
 import {
   ACT_TARGETS,
@@ -146,10 +146,46 @@ describe('scenes.json', () => {
 describe('task 6c: balloons say the sentence / dialog of the word', () => {
   const entries = (wordSentencesData as { entries: SceneLinesEntry[] }).entries
 
-  it('every keep / rebubble / redraw scene says its sentence or dialog, line by line, without covering a face', () => {
+  it('every scene says its sentence or dialog, line by line, without covering a face', () => {
     expect(checkAllSceneLines(data.scenes, entries)).toEqual([])
     const lineScenes = data.scenes.filter((s) => s.panels.some((p) => (p.bubbles ?? []).some((b) => b.line !== undefined)))
-    expect(lineScenes.length).toBeGreaterThanOrEqual(entries.filter((e) => LINE_FITS.includes(e.scene.fit)).length)
+    // every scene that exists is line-based, and every word that must have one (old scenes + finished units) has one
+    expect(lineScenes).toHaveLength(data.scenes.length)
+    expect(lineScenes.length).toBeGreaterThanOrEqual(entries.filter(mustSayLines).length)
+  })
+
+  it('gives every word of the finished units (SCENE_UNITS_DONE) exactly one scene', () => {
+    const done = units.filter((u) => SCENE_UNITS_DONE.includes(u.id))
+    expect(done.map((u) => u.id)).toEqual([...SCENE_UNITS_DONE])
+    for (const u of done) {
+      for (const w of u.words) expect(data.scenes.filter((s) => s.wordId === w), `${u.id} ${words.get(w)?.hanzi}`).toHaveLength(1)
+    }
+    // scenes exist only for finished units (a unit is added to SCENE_UNITS_DONE when all its scenes are drawn)
+    for (const s of data.scenes) expect(SCENE_UNITS_DONE, `${s.wordId} ${s.hanzi}`).toContain(s.unitId)
+    expect(data.scenes).toHaveLength(done.reduce((n, u) => n + u.words.length, 0))
+  })
+
+  it('gives all 300 HSK 1 words a scene that says its sentence / dialog (stage 4 complete)', () => {
+    expect(SCENE_UNITS_DONE).toEqual(units.map((u) => u.id))
+    expect(words.size).toBe(300)
+    const sceneIds = new Set(data.scenes.map((s) => s.wordId))
+    expect([...words.keys()].filter((id) => !sceneIds.has(id))).toEqual([])
+    expect(data.scenes).toHaveLength(300)
+  })
+
+  it('catches a finished-unit word without a scene', () => {
+    const e = entries.find((x) => x.scene.fit === 'new' && SCENE_UNITS_DONE.includes(x.unit))!
+    expect(e).toBeTruthy()
+    const errors = checkAllSceneLines(data.scenes.filter((s) => s.wordId !== e.wordId), entries)
+    expect(errors.join('\n')).toContain(`${e.wordId} (${e.unit}): fit new but no scene`)
+  })
+
+  it('catches a balloon too small for its text', () => {
+    const e = entries.find((x) => !x.dialog && SCENE_UNITS_DONE.includes(x.unit))!
+    const scene = structuredClone(data.scenes.find((s) => s.wordId === e.wordId)!)
+    const b = scene.panels.flatMap((p) => p.bubbles ?? [])[0]
+    b.w = 24
+    expect(checkAllSceneLines([scene], [e]).join('\n')).toContain('too small')
   })
 
   it('writes line and speaker into index.json so the app can play the lines one by one', () => {
@@ -390,7 +426,7 @@ describe('tahap 4: units u13–u16', () => {
       for (const w of u.words) expect(data.scenes.filter((s) => s.wordId === w), `${u.id} ${words.get(w)?.hanzi}`).toHaveLength(1)
     }
     expect(units.filter((u) => UNITS.includes(u.id)).flatMap((u) => u.words)).toHaveLength(233)
-    expect(data.scenes).toHaveLength(233)
+    expect(data.scenes.filter((s) => UNITS.includes(s.unitId))).toHaveLength(233)
     // every scene of the 56 new words is its own picture
     const fresh = data.scenes.filter((s) => ['u13', 'u14', 'u15', 'u16'].includes(s.unitId) && s.hanzi !== '一下')
     expect(fresh).toHaveLength(56)

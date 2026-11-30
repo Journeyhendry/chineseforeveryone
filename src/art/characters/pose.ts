@@ -86,6 +86,8 @@ export const POSES = {
   pat: { left: { a: 46, el: -6, hand: 'open' }, lean: 4 },
   sit: { sit: true, left: { to: [0.62, 0.98], bend: 'out', front: true, hand: 'fist' }, right: { to: [0.62, 0.98], bend: 'out', front: true, hand: 'fist' } },
   sitReach: { sit: true, left: { a: 96, el: 6, hand: 'open' }, right: { to: [0.62, 0.98], bend: 'out', front: true, hand: 'fist' }, head: 4 },
+  /** sitting with something held up in front of the chest (a mug, a book) */
+  sitHold: { sit: true, left: { to: [0.5, 0.5], bend: 'out', front: true, hand: 'fist' }, right: { to: [0.62, 0.98], bend: 'out', front: true, hand: 'fist' }, head: 3 },
   sitPat: { sit: true, left: { a: 44, el: -6, hand: 'open' }, right: { to: [0.62, 0.98], bend: 'out', front: true, hand: 'fist' } },
   eat: { left: { to: [0.15, -0.32], bend: 'out', front: true, hand: 'fist' }, right: { to: [0.4, 0.62], bend: 'out', front: true, hand: 'fist' }, head: -3 },
   sweep: {

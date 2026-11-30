@@ -5392,6 +5392,1582 @@
         "en": "Big Brother, a university student, carries a laptop in front of the campus: \"我是大学生。\""
       },
       "play": "nod"
+    },
+    {
+      "wordId": "L1-0477",
+      "hanzi": "中国",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "restaurant",
+      "panels": [
+        {
+          "characters": [{"id":"waiter","pose":"offer","expression":"happy","x":96,"act":"arm-left"},{"id":"baba","pose":"sit","expression":"happy","x":258,"y":300},{"id":"meimei","pose":"sit","expression":"surprised","x":372,"y":300,"scale":1.05}],
+          "props": [
+            {"id":"fish-plate","x":22,"y":-4,"hold":[0,"left"],"scale":1.1},
+            {"id":"round-table","x":312,"y":336,"scale":1.05,"front":true},
+            {"id":"steamer","x":250,"y":252,"scale":0.8,"front":true},
+            {"id":"noodle-bowl","x":368,"y":250,"scale":0.8,"front":true},
+            {"id":"dumpling","x":312,"y":258,"scale":1.1,"repeat":3,"dx":22,"front":true},
+            {"id":"steam","x":250,"y":214,"scale":0.6,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":16,"w":200,"h":53,"text":"这是中国菜。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Pelayan restoran membawa piring ikan ke meja Ayah dan Adik yang penuh bakpao, pangsit dan mi: \"这是中国菜。\"",
+        "en": "The waiter brings a plate of fish to the table where Dad and Little Sister sit with buns, dumplings and noodles: \"这是中国菜。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0128",
+      "hanzi": "国",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"wave","expression":"happy","x":130,"scale":1.1,"act":"arm-left"},{"id":"classmate","pose":"pointSelf","expression":"happy","x":350,"scale":0.8,"flip":true}],
+          "props": [
+            {"id":"blackboard","x":240,"y":214,"scale":0.8},
+            {"id":"schoolbag","x":0,"y":56,"hold":[1,"left"],"scale":0.7}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":40,"w":196,"h":53,"text":"你是哪国人？","highlight":true,"line":0},{"from":1,"x":262,"y":26,"w":210,"h":53,"text":"我是印尼人。","highlight":false,"line":1}]
+        }
+      ],
+      "alt": {
+        "id": "Di kelas, Adik menyapa teman sekelas yang baru: \"你是哪国人？\" Ia menunjuk dirinya: \"我是印尼人。\"",
+        "en": "In the classroom Little Sister greets a new classmate: \"你是哪国人？\" He points to himself: \"我是印尼人。\""
+      },
+      "play": "wave"
+    },
+    {
+      "wordId": "L1-0479",
+      "hanzi": "中文",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"boy","pose":"sit","expression":"happy","x":96,"y":290},{"id":"meimei","pose":"sit","expression":"happy","x":240,"y":290,"act":"head"},{"id":"girl","pose":"sit","expression":"happy","x":384,"y":290}],
+          "props": [
+            {"id":"chair","x":96,"y":318},
+            {"id":"chair","x":240,"y":318},
+            {"id":"chair","x":384,"y":318},
+            {"id":"desk","x":96,"y":336,"scale":0.95,"front":true},
+            {"id":"desk","x":240,"y":336,"scale":0.95,"front":true},
+            {"id":"desk","x":384,"y":336,"scale":0.95,"front":true},
+            {"id":"book","x":96,"y":270,"scale":1.05,"color":"#E5484D","front":true},
+            {"id":"book","x":240,"y":270,"scale":1.05,"color":"#E5484D","front":true},
+            {"id":"book","x":384,"y":270,"scale":1.05,"color":"#E5484D","front":true}
+          ],
+          "bubbles": [{"from":1,"x":110,"y":16,"w":260,"h":53,"text":"我们在学习中文。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik dan dua temannya duduk di meja kelas, masing-masing membaca buku Mandarin yang sama: \"我们在学习中文。\"",
+        "en": "Little Sister and two friends sit at their classroom desks, each reading the same Chinese book: \"我们在学习中文。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0136",
+      "hanzi": "汉语",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"stand","expression":"happy","x":110,"scale":1.1},{"id":"classmate","pose":"pinch","expression":"happy","x":310,"scale":0.95,"flip":true,"act":"arm-left"}],
+          "props": [
+            {"id":"blackboard","x":220,"y":200,"scale":0.7}
+          ],
+          "bubbles": [{"from":1,"x":290,"y":4,"w":176,"h":97,"text":"我会说一点儿汉语。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Teman sekelas tersenyum malu sambil menunjukkan \"sedikit\" dengan dua jari: \"我会说一点儿汉语。\"",
+        "en": "A classmate smiles shyly and shows \"a little\" with two fingers: \"我会说一点儿汉语。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0137",
+      "hanzi": "汉字",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "home",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"sitReach","expression":"happy","view":"side","x":150,"y":290,"scale":1.1,"act":"head"}],
+          "props": [
+            {"id":"chair","x":138,"y":318,"scale":1.05},
+            {"id":"desk","x":300,"y":336,"scale":1.35,"front":true},
+            {"id":"grid-book","x":300,"y":242,"scale":1.05,"value":"人日月","front":true},
+            {"id":"pencil","x":214,"y":226,"rotate":30,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":20,"y":30,"w":186,"h":53,"text":"我在学汉字。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik duduk di meja dan menulis huruf Mandarin (人, 日, 月) di buku kotak-kotak: \"我在学汉字。\"",
+        "en": "Little Sister sits at her desk writing Chinese characters (人, 日, 月) in a squared exercise book: \"我在学汉字。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0488",
+      "hanzi": "字",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"yeye","pose":"headScratch","expression":"surprised","x":160,"act":"head"}],
+          "props": [
+            {"id":"table","x":340,"y":336,"value":"170"},
+            {"id":"hard-char","x":340,"y":266,"scale":1.15},
+            {"id":"question","x":252,"y":196,"scale":1.1}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":20,"w":250,"h":53,"text":"这个字我不认识。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakek menggaruk kepala memandangi satu huruf Mandarin yang rumit di kartu: \"这个字我不认识。\"",
+        "en": "Grandpa scratches his head looking at one complicated Chinese character on a card: \"这个字我不认识。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0349",
+      "hanzi": "说",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"classmate","pose":"holdUp","expression":"happy","x":120,"scale":0.85,"act":"arm-left"},{"id":"meimei","pose":"point","expression":"happy","x":360,"scale":1.1,"flip":true}],
+          "props": [
+            {"id":"apple","x":0,"y":6,"hold":[0,"left"],"scale":1.4}
+          ],
+          "bubbles": [{"from":0,"x":6,"y":8,"w":250,"h":53,"text":"这个用汉语怎么说？","highlight":true,"line":0},{"from":1,"x":340,"y":74,"w":120,"h":53,"text":"苹果。","highlight":false,"line":1},{"from":0,"x":160,"y":70,"w":176,"h":50,"text":"苹果！谢谢你！","highlight":false,"line":2}]
+        }
+      ],
+      "alt": {
+        "id": "Teman sekelas mengangkat sebuah apel: \"这个用汉语怎么说？\" Adik menjawab: \"苹果。\" Ia senang: \"苹果！谢谢你！\"",
+        "en": "A classmate holds up an apple: \"这个用汉语怎么说？\" Little Sister answers: \"苹果。\" He is pleased: \"苹果！谢谢你！\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0350",
+      "hanzi": "说话",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"teacher","pose":"shush","expression":"neutral","x":110,"act":"arm-left"},{"id":"boy","pose":"sit","expression":"surprised","x":300,"y":290,"flip":true},{"id":"girl","pose":"sit","expression":"surprised","x":412,"y":290,"flip":true}],
+          "props": [
+            {"id":"chair","x":300,"y":318},
+            {"id":"chair","x":412,"y":318},
+            {"id":"desk","x":356,"y":336,"scale":1.45,"front":true},
+            {"id":"book","x":300,"y":270,"variant":"closed","front":true},
+            {"id":"book","x":412,"y":270,"variant":"closed","color":"#2F9E44","front":true}
+          ],
+          "bubbles": [{"from":0,"x":140,"y":20,"w":200,"h":53,"text":"不要说话了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Guru menempelkan telunjuk di bibir; dua murid yang tadi mengobrol langsung diam: \"不要说话了。\"",
+        "en": "The teacher puts a finger to her lips and the two chatting pupils go quiet at once: \"不要说话了。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0090",
+      "hanzi": "读",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"teacher","pose":"stand","expression":"happy","x":100,"act":"head"},{"id":"meimei","pose":"wave","expression":"happy","x":330,"scale":1.1,"act":"arm-left"}],
+          "props": [
+            {"id":"blackboard","x":200,"y":236,"scale":0.6},
+            {"id":"book","x":4,"y":4,"hold":[1,"right"],"scale":1.2,"color":"#4C9BE8"}
+          ],
+          "bubbles": [{"from":1,"x":150,"y":16,"w":160,"h":97,"text":"老师，我来读！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di kelas Adik berdiri memegang buku terbuka dan mengangkat tangan ke arah guru: \"老师，我来读！\"",
+        "en": "In class Little Sister stands with an open book and raises her hand to the teacher: \"老师，我来读！\""
+      },
+      "play": "wave"
+    },
+    {
+      "wordId": "L1-0091",
+      "hanzi": "读书",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":84,"scale":1.1},{"id":"mama","pose":"sit","expression":"happy","x":330,"y":300,"act":"head"}],
+          "props": [
+            {"id":"sofa","x":330,"y":336,"scale":1.15},
+            {"id":"book","x":330,"y":262,"scale":1.4,"color":"#F06595","front":true},
+            {"id":"tea-cup","x":440,"y":336}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":176,"h":97,"text":"妈妈喜欢在家读书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu duduk santai di sofa membaca buku; Adik menunjuk Ibu: \"妈妈喜欢在家读书。\"",
+        "en": "Mom sits relaxing on the sofa reading a book; Little Sister points at her: \"妈妈喜欢在家读书。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0409",
+      "hanzi": "写",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "home",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"holdObject","expression":"happy","x":250,"scale":1.2,"act":"char"}],
+          "props": [
+            {"id":"name-paper","x":-20,"y":66,"hold":[0,"left"],"scale":1.05},
+            {"id":"desk","x":400,"y":336},
+            {"id":"pencil","x":380,"y":266,"rotate":70},
+            {"id":"sparkle","x":150,"y":150},
+            {"id":"sparkle","x":360,"y":120}
+          ],
+          "bubbles": [{"from":0,"x":14,"y":14,"w":176,"h":97,"text":"我会写我的名字了！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik dengan bangga mengangkat kertas berisi namanya yang baru ditulis: \"我会写我的名字了！\"",
+        "en": "Little Sister proudly holds up a sheet with her name she has just written: \"我会写我的名字了！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0361",
+      "hanzi": "听",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "classroom",
+      "panels": [
+        {
+          "characters": [{"id":"teacher","pose":"point","expression":"surprised","x":90,"act":"arm-left"},{"id":"meimei","pose":"sit","expression":"happy","x":250,"y":290},{"id":"boy","pose":"sit","expression":"neutral","x":380,"y":290,"view":"side"}],
+          "props": [
+            {"id":"window","x":440,"y":150},
+            {"id":"bird","x":432,"y":120},
+            {"id":"chair","x":250,"y":318},
+            {"id":"chair","x":380,"y":318},
+            {"id":"desk","x":250,"y":336,"scale":0.95,"front":true},
+            {"id":"desk","x":380,"y":336,"scale":0.95,"front":true},
+            {"id":"book","x":250,"y":270,"front":true},
+            {"id":"book","x":380,"y":270,"variant":"closed","front":true}
+          ],
+          "bubbles": [{"from":0,"x":130,"y":20,"w":196,"h":53,"text":"你们在听吗？","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Guru bertanya ke kelas; Adik memperhatikan, tetapi satu murid melamun melihat burung di luar jendela: \"你们在听吗？\"",
+        "en": "The teacher asks the class; Little Sister is paying attention but one pupil is daydreaming at a bird outside the window: \"你们在听吗？\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0363",
+      "hanzi": "听见",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"callOut","expression":"happy","x":110,"scale":1.1},{"id":"yeye","pose":"holdEar","expression":"surprised","x":320,"flip":true,"act":"head"}],
+          "props": [
+            {"id":"sound-lines","x":190,"y":200,"scale":0.8}
+          ],
+          "bubbles": [{"from":1,"x":290,"y":4,"w":180,"h":97,"text":"你说什么？我没听见。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik memanggil Kakek, tetapi Kakek menempelkan tangan di telinga: \"你说什么？我没听见。\"",
+        "en": "Little Sister calls to Grandpa, but he cups his hand to his ear: \"你说什么？我没听见。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0192",
+      "hanzi": "看",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"pointUp","expression":"happy","x":150,"scale":1.1,"act":"arm-left"},{"id":"gege","pose":"stand","expression":"surprised","x":300}],
+          "props": [
+            {"id":"plane","x":380,"y":110,"scale":1.6,"roles":["from-left"]},
+            {"id":"contrail","x":330,"y":92},
+            {"id":"tree","x":440,"y":260}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":40,"w":150,"h":97,"text":"你看，那是飞机！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di taman Adik menunjuk pesawat di langit; Kakak ikut mendongak: \"你看，那是飞机！\"",
+        "en": "In the park Little Sister points at a plane in the sky and Big Brother looks up too: \"你看，那是飞机！\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0195",
+      "hanzi": "看见",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"lookFor","expression":"neutral","x":96,"scale":1.1},{"id":"gege","pose":"shrug","expression":"surprised","x":425,"flip":true,"act":"char"}],
+          "props": [
+            {"id":"cat","x":352,"y":330,"scale":1.1},
+            {"id":"sofa","x":232,"y":336,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":30,"w":176,"h":97,"text":"你看见我的猫了吗？","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik mencari-cari kucingnya di ruang tamu dan bertanya pada Kakak; ekor kucing mengintip dari balik sofa: \"你看见我的猫了吗？\"",
+        "en": "Little Sister searches the living room for her cat and asks Big Brother; the cat's tail peeks out from behind the sofa: \"你看见我的猫了吗？\""
+      },
+      "play": "shrug"
+    },
+    {
+      "wordId": "L1-0173",
+      "hanzi": "见",
+      "unitId": "u17",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"friend","pose":"waveBye","expression":"happy","x":200,"act":"arm-left"},{"id":"gege","pose":"wave","expression":"happy","x":410,"flip":true}],
+          "props": [
+            {"id":"gate","x":200,"y":336,"scale":1.1},
+            {"id":"schoolbag","x":0,"y":50,"hold":[1,"right"],"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":20,"w":196,"h":53,"text":"下个星期见！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di depan gerbang teman melambai pamit kepada Kakak: \"下个星期见！\"",
+        "en": "In front of the gate a friend waves goodbye to Big Brother: \"下个星期见！\""
+      },
+      "play": "wave"
+    },
+    {
+      "wordId": "L1-0124",
+      "hanzi": "工作",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "office",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":86,"scale":1.1,"act":"arm-left"},{"id":"baba","pose":"sit","expression":"happy","x":268,"y":300}],
+          "props": [
+            {"id":"chair","x":268,"y":330,"scale":1.2},
+            {"id":"desk","x":330,"y":336,"scale":1.45,"front":true},
+            {"id":"computer","x":372,"y":235,"scale":0.95,"front":true},
+            {"id":"paper-stack","x":200,"y":235,"scale":0.9,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":30,"w":176,"h":97,"text":"爸爸在公司工作。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik mengunjungi kantor Ayah; Ayah duduk di meja kerja di depan komputer: \"爸爸在公司工作。\"",
+        "en": "Little Sister visits Dad's office; Dad sits at his desk in front of a computer: \"爸爸在公司工作。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0316",
+      "hanzi": "上班",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home-left",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"wave","expression":"happy","x":96,"scale":1.05},{"id":"mama","pose":"waveBye","expression":"happy","x":300,"view":"side","roles":["mover","from-left"]}],
+          "props": [
+            {"id":"clock","x":220,"y":110,"value":"0800","scale":0.8},
+            {"id":"door","x":410,"y":336,"variant":"open"},
+            {"id":"handbag","x":4,"y":34,"hold":[1,"right"],"scale":1.1}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":6,"w":176,"h":97,"text":"妈妈八点去上班。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Jam dinding menunjukkan pukul delapan; Ibu membawa tas dan berjalan ke pintu. Adik melambai: \"妈妈八点去上班。\"",
+        "en": "The wall clock shows eight o'clock; Mom takes her bag and walks to the door. Little Sister waves: \"妈妈八点去上班。\""
+      },
+      "play": "move-to"
+    },
+    {
+      "wordId": "L1-0390",
+      "hanzi": "下班",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home-left",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"armsOpen","expression":"happy","x":190,"scale":1.05,"act":"char"},{"id":"baba","pose":"wave","expression":"happy","x":370,"flip":true}],
+          "props": [
+            {"id":"moon","x":72,"y":98,"scale":0.5},
+            {"id":"door","x":420,"y":336,"variant":"open"},
+            {"id":"briefcase","x":0,"y":40,"hold":[1,"right"],"scale":1.1}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":30,"w":210,"h":53,"text":"爸爸下班回家了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Malam hari Ayah masuk rumah membawa tas kerja; Adik berlari menyambut: \"爸爸下班回家了。\"",
+        "en": "In the evening Dad comes in with his briefcase and Little Sister runs to meet him: \"爸爸下班回家了。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0230",
+      "hanzi": "忙",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "office",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"shrug","expression":"surprised","x":86,"act":"char"},{"id":"mama","pose":"holdEar","expression":"surprised","x":320}],
+          "props": [
+            {"id":"phone","x":0,"y":30,"hold":[1,"left"],"scale":0.9},
+            {"id":"desk","x":320,"y":336,"scale":1.5,"front":true},
+            {"id":"laptop","x":300,"y":231,"scale":1.4,"front":true},
+            {"id":"paper-stack","x":400,"y":231,"scale":1.1,"front":true},
+            {"id":"paper-stack","x":230,"y":231,"scale":0.9,"front":true},
+            {"id":"sweat","x":368,"y":128}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":8,"w":196,"h":53,"text":"妈妈今天很忙。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu menelepon sambil bekerja di laptop dengan tumpukan kertas di meja; Kakak berkata: \"妈妈今天很忙。\"",
+        "en": "Mom is on the phone while working on her laptop, with piles of paper on the desk. Big Brother says: \"妈妈今天很忙。\""
+      },
+      "play": "shrug"
+    },
+    {
+      "wordId": "L1-0417",
+      "hanzi": "休息",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"sit","expression":"happy","x":190,"y":304,"act":"head"},{"id":"gege","pose":"sit","expression":"happy","x":300,"y":304}],
+          "props": [
+            {"id":"tree","x":420,"y":270,"scale":1.2},
+            {"id":"bench","x":246,"y":336,"scale":2.6},
+            {"id":"water-bottle","x":0,"y":24,"hold":[1,"left"],"scale":0.8},
+            {"id":"sweat","x":236,"y":120},
+            {"id":"sweat","x":342,"y":126}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":14,"w":210,"h":53,"text":"我们休息一下吧。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah dan Kakak yang lelah dan berkeringat duduk di bangku taman; Kakak memegang sebotol air. Ayah: \"我们休息一下吧。\"",
+        "en": "Tired, sweaty Dad and Big Brother sit on a park bench; Big Brother holds a bottle of water. Dad: \"我们休息一下吧。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0335",
+      "hanzi": "事",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "kitchen",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"reach","expression":"happy","x":190,"scale":1.05,"act":"arm-left"},{"id":"mama","pose":"hold","expression":"surprised","x":300,"flip":true,"act":"head"}],
+          "props": [
+            {"id":"stove","x":410,"y":336,"scale":1.3},
+            {"id":"wok","x":30,"y":4,"hold":[1,"left"],"scale":1},
+            {"id":"steam","x":420,"y":230,"scale":0.7}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":40,"w":176,"h":97,"text":"妈妈，我有事问你。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu sedang memasak di dapur; Adik menarik lengan baju Ibu: \"妈妈，我有事问你。\"",
+        "en": "Mom is cooking in the kitchen; Little Sister tugs at her sleeve: \"妈妈，我有事问你。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0235",
+      "hanzi": "没事",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"reach","expression":"surprised","x":140,"act":"arm-left"},{"id":"meimei","pose":"sit","expression":"happy","x":300,"y":336,"scale":1.05}],
+          "props": [
+            {"id":"tree","x":430,"y":270},
+            {"id":"ball","x":400,"y":336},
+            {"id":"dust","x":340,"y":330,"scale":1.4}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":176,"h":53,"text":"你没事吧？","highlight":true,"line":0},{"from":1,"x":260,"y":70,"w":196,"h":53,"text":"没事，没事！","highlight":true,"line":1}]
+        }
+      ],
+      "alt": {
+        "id": "Adik jatuh terduduk di taman; Kakak membungkuk mengulurkan tangan: \"你没事吧？\" Adik tersenyum: \"没事，没事！\"",
+        "en": "Little Sister has fallen and sits on the ground in the park; Big Brother reaches out his hand: \"你没事吧？\" She smiles: \"没事，没事！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0028",
+      "hanzi": "病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"friend","pose":"holdObject","expression":"happy","x":110,"act":"head"},{"id":"gege","pose":"sitHold","expression":"sad","x":330,"y":300}],
+          "props": [
+            {"id":"basket","x":0,"y":40,"hold":[0,"left"],"scale":1},
+            {"id":"sofa","x":330,"y":336,"scale":1.1},
+            {"id":"blanket","x":330,"y":306,"scale":1,"front":true},
+            {"id":"mug","x":8,"y":10,"hold":[1,"left"],"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":8,"w":196,"h":53,"text":"你的病好了吗？","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Teman datang menjenguk membawa sekeranjang buah; Kakak duduk di sofa berselimut: \"你的病好了吗？\"",
+        "en": "A friend comes to visit with a basket of fruit; Big Brother sits on the sofa under a blanket: \"你的病好了吗？\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0329",
+      "hanzi": "生病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"gege","expression":"sad","x":325,"y":228,"scale":0.9,"rotate":-90},{"id":"mama","pose":"offer","expression":"sad","x":420,"flip":true,"act":"arm-left"}],
+          "props": [
+            {"id":"bed","x":250,"y":336,"scale":1.6},
+            {"id":"blanket","x":250,"y":336,"scale":1.6,"front":true},
+            {"id":"towel","x":128,"y":226,"rotate":-90,"scale":0.85,"front":true},
+            {"id":"glass","x":-14,"y":4,"hold":[1,"left"],"color":"#D0EBFF"}
+          ],
+          "bubbles": [{"from":1,"x":10,"y":10,"w":220,"h":97,"text":"哥哥生病了，在家休息。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak berbaring sakit di tempat tidur dengan kompres di dahi; Ibu membawa segelas air: \"哥哥生病了，在家休息。\"",
+        "en": "Big Brother lies sick in bed with a cool cloth on his forehead; Mom brings him a glass of water: \"哥哥生病了，在家休息。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0193",
+      "hanzi": "看病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"reach","expression":"angry","x":190,"scale":1.05,"flip":true,"act":"char"},{"id":"mama","pose":"reach","expression":"happy","x":350,"flip":true}],
+          "props": [
+            {"id":"door","x":96,"y":336},
+            {"id":"handbag","x":0,"y":30,"hold":[1,"right"]}
+          ],
+          "bubbles": [{"from":0,"x":96,"y":10,"w":200,"h":97,"text":"妈妈，我不想去看病！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik berpegangan pada pintu, tidak mau ke dokter; Ibu menggandeng tangannya dengan sabar: \"妈妈，我不想去看病！\"",
+        "en": "Little Sister clings to the door, not wanting to go to the doctor; Mom patiently holds her hand: \"妈妈，我不想去看病！\""
+      },
+      "play": "shake-head"
+    },
+    {
+      "wordId": "L1-0429",
+      "hanzi": "医生",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "clinic",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"bow","expression":"happy","x":140,"act":"char"},{"id":"doctor","pose":"stand","expression":"happy","x":340,"flip":true}],
+          "props": [
+            {"id":"desk","x":430,"y":336,"front":true},
+            {"id":"medicine-box","x":440,"y":266}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":196,"h":53,"text":"医生，谢谢您！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di ruang periksa Kakak membungkuk berterima kasih kepada dokter berjas putih: \"医生，谢谢您！\"",
+        "en": "In the doctor's room Big Brother bows to thank the doctor in a white coat: \"医生，谢谢您！\""
+      },
+      "play": "bow"
+    },
+    {
+      "wordId": "L1-0430",
+      "hanzi": "医院",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"driver","pose":"point","expression":"happy","x":170,"act":"arm-left"}],
+          "props": [
+            {"id":"car","x":60,"y":336,"variant":"taxi","scale":0.8},
+            {"id":"hospital","x":370,"y":330,"scale":0.85}
+          ],
+          "bubbles": [{"from":0,"x":40,"y":20,"w":176,"h":53,"text":"医院在那边。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Sopir taksi menunjuk gedung rumah sakit bertanda palang merah di ujung jalan: \"医院在那边。\"",
+        "en": "The taxi driver points at the hospital building with a red cross at the end of the street: \"医院在那边。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0202",
+      "hanzi": "口",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":96,"scale":1.15,"act":"arm-left"}],
+          "props": [
+            {"id":"family-photo","x":310,"y":202,"scale":1.15},
+            {"id":"digit","x":440,"y":300,"value":"6","scale":0.9}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":166,"h":97,"text":"我家有六口人。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik menunjuk foto keluarga di dinding: Kakek, Nenek, Ayah, Ibu, Kakak dan Adik, enam orang: \"我家有六口人。\"",
+        "en": "Little Sister points at the family photo on the wall: Grandpa, Grandma, Dad, Mom, Big Brother and her, six people: \"我家有六口人。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0228",
+      "hanzi": "买",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"stand","expression":"surprised","x":90,"scale":1.05},{"id":"mama","pose":"holdUpBoth","expression":"happy","x":290,"act":"upper"}],
+          "props": [
+            {"id":"garment","x":0,"y":-4,"hold":[1,"left"],"variant":"shirt","color":"#74C0FC","scale":0.95},
+            {"id":"garment","x":0,"y":-4,"hold":[1,"right"],"variant":"dress","scale":0.95},
+            {"id":"shopping-bag","x":420,"y":336,"scale":1.6}
+          ],
+          "bubbles": [{"from":1,"x":150,"y":6,"w":236,"h":53,"text":"我买了两件衣服。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu pulang belanja dan mengangkat dua baju baru (kemeja biru dan gaun merah muda) dari tas belanja: \"我买了两件衣服。\"",
+        "en": "Mom is back from shopping and holds up two new clothes (a blue shirt and a pink dress) from her shopping bag: \"我买了两件衣服。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0513",
+      "hanzi": "卖",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"point","expression":"happy","x":76,"act":"arm-left"},{"id":"seller","pose":"stand","expression":"happy","x":330,"scale":0.9}],
+          "props": [
+            {"id":"shopfront","x":330,"y":336,"scale":0.85},
+            {"id":"shop-sign","x":360,"y":126,"scale":0.95},
+            {"id":"counter","x":330,"y":336,"scale":0.8,"color":"#F4A261","front":true},
+            {"id":"steamer","x":290,"y":262,"scale":0.8,"front":true},
+            {"id":"plate","x":370,"y":262,"front":true},
+            {"id":"dumpling","x":370,"y":256,"repeat":3,"dx":16,"scale":0.8,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":126,"y":6,"w":150,"h":97,"text":"这家店卖饺子。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah menunjuk toko kecil yang papannya bergambar pangsit; penjual menyiapkan pangsit di etalase: \"这家店卖饺子。\"",
+        "en": "Dad points at a small shop whose sign shows dumplings; the seller has dumplings on the counter: \"这家店卖饺子。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0294",
+      "hanzi": "钱",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"holdUp","expression":"happy","x":110,"act":"arm-left"},{"id":"seller","pose":"count","expression":"happy","x":370,"flip":true,"fingers":10}],
+          "props": [
+            {"id":"bowl","x":4,"y":10,"hold":[0,"left"],"scale":1.3},
+            {"id":"market-stall","x":360,"y":336,"scale":0.9,"front":true},
+            {"id":"bowl","x":310,"y":268,"repeat":3,"dx":46,"scale":1.1,"front":true},
+            {"id":"price-tag","x":360,"y":320,"value":"10","scale":0.9,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":6,"y":6,"w":210,"h":53,"text":"这个多少钱？","highlight":true,"line":0},{"from":1,"x":330,"y":6,"w":120,"h":53,"text":"十块。","highlight":false,"line":1},{"from":0,"x":146,"y":62,"w":180,"h":46,"text":"好，我买一个。","highlight":false,"line":2}]
+        }
+      ],
+      "alt": {
+        "id": "Di pasar Nenek mengangkat sebuah mangkuk dan bertanya: \"这个多少钱？\" Penjual menunjukkan sepuluh jari: \"十块。\" Nenek: \"好，我买一个。\"",
+        "en": "At the market Grandma holds up a bowl and asks: \"这个多少钱？\" The seller shows ten fingers: \"十块。\" Grandma: \"好，我买一个。\""
+      },
+      "play": "pop-bubble"
+    },
+    {
+      "wordId": "L1-0203",
+      "hanzi": "块",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"seller","pose":"holdUp","expression":"happy","x":120,"act":"arm-left"}],
+          "props": [
+            {"id":"apple","x":4,"y":6,"hold":[0,"left"],"scale":1.5},
+            {"id":"market-stall","x":330,"y":336,"scale":0.9},
+            {"id":"apple","x":330,"y":268,"repeat":7,"dx":30,"scale":1.2},
+            {"id":"apple","x":330,"y":246,"repeat":5,"dx":30,"scale":1.2},
+            {"id":"price-tag","x":330,"y":324,"value":"3","scale":1}
+          ],
+          "bubbles": [{"from":0,"x":180,"y":20,"w":210,"h":53,"text":"苹果三块一个。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Penjual buah mengangkat satu apel di depan tumpukan apel; label harga menunjukkan 3: \"苹果三块一个。\"",
+        "en": "The fruit seller holds up one apple in front of a pile of apples; the price tag shows 3: \"苹果三块一个。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0450",
+      "hanzi": "元",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"stand","expression":"happy","x":90},{"id":"seller","pose":"pointHeld","expression":"happy","x":300,"act":"arm-right"}],
+          "props": [
+            {"id":"shop-shelf","x":430,"y":336,"variant":"books"},
+            {"id":"book","x":0,"y":30,"hold":[1,"left"],"variant":"closed","color":"#2F9E44","scale":2.2},
+            {"id":"price-tag","x":2,"y":4,"hold":[1,"left"],"value":"20","scale":0.62}
+          ],
+          "bubbles": [{"from":1,"x":150,"y":10,"w":210,"h":53,"text":"这本书二十元。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko buku penjual menunjuk label harga 20 di sampul buku untuk Kakak: \"这本书二十元。\"",
+        "en": "In the bookshop the seller points at the price tag 20 on a book cover for Big Brother: \"这本书二十元。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0127",
+      "hanzi": "贵",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"armsOpen","expression":"surprised","x":140,"act":"char"}],
+          "props": [
+            {"id":"table","x":340,"y":336,"value":"180","color":"#E2C29E"},
+            {"id":"handbag","x":330,"y":266,"scale":2.4},
+            {"id":"price-tag","x":380,"y":214,"value":"9999","scale":1},
+            {"id":"sweat","x":196,"y":120}
+          ],
+          "bubbles": [{"from":0,"x":180,"y":20,"w":176,"h":53,"text":"这太贵了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko Ibu kaget melihat label harga 9999 pada sebuah tas: \"这太贵了。\"",
+        "en": "In a shop Mom is shocked by the price tag 9999 on a handbag: \"这太贵了。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0519",
+      "hanzi": "便宜",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"count","expression":"happy","x":100,"fingers":1},{"id":"seller","pose":"pointDown","expression":"happy","x":426,"flip":true,"act":"arm-left"}],
+          "props": [
+            {"id":"market-stall","x":290,"y":336,"scale":0.85},
+            {"id":"orange","x":290,"y":270,"repeat":7,"dx":26,"scale":1.1},
+            {"id":"price-tag","x":245,"y":324,"value":"10","variant":"old","scale":0.8},
+            {"id":"price-tag","x":335,"y":324,"value":"8","color":"#FFD43B","scale":0.9}
+          ],
+          "bubbles": [{"from":1,"x":300,"y":6,"w":172,"h":53,"text":"这个十块。","highlight":false,"line":0},{"from":0,"x":6,"y":6,"w":160,"h":97,"text":"能便宜一点儿吗？","highlight":true,"line":1},{"from":1,"x":190,"y":66,"w":150,"h":50,"text":"好，八块吧。","highlight":false,"line":2}]
+        }
+      ],
+      "alt": {
+        "id": "Di lapak buah penjual berkata \"这个十块。\" Nenek menawar: \"能便宜一点儿吗？\" Penjual mencoret label 10 dan memasang 8: \"好，八块吧。\"",
+        "en": "At the fruit stall the seller says \"这个十块。\" Grandma bargains: \"能便宜一点儿吗？\" The seller crosses out the 10 tag and puts up 8: \"好，八块吧。\""
+      },
+      "play": "pop-bubble"
+    },
+    {
+      "wordId": "L1-0086",
+      "hanzi": "东西",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"hold","expression":"happy","x":160,"act":"head"}],
+          "props": [
+            {"id":"shop-shelf","x":400,"y":300,"variant":"groceries"},
+            {"id":"shop-shelf","x":56,"y":300,"variant":"snacks"},
+            {"id":"cart","x":270,"y":336,"variant":"full","scale":1.3,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":170,"y":10,"w":236,"h":53,"text":"我去超市买东西。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu mendorong troli penuh belanjaan di antara rak-rak supermarket: \"我去超市买东西。\"",
+        "en": "Mom pushes a trolley full of shopping between the supermarket shelves: \"我去超市买东西。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0121",
+      "hanzi": "给",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"offer","expression":"happy","x":150,"act":"arm-left"},{"id":"meimei","pose":"armsOpen","expression":"happy","x":350,"scale":1.1,"flip":true}],
+          "props": [
+            {"id":"gift-box","x":20,"y":30,"hold":[0,"left"],"scale":1.2}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":20,"w":176,"h":53,"text":"这是给你的。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak memberikan kotak hadiah kepada Adik yang senang: \"这是给你的。\"",
+        "en": "Big Brother hands a gift box to a delighted Little Sister: \"这是给你的。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0510",
+      "hanzi": "件",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"holdUpBoth","expression":"happy","x":220,"act":"upper"}],
+          "props": [
+            {"id":"clothes-rail","x":60,"y":336,"scale":0.6},
+            {"id":"garment","x":22,"y":200,"variant":"dress","scale":0.8},
+            {"id":"garment","x":64,"y":200,"variant":"trousers","scale":0.8},
+            {"id":"garment","x":0,"y":-6,"hold":[0,"left"],"variant":"shirt","color":"#F59F00"},
+            {"id":"mirror","x":390,"y":336,"scale":1.2}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":8,"w":236,"h":53,"text":"我喜欢这件衣服。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko baju Ibu mengangkat sebuah kemeja oranye di depan cermin dan tersenyum: \"我喜欢这件衣服。\"",
+        "en": "In a clothes shop Mom holds up an orange shirt in front of the mirror and smiles: \"我喜欢这件衣服。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0022",
+      "hanzi": "本",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"point","expression":"happy","x":110,"act":"arm-left"},{"id":"meimei","pose":"stand","expression":"happy","x":420,"scale":1.05,"flip":true}],
+          "props": [
+            {"id":"table","x":290,"y":336,"value":"170"},
+            {"id":"book","x":290,"y":266,"variant":"closed","color":"#E5484D","scale":1.9},
+            {"id":"marker","x":290,"y":200,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":236,"h":53,"text":"桌子上有一本书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Satu buku merah tergeletak di atas meja; Ibu menunjuknya: \"桌子上有一本书。\"",
+        "en": "One red book lies on the table and Mom points at it: \"桌子上有一本书。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0341",
+      "hanzi": "书",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"hug","expression":"happy","x":150,"scale":1.15,"act":"char"},{"id":"gege","pose":"stand","expression":"happy","x":360,"flip":true}],
+          "props": [
+            {"id":"book","x":-6,"y":40,"hold":[0,"left"],"color":"#9775FA","scale":1.5}
+          ],
+          "bubbles": [{"from":0,"x":140,"y":10,"w":176,"h":53,"text":"这是我的书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik memeluk buku bergambarnya dan menunjukkannya kepada Kakak: \"这是我的书。\"",
+        "en": "Little Sister hugs her picture book and shows it to Big Brother: \"这是我的书。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0371",
+      "hanzi": "玩",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"stand","expression":"happy","x":84,"y":330,"scale":0.92},{"id":"meimei","pose":"armsUp","expression":"happy","x":230,"scale":1.05,"act":"char"},{"id":"boy","pose":"reach","expression":"happy","x":330,"flip":true},{"id":"girl","pose":"wave","expression":"happy","x":430,"flip":true}],
+          "props": [
+            {"id":"house-wall","x":84,"y":336,"front":true},
+            {"id":"ball","x":284,"y":150,"scale":1.4,"color":"#FF922B"},
+            {"id":"motion-lines","x":318,"y":132,"scale":0.8,"flip":true}
+          ],
+          "bubbles": [{"from":0,"x":156,"y":8,"w":236,"h":53,"text":"孩子们在外边玩。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik dan dua temannya bermain bola di halaman; Nenek melihat dari jendela rumah: \"孩子们在外边玩。\"",
+        "en": "Little Sister and two friends play ball in the yard; Grandma watches from the house window: \"孩子们在外边玩。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0040",
+      "hanzi": "唱",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"holdUp","expression":"happy","x":190,"scale":1.3,"act":"head"}],
+          "props": [
+            {"id":"microphone","x":-2,"y":10,"hold":[0,"left"],"scale":1.1},
+            {"id":"music-notes","x":330,"y":190,"scale":1.3},
+            {"id":"music-notes","x":70,"y":210,"scale":1,"flip":true,"color":"#2F9E44"}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":30,"w":210,"h":53,"text":"我喜欢唱歌。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik bernyanyi riang dengan mikrofon mainan; not musik melayang di sekitarnya: \"我喜欢唱歌。\"",
+        "en": "Little Sister sings happily into a toy microphone, music notes floating around her: \"我喜欢唱歌。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0119",
+      "hanzi": "歌",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"holdUp","expression":"happy","x":120,"scale":1.15,"act":"head"},{"id":"mama","pose":"sit","expression":"happy","x":350,"y":318,"scale":0.95}],
+          "props": [
+            {"id":"sofa","x":350,"y":336,"scale":1.05},
+            {"id":"microphone","x":-2,"y":10,"hold":[0,"left"],"scale":1}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":14,"w":210,"h":90,"text":"妈妈，我给你唱个歌！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik berdiri dengan mikrofon mainan di depan Ibu yang duduk di sofa, siap bernyanyi: \"妈妈，我给你唱个歌！\"",
+        "en": "Little Sister stands with a toy microphone in front of Mom on the sofa, ready to sing: \"妈妈，我给你唱个歌！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0082",
+      "hanzi": "电影",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"holdUp","expression":"happy","x":130,"act":"arm-left"},{"id":"classmate","pose":"stand","expression":"happy","x":380,"flip":true}],
+          "props": [
+            {"id":"cinema-front","x":250,"y":300,"scale":0.85},
+            {"id":"tickets","x":8,"y":6,"hold":[0,"left"],"scale":1.2}
+          ],
+          "bubbles": [{"from":0,"x":170,"y":14,"w":236,"h":53,"text":"我们去看电影吧！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di depan bioskop Kakak mengangkat dua tiket dan mengajak temannya: \"我们去看电影吧！\"",
+        "en": "In front of the cinema Big Brother holds up two tickets and invites his friend: \"我们去看电影吧！\""
+      },
+      "play": "wave"
+    },
+    {
+      "wordId": "L1-0080",
+      "hanzi": "电视",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":66,"scale":1.05,"act":"arm-left"},{"id":"baba","pose":"sitHold","expression":"happy","x":236,"y":318,"scale":0.95}],
+          "props": [
+            {"id":"sofa","x":236,"y":336,"scale":1},
+            {"id":"remote","x":0,"y":8,"hold":[1,"left"],"scale":1},
+            {"id":"tv","x":400,"y":336,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":10,"w":210,"h":53,"text":"爸爸在看电视。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah duduk di sofa memegang remote dan menonton TV; Adik menunjuk Ayah: \"爸爸在看电视。\"",
+        "en": "Dad sits on the sofa with the remote, watching TV; Little Sister points at him: \"爸爸在看电视。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0079",
+      "hanzi": "电脑",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"handsTogether","expression":"happy","x":150,"act":"head"}],
+          "props": [
+            {"id":"desk","x":340,"y":336,"scale":1.3},
+            {"id":"computer","x":340,"y":246,"scale":1.1},
+            {"id":"sparkle","x":248,"y":120},
+            {"id":"sparkle","x":430,"y":104,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":190,"y":10,"w":210,"h":53,"text":"我想玩电脑。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak berdiri di samping komputer, menatapnya penuh harap: \"我想玩电脑。\"",
+        "en": "Big Brother stands next to the computer, looking at it hopefully: \"我想玩电脑。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0340",
+      "hanzi": "手机",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "room-night",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"point","expression":"angry","x":110,"act":"arm-left"},{"id":"meimei","pose":"sitHold","expression":"surprised","x":340,"y":300}],
+          "props": [
+            {"id":"window","x":400,"y":140,"scale":0.9},
+            {"id":"moon","x":410,"y":120,"scale":0.5},
+            {"id":"bed","x":350,"y":336},
+            {"id":"phone","x":0,"y":34,"hold":[1,"left"],"scale":0.9}
+          ],
+          "bubbles": [{"from":0,"x":150,"y":14,"w":210,"h":53,"text":"不要玩手机了！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Malam hari Ibu masuk kamar dan menunjuk HP di tangan Adik yang duduk di tempat tidur: \"不要玩手机了！\"",
+        "en": "At night Mom comes into the bedroom and points at the phone in Little Sister's hands as she sits on the bed: \"不要玩手机了！\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0078",
+      "hanzi": "电话",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "kitchen",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"offer","expression":"happy","x":150,"scale":1.1,"act":"arm-left"},{"id":"mama","pose":"stand","expression":"surprised","x":340,"flip":true}],
+          "props": [
+            {"id":"counter","x":430,"y":336,"scale":0.5,"color":"#F4A261"},
+            {"id":"pot","x":430,"y":286,"scale":0.7},
+            {"id":"phone","x":8,"y":2,"hold":[0,"left"],"scale":1.1},
+            {"id":"sound-lines","x":250,"y":220}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":30,"w":210,"h":53,"text":"妈妈，你的电话！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik membawa telepon yang berdering kepada Ibu di dapur: \"妈妈，你的电话！\"",
+        "en": "Little Sister brings the ringing phone to Mom in the kitchen: \"妈妈，你的电话！\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0525",
+      "hanzi": "喂",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"holdEar","expression":"neutral","x":120,"scale":0.95,"act":"head"}],
+          "props": [
+            {"id":"phone","x":0,"y":4,"hold":[0,"left"],"scale":1}
+          ],
+          "bubbles": [{"from":0,"x":20,"y":20,"w":204,"h":46,"text":"喂，你在哪儿？","highlight":true,"line":0}]
+        },
+        {
+          "background": "shop",
+          "characters": [{"id":"gege","pose":"holdEar","expression":"happy","x":330,"scale":0.95,"flip":true,"act":"head"}],
+          "props": [
+            {"id":"shop-shelf","x":410,"y":300,"variant":"books","scale":0.8},
+            {"id":"phone","x":0,"y":4,"hold":[0,"left"],"scale":1}
+          ],
+          "bubbles": [{"from":0,"x":292,"y":30,"w":170,"h":53,"text":"我在书店。","highlight":false,"line":1}]
+        }
+      ],
+      "alt": {
+        "id": "Layar terbagi: Ibu menelepon dari rumah, \"喂，你在哪儿？\" Kakak menjawab dari toko buku: \"我在书店。\"",
+        "en": "Split screen: Mom calls from home, \"喂，你在哪儿？\" Big Brother answers from the bookshop: \"我在书店。\""
+      },
+      "play": "panels"
+    },
+    {
+      "wordId": "L1-0058",
+      "hanzi": "打电话",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":80,"scale":1.05,"act":"arm-left"},{"id":"mama","pose":"holdEar","expression":"happy","x":290}],
+          "props": [
+            {"id":"phone","x":0,"y":4,"hold":[1,"left"],"scale":1},
+            {"id":"call-face","x":410,"y":170,"scale":1}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":10,"w":200,"h":90,"text":"妈妈在给爸爸打电话。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu menelepon dengan HP di telinga; gelembung kecil memperlihatkan wajah Ayah. Adik menunjuk Ibu: \"妈妈在给爸爸打电话。\"",
+        "en": "Mom is on the phone; a small bubble shows Dad's face. Little Sister points at Mom: \"妈妈在给爸爸打电话。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0140",
+      "hanzi": "好看",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"sitHold","expression":"happy","x":250,"y":318,"scale":1.25,"act":"head"}],
+          "props": [
+            {"id":"sofa","x":250,"y":336,"scale":1.1},
+            {"id":"tablet","x":6,"y":62,"hold":[0,"left"],"scale":1.25},
+            {"id":"sparkle","x":170,"y":120},
+            {"id":"sparkle","x":336,"y":110,"scale":0.8},
+            {"id":"star","x":352,"y":160,"scale":0.6}
+          ],
+          "bubbles": [{"from":0,"x":130,"y":10,"w":236,"h":53,"text":"这个电影很好看！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik duduk di sofa menonton film kartun di tablet dengan mata berbinar: \"这个电影很好看！\"",
+        "en": "Little Sister sits on the sofa watching a cartoon film on a tablet, eyes shining: \"这个电影很好看！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0141",
+      "hanzi": "好听",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"sit","expression":"sleep","x":160,"y":318,"act":"head"}],
+          "props": [
+            {"id":"armchair","x":160,"y":336,"scale":1.05,"color":"#8E5BA8"},
+            {"id":"table","x":370,"y":336,"scale":0.6},
+            {"id":"radio","x":370,"y":296,"scale":1.1},
+            {"id":"music-notes","x":290,"y":200,"scale":1.1},
+            {"id":"music-notes","x":410,"y":150,"scale":0.9,"color":"#2F9E44"}
+          ],
+          "bubbles": [{"from":0,"x":200,"y":20,"w":210,"h":53,"text":"这个歌很好听！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Nenek duduk di kursi, memejamkan mata menikmati lagu dari radio; not musik melayang: \"这个歌很好听！\"",
+        "en": "Grandma sits in her armchair, eyes closed, enjoying a song from the radio as music notes float by: \"这个歌很好听！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0142",
+      "hanzi": "好玩儿",
+      "unitId": "u20",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"sitReach","expression":"happy","x":110,"y":360,"act":"upper"},{"id":"meimei","pose":"sit","expression":"happy","x":404,"y":360,"scale":1.1}],
+          "props": [
+            {"id":"board-game","x":226,"y":354,"scale":1.25,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":150,"y":70,"w":270,"h":53,"text":"这个游戏很好玩儿！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak dan Adik duduk di lantai, tertawa bermain papan permainan dengan dadu: \"这个游戏很好玩儿！\"",
+        "en": "Big Brother and Little Sister sit on the floor, laughing over a board game with a die: \"这个游戏很好玩儿！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0061",
+      "hanzi": "大",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "kitchen",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"holdObject","expression":"surprised","x":170,"scale":1.2,"act":"upper"}],
+          "props": [
+            {"id":"apple","x":172,"y":336,"scale":2.6,"front":true},
+            {"id":"table","x":380,"y":336,"scale":0.7},
+            {"id":"apple","x":380,"y":290,"scale":1}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":20,"w":236,"h":53,"text":"这个苹果很大！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik memeluk sebuah apel raksasa dengan kedua tangan; di meja ada apel biasa yang jauh lebih kecil: \"这个苹果很大！\"",
+        "en": "Little Sister holds a giant apple with both hands; a normal, much smaller apple lies on the table: \"这个苹果很大！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0401",
+      "hanzi": "小",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"offer","expression":"happy","x":170,"scale":1.25,"act":"arm-left"}],
+          "props": [
+            {"id":"cat","x":4,"y":2,"hold":[0,"left"],"scale":0.55,"color":"#FFC078"},
+            {"id":"cat","x":400,"y":330,"scale":1.2},
+            {"id":"heart","x":290,"y":190,"scale":0.6}
+          ],
+          "bubbles": [{"from":0,"x":200,"y":20,"w":210,"h":53,"text":"这只猫很小。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Seekor anak kucing mungil duduk di telapak tangan Adik; induk kucing yang besar duduk di lantai: \"这只猫很小。\"",
+        "en": "A tiny kitten sits on Little Sister's palm; the big mother cat sits on the floor: \"这只猫很小。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0411",
+      "hanzi": "新",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"pat","expression":"happy","x":190,"scale":1.1,"act":"char"},{"id":"girl","pose":"pat","expression":"happy","x":300,"scale":1.1,"flip":true}],
+          "props": [
+            {"id":"school","x":380,"y":250,"scale":0.8},
+            {"id":"heart","x":246,"y":120,"scale":0.7}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":20,"w":236,"h":53,"text":"我有一个新朋友！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di halaman sekolah Adik bergandengan tangan dengan teman barunya sambil tersenyum lebar: \"我有一个新朋友！\"",
+        "en": "In the schoolyard Little Sister holds hands with her new friend, smiling widely: \"我有一个新朋友！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0520",
+      "hanzi": "漂亮",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"holdUp","expression":"happy","x":170,"act":"arm-left"}],
+          "props": [
+            {"id":"clothes-rail","x":370,"y":336,"scale":0.7},
+            {"id":"garment","x":300,"y":172,"variant":"shirt","color":"#FFD43B","scale":0.9},
+            {"id":"garment","x":360,"y":172,"variant":"dress","color":"#B197FC","scale":0.9},
+            {"id":"garment","x":420,"y":172,"variant":"trousers","scale":0.9},
+            {"id":"garment","x":4,"y":-8,"hold":[0,"left"],"variant":"flower-dress","scale":1.05},
+            {"id":"sparkle","x":270,"y":120},
+            {"id":"sparkle","x":120,"y":110,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":200,"y":14,"w":236,"h":53,"text":"这件衣服真漂亮！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko baju Ibu mengangkat sebuah gaun berbunga dengan mata berbinar: \"这件衣服真漂亮！\"",
+        "en": "In a clothes shop Mom holds up a flowery dress, eyes shining: \"这件衣服真漂亮！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0212",
+      "hanzi": "冷",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "winter",
+      "panels": [
+        {
+          "characters": [{"id":"yeye","pose":"hug","expression":"sad","x":200,"act":"char"}],
+          "props": [
+            {"id":"house","x":60,"y":336,"scale":0.9},
+            {"id":"scarf","x":200,"y":196,"scale":1,"front":true},
+            {"id":"wind","x":380,"y":200,"scale":1.2,"flip":true},
+            {"id":"wind","x":400,"y":290,"scale":0.9,"flip":true},
+            {"id":"motion-lines","x":132,"y":200,"scale":0.7},
+            {"id":"motion-lines","x":270,"y":200,"scale":0.7,"flip":true}
+          ],
+          "bubbles": [{"from":0,"x":240,"y":20,"w":176,"h":53,"text":"今天很冷。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di luar rumah pada musim dingin Kakek bersyal tebal memeluk badannya dan menggigil ditiup angin: \"今天很冷。\"",
+        "en": "Outside the house in winter, Grandpa in a thick scarf hugs himself and shivers in the cold wind: \"今天很冷。\""
+      },
+      "play": "shake-head"
+    },
+    {
+      "wordId": "L1-0304",
+      "hanzi": "热",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"holdUp","expression":"sad","x":250,"act":"arm-left"}],
+          "props": [
+            {"id":"sun","x":70,"y":110,"scale":2},
+            {"id":"hand-fan","x":4,"y":0,"hold":[0,"left"],"scale":1.2,"rotate":20},
+            {"id":"sweat","x":200,"y":110},
+            {"id":"sweat","x":300,"y":130,"scale":0.8},
+            {"id":"sweat","x":210,"y":150,"scale":0.7}
+          ],
+          "bubbles": [{"from":0,"x":270,"y":20,"w":200,"h":53,"text":"我觉得很热。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di bawah matahari terik Kakak berkeringat sambil mengipasi diri: \"我觉得很热。\"",
+        "en": "Under the blazing sun Big Brother is sweating and fanning himself: \"我觉得很热。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0360",
+      "hanzi": "天气",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"reach","expression":"happy","x":130,"act":"arm-left"}],
+          "props": [
+            {"id":"window-open","x":330,"y":240,"scale":1.3}
+          ],
+          "bubbles": [{"from":0,"x":6,"y":10,"w":210,"h":53,"text":"今天天气很好。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Nenek membuka jendela lebar-lebar; di luar langit biru dan matahari bersinar: \"今天天气很好。\"",
+        "en": "Grandma opens the window wide; outside the sky is blue and the sun is shining: \"今天天气很好。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0396",
+      "hanzi": "下雨",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "rainy",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"pointUp","expression":"surprised","x":180,"act":"arm-left"}],
+          "props": [
+            {"id":"cloud","x":330,"y":110,"scale":2,"color":"#868E96"},
+            {"id":"cloud","x":430,"y":70,"scale":1.3,"color":"#A5ADB8"},
+            {"id":"rain","x":340,"y":200,"scale":0.4},
+            {"id":"umbrella","x":0,"y":6,"hold":[0,"right"],"scale":1,"color":"#F06595"}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":14,"w":176,"h":53,"text":"要下雨了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di jalan Ibu membawa payung dan menunjuk awan gelap di langit; tetes hujan pertama mulai turun: \"要下雨了。\"",
+        "en": "On the street Mom carries an umbrella and points at the dark clouds; the first raindrops begin to fall: \"要下雨了。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0449",
+      "hanzi": "雨",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"point","expression":"surprised","x":110,"act":"arm-left"}],
+          "props": [
+            {"id":"window-weather","x":330,"y":280,"variant":"rain","scale":1.15}
+          ],
+          "bubbles": [{"from":0,"x":150,"y":6,"w":200,"h":53,"text":"外边雨很大。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah melihat hujan deras di luar dari balik jendela dan menunjuknya: \"外边雨很大。\"",
+        "en": "Dad looks out of the window at the heavy rain and points at it: \"外边雨很大。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0528",
+      "hanzi": "雪",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"armsOpen","expression":"happy","x":120,"scale":1.2,"act":"char"}],
+          "props": [
+            {"id":"window-weather","x":330,"y":280,"variant":"snow","scale":1.15}
+          ],
+          "bubbles": [{"from":0,"x":6,"y":10,"w":176,"h":53,"text":"哇，下雪了！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik di dekat jendela mengangkat kedua tangan kegirangan; di luar salju turun: \"哇，下雪了！\"",
+        "en": "Little Sister by the window throws up both arms with joy; outside, snow is falling: \"哇，下雪了！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0358",
+      "hanzi": "太",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "home-left",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"reach","expression":"happy","x":200,"y":324,"scale":1.15,"act":"char"},{"id":"gege","pose":"reach","expression":"happy","x":330,"flip":true}],
+          "props": [
+            {"id":"door","x":410,"y":336,"variant":"open"},
+            {"id":"ball","x":64,"y":336,"scale":1.3,"color":"#FF922B"},
+            {"id":"motion-lines","x":140,"y":290,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":110,"y":10,"w":200,"h":90,"text":"太好了，我们去玩吧！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik melompat gembira dan menarik tangan Kakak untuk keluar main: \"太好了，我们去玩吧！\"",
+        "en": "Little Sister jumps for joy and pulls Big Brother by the hand to go out and play: \"太好了，我们去玩吧！\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0108",
+      "hanzi": "非常",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"hug","expression":"happy","x":220,"scale":1.25,"act":"upper"}],
+          "props": [
+            {"id":"shop-shelf","x":420,"y":336,"variant":"books","scale":0.7},
+            {"id":"book","x":0,"y":40,"hold":[0,"left"],"color":"#F06595","scale":2},
+            {"id":"heart","x":120,"y":160,"scale":0.9},
+            {"id":"heart","x":320,"y":140,"scale":0.7},
+            {"id":"heart","x":140,"y":250,"scale":0.6}
+          ],
+          "bubbles": [{"from":0,"x":210,"y":10,"w":260,"h":53,"text":"我非常喜欢这本书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik memeluk sebuah buku dengan hati-hati, hati-hati kecil melayang di sekitarnya: \"我非常喜欢这本书。\"",
+        "en": "Little Sister hugs a book carefully, little hearts floating around her: \"我非常喜欢这本书。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0470",
+      "hanzi": "真",
+      "unitId": "u21",
+      "type": "comic",
+      "background": "restaurant",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"thumbsUp","expression":"happy","x":170,"act":"arm-left"}],
+          "props": [
+            {"id":"table","x":300,"y":336,"scale":0.9},
+            {"id":"plate","x":330,"y":280,"scale":1.2},
+            {"id":"dumpling","x":330,"y":272,"repeat":3,"dx":18,"scale":0.9},
+            {"id":"steam","x":330,"y":244,"scale":0.9},
+            {"id":"sparkle","x":380,"y":200,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":20,"w":200,"h":53,"text":"这个真好吃。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah mencicipi pangsit lalu mengacungkan jempol: \"这个真好吃。\"",
+        "en": "Dad tastes a dumpling and gives a thumbs-up: \"这个真好吃。\""
+      },
+      "play": "nod"
     }
   ]
 }

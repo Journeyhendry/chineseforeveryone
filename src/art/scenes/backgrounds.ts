@@ -143,6 +143,50 @@ export const BACKGROUNDS: Record<string, (b: Box) => string> = {
   cinema: (b) => rect(b.x, b.y, b.w, b.h, '#2B2540') + rect(b.x, horizon(b) + 30, b.w, b.y + b.h - horizon(b) - 30, '#221D33'),
   /** A room at night: dim blue wall and floor. */
   'room-night': (b) => [rect(b.x, b.y, b.w, b.h, '#4A4A7A'), floorBand(b, '#6B5B7B', 0.3), line(d('M', b.x, horizon(b) - 10, 'L', b.x + b.w, horizon(b) - 10), 3, 0.2)].join(''),
+  /** Office (task 6c stage 4): cool grey-blue wall, a window with blinds, grey floor. */
+  office: (b) => {
+    const hy = horizon(b)
+    const wx = b.x + b.w - 120
+    const wy = b.y + 30
+    return [
+      rect(b.x, b.y, b.w, b.h, '#EAF0F7'),
+      floorBand(b, '#C9D1DC', 0.25),
+      el('rect', { x: wx, y: wy, width: 92, height: 86, rx: 6, fill: '#D7EEFB', 'stroke-width': 3 }),
+      el('path', { d: Array.from({ length: 6 }, (_, i) => `M${wx + 4} ${wy + 12 + i * 12}H${wx + 88}`).join(''), fill: 'none', 'stroke-width': 2.5, opacity: 0.35 }),
+      line(d('M', b.x, hy - 10, 'L', b.x + b.w, hy - 10), 3, 0.12),
+    ].join('')
+  },
+  /** Doctor's consulting room (task 6c stage 4): mint wall, a small red-cross plaque (no writing). */
+  clinic: (b) => {
+    const hy = horizon(b)
+    const px = b.x + b.w - 70
+    const py = b.y + 40
+    return [
+      rect(b.x, b.y, b.w, b.h, '#E6F5F1'),
+      floorBand(b, '#CFE0DC', 0.25),
+      line(d('M', b.x, hy - 10, 'L', b.x + b.w, hy - 10), 3, 0.12),
+      el('rect', { x: px - 24, y: py - 24, width: 48, height: 48, rx: 10, fill: '#FFFFFF', 'stroke-width': 3 }),
+      shape(d('M', px - 6, py - 16, 'L', px + 6, py - 16, 'L', px + 6, py - 6, 'L', px + 16, py - 6, 'L', px + 16, py + 6, 'L', px + 6, py + 6, 'L', px + 6, py + 16, 'L', px - 6, py + 16, 'L', px - 6, py + 6, 'L', px - 16, py + 6, 'L', px - 16, py - 6, 'L', px - 6, py - 6, 'Z'), '#E03131', { sw: 2.5 }),
+    ].join('')
+  },
+  /** Outside on a grey day before rain (task 6c stage 4): grey-blue sky, pale buildings, grey pavement. */
+  rainy: (b) => {
+    const hy = horizon(b)
+    return [rect(b.x, b.y, b.w, b.h, '#D3DAE4'), buildings(b, '#C2C9D6'), rect(b.x, hy, b.w, b.y + b.h - hy, '#B9BFC9'), line(d('M', b.x, hy, 'L', b.x + b.w, hy), 3, 0.2)].join('')
+  },
+  /** Outside in winter (task 6c stage 4): pale cold sky, a bare tree, frosty ground. */
+  winter: (b) => {
+    const hy = horizon(b)
+    const tx = b.x + b.w - 70
+    return [
+      rect(b.x, b.y, b.w, b.h, '#E3EDF7'),
+      buildings(b, '#D5DEEA'),
+      rect(b.x, hy, b.w, b.y + b.h - hy, '#EEF2F6'),
+      line(d('M', b.x, hy, 'L', b.x + b.w, hy), 3, 0.2),
+      shape(d('M', tx - 7, hy, 'L', tx - 5, hy - 120, 'L', tx + 5, hy - 120, 'L', tx + 7, hy, 'Z'), '#8A5A3B', { sw: 3 }),
+      line(d('M', tx, hy - 80, 'L', tx - 30, hy - 120, 'M', tx, hy - 100, 'L', tx + 28, hy - 138, 'M', tx - 18, hy - 104, 'L', tx - 34, hy - 108, 'M', tx + 2, hy - 118, 'L', tx - 6, hy - 150), 4),
+    ].join('')
+  },
   sky: (b) => rect(b.x, b.y, b.w, b.h, '#DDF0FA') + rect(b.x, horizon(b) + 20, b.w, b.y + b.h - horizon(b) - 20, '#BFE3A8'),
   night: (b) => rect(b.x, b.y, b.w, b.h, '#3B3363') + circle(b.x + b.w - 60, b.y + 60, 22, '#FFE8A3', { stroke: false }),
 }

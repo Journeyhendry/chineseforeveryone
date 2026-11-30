@@ -6072,6 +6072,288 @@
         "en": "Little Sister points at the family photo on the wall: Grandpa, Grandma, Dad, Mom, Big Brother and her, six people: \"我家有六口人。\""
       },
       "play": "point"
+    },
+    {
+      "wordId": "L1-0228",
+      "hanzi": "买",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"stand","expression":"surprised","x":90,"scale":1.05},{"id":"mama","pose":"holdUpBoth","expression":"happy","x":290,"act":"upper"}],
+          "props": [
+            {"id":"garment","x":0,"y":-4,"hold":[1,"left"],"variant":"shirt","color":"#74C0FC","scale":0.95},
+            {"id":"garment","x":0,"y":-4,"hold":[1,"right"],"variant":"dress","scale":0.95},
+            {"id":"shopping-bag","x":420,"y":336,"scale":1.6}
+          ],
+          "bubbles": [{"from":1,"x":150,"y":6,"w":236,"h":53,"text":"我买了两件衣服。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu pulang belanja dan mengangkat dua baju baru (kemeja biru dan gaun merah muda) dari tas belanja: \"我买了两件衣服。\"",
+        "en": "Mom is back from shopping and holds up two new clothes (a blue shirt and a pink dress) from her shopping bag: \"我买了两件衣服。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0513",
+      "hanzi": "卖",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"point","expression":"happy","x":76,"act":"arm-left"},{"id":"seller","pose":"stand","expression":"happy","x":330,"scale":0.9}],
+          "props": [
+            {"id":"shopfront","x":330,"y":336,"scale":0.85},
+            {"id":"shop-sign","x":360,"y":126,"scale":0.95},
+            {"id":"counter","x":330,"y":336,"scale":0.8,"color":"#F4A261","front":true},
+            {"id":"steamer","x":290,"y":262,"scale":0.8,"front":true},
+            {"id":"plate","x":370,"y":262,"front":true},
+            {"id":"dumpling","x":370,"y":256,"repeat":3,"dx":16,"scale":0.8,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":126,"y":6,"w":150,"h":97,"text":"这家店卖饺子。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah menunjuk toko kecil yang papannya bergambar pangsit; penjual menyiapkan pangsit di etalase: \"这家店卖饺子。\"",
+        "en": "Dad points at a small shop whose sign shows dumplings; the seller has dumplings on the counter: \"这家店卖饺子。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0294",
+      "hanzi": "钱",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"holdUp","expression":"happy","x":110,"act":"arm-left"},{"id":"seller","pose":"count","expression":"happy","x":370,"flip":true,"fingers":10}],
+          "props": [
+            {"id":"bowl","x":4,"y":10,"hold":[0,"left"],"scale":1.3},
+            {"id":"market-stall","x":360,"y":336,"scale":0.9,"front":true},
+            {"id":"bowl","x":310,"y":268,"repeat":3,"dx":46,"scale":1.1,"front":true},
+            {"id":"price-tag","x":360,"y":320,"value":"10","scale":0.9,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":6,"y":6,"w":210,"h":53,"text":"这个多少钱？","highlight":true,"line":0},{"from":1,"x":330,"y":6,"w":120,"h":53,"text":"十块。","highlight":false,"line":1},{"from":0,"x":160,"y":66,"w":160,"h":50,"text":"好，我买一个。","highlight":false,"line":2}]
+        }
+      ],
+      "alt": {
+        "id": "Di pasar Nenek mengangkat sebuah mangkuk dan bertanya: \"这个多少钱？\" Penjual menunjukkan sepuluh jari: \"十块。\" Nenek: \"好，我买一个。\"",
+        "en": "At the market Grandma holds up a bowl and asks: \"这个多少钱？\" The seller shows ten fingers: \"十块。\" Grandma: \"好，我买一个。\""
+      },
+      "play": "pop-bubble"
+    },
+    {
+      "wordId": "L1-0203",
+      "hanzi": "块",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"seller","pose":"holdUp","expression":"happy","x":120,"act":"arm-left"}],
+          "props": [
+            {"id":"apple","x":4,"y":6,"hold":[0,"left"],"scale":1.5},
+            {"id":"market-stall","x":330,"y":336,"scale":0.9},
+            {"id":"apple","x":330,"y":268,"repeat":7,"dx":30,"scale":1.2},
+            {"id":"apple","x":330,"y":246,"repeat":5,"dx":30,"scale":1.2},
+            {"id":"price-tag","x":330,"y":324,"value":"3","scale":1}
+          ],
+          "bubbles": [{"from":0,"x":180,"y":20,"w":210,"h":53,"text":"苹果三块一个。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Penjual buah mengangkat satu apel di depan tumpukan apel; label harga menunjukkan 3: \"苹果三块一个。\"",
+        "en": "The fruit seller holds up one apple in front of a pile of apples; the price tag shows 3: \"苹果三块一个。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0450",
+      "hanzi": "元",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"stand","expression":"happy","x":90},{"id":"seller","pose":"pointHeld","expression":"happy","x":300,"act":"arm-right"}],
+          "props": [
+            {"id":"shop-shelf","x":430,"y":336,"variant":"books"},
+            {"id":"book","x":0,"y":30,"hold":[1,"left"],"variant":"closed","color":"#2F9E44","scale":2.2},
+            {"id":"price-tag","x":2,"y":4,"hold":[1,"left"],"value":"20","scale":0.62}
+          ],
+          "bubbles": [{"from":1,"x":150,"y":10,"w":210,"h":53,"text":"这本书二十元。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko buku penjual menunjuk label harga 20 di sampul buku untuk Kakak: \"这本书二十元。\"",
+        "en": "In the bookshop the seller points at the price tag 20 on a book cover for Big Brother: \"这本书二十元。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0127",
+      "hanzi": "贵",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"armsOpen","expression":"surprised","x":140,"act":"char"}],
+          "props": [
+            {"id":"table","x":340,"y":336,"value":"180","color":"#E2C29E"},
+            {"id":"handbag","x":330,"y":266,"scale":2.4},
+            {"id":"price-tag","x":380,"y":214,"value":"9999","scale":1},
+            {"id":"sweat","x":196,"y":120}
+          ],
+          "bubbles": [{"from":0,"x":180,"y":20,"w":176,"h":53,"text":"这太贵了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko Ibu kaget melihat label harga 9999 pada sebuah tas: \"这太贵了。\"",
+        "en": "In a shop Mom is shocked by the price tag 9999 on a handbag: \"这太贵了。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0519",
+      "hanzi": "便宜",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "market",
+      "panels": [
+        {
+          "characters": [{"id":"nainai","pose":"count","expression":"happy","x":100,"fingers":1},{"id":"seller","pose":"pointDown","expression":"happy","x":426,"flip":true,"act":"arm-left"}],
+          "props": [
+            {"id":"market-stall","x":290,"y":336,"scale":0.85},
+            {"id":"orange","x":290,"y":270,"repeat":7,"dx":26,"scale":1.1},
+            {"id":"price-tag","x":245,"y":324,"value":"10","variant":"old","scale":0.8},
+            {"id":"price-tag","x":335,"y":324,"value":"8","color":"#FFD43B","scale":0.9}
+          ],
+          "bubbles": [{"from":1,"x":300,"y":6,"w":172,"h":53,"text":"这个十块。","highlight":false,"line":0},{"from":0,"x":6,"y":6,"w":160,"h":97,"text":"能便宜一点儿吗？","highlight":true,"line":1},{"from":1,"x":190,"y":66,"w":150,"h":50,"text":"好，八块吧。","highlight":false,"line":2}]
+        }
+      ],
+      "alt": {
+        "id": "Di lapak buah penjual berkata \"这个十块。\" Nenek menawar: \"能便宜一点儿吗？\" Penjual mencoret label 10 dan memasang 8: \"好，八块吧。\"",
+        "en": "At the fruit stall the seller says \"这个十块。\" Grandma bargains: \"能便宜一点儿吗？\" The seller crosses out the 10 tag and puts up 8: \"好，八块吧。\""
+      },
+      "play": "pop-bubble"
+    },
+    {
+      "wordId": "L1-0086",
+      "hanzi": "东西",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"hold","expression":"happy","x":160,"act":"head"}],
+          "props": [
+            {"id":"shop-shelf","x":400,"y":300,"variant":"groceries"},
+            {"id":"shop-shelf","x":56,"y":300,"variant":"snacks"},
+            {"id":"cart","x":270,"y":336,"variant":"full","scale":1.3,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":170,"y":10,"w":236,"h":53,"text":"我去超市买东西。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu mendorong troli penuh belanjaan di antara rak-rak supermarket: \"我去超市买东西。\"",
+        "en": "Mom pushes a trolley full of shopping between the supermarket shelves: \"我去超市买东西。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0121",
+      "hanzi": "给",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"offer","expression":"happy","x":150,"act":"arm-left"},{"id":"meimei","pose":"armsOpen","expression":"happy","x":350,"scale":1.1,"flip":true}],
+          "props": [
+            {"id":"gift-box","x":20,"y":30,"hold":[0,"left"],"scale":1.2}
+          ],
+          "bubbles": [{"from":0,"x":10,"y":20,"w":176,"h":53,"text":"这是给你的。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak memberikan kotak hadiah kepada Adik yang senang: \"这是给你的。\"",
+        "en": "Big Brother hands a gift box to a delighted Little Sister: \"这是给你的。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0510",
+      "hanzi": "件",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "shop",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"holdUpBoth","expression":"happy","x":220,"act":"upper"}],
+          "props": [
+            {"id":"clothes-rail","x":60,"y":336,"scale":0.6},
+            {"id":"garment","x":22,"y":200,"variant":"dress","scale":0.8},
+            {"id":"garment","x":64,"y":200,"variant":"trousers","scale":0.8},
+            {"id":"garment","x":0,"y":-6,"hold":[0,"left"],"variant":"shirt","color":"#F59F00"},
+            {"id":"mirror","x":390,"y":336,"scale":1.2}
+          ],
+          "bubbles": [{"from":0,"x":220,"y":8,"w":236,"h":53,"text":"我喜欢这件衣服。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di toko baju Ibu mengangkat sebuah kemeja oranye di depan cermin dan tersenyum: \"我喜欢这件衣服。\"",
+        "en": "In a clothes shop Mom holds up an orange shirt in front of the mirror and smiles: \"我喜欢这件衣服。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0022",
+      "hanzi": "本",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"mama","pose":"point","expression":"happy","x":110,"act":"arm-left"},{"id":"meimei","pose":"stand","expression":"happy","x":420,"scale":1.05,"flip":true}],
+          "props": [
+            {"id":"table","x":290,"y":336,"value":"170"},
+            {"id":"book","x":290,"y":266,"variant":"closed","color":"#E5484D","scale":1.9},
+            {"id":"marker","x":290,"y":200,"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":236,"h":53,"text":"桌子上有一本书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Satu buku merah tergeletak di atas meja; Ibu menunjuknya: \"桌子上有一本书。\"",
+        "en": "One red book lies on the table and Mom points at it: \"桌子上有一本书。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0341",
+      "hanzi": "书",
+      "unitId": "u19",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"hug","expression":"happy","x":150,"scale":1.15,"act":"char"},{"id":"gege","pose":"stand","expression":"happy","x":360,"flip":true}],
+          "props": [
+            {"id":"book","x":-6,"y":40,"hold":[0,"left"],"color":"#9775FA","scale":1.5}
+          ],
+          "bubbles": [{"from":0,"x":140,"y":10,"w":176,"h":53,"text":"这是我的书。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik memeluk buku bergambarnya dan menunjukkannya kepada Kakak: \"这是我的书。\"",
+        "en": "Little Sister hugs her picture book and shows it to Big Brother: \"这是我的书。\""
+      },
+      "play": "jump"
     }
   ]
 }

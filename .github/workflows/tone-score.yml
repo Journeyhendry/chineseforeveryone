@@ -5,16 +5,28 @@ name: Tone score (task 4c)
 # kedua Whisper medium (standar 1a). Hanya laporan angka yang di-commit; audio tidak diubah.
 #   label=before -> data/hsk1/audio-tone-report.json, data/basics/audio-tone-report.json, data/hsk1/asr2-report.json
 #   label=after  -> ...-after.json (setelah tone-fix.yml)
+# Ronde 3 (docs/tasks/task-4c.md): label=r3 / r3-after -> data/hsk1/4c-r3/ (laporan dasar 4c tidak ditimpa), ditambah
+#   modul nada ringan (tone_neutral.py, di dalam tone_score) dan pengukur KEDUA M2 (tone_m2.py: GOP nada dari pengenal huruf
+#   wav2vec2 CTC terlatih, bukan templat penyetel) + kalibrasi terhadap 25 vonis A/B pemilik (calibration.json).
+#   only_pairs=true: hanya 25 pasangan pemilik (cepat, untuk kalibrasi).
 on:
   workflow_dispatch:
     inputs:
       label:
-        description: "before | after"
+        description: "before | after | r3 | r3-after"
         default: "before"
       asr2:
         description: "Jalankan juga pengenal kedua (Whisper medium)"
         type: boolean
         default: true
+      m2:
+        description: "Ronde 3: pengukur kedua M2 (tone_m2.py) + kalibrasi 25 vonis pemilik"
+        type: boolean
+        default: true
+      only_pairs:
+        description: "Ronde 3: hanya ukur 25 pasangan uji A/B pemilik (kalibrasi), tanpa mengukur semua file"
+        type: boolean
+        default: false
   # push hanya bila workflow ini sendiri berubah (pengukuran "sebelum" pertama); pengukuran lain lewat workflow_dispatch
   push:
     branches-ignore:
@@ -36,6 +48,7 @@ env:
 
 jobs:
   measure:
+    if: ${{ !inputs.only_pairs }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -69,7 +82,7 @@ jobs:
           retention-days: 5
 
   asr2:
-    if: ${{ github.event_name == 'push' || inputs.asr2 }}
+    if: ${{ github.event_name == 'push' || (inputs.asr2 && !inputs.only_pairs) }}
     runs-on: ubuntu-latest
     timeout-minutes: 150
     strategy:
@@ -102,9 +115,56 @@ jobs:
           path: asr2/
           retention-days: 5
 
+  m2:
+    if: ${{ github.event_name != 'push' && inputs.m2 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface
+            ~/.cache/torch
+          key: m2-xlsr53-zh-v1
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r scripts/tts-hsk1/requirements-4c.txt
+          pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q transformers==4.46.3 "huggingface_hub>=0.25,<1"
+      - name: Second measurer M2 (and old scorer on owner pairs)
+        env:
+          ONLY_PAIRS: ${{ inputs.only_pairs }}
+        run: |
+          set -euo pipefail
+          mkdir -p m2
+          if [ "${{ matrix.shard }}" = "0" ]; then
+            python scripts/tts-hsk1/tone_m2.py run --set pairs --out m2/pairs.json
+            python scripts/tts-hsk1/tone_score.py pairs --out m2/pairs-old.json
+          fi
+          if [ "$ONLY_PAIRS" != "true" ]; then
+            python scripts/tts-hsk1/tone_m2.py run --set hsk1 --shard ${{ matrix.shard }} --shards 6 --out m2/hsk1-${{ matrix.shard }}.json
+            python scripts/tts-hsk1/tone_m2.py run --set basics --shard ${{ matrix.shard }} --shards 6 --out m2/basics-${{ matrix.shard }}.json
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m2-${{ matrix.shard }}
+          path: m2/
+          retention-days: 5
+          if-no-files-found: ignore
+
   report:
-    needs: [measure, asr2]
-    if: ${{ !cancelled() && needs.measure.result == 'success' }}
+    needs: [measure, asr2, m2]
+    if: ${{ !cancelled() && (needs.measure.result == 'success' || inputs.only_pairs) }}
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
@@ -125,16 +185,41 @@ jobs:
           pattern: asr2-*
           path: ${{ runner.temp }}/asr2
           merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: m2-*
+          path: ${{ runner.temp }}/m2
+          merge-multiple: true
+      - name: Ronde 3 reports (M2 + calibration)
+        if: ${{ startsWith(inputs.label, 'r3') }}
+        run: |
+          set -euo pipefail
+          r3=data/hsk1/4c-r3; mkdir -p "$r3"
+          tag=before; [ "$LABEL" = "r3-after" ] && tag=after
+          if [ -f "$RUNNER_TEMP/m2/pairs.json" ]; then
+            cp "$RUNNER_TEMP/m2/pairs-old.json" "$r3/pairs-old.json"
+            python scripts/tts-hsk1/tone_m2.py merge --inputs "$RUNNER_TEMP/m2/pairs.json" --out "$r3/m2-pairs.json"
+            python scripts/tts-hsk1/tone_m2.py calib --m2 "$r3/m2-pairs.json" --old "$r3/pairs-old.json" --out "$r3/calibration.json"
+          fi
+          if ls "$RUNNER_TEMP"/m2/hsk1-*.json >/dev/null 2>&1; then
+            python scripts/tts-hsk1/tone_m2.py merge --inputs "$RUNNER_TEMP"/m2/hsk1-*.json "$RUNNER_TEMP"/m2/basics-*.json --out "$r3/m2-$tag.json"
+          fi
       - name: Reports
+        if: ${{ !inputs.only_pairs }}
         run: |
           set -euo pipefail
           suf=""; [ "$LABEL" = "after" ] && suf="-after"
+          hrep="data/hsk1/audio-tone-report$suf.json"; brep="data/basics/audio-tone-report$suf.json"; a2="data/hsk1/asr2-report$suf.json"
+          if [ "$LABEL" = "r3" ]; then hrep=data/hsk1/4c-r3/report-before.json; brep=data/hsk1/4c-r3/basics-report-before.json; a2=data/hsk1/4c-r3/asr2-before.json; fi
+          if [ "$LABEL" = "r3-after" ]; then hrep=data/hsk1/4c-r3/report-after.json; brep=data/hsk1/4c-r3/basics-report-after.json; a2=data/hsk1/4c-r3/asr2-after.json; fi
+          mkdir -p data/hsk1/4c-r3
           python scripts/tts-hsk1/tone_score.py merge-cache --inputs "$RUNNER_TEMP"/meas/*/hsk1-*/meas.json --out "$RUNNER_TEMP/cache/meas.json"
           python scripts/tts-hsk1/tone_score.py merge-cache --inputs "$RUNNER_TEMP"/meas/*/basics-*/basics.json --out "$RUNNER_TEMP/cache/basics.json"
-          python scripts/tts-hsk1/tone_score.py score --cache "$RUNNER_TEMP/cache" --out "data/hsk1/audio-tone-report$suf.json"
-          python scripts/tts-hsk1/tone_score.py basics --cache "$RUNNER_TEMP/cache" --out "data/basics/audio-tone-report$suf.json"
+          python scripts/tts-hsk1/tone_score.py score --cache "$RUNNER_TEMP/cache" --out "$hrep"
+          python scripts/tts-hsk1/tone_score.py basics --cache "$RUNNER_TEMP/cache" --out "$brep"
           if ls "$RUNNER_TEMP"/asr2/*.json >/dev/null 2>&1; then
-            python scripts/tts-hsk1/asr2.py merge --inputs "$RUNNER_TEMP"/asr2/*.json --out "data/hsk1/asr2-report$suf.json"
+            python scripts/tts-hsk1/asr2.py merge --inputs "$RUNNER_TEMP"/asr2/*.json --out "$a2"
           fi
       - name: Commit
         env:
@@ -144,6 +229,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/hsk1/audio-tone-report*.json data/basics/audio-tone-report*.json data/hsk1/asr2-report*.json 2>/dev/null || true
+          git add data/hsk1/4c-r3 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "No changes"
           else

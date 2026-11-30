@@ -1,14 +1,18 @@
-import { useRef } from 'react'
-import { ArrowRightIcon, CheckIcon, FlameIcon, LockIcon } from '../../components/icons'
-import { useT } from '../../i18n/context'
+// Peta belajar (task 11 stage D): jalur berliku. Tiap unit = titik pelajaran (0–3 bintang) + titik ujian;
+// titik aktif menonjol; tombol "Lanjut belajar" selalu ke langkah berikutnya (lib/path.ts).
+import { useRef, type ReactNode } from 'react'
+import { ArrowRightIcon, CheckIcon, FlameIcon, LockIcon, StarIcon } from '../../components/icons'
+import { useT, type TFunction } from '../../i18n/context'
 import { currentStreak, dueWords, trackedCount } from '../../lib/leitner'
-import type { LessonIndex } from '../../lib/lessons'
-import { doneCount, suggestedUnit, unitStatus } from '../../lib/progress'
+import type { LessonIndex, LessonUnitInfo } from '../../lib/lessons'
+import { buildPath, nextStep, type ExamDot, type LessonDot, type NextStep, type UnitPath } from '../../lib/path'
+import { doneCount, MINI_LESSON_INDEX } from '../../lib/progress'
 import { hrefFor, learnHref } from '../../lib/router'
+import type { Lang } from '../../lib/settings'
 import { useSettings } from '../../lib/settings-context'
 import { useDocumentTitle, useFocusOnChange, useProgress, useToday, useWordBank } from './hooks'
 import { BasicsMapCard } from './basics/MapCard'
-import { Badge, Stars } from './parts'
+import { GoldBadge, Stars } from './parts'
 import '../review/review.css'
 import './map.css'
 
@@ -18,7 +22,9 @@ export function MapScreen({ index }: { index: LessonIndex }) {
   const lang = settings.lang
   const progress = useProgress()
   const units = index.units
-  const next = suggestedUnit(units, progress)
+  const path = buildPath(progress, units, MINI_LESSON_INDEX)
+  const next = nextStep(progress, units, MINI_LESSON_INDEX)
+  const fresh = Object.keys(progress.lessons ?? {}).length === 0 && doneCount(units, progress) === 0 && !progress.skipUnlockedThrough
   const done = doneCount(units, progress)
   const bank = useWordBank()
   const today = useToday()
@@ -61,61 +67,18 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 
       <div className="map-layout">
         <div className="map-main">
-        <BasicsMapCard />
-        <section className="card unit-path-card" aria-labelledby="path-title">
-          <h2 id="path-title" className="sr-only">
-            {t('learn.map.pathLabel')}
-          </h2>
-          <ol className="unit-path">
-            {units.map((u) => {
-              const status = unitStatus(u, units, progress)
-              const isNext = next?.id === u.id
-              const stars = progress.units[u.id]?.stars ?? 0
-              const href = learnHref({ screen: 'unit', unitId: u.id })
-              return (
-                <li key={u.id} className={`unit-node is-${status}${isNext ? ' is-next' : ''}`}>
-                  <span className="unit-badge" aria-hidden="true">
-                    {status === 'locked' ? <LockIcon /> : status === 'done' ? <CheckIcon /> : u.order}
-                  </span>
-                  <div className="unit-body">
-                    <span className="unit-no">
-                      {t('learn.unitNo', { n: u.order })}
-                      {isNext ? <Badge tone="purple">{t('learn.map.next')}</Badge> : null}
-                    </span>
-                    <h3 className="unit-title">
-                      {status === 'locked' ? (
-                        <span>{u.title[lang]}</span>
-                      ) : (
-                        <a href={href}>{u.title[lang]}</a>
-                      )}
-                    </h3>
-                    <p className="unit-desc">{u.description[lang]}</p>
-                    <p className="unit-meta">
-                      <span>{t('learn.wordCount', { n: u.wordCount })}</span>
-                      {status !== 'locked' ? <Stars stars={stars} /> : null}
-                      <span className={`unit-status status-${status}`}>{t(`learn.status.${status}`)}</span>
-                    </p>
-                    {isNext ? (
-                      <a className="btn" href={href}>
-                        {t(stars > 0 || progress.units[u.id] ? 'learn.map.continue' : 'learn.map.start')}
-                        <span className="sr-only">: {u.title[lang]}</span>
-                      </a>
-                    ) : null}
-                    {status === 'locked' ? (
-                      <a className="btn-skip" href={learnHref({ screen: 'skip', unitId: u.id })}>
-                        <ArrowRightIcon />
-                        <span>
-                          {t('learn.map.skip')}
-                          <span className="sr-only">: {t('learn.unitNo', { n: u.order })}</span>
-                        </span>
-                      </a>
-                    ) : null}
-                  </div>
-                </li>
-              )
-            })}
-          </ol>
-        </section>
+          <BasicsMapCard />
+          <ContinueBar step={next} units={units} lang={lang} fresh={fresh} />
+          <section className="card unit-path-card" aria-labelledby="path-title">
+            <h2 id="path-title" className="sr-only">
+              {t('learn.map.pathLabel')}
+            </h2>
+            <ol className="path">
+              {path.map((up) => (
+                <UnitRow key={up.unit.id} up={up} lang={lang} />
+              ))}
+            </ol>
+          </section>
         </div>
 
         <aside className="map-aside">
@@ -130,6 +93,7 @@ export function MapScreen({ index }: { index: LessonIndex }) {
               </a>
             </section>
           ) : null}
+          <MapLegend />
           <section className="card card-soft" aria-labelledby="skip-info">
             <h2 id="skip-info" className="card-title">
               {t('learn.map.skipInfoTitle')}
@@ -139,5 +103,203 @@ export function MapScreen({ index }: { index: LessonIndex }) {
         </aside>
       </div>
     </div>
+  )
+}
+
+// ---------- tombol lanjut ----------
+
+function stepHref(step: NextStep): string {
+  if (step.kind === 'lesson') return learnHref({ screen: 'lesson', unitId: step.unitId, n: step.n })
+  if (step.kind === 'exam') return learnHref({ screen: 'practice', unitId: step.unitId })
+  return hrefFor('ulang')
+}
+
+function ContinueBar({ step, units, lang, fresh }: { step: NextStep; units: LessonUnitInfo[]; lang: Lang; fresh: boolean }) {
+  const t = useT()
+  const unit = step.kind === 'done' ? undefined : units.find((u) => u.id === step.unitId)
+  const what =
+    step.kind === 'lesson' && unit
+      ? t('learn.map.nextLesson', { u: unit.order, n: step.n })
+      : step.kind === 'exam' && unit
+        ? t('learn.map.nextExam', { u: unit.order })
+        : t('learn.map.allDone')
+  return (
+    <section className="continue-bar" aria-labelledby="continue-title">
+      <div className="continue-text">
+        <h2 id="continue-title" className="continue-label">
+          {t('learn.map.nextLabel')}
+        </h2>
+        <p className="continue-what">
+          <span className="continue-step">{what}</span>
+          {unit ? <span className="continue-unit">{unit.title[lang]}</span> : null}
+        </p>
+      </div>
+      <a className="btn btn-big btn-continue" href={stepHref(step)}>
+        <span>{step.kind === 'done' ? t('learn.map.reviewGo') : fresh ? t('learn.map.start') : t('learn.map.continue')}</span>
+        <ArrowRightIcon />
+      </a>
+    </section>
+  )
+}
+
+// ---------- jalur ----------
+
+function statusText(t: TFunction, up: UnitPath): string {
+  if (up.status === 'locked') return t('learn.status.locked')
+  if (up.clearedBy === 'skip') return t('learn.status.skipped')
+  if (up.status === 'cleared') return t('learn.status.done')
+  return t('learn.status.open')
+}
+
+function UnitRow({ up, lang }: { up: UnitPath<LessonUnitInfo>; lang: Lang }) {
+  const t = useT()
+  const u = up.unit
+  const locked = up.status === 'locked'
+  const active = up.exam.current || up.lessons.some((d) => d.current)
+  const titleId = `path-unit-${u.id}`
+  return (
+    <li className={`path-unit is-${up.status}${active ? ' is-active' : ''}`} aria-labelledby={titleId}>
+      <div className="path-unit-head">
+        <span className="unit-badge" aria-hidden="true">
+          {locked ? <LockIcon /> : up.status === 'cleared' ? <CheckIcon /> : u.order}
+        </span>
+        <div className="unit-body">
+          <span className="unit-no">{t('learn.unitNo', { n: u.order })}</span>
+          <h3 className="unit-title" id={titleId}>
+            {locked ? <span>{u.title[lang]}</span> : <a href={learnHref({ screen: 'unit', unitId: u.id })}>{u.title[lang]}</a>}
+          </h3>
+          <p className="unit-desc">{u.description[lang]}</p>
+          <p className="unit-meta">
+            <span>{t('learn.wordCount', { n: u.wordCount })}</span>
+            <span className={`unit-status status-${up.status}`}>{statusText(t, up)}</span>
+            {up.exam.gold ? <GoldBadge /> : null}
+          </p>
+          {locked ? (
+            <a className="btn-skip" href={learnHref({ screen: 'skip', unitId: u.id })}>
+              <ArrowRightIcon />
+              <span>
+                {t('learn.map.skip')}
+                <span className="sr-only">: {t('learn.unitNo', { n: u.order })}</span>
+              </span>
+            </a>
+          ) : null}
+        </div>
+      </div>
+      <ol className="path-steps" aria-label={t('learn.map.stepsLabel', { u: u.order })}>
+        {up.lessons.map((d) => (
+          <LessonStep key={d.id} up={up} d={d} />
+        ))}
+        <ExamStep up={up} e={up.exam} />
+      </ol>
+    </li>
+  )
+}
+
+function LessonStep({ up, d }: { up: UnitPath; d: LessonDot }) {
+  const t = useT()
+  const u = up.unit
+  const name = t('learn.dot.lesson', { u: u.order, n: d.n })
+  const reason = up.status === 'locked' ? t('learn.dot.lockedUnit', { prev: u.order - 1 }) : t('learn.dot.lockedLesson', { prev: d.n - 1 })
+  const cls = `path-step step-lesson is-${d.state}${d.current ? ' is-current' : ''}`
+  if (d.state === 'locked') {
+    return (
+      <li className={cls}>
+        <span className="dot" role="img" aria-label={`${name}, ${t('learn.dot.locked')}. ${reason}`} title={reason}>
+          <LockIcon />
+        </span>
+        <span className="dot-caption" aria-hidden="true">
+          {d.n}
+        </span>
+      </li>
+    )
+  }
+  const state = d.state === 'done' ? t('learn.stars', { n: d.stars }) : d.current ? t('learn.dot.current') : t('learn.dot.new')
+  return (
+    <li className={cls}>
+      {d.current ? (
+        <span className="dot-flag" aria-hidden="true">
+          {t('learn.dot.start')}
+        </span>
+      ) : null}
+      <a className="dot" href={learnHref({ screen: 'lesson', unitId: u.id, n: d.n })} aria-label={`${name}, ${state}`}>
+        {d.state === 'done' ? <CheckIcon /> : <span className="dot-no">{d.n}</span>}
+      </a>
+      <span className="dot-caption" aria-hidden="true">
+        {d.state === 'done' ? <Stars stars={d.stars} className="dot-stars" /> : d.n}
+      </span>
+    </li>
+  )
+}
+
+function ExamStep({ up, e }: { up: UnitPath; e: ExamDot }) {
+  const t = useT()
+  const u = up.unit
+  const name = t('learn.dot.exam', { u: u.order })
+  const cls = `path-step step-exam is-${e.state}${e.current ? ' is-current' : ''}${e.gold ? ' is-gold' : ''}`
+  if (e.state === 'locked') {
+    const reason = up.status === 'locked' ? t('learn.dot.lockedUnit', { prev: u.order - 1 }) : t('learn.dot.lockedExam')
+    return (
+      <li className={cls}>
+        <span className="dot" role="img" aria-label={`${name}, ${t('learn.dot.locked')}. ${reason}`} title={reason}>
+          <LockIcon />
+        </span>
+        <span className="dot-caption" aria-hidden="true">
+          {t('learn.dot.examShort')}
+        </span>
+      </li>
+    )
+  }
+  const state =
+    e.state === 'passed' ? (e.gold ? t('learn.dot.gold') : t('learn.dot.passed')) : e.state === 'skipped' ? t('learn.dot.skipped') : e.current ? t('learn.dot.current') : t('learn.dot.open')
+  return (
+    <li className={cls}>
+      {e.current ? (
+        <span className="dot-flag" aria-hidden="true">
+          {t('learn.dot.examShort')}
+        </span>
+      ) : null}
+      <a className="dot" href={learnHref({ screen: 'practice', unitId: u.id })} aria-label={`${name}, ${state}`}>
+        {e.state === 'passed' ? e.gold ? <StarIcon filled /> : <CheckIcon /> : e.state === 'skipped' ? <ArrowRightIcon /> : <StarIcon filled={false} />}
+      </a>
+      <span className="dot-caption" aria-hidden="true">
+        {e.gold ? t('exam.gold') : t('learn.dot.examShort')}
+      </span>
+    </li>
+  )
+}
+
+// ---------- keterangan ----------
+
+function MapLegend() {
+  const t = useT()
+  const items: [string, string, ReactNode][] = [
+    ['is-current', t('learn.map.legendCurrent'), <span key="1" className="dot-no">1</span>],
+    ['is-done', t('learn.map.legendDone'), <CheckIcon key="c" />],
+    ['is-open', t('learn.map.legendOpen'), <span key="2" className="dot-no">2</span>],
+    ['is-locked', t('learn.map.legendLocked'), <LockIcon key="l" />],
+  ]
+  return (
+    <section className="card map-legend" aria-labelledby="legend-title">
+      <h2 id="legend-title" className="card-title">
+        {t('learn.map.legendTitle')}
+      </h2>
+      <ul className="legend-list">
+        {items.map(([cls, label, icon]) => (
+          <li key={cls} className={`path-step step-lesson ${cls}`}>
+            <span className="dot" aria-hidden="true">
+              {icon}
+            </span>
+            <span>{label}</span>
+          </li>
+        ))}
+        <li className="path-step step-exam is-passed">
+          <span className="dot" aria-hidden="true">
+            <CheckIcon />
+          </span>
+          <span>{t('learn.map.legendExam')}</span>
+        </li>
+      </ul>
+      <p className="legend-rules">{t('learn.map.rules')}</p>
+    </section>
   )
 }

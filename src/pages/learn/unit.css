@@ -179,3 +179,59 @@
   width: 18px;
   height: 18px;
 }
+
+/* Task 11 stage D: status kunci pelajaran (sama dengan peta jalur). */
+.lesson-tile.is-locked {
+  border-style: dashed;
+  border-color: var(--text-soft);
+  background: var(--surface-3);
+  box-shadow: none;
+  color: var(--text-soft);
+}
+
+.lesson-tile.is-locked .lesson-tile-no {
+  background: var(--surface-3);
+  border-style: dashed;
+  border-color: var(--text-soft);
+  color: var(--text-soft);
+}
+
+.lesson-tile.is-locked .lesson-tile-no svg {
+  width: 20px;
+  height: 20px;
+}
+
+.lesson-tile.is-locked .lesson-tile-word {
+  background: var(--surface);
+}
+
+.lesson-tile.is-current {
+  box-shadow:
+    var(--shadow-btn),
+    0 0 0 5px var(--surface-3);
+}
+
+.lesson-tile.is-current .lesson-tile-no {
+  background: var(--btn-purple);
+  color: var(--on-btn);
+}
+
+.lesson-tile-next {
+  color: var(--link);
+  font-weight: 800;
+}
+
+.unit-exam-locked {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+.unit-exam-locked svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}

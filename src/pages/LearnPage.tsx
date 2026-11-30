@@ -3,10 +3,11 @@ import { NotFoundPage } from './NotFoundPage'
 import { useT } from '../i18n/context'
 import { loadIndex, loadUnit, type LessonIndex, type LessonUnitInfo } from '../lib/lessons'
 import { lessonsOfUnit } from '../lib/lesson-list'
-import { isUnitUnlocked } from '../lib/progress'
+import { canOpenExam, canOpenLesson } from '../lib/path'
+import { isLessonDone, isUnitUnlocked, MINI_LESSON_INDEX, type Progress } from '../lib/progress'
 import { parseLearnRoute, useRoute, type LearnRoute } from '../lib/router'
 import { useDocumentTitle, useProgress, useResource } from './learn/hooks'
-import { LockedScreen } from './learn/LockedScreen'
+import { LockedScreen, type LockedStep } from './learn/LockedScreen'
 import { MapScreen } from './learn/MapScreen'
 import { LoadState } from './learn/parts'
 import { UnitScreen } from './learn/UnitScreen'
@@ -54,12 +55,13 @@ function UnitRoute({ route, index, info }: { route: LearnRoute; index: LessonInd
   if (data.status !== 'ready') return <LearnLoading status={data.status} retry={data.retry} />
   switch (route.screen) {
     case 'unit':
-      return <UnitScreen info={info} data={data.data} />
+      return <UnitScreen info={info} data={data.data} units={index.units} />
     case 'word':
       if (route.index > data.data.words.length) return <LearnNotFound />
       return <WordScreen info={info} data={data.data} n={route.index} />
     case 'practice':
-      // Latihan 12 soal lama diganti ujian unit (rute lama tetap dipakai).
+      // Latihan 12 soal lama diganti ujian unit (rute lama tetap dipakai). Terbuka setelah semua pelajaran selesai.
+      if (!canOpenExam(progress, info, index.units, MINI_LESSON_INDEX)) return <LockedScreen info={info} step={examLock(progress, info.id)} />
       return (
         <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
           <ExamScreen index={index} info={info} />
@@ -69,6 +71,9 @@ function UnitRoute({ route, index, info }: { route: LearnRoute; index: LessonInd
       const lessons = lessonsOfUnit(info.id)
       const lesson = lessons.find((l) => l.order === route.n)
       if (!lesson) return <LearnNotFound />
+      if (!canOpenLesson(progress, info, index.units, MINI_LESSON_INDEX, route.n)) {
+        return <LockedScreen info={info} step={{ kind: 'lesson', n: route.n, todo: firstTodo(progress, info.id) }} />
+      }
       return (
         <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
           <LessonRoute info={info} data={data.data} lesson={lesson} lessonCount={lessons.length} />
@@ -85,6 +90,17 @@ function UnitRoute({ route, index, info }: { route: LearnRoute; index: LessonInd
     default:
       return <LearnNotFound />
   }
+}
+
+/** Pelajaran pertama unit ini yang belum selesai (1-based); semua selesai -> 1. */
+function firstTodo(p: Progress, unitId: string): number {
+  const i = (MINI_LESSON_INDEX[unitId] ?? []).findIndex((id) => !isLessonDone(p, id))
+  return i < 0 ? 1 : i + 1
+}
+
+function examLock(p: Progress, unitId: string): LockedStep {
+  const ids = MINI_LESSON_INDEX[unitId] ?? []
+  return { kind: 'exam', done: ids.filter((id) => isLessonDone(p, id)).length, total: ids.length, todo: firstTodo(p, unitId) }
 }
 
 function LearnLoading({ status, retry }: { status: 'loading' | 'error'; retry: () => void }) {

@@ -1,18 +1,23 @@
 #!/usr/bin/env python3
-"""Task 4c · E. public/samples-tone.html: sebelum vs sesudah (telinga pemilik), dengan grafik kontur dan angka.
+"""Task 4c · E. public/samples-tone.html: telinga pemilik (Lapis 3 docs/STANDAR-UKUR-SUARA.md).
 
-  python3 scripts/tts-hsk1/build_samples_tone.py [--before-ref origin/main]
+  python3 scripts/tts-hsk1/build_samples_tone.py --before-ref <commit sebelum penyetelan>
 
-* "Sebelum" = file di cabang acuan (git show <ref>:public/audio/hsk1/...), disalin ke public/audio/tone-samples/before/
-  hanya untuk file yang berubah (maks ~30). "Sesudah" = file yang dipakai situs sekarang.
-* Item tidak berubah (kontrol / tidak lolos syarat) tetap ditampilkan satu tombol + grafik: pemilik bisa menilai apakah
-  suara yang tidak disentuh perlu disentuh.
-* Tahap 0 (public/audio/basics): ditampilkan apa adanya.
-* Halaman mandiri (CSS/SVG inline, tanpa skrip selain tombol putar), label Indonesia, istilah teknis dijelaskan.
+Isi halaman (mandiri: CSS/SVG/JS inline, hanya memuat file situs sendiri, tanpa jaringan luar):
+  1. Sebelum vs sesudah (~30 baris, Tahap 0 DULU): dua tombol putar + grafik kontur (sebelum, sesudah, rata-rata penutur asli)
+     + angka pengukur ronde 2 dari tone-fix-log (bukan dihitung ulang di sini).
+  2. Uji A/B buta: pasangan sebelum/sesudah yang sama hurufnya, urutan dan sisi A/B diacak di peramban, tanpa label;
+     hasil dihitung di layar + ringkasan yang bisa disalin.
+  3. Uji tebak nada: 40 butir suara kita (10 per nada, campur suku kata tunggal dan kata 2 suku kata) + 10 rekaman penutur
+     asli tersembunyi sebagai jangkar (Lingua Libre, lisensi per rekaman, atribusi di bawah uji). Hasil per nada + ringkasan.
+
+"Sebelum" = file di <before-ref> (git show), disalin ke public/audio/tone-samples/before/ hanya untuk file yang berubah.
+Grafik kontur memakai pemotongan DP lokal (tanpa penyelarasan paksa; hanya gambar).
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import subprocess
@@ -29,10 +34,13 @@ import tone_analysis as ta  # noqa: E402
 import tone_score as ts  # noqa: E402
 
 DATA = ROOT / "data" / "hsk1"
-AUDIO = ROOT / "public" / "audio"
-OUT = ROOT / "public" / "samples-tone.html"
+BDATA = ROOT / "data" / "basics"
+PUB = ROOT / "public"
+AUDIO = PUB / "audio"
+OUT = PUB / "samples-tone.html"
 BEFORE_DIR = AUDIO / "tone-samples" / "before"
-MAX_ITEMS = 30
+N_BASICS = 14
+N_HSK = 16
 TONE_NAME = {0: "ringan", 1: "1", 2: "2", 3: "3", 4: "4"}
 
 
@@ -40,147 +48,260 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
+def load(p: Path, default=None):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
 def git_show(ref: str, path: str) -> bytes | None:
     r = subprocess.run(["git", "-C", str(ROOT), "show", f"{ref}:{path}"], capture_output=True)
     return r.stdout if r.returncode == 0 else None
 
 
+def h(x) -> str:
+    return html.escape(str(x), quote=True)
+
+
+def stable(key: str) -> str:
+    return hashlib.sha1(key.encode()).hexdigest()
+
+
 def measure(path: Path, tones, tmp: Path):
-    snd = ta.load_sound(path, tmp / "m.wav", sr=16000)
-    times, st, inten = ta.track(snd)
-    return ta.measure(times, st, inten, tones)
+    try:
+        snd = ta.load_sound(path, tmp / "m.wav", sr=16000)
+        times, st, inten = ta.track(snd)
+        return ta.measure(times, st, inten, tones)
+    except Exception as e:  # noqa: BLE001
+        log(f"[ukur] {path.name}: {e}")
+        return None
 
 
 # --------------------------------------------------------------------------
-# Pemilihan item
+# Baris sebelum/sesudah
 # --------------------------------------------------------------------------
 
-def choose(manifest, items, words, casual, report):
-    """~30 item: tiap nada tunggal, nada ringan, pasangan nada, 3+3, 不/一, kalimat, ungkapan, dialog."""
-    rows = []
-    for k, e in manifest["files"].items():
-        it = items[k]
-        tones = ts.item_tones(it, words, casual)
-        if not tones or k not in report["files"]:
+def log_rows(p: Path) -> dict:
+    d = load(p, {"results": []})
+    return {r["key"]: r for r in d["results"]}
+
+
+def basics_rows(ref: str) -> list[dict]:
+    """Tahap 0: (a) 8 item gagal 4b/0 (4 diganti hurufnya -> sebelum = huruf lama), (b) file yang disetel, nada beragam."""
+    man = load(AUDIO / "basics" / "manifest.json")
+    old = json.loads(git_show(ref, "public/audio/basics/manifest.json") or b"{}") or {"files": {}}
+    fix = log_rows(BDATA / "tone-fix-log.json")
+    repl = {i.get("replaces", i["audioId"]): i for i in load(BDATA / "example-replacements.json", {"items": []})["items"]}
+    rows, seen = [], set()
+    for k in sorted(ts.KNOWN_BAD):
+        new_id = repl[k]["audioId"] if k in repl else k
+        e, o = man["files"].get(new_id), old["files"].get(k)
+        if not e:
             continue
-        rows.append({"key": k, "kind": e["kind"], "text": e["text"], "tones": tones, "tuned": bool(e.get("tuning")),
-                     "gain": (e.get("tuning", {}).get("after", {}).get("S", 0) - e.get("tuning", {}).get("before", {}).get("S", 0))
-                     if e.get("tuning") else 0.0, "entry": e, "item": it})
-
-    def best(pred, n=1, kinds=("word",)):
-        c = [r for r in rows if r["kind"] in kinds and pred(r)]
-        c.sort(key=lambda r: (-r["tuned"], -r["gain"], r["key"]))
-        return c[:n]
-
-    picks, seen = [], set()
-
-    def add(label, rs):
-        for r in rs:
-            if r["key"] not in seen:
-                seen.add(r["key"])
-                picks.append({**r, "label": label})
-
-    for t in (1, 2, 3, 4):
-        add(f"Nada {t}, satu suku kata", best(lambda r, t=t: r["tones"] == [t]))
-    add("Nada ringan", best(lambda r: r["tones"] == [0] or (len(r["tones"]) == 1 and r["tones"][0] == 0)))
-    for t1 in (1, 2, 3, 4):
-        for t2 in (1, 2, 3, 4):
-            if (t1, t2) in ((1, 1), (2, 3), (3, 1), (4, 4), (1, 4), (2, 2), (4, 2)):
-                add(f"Pasangan nada {t1}+{t2}", best(lambda r, a=t1, b=t2: len(r["tones"]) == 2 and r["tones"] == [a, b]))
-    add("Nada 3 + nada 3 (berubah jadi 2+3)", best(lambda r: r["tones"][:2] == [2, 3] and len(r["tones"]) == 2 and "你" in r["text"]))
-    add("Ada 不", best(lambda r: "不" in r["text"] and len(r["tones"]) <= 3, kinds=("word", "casual")))
-    add("Ada 一", best(lambda r: "一" in r["text"] and len(r["tones"]) <= 5, kinds=("word", "casual", "sentence")))
-    add("Kalimat pendek", best(lambda r: 4 <= len(r["tones"]) <= 7, n=4, kinds=("sentence",)))
-    add("Ungkapan santai", best(lambda r: len(r["tones"]) >= 2, n=2, kinds=("casual",)))
-    add("Baris dialog", best(lambda r: len(r["tones"]) >= 3, n=3, kinds=("dialog",)))
-    add("Versi pelan", best(lambda r: len(r["tones"]) >= 2, n=1, kinds=("word-slow",)))
-    return picks[:MAX_ITEMS]
-
-
-def choose_basics(n: int = 4):
-    p = AUDIO / "basics" / "manifest.json"
-    if not p.exists():
-        return []
-    m = json.loads(p.read_text(encoding="utf-8"))
-    out = []
-    want = {1: None, 2: None, 3: None, 4: None}
-    for k, e in sorted(m["files"].items()):
-        if not k.startswith("py-") or not e.get("ok") or not e.get("pinyin"):
+        r = fix.get(new_id, {})
+        changed = (k in repl) or bool(e.get("tuning"))
+        note = (f"huruf contoh diganti: {o['hanzi']} {o['pinyin']} → {e['hanzi']} {e['pinyin']}" if k in repl and o
+                else ("disetel nadanya" if e.get("tuning") else "belum berhasil diperbaiki (tetap suara lama)"))
+        rows.append({"id": new_id, "coll": "basics", "label": "Tahap 0 · item yang dulu gagal cek", "text": e["hanzi"], "pinyin": e["pinyin"],
+                     "after": f"audio/basics/{e['path']}", "beforeSrc": (f"public/audio/basics/{o['path']}" if o and changed else None),
+                     "beforeText": (o["hanzi"] + " " + o["pinyin"]) if (k in repl and o) else None, "note": note, "fix": r,
+                     "okBefore": bool(o and o.get("ok")), "okAfter": bool(e.get("ok")), "sameText": k not in repl})
+        seen.add(new_id)
+    tuned = [(k, e) for k, e in man["files"].items() if e.get("tuning") and k not in seen]
+    tuned.sort(key=lambda kv: (-(kv[1]["tuning"]["after"]["S"] - kv[1]["tuning"]["before"]["S"]), kv[0]))
+    per_tone: dict = {}
+    for k, e in tuned:
+        bt = ts.basics_tones(e["hanzi"], e["pinyin"])
+        key = tuple(bt[0]) if bt else ()
+        sig = key[0] if len(key) == 1 else "multi"
+        if per_tone.get(sig, 0) >= (2 if sig != "multi" else 3):
             continue
-        t = ta.parse_marked(e["pinyin"].split()[0])[1]
-        if t in want and want[t] is None:
-            want[t] = (k, e, t)
-    for t, v in want.items():
-        if v:
-            k, e, t = v
-            out.append({"key": "basics-" + k, "kind": "tahap0", "text": e["hanzi"], "tones": [t], "path": f"basics/{e['path']}",
-                        "label": f"Tahap 0 · nada {t} (apa adanya)", "pinyin": e["pinyin"], "tuned": False})
-    return out[:n]
+        per_tone[sig] = per_tone.get(sig, 0) + 1
+        o = old["files"].get(k)
+        rows.append({"id": k, "coll": "basics", "label": "Tahap 0 · disetel", "text": e["hanzi"], "pinyin": e["pinyin"],
+                     "after": f"audio/basics/{e['path']}", "beforeSrc": f"public/audio/basics/{o['path']}" if o else None,
+                     "note": "disetel nadanya", "fix": fix.get(k, {}), "okBefore": bool(o and o.get("ok")), "okAfter": bool(e.get("ok")),
+                     "sameText": True})
+        if len(rows) >= N_BASICS:
+            break
+    return rows
+
+
+HSK_SLOTS = [
+    ("Nada 1, satu suku kata", "word", lambda t: t == [1]), ("Nada 2, satu suku kata", "word", lambda t: t == [2]),
+    ("Nada 3, satu suku kata", "word", lambda t: t == [3]), ("Nada 4, satu suku kata", "word", lambda t: t == [4]),
+    ("Dua suku kata", "word", lambda t: len(t) == 2), ("Dua suku kata", "word", lambda t: len(t) == 2),
+    ("Dua suku kata", "word", lambda t: len(t) == 2), ("Kata, versi pelan", "word-slow", lambda t: True),
+    ("Kata, versi pelan", "word-slow", lambda t: True), ("Ungkapan santai", "casual", lambda t: True),
+    ("Ungkapan santai, pelan", "casual-slow", lambda t: True), ("Baris dialog", "dialog", lambda t: True),
+    ("Baris dialog", "dialog", lambda t: True), ("Kalimat", "sentence", lambda t: True), ("Kalimat", "sentence", lambda t: True),
+]
+
+
+def hsk_rows(ref: str) -> list[dict]:
+    man = load(AUDIO / "hsk1" / "manifest.json")
+    items = {i["key"]: i for i in load(DATA / "audio-items.json")["items"]}
+    words, casual = ts.load_lookup()
+    fix = log_rows(DATA / "tone-fix-log.json")
+    tuned = sorted(((k, e) for k, e in man["files"].items() if e.get("tuning")),
+                   key=lambda kv: (-(kv[1]["tuning"]["after"]["S"] - kv[1]["tuning"]["before"]["S"]), kv[0]))
+    rows, seen = [], set()
+    for label, kind, pred in HSK_SLOTS:
+        for k, e in tuned:
+            if k in seen or e["kind"] != kind or k not in items:
+                continue
+            t = ts.item_tones(items[k], words, casual) or []
+            if not pred(t):
+                continue
+            seen.add(k)
+            rows.append({"id": k, "coll": "hsk1", "label": f"HSK 1 · {label}", "text": e["text"], "pinyin": items[k].get("pinyin") or "",
+                         "after": f"audio/hsk1/{e['path']}", "beforeSrc": f"public/audio/hsk1/{e['path']}", "note": "disetel nadanya",
+                         "fix": fix.get(k, {}), "okBefore": True, "okAfter": bool(e.get("ok")), "sameText": True, "tones": t})
+            break
+    # kontrol: file tidak berbendera yang diproses dan dibiarkan (atau tidak diproses) -> tampil satu tombol
+    ctrl = [r for r in fix.values() if r.get("control") and r["decision"] != "ganti" and r["key"] in man["files"]]
+    for r in sorted(ctrl, key=lambda r: stable(r["key"]))[:2]:
+        e = man["files"][r["key"]]
+        rows.append({"id": r["key"], "coll": "hsk1", "label": "HSK 1 · kontrol (tidak diubah)", "text": e["text"],
+                     "pinyin": items.get(r["key"], {}).get("pinyin") or "", "after": f"audio/hsk1/{e['path']}", "beforeSrc": None,
+                     "note": "sampel kontrol: diproses tetapi tidak ada versi yang lebih baik, jadi tidak diubah", "fix": r,
+                     "okBefore": True, "okAfter": bool(e.get("ok")), "sameText": True})
+    return rows[:N_HSK]
 
 
 # --------------------------------------------------------------------------
-# SVG
+# SVG kontur
 # --------------------------------------------------------------------------
 
-W, H, PADL, PADR, PADT, PADB = 360, 130, 30, 8, 8, 18
+W, H, PADL, PADR, PADT, PADB = 320, 120, 26, 6, 6, 16
 YMIN, YMAX = -12.0, 12.0
 
 
 def xy(t, st, tmax):
-    x = PADL + (W - PADL - PADR) * (t / tmax)
-    y = PADT + (H - PADT - PADB) * (1 - (st - YMIN) / (YMAX - YMIN))
-    return x, y
+    return (PADL + (W - PADL - PADR) * (t / tmax), PADT + (H - PADT - PADB) * (1 - (st - YMIN) / (YMAX - YMIN)))
 
 
-def poly(meas, med, tmax, cls):
-    """Garis kontur tiap suku kata (titik berjarak sama antara awal-akhir bersuara)."""
-    lines = []
+def lines(meas, med, tmax):
+    out = []
     for s in meas["syl"]:
         if not s.get("c") or "v0" not in s:
             continue
         c = np.asarray(s["c"]) - med
-        ts_ = np.linspace(s["v0"], s["v0"] + s["vd"], len(c))
-        pts = " ".join("%.1f,%.1f" % xy(t, float(np.clip(v, YMIN, YMAX)), tmax) for t, v in zip(ts_, c))
-        lines.append((pts, s["tone"]))
-    return lines
+        tt = np.linspace(s["v0"], s["v0"] + s["vd"], len(c))
+        out.append(" ".join("%.1f,%.1f" % xy(t, float(np.clip(v, YMIN, YMAX)), tmax) for t, v in zip(tt, c)))
+    return out
 
 
-def template_lines(meas, med, tpl, tmax):
+def tpl_lines(meas, med, tpl, tmax):
     tones = [s["tone"] for s in meas["syl"]]
     nx = ta.next_tones(tones)
     out = []
     for i, s in enumerate(meas["syl"]):
-        if s["tone"] not in (1, 2, 3, 4) or not s.get("c") or "v0" not in s:
+        tm = ts.get_template(tpl, s["tone"], nx[i]) if s["tone"] in (1, 2, 3, 4) else None
+        if not tm or not s.get("c") or "v0" not in s:
             continue
-        tm = ts.get_template(tpl, s["tone"], nx[i])
-        if not tm:
-            continue
-        ts_ = np.linspace(s["v0"], s["v0"] + s["vd"], len(tm))
-        out.append(" ".join("%.1f,%.1f" % xy(t, float(np.clip(v, YMIN, YMAX)), tmax) for t, v in zip(ts_, tm)))
+        tt = np.linspace(s["v0"], s["v0"] + s["vd"], len(tm))
+        out.append(" ".join("%.1f,%.1f" % xy(t, float(np.clip(v, YMIN, YMAX)), tmax) for t, v in zip(tt, tm)))
     return out
 
 
-def chart(versions, tpl, med, tmax) -> str:
-    """versions: [(label, meas, css-class)]; template digambar dari versi terakhir."""
-    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Grafik tinggi nada (semitone) terhadap waktu">']
+def chart(mb, ma, tpl, med) -> str:
+    ms = [m for m in (mb, ma) if m]
+    if not ms:
+        return ""
+    tmax = max(m["syl"][-1]["t1"] for m in ms) + 0.05
+    g = [f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Grafik tinggi-rendah suara terhadap waktu">']
     for v in (-12, -6, 0, 6, 12):
         x0, y = xy(0, v, tmax)
         x1, _ = xy(tmax, v, tmax)
         g.append(f'<line x1="{x0:.1f}" y1="{y:.1f}" x2="{x1:.1f}" y2="{y:.1f}" class="grid{" mid" if v == 0 else ""}"/>')
-        g.append(f'<text x="{PADL - 4}" y="{y + 3:.1f}" class="ax" text-anchor="end">{v:+d}</text>')
-    g.append(f'<text x="{PADL}" y="{H - 3}" class="ax">0 dtk</text><text x="{W - PADR}" y="{H - 3}" class="ax" text-anchor="end">{tmax:.1f} dtk</text>')
-    ref = versions[-1][1]
-    for pts in template_lines(ref, med, tpl, tmax):
+        g.append(f'<text x="{PADL - 3}" y="{y + 3:.1f}" class="ax" text-anchor="end">{v:+d}</text>')
+    g.append(f'<text x="{W - PADR}" y="{H - 3}" class="ax" text-anchor="end">{tmax:.1f} detik</text>')
+    for pts in tpl_lines(ma or mb, med, tpl, tmax):
         g.append(f'<polyline points="{pts}" class="tpl"/>')
-    for label, meas, cls in versions:
-        for pts, tone in poly(meas, med, tmax, cls):
-            g.append(f'<polyline points="{pts}" class="{cls}"/>')
-        # batas suku kata (garis tipis) hanya untuk versi terakhir
-    for s in ref["syl"]:
-        x, _ = xy(s["t0"], 0, tmax)
-        g.append(f'<line x1="{x:.1f}" y1="{PADT}" x2="{x:.1f}" y2="{H - PADB}" class="cut"/>')
+    if mb:
+        for pts in lines(mb, med, tmax):
+            g.append(f'<polyline points="{pts}" class="lb"/>')
+    if ma:
+        for pts in lines(ma, med, tmax):
+            g.append(f'<polyline points="{pts}" class="la"/>')
     g.append("</svg>")
     return "".join(g)
+
+
+def nums(fix: dict) -> str:
+    b, a = fix.get("before"), fix.get("after")
+    if not b:
+        return ""
+    if not a:
+        return f'<p class="small">Pengukur: nada benar {round(100 * b["acc"])}% · skor {b["S"]:.2f} (tidak diubah)</p>'
+    return (f'<p class="small">Pengukur (bukan telinga): nada benar {round(100 * b["acc"])}% → {round(100 * a["acc"])}% · '
+            f'skor {b["S"]:.2f} → {a["S"]:.2f} · lebar naik-turun {b["rr"]:.2f} → {a["rr"]:.2f} dari penutur asli</p>')
+
+
+def card(r: dict, idx: int, before_rel: str | None, mb, ma, tpl, med) -> str:
+    btn = ""
+    if before_rel:
+        lab = "Sebelum" + (f" ({h(r['beforeText'])})" if r.get("beforeText") else "")
+        btn += f'<button type="button" class="play" data-src="{h(before_rel)}">▶ {lab}</button>'
+    btn += f'<button type="button" class="play after" data-src="{h(r["after"])}">▶ {"Sesudah" if before_rel else "Suara sekarang"}</button>'
+    ok = "" if r["okAfter"] else '<span class="tag bad">belum lolos cek Whisper</span>'
+    return (f'<article class="card" id="b{idx}"><div class="title"><span class="hz" lang="zh-CN">{h(r["text"])}</span>'
+            f'<span>{h(r["pinyin"])}</span><span class="tag">{h(r["label"])}</span>{ok}</div>'
+            f'<p class="small">{h(r["note"])}</p><div class="btns">{btn}</div>{chart(mb, ma, tpl, med)}{nums(r["fix"])}</article>')
+
+
+# --------------------------------------------------------------------------
+# Uji tebak nada
+# --------------------------------------------------------------------------
+
+def guess_items() -> tuple[list[dict], list[dict], list[dict]]:
+    """(40 butir suara kita, 10 jangkar asli, atribusi jangkar). Pilihan deterministik (sha1 kunci)."""
+    man = load(AUDIO / "hsk1" / "manifest.json")
+    bman = load(AUDIO / "basics" / "manifest.json")
+    items = {i["key"]: i for i in load(DATA / "audio-items.json")["items"]}
+    words = {w["id"]: w for w in load(DATA / "words.json")}
+    single: dict = {t: [] for t in (1, 2, 3, 4)}
+    first: dict = {t: [] for t in (1, 2, 3, 4)}
+    for k, e in man["files"].items():
+        it = items.get(k)
+        if e["kind"] != "word" or not e.get("ok") or not it or it["sourceId"] not in words:
+            continue
+        w = words[it["sourceId"]]
+        surf = ta.expected_tones_from_numbered(w["pinyinNumbered"])
+        written = w.get("tones") or []
+        if "不" in w["hanzi"] or "一" in w["hanzi"] or surf != written:
+            continue
+        if len(surf) == 1 and surf[0] in single:
+            single[surf[0]].append({"src": f"audio/hsk1/{e['path']}", "tone": surf[0], "q": "Nada suku kata ini?", "k": k})
+        elif len(surf) == 2 and surf[0] in first and surf[1] in (1, 2, 3, 4):
+            first[surf[0]].append({"src": f"audio/hsk1/{e['path']}", "tone": surf[0], "q": "Kata 2 suku kata: nada suku kata PERTAMA?", "k": k})
+    for k, e in bman["files"].items():
+        bt = ts.basics_tones(e["hanzi"], e["pinyin"])
+        if e.get("ok") and bt and len(bt[0]) == 1 and bt[0][0] in single:
+            single[bt[0][0]].append({"src": f"audio/basics/{e['path']}", "tone": bt[0][0], "q": "Nada suku kata ini?", "k": "b-" + k})
+    ours = []
+    for t in (1, 2, 3, 4):
+        s = sorted(single[t], key=lambda x: stable(x["k"]))[:6]
+        f = sorted(first[t], key=lambda x: stable(x["k"]))[:10 - len(s)]
+        ours += s + f
+    nat_idx = load(AUDIO / "native" / "index.json", {})
+    nat_meta = load(DATA / "native-audio.json", {})
+    pool: dict = {t: [] for t in (1, 2, 3, 4)}
+    used_words = {x["k"].split("word-")[-1] for x in ours}
+    for wid, recs in nat_meta.items():
+        w = words.get(wid)
+        if not w or wid in used_words or wid not in nat_idx:
+            continue
+        surf = ta.expected_tones_from_numbered(w["pinyinNumbered"])
+        if len(surf) != 1 or surf[0] not in pool or surf != (w.get("tones") or []):
+            continue
+        rec = recs[0]
+        pool[surf[0]].append({"src": f"audio/{rec['path']}", "tone": surf[0], "q": "Nada suku kata ini?", "k": "n-" + wid,
+                              "credit": {"hanzi": w["hanzi"], "author": rec["author"], "license": rec["license"], "url": rec["sourceUrl"]}})
+    anchors = []
+    for t, n in ((1, 3), (2, 2), (3, 2), (4, 3)):
+        anchors += sorted(pool[t], key=lambda x: stable(x["k"]))[:n]
+    credits = [a.pop("credit") for a in anchors]
+    return ours, anchors, credits
 
 
 # --------------------------------------------------------------------------
@@ -188,159 +309,159 @@ def chart(versions, tpl, med, tmax) -> str:
 # --------------------------------------------------------------------------
 
 CSS = """
-:root{--bg:#FFF7E8;--ink:#231942;--purple:#6741D9;--yellow:#FFD43B;--green:#2F9E44;--orange:#E8590C;--muted:#5C5470;--card:#fff;
---t1:#C92A2A;--t2:#B45309;--t3:#2B8A3E;--t4:#1864AB;--t5:#5C5470}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 64px}
-h1,h2{font-family:"Baloo 2","Nunito",sans-serif;line-height:1.15;margin:0}h1{font-size:clamp(2rem,6vw,3rem);font-weight:800}h2{font-size:1.5rem;font-weight:800;margin:36px 0 8px}
-.hanzi{font-family:"Noto Sans SC",sans-serif;font-weight:700}.en{color:var(--muted);font-size:.88rem}
-.howto{background:var(--yellow);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:16px 20px;margin-top:20px}.howto p{margin:0 0 6px}
-.card{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);padding:16px;margin-top:22px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:16px;align-items:start}@media(max-width:760px){.row{grid-template-columns:1fr}}
-.title{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}.title .hanzi{font-size:1.8rem}.tag{font-size:.82rem;font-weight:800;border:2px solid var(--ink);border-radius:999px;padding:0 10px;background:var(--bg)}
-.tag.ubah{background:var(--yellow)}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
-button{font:inherit;color:var(--ink);cursor:pointer;background:var(--bg);border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:800;box-shadow:3px 3px 0 var(--ink);min-height:44px}
-button.after{background:var(--purple);color:#fff}button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:.88rem}th,td{border:2px solid var(--ink);padding:3px 8px;text-align:left}th{background:var(--bg)}
-td.num{font-variant-numeric:tabular-nums}.good{color:var(--green);font-weight:800}.bad{color:var(--t1);font-weight:800}
-svg{width:100%;height:auto;background:#fff;border:2px solid var(--ink);border-radius:12px}svg .grid{stroke:#d9d4e3;stroke-width:1}svg .mid{stroke:#9a93a8}
-svg .ax{font-size:9px;fill:var(--muted)}svg .cut{stroke:#d9d4e3;stroke-dasharray:2 3;stroke-width:1}
-svg polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}svg .before{stroke:var(--orange);stroke-width:2.5}svg .afterl{stroke:var(--purple);stroke-width:3}svg .tpl{stroke:var(--green);stroke-width:2;stroke-dasharray:5 4}
-.legend{font-size:.85rem;display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;flex-direction:column}.legend i{display:inline-block;width:22px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
+:root{--bg:#FFF7E8;--ink:#231942;--purple:#6741D9;--yellow:#FFD43B;--green:#2F9E44;--orange:#C2410C;--muted:#5C5470;--card:#fff;--grid:#ddd6ea;--t1:#C92A2A}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#1b1630;--ink:#f3eefc;--card:#262041;--muted:#c9c1dd;--grid:#463d66;--purple:#9b80ff;--yellow:#5c4d00;--orange:#ff9a5c;--green:#6fd08a}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.15;margin:0 0 8px}h2{font-size:1.35rem;margin:36px 0 8px}
+.box{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:14px 16px;margin-top:14px}
+.howto{background:var(--yellow)}.howto p{margin:0 0 8px}
+nav a{display:inline-block;margin:6px 10px 0 0;color:var(--ink);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:16px;margin-top:12px}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:18px;padding:12px 14px;min-width:0}
+.title{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.hz{font-size:1.7rem;font-weight:700}
+.tag{font-size:.8rem;font-weight:700;border:2px solid var(--ink);border-radius:999px;padding:0 8px}.tag.bad{border-color:var(--t1);color:var(--t1)}
+.small{font-size:.88rem;color:var(--muted);margin:6px 0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;color:var(--ink);cursor:pointer;background:var(--bg);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;font-weight:700;min-height:44px}
+button.after,button.primary{background:var(--purple);color:#fff;border-color:var(--ink)}button[aria-pressed="true"]{outline:3px solid var(--green)}
+button:focus-visible{outline:3px solid var(--orange);outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+svg{display:block;width:100%;height:auto;border:2px solid var(--ink);border-radius:10px;background:var(--card)}
+svg .grid{stroke:var(--grid);stroke-width:1}svg .mid{stroke:var(--muted)}svg .ax{font-size:9px;fill:var(--muted)}
+svg polyline{fill:none;stroke-linejoin:round;stroke-linecap:round}svg .lb{stroke:var(--orange);stroke-width:2.5}svg .la{stroke:var(--purple);stroke-width:3}svg .tpl{stroke:var(--green);stroke-width:2;stroke-dasharray:5 4}
+.legend span{display:inline-block;margin-right:14px;font-size:.85rem}.legend i{display:inline-block;width:22px;border-top:3px solid;vertical-align:middle;margin-right:4px}
+.test{min-height:150px}.prog{font-weight:700}.choices{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.choices button{flex:1 1 120px}
+textarea{width:100%;min-height:110px;font:inherit;font-size:.85rem;background:var(--bg);color:var(--ink);border:2px solid var(--ink);border-radius:10px;padding:8px}
+.res{font-weight:700}details{margin-top:10px}ul{padding-left:20px}
 """
 
-
-def tones_str(syl):
-    return " ".join(str(s["exp"]) for s in syl)
-
-
-def verdict_cell(syl):
-    parts = []
-    for s in syl:
-        if s["exp"] not in (1, 2, 3, 4):
-            continue
-        ok = s["pred"] == s["exp"]
-        parts.append(f'<span class="{"good" if ok else "bad"}">{s["exp"]}→{s["pred"] or "?"}</span>')
-    return " ".join(parts) or "-"
-
-
-def stats_table(rows) -> str:
-    h = ("<table><tr><th></th><th>Nada dimaksud → dikenali pengukur</th><th>Rentang nada (rasio vs penutur asli)</th>"
-         "<th>Durasi tiap suku kata (dtk)</th><th>Skor</th></tr>")
-    for label, sm in rows:
-        syl = sm["syl"]
-        h += (f'<tr><td>{label}</td><td>{verdict_cell(syl)}</td><td class="num">{sm["rr"]:.2f}</td>'
-              f'<td class="num">{" · ".join(f"{s["d"]:.2f}" + ("!" if s["short"] else "") for s in syl)}</td>'
-              f'<td class="num">{sm["S"]:.2f}</td></tr>')
-    return h + "</table>"
-
-
-def card(r, idx, before_rel, after_rel, sm_b, sm_a, mb, ma, tpl, med) -> str:
-    text = html.escape(r["text"])
-    tmax = max(m["span"] + max(s["t0"] for s in m["syl"][:1]) + 0.1 for m in (mb, ma) if m) if (mb or ma) else 1.0
-    tmax = max(tmax, max((m["syl"][-1]["t1"] for m in (mb, ma) if m), default=1.0)) + 0.05
-    vers = []
-    if mb:
-        vers.append(("Sebelum", mb, "before"))
-    vers.append(("Sesudah", ma, "afterl"))
-    btns = ""
-    if before_rel:
-        btns += f'<button data-src="{before_rel}" aria-label="Putar versi sebelum">▶ Sebelum</button>'
-    btns += f'<button class="after" data-src="{after_rel}" aria-label="Putar versi sesudah">▶ {"Sesudah" if before_rel else "Suara sekarang"}</button>'
-    tag = '<span class="tag ubah">diubah</span>' if before_rel else '<span class="tag">tidak diubah</span>'
-    pin = html.escape(r.get("pinyin", "") or "")
-    rows = []
-    if sm_b:
-        rows.append(("Sebelum", sm_b))
-    rows.append(("Sesudah" if sm_b else "Sekarang", sm_a))
-    legend = ('<div class="legend">' + ('<span><i style="border-color:var(--orange)"></i>sebelum</span>' if mb else "")
-              + '<span><i style="border-color:var(--purple)"></i>%s</span>' % ("sesudah" if mb else "suara sekarang")
-              + '<span><i style="border-top-style:dashed;border-color:var(--green)"></i>rata-rata penutur asli</span></div>')
-    return (f'<section class="card" id="i{idx}"><div class="title"><span class="hanzi">{text}</span><span>{pin}</span>'
-            f'<span class="en">{html.escape(r["label"])} · nada: {" ".join(TONE_NAME[t] for t in r["tones"])}</span>{tag}</div>'
-            f'<div class="row"><div><div class="btns">{btns}</div>{legend}</div><div>{chart(vers, tpl, med, tmax)}</div></div>'
-            f'<div style="overflow-x:auto;margin-top:10px">{stats_table(rows)}</div></section>')
+JS = r"""
+(function(){
+var cur=null;function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
+document.addEventListener('click',function(ev){var b=ev.target.closest('button.play');if(b){play(b.getAttribute('data-src'));}});
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function copyBtn(btn,ta){btn.addEventListener('click',function(){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}btn.textContent='Tersalin';});}
+// ---- Uji A/B buta
+var AB=JSON.parse(document.getElementById('ab-data').textContent);
+var ab={el:document.getElementById('ab'),i:0,list:[],res:[]};
+function abStart(){ab.list=shuffle(AB.map(function(p){return {id:p.id,after:p.after,before:p.before,afterIsA:Math.random()<0.5};}));ab.i=0;ab.res=[];abShow();}
+function abShow(){var e=ab.el;if(ab.i>=ab.list.length){abDone();return;}var p=ab.list[ab.i];var a=p.afterIsA?p.after:p.before,b=p.afterIsA?p.before:p.after;
+e.innerHTML='<p class="prog">Pasangan '+(ab.i+1)+' dari '+ab.list.length+'</p><div class="btns"><button type="button" class="play" data-src="'+a+'">▶ Suara A</button><button type="button" class="play" data-src="'+b+'">▶ Suara B</button></div>'+
+'<p>Mana yang <strong>nadanya lebih jelas</strong>?</p><div class="choices"><button type="button" data-c="A">A lebih jelas</button><button type="button" data-c="B">B lebih jelas</button><button type="button" data-c="=">Sama saja</button></div>';
+e.querySelectorAll('button[data-c]').forEach(function(btn){btn.addEventListener('click',function(){var c=btn.getAttribute('data-c');var pick=c==='='?'sama':((c==='A')===p.afterIsA?'sesudah':'sebelum');ab.res.push({id:p.id,pick:pick});ab.i++;abShow();});});}
+function abDone(){var n=ab.res.length,s=0,b=0,q=0;ab.res.forEach(function(r){if(r.pick==='sesudah')s++;else if(r.pick==='sebelum')b++;else q++;});
+var pct=n?Math.round(100*s/n):0;var txt='Uji A/B nada (samples-tone.html), '+new Date().toISOString().slice(0,10)+'\n'+n+' pasangan: sesudah dipilih '+s+' ('+pct+'%), sebelum '+b+', sama '+q+'. Lolos bila sesudah >= 70%: '+(pct>=70?'YA':'TIDAK')+'\nRinci: '+ab.res.map(function(r){return r.id+'='+r.pick;}).join(', ');
+ab.el.innerHTML='<p class="res">Selesai. Versi baru (sesudah) dipilih '+s+' dari '+n+' kali ('+pct+'%). Versi lama dipilih '+b+' kali, sama saja '+q+' kali.</p><p>Salin teks ini dan kirim ke Claude:</p><textarea readonly>'+txt+'</textarea><div class="btns"><button type="button" class="primary" id="ab-copy">Salin</button><button type="button" id="ab-again">Ulangi uji</button></div>';
+copyBtn(document.getElementById('ab-copy'),ab.el.querySelector('textarea'));document.getElementById('ab-again').addEventListener('click',abStart);}
+var abGo=document.getElementById('ab-start');if(abGo){abGo.addEventListener('click',abStart);}
+// ---- Uji tebak nada
+var G=JSON.parse(document.getElementById('guess-data').textContent);
+var g={el:document.getElementById('guess'),i:0,list:[],res:[]};
+function gStart(){g.list=shuffle(G.ours.map(function(x){return Object.assign({anchor:false},x);}).concat(G.anchors.map(function(x){return Object.assign({anchor:true},x);})));g.i=0;g.res=[];gShow();}
+function gShow(){if(g.i>=g.list.length){gDone();return;}var x=g.list[g.i];
+g.el.innerHTML='<p class="prog">Butir '+(g.i+1)+' dari '+g.list.length+'</p><p>'+x.q+'</p><div class="btns"><button type="button" class="play primary" data-src="'+x.src+'">▶ Putar (boleh berulang)</button></div><div class="choices">'+
+[1,2,3,4].map(function(t){return '<button type="button" data-t="'+t+'">Nada '+t+'</button>';}).join('')+'</div>';
+play(x.src);g.el.querySelectorAll('button[data-t]').forEach(function(btn){btn.addEventListener('click',function(){g.res.push({k:x.k,anchor:x.anchor,tone:x.tone,got:+btn.getAttribute('data-t')});g.i++;gShow();});});}
+function gDone(){function acc(f){var r=g.res.filter(f);var ok=r.filter(function(x){return x.got===x.tone;}).length;return {n:r.length,ok:ok,p:r.length?Math.round(100*ok/r.length):0};}
+var o=acc(function(x){return !x.anchor;}),a=acc(function(x){return x.anchor;});var per=[1,2,3,4].map(function(t){var r=acc(function(x){return !x.anchor&&x.tone===t;});return 'nada '+t+': '+r.ok+'/'+r.n;}).join(', ');
+var pass=o.p>=90&&o.p>=a.p-5;var txt='Uji tebak nada (samples-tone.html), '+new Date().toISOString().slice(0,10)+'\nSuara kita: '+o.ok+'/'+o.n+' ('+o.p+'%); '+per+'\nRekaman asli (jangkar): '+a.ok+'/'+a.n+' ('+a.p+'%)\nLolos (>= 90% dan tidak lebih dari 5 poin di bawah jangkar): '+(pass?'YA':'TIDAK')+'\nRinci: '+g.res.map(function(x){return x.k+':'+x.tone+'>'+x.got;}).join(', ');
+g.el.innerHTML='<p class="res">Selesai. Suara kita: benar '+o.ok+' dari '+o.n+' ('+o.p+'%). Rekaman orang asli: benar '+a.ok+' dari '+a.n+' ('+a.p+'%).</p><p class="small">'+per+'</p><p>Salin teks ini dan kirim ke Claude:</p><textarea readonly>'+txt+'</textarea><div class="btns"><button type="button" class="primary" id="g-copy">Salin</button><button type="button" id="g-again">Ulangi uji</button></div>';
+copyBtn(document.getElementById('g-copy'),g.el.querySelector('textarea'));document.getElementById('g-again').addEventListener('click',gStart);}
+document.getElementById('guess-start').addEventListener('click',gStart);
+})();
+"""
 
 
 def build(args):
-    tpl = json.loads((DATA / "tone-templates.json").read_text(encoding="utf-8"))
-    report = json.loads((DATA / "audio-tone-report.json").read_text(encoding="utf-8"))
-    manifest = json.loads((AUDIO / "hsk1" / "manifest.json").read_text(encoding="utf-8"))
-    items = {i["key"]: i for i in json.loads((DATA / "audio-items.json").read_text(encoding="utf-8"))["items"]}
+    tpl = load(DATA / "tone-templates.json")
+    med_h = (load(DATA / "audio-tone-report.json") or {}).get("voiceMedianSt", {"P3": 0.0, "L3": 0.0})
+    med_b = (load(BDATA / "audio-tone-report.json") or {}).get("voiceMedianSt", {"P3": med_h.get("P3", 0.0)})
+    man_h = load(AUDIO / "hsk1" / "manifest.json")
+    items = {i["key"]: i for i in load(DATA / "audio-items.json")["items"]}
     words, casual = ts.load_lookup()
-    med = report["voiceMedianSt"]
-    picks = choose(manifest, items, words, casual, report)
-    basics = choose_basics()
     BEFORE_DIR.mkdir(parents=True, exist_ok=True)
     for old in BEFORE_DIR.glob("*.mp3"):
         old.unlink()
-    cards, tmp = [], Path(tempfile.mkdtemp())
-    n = 0
-    for r in picks:
-        e = r["entry"]
-        after = AUDIO / "hsk1" / e["path"]
-        before_rel = None
-        mb = sm_b = None
-        voice = e["voice"]
-        if r["tuned"]:
-            data = git_show(args.before_ref, f"public/audio/hsk1/{e['path']}")
-            if data:
-                bp = BEFORE_DIR / (r["key"] + ".mp3")
+    tmp = Path(tempfile.mkdtemp())
+    rows = basics_rows(args.before_ref) + hsk_rows(args.before_ref)
+    cards, ab = [], []
+    for idx, r in enumerate(rows, 1):
+        if r["coll"] == "basics":
+            bman = load(AUDIO / "basics" / "manifest.json")["files"][r["id"]]
+            bt = ts.basics_tones(bman["hanzi"], bman["pinyin"])
+            tones, med = (bt[0] if bt else [0]), med_b["P3"]
+        else:
+            tones = r.get("tones") or ts.item_tones(items[r["id"]], words, casual) or [0]
+            med = med_h[man_h["files"][r["id"]]["voice"]]
+        before_rel, mb = None, None
+        if r["beforeSrc"]:
+            data = git_show(args.before_ref, r["beforeSrc"])
+            cur = ROOT / r["beforeSrc"]
+            same = cur.exists() and not r.get("beforeText") and data == cur.read_bytes()
+            if data and not same:
+                bp = BEFORE_DIR / f"{r['id']}.mp3"
                 bp.write_bytes(data)
-                before_rel = f"audio/tone-samples/before/{r['key']}.mp3"
-                mb = measure(bp, r["tones"], tmp)
-                if mb:
-                    sm_b = {**ts.file_summary(ts.score_syllables(mb, med[voice], tpl))}
-                    sm_b["syl"] = ts.score_syllables(mb, med[voice], tpl)
-        ma = measure(after, r["tones"], tmp)
-        if not ma:
-            continue
-        syl_a = ts.score_syllables(ma, med[voice], tpl)
-        sm_a = {**ts.file_summary(syl_a), "syl": syl_a}
-        n += 1
-        r["pinyin"] = (r["item"].get("pinyin") or "")
-        cards.append(card(r, n, before_rel, f"audio/hsk1/{e['path']}", sm_b, sm_a, mb, ma, tpl, med[voice]))
-    for r in basics:
-        ap = AUDIO / r["path"]
-        if not ap.exists():
-            continue
-        ma = measure(ap, r["tones"], tmp)
-        if not ma:
-            continue
-        syl_a = ts.score_syllables(ma, med["P3"], tpl)
-        sm_a = {**ts.file_summary(syl_a), "syl": syl_a}
-        n += 1
-        cards.append(card(r, n, None, f"audio/{r['path']}", None, sm_a, None, ma, tpl, med["P3"]))
-    changed = sum(1 for c in cards if "diubah</span>" in c and "tidak diubah" not in c)
+                before_rel = f"audio/tone-samples/before/{r['id']}.mp3"
+                btones = tones
+                if r.get("beforeText"):
+                    old = r["beforeText"].split()
+                    bb = ts.basics_tones(old[0], old[1]) if len(old) == 2 else None
+                    btones = bb[0] if bb else tones
+                mb = measure(bp, btones, tmp) if btones == tones or len(btones) == len(tones) else None
+                if r["sameText"]:
+                    ab.append({"id": r["id"], "before": before_rel, "after": r["after"]})
+        ma = measure(PUB / r["after"], tones, tmp)
+        cards.append(card(r, idx, before_rel, mb, ma, tpl, med))
+    ours, anchors, credits = guess_items()
+    nb = sum(1 for r in rows if r["coll"] == "basics")
+    changed = sum(1 for c in cards if "▶ Sebelum" in c)
+    credit_html = "".join(f'<li><span lang="zh-CN">{h(c["hanzi"])}</span>: {h(c["author"])}, {h(c["license"])}, <a href="{h(c["url"])}">sumber</a></li>'
+                          for c in credits)
+    ev = tpl["classifier"]["eval"]
     doc = f"""<!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sebelum dan sesudah · Xué Mandarin</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="wrap">
-<h1>Sebelum dan sesudah: nada suara</h1>
-<div class="howto"><p><strong>Tolong dengarkan</strong> tombol "Sebelum" lalu "Sesudah" tiap baris, dan putuskan: apakah nadanya lebih jelas dan tidak terdengar rusak/seperti robot?
-Suara tetap P3 (perempuan) dan L3 (laki-laki); yang disetel hanya tinggi-rendah nada dan panjang suku kata.</p>
-<p class="en">Please listen to "Sebelum" (before) then "Sesudah" (after) in each row and decide whether the tones are clearer and still natural. The voices are unchanged (P3, L3); only pitch contour and syllable length were adjusted.</p>
-<p>Cara membaca grafik: garis naik-turun = tinggi-rendah suara (semitone, 0 = tinggi suara biasa penutur itu). Garis hijau putus-putus = rata-rata rekaman penutur asli untuk nada yang sama.
-Angka "dikenali" = hasil pengukur otomatis (bukan telinga manusia). Tanda "!" = suku kata lebih pendek dari 95% rekaman penutur asli.</p>
-<p class="en">{n} items; {changed} changed, the rest are left untouched (shown so you can judge those too). Claude cannot hear audio: these numbers are a proxy, your ears decide.</p></div>
-{''.join(cards)}
-<p class="en" style="margin-top:32px">Rujukan penutur asli: hugolpz/audio-cmn (CC BY-SA), Lingua Libre / Wikimedia Commons (CC0 / CC BY / CC BY-SA). Lihat Sumber.</p>
-</div>
-<script>
-(function(){{var cur=null,curBtn=null;document.addEventListener('click',function(ev){{var b=ev.target.closest('button[data-src]');if(!b)return;
-if(cur){{cur.pause();cur=null;}}var a=new Audio(b.getAttribute('data-src'));cur=a;a.play().catch(function(){{}});}});}})();
-</script></body></html>
+<title>Uji Dengar Nada</title><meta name="robots" content="noindex"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>{CSS}</style></head><body><main class="wrap">
+<h1>Uji dengar nada suara</h1>
+<div class="box howto"><p><strong>Untuk pemilik.</strong> Claude tidak bisa mendengar. Angka di halaman ini dari pengukur otomatis; telinga Anda yang memutuskan.</p>
+<p>Ada tiga bagian. Kerjakan berurutan, pakai headphone bila ada:</p>
+<p>1. <strong>Sebelum dan sesudah</strong>: dengarkan dua tombol di tiap kotak. Tahap 0 ada di atas.<br>
+2. <strong>Uji A/B</strong>: {len(ab)} pasangan, urutan diacak, tanpa label. Pilih yang nadanya lebih jelas. Di akhir, salin hasilnya dan kirim ke Claude.<br>
+3. <strong>Uji tebak nada</strong>: {len(ours) + len(anchors)} suara, pilih nada 1, 2, 3 atau 4. Di akhir, salin hasilnya dan kirim ke Claude.</p>
+<p class="small">Suara tetap P3 (perempuan) dan L3 (laki-laki). Yang diubah hanya tinggi-rendah nada dan panjang suku kata. "Pengukur" = program yang dilatih dengan rekaman orang asli; pada rekaman orang asli ia benar {round(100 * ev["acc"])}% (jadi ia juga bisa salah).</p>
+<nav><a href="#sebelum">1. Sebelum dan sesudah</a><a href="#ujiab">2. Uji A/B</a><a href="#tebak">3. Tebak nada</a></nav></div>
+
+<h2 id="sebelum">1. Sebelum dan sesudah</h2>
+<p class="small">{len(rows)} kotak: {nb} dari Tahap 0, {len(rows) - nb} dari HSK 1; {changed} punya versi lama untuk dibandingkan.</p>
+<div class="legend"><span><i style="border-color:var(--orange)"></i>sebelum</span><span><i style="border-color:var(--purple)"></i>sesudah / sekarang</span><span><i style="border-top-style:dashed;border-color:var(--green)"></i>rata-rata orang asli</span></div>
+<p class="small">Grafik: garis naik-turun = tinggi-rendah suara (0 = tinggi biasa suara itu). Garis hijau putus-putus = bentuk nada rata-rata orang asli.</p>
+<div class="grid2">{''.join(cards)}</div>
+
+<h2 id="ujiab">2. Uji A/B: mana yang nadanya lebih jelas?</h2>
+<div class="box test" id="ab"><p>Tiap pasangan berisi kata yang sama: satu versi lama, satu versi baru, acak. Anda tidak diberi tahu yang mana. Dengarkan A dan B, lalu pilih.</p>
+<div class="btns"><button type="button" class="primary" id="ab-start"{' disabled' if not ab else ''}>Mulai uji A/B</button></div></div>
+
+<h2 id="tebak">3. Uji tebak nada</h2>
+<div class="box test" id="guess"><p>Setiap suara langsung diputar. Pilih nadanya: 1 (datar tinggi), 2 (naik), 3 (turun lalu naik / rendah), 4 (turun tajam).
+Untuk kata 2 suku kata, tebak nada suku kata <strong>pertama</strong>. Di antara butir ada {len(anchors)} rekaman orang asli sebagai pembanding (tidak ditandai).</p>
+<div class="btns"><button type="button" class="primary" id="guess-start">Mulai tebak nada</button></div></div>
+<details><summary>Rekaman orang asli yang dipakai sebagai pembanding (Lingua Libre / Wikimedia Commons)</summary><ul>{credit_html}</ul></details>
+<p class="small" style="margin-top:28px">Rujukan pengukur: hugolpz/audio-cmn (CC BY-SA), Lingua Libre / Wikimedia Commons (CC0 / CC BY / CC BY-SA). Lihat halaman Sumber di situs.</p>
+</main>
+<script type="application/json" id="ab-data">{json.dumps(ab, ensure_ascii=False)}</script>
+<script type="application/json" id="guess-data">{json.dumps({"ours": ours, "anchors": anchors}, ensure_ascii=False)}</script>
+<script>{JS}</script></body></html>
 """
     OUT.write_text(doc, encoding="utf-8")
     sz = sum(p.stat().st_size for p in BEFORE_DIR.glob("*.mp3"))
-    log(f"[samples] {n} item ({changed} diubah) -> {OUT.relative_to(ROOT)}; sebelum: {len(list(BEFORE_DIR.glob('*.mp3')))} file, {sz / 1e3:.0f} KB")
+    log(f"[samples] {len(rows)} kotak ({nb} Tahap 0, {changed} dengan versi lama), A/B {len(ab)}, tebak {len(ours)}+{len(anchors)}"
+        f" -> {OUT.relative_to(ROOT)}; sebelum: {len(list(BEFORE_DIR.glob('*.mp3')))} file, {sz / 1e3:.0f} KB")
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--before-ref", default="origin/main")
+    ap.add_argument("--before-ref", required=True, help="commit sebelum penyetelan (mis. 936a6e0)")
     build(ap.parse_args())
 
 

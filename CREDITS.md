@@ -44,7 +44,10 @@ Dipakai hanya untuk **mengukur** nada, durasi, dan rentang nada rekaman penutur 
 - **Tatoeba audio**: dicek ulang oleh `tone_refs.py tatoeba` (hanya CC0 / CC BY / CC BY-SA yang akan dipakai); hasil cek tercatat di `data/hsk1/tone-refs.json` bagian `checks`.
 - **Mozilla Common Voice** zh-CN **tidak dipakai**: unduhannya perlu akun dan persetujuan syarat; membuat akun adalah urusan pemilik. **Tone Perfect** tidak dipakai.
 - Alat (hanya di workflow / skrip, tidak ikut ke website): **praat-parselmouth** 0.4.7 (GPL-3.0, pembungkus Praat) untuk F0 dan PSOLA; **scikit-learn** (BSD-3-Clause) untuk melatih pengenal nada; **NumPy** (BSD-3-Clause); **pypinyin** (MIT) untuk nada yang diharapkan; **faster-whisper large-v3** (MIT) untuk memastikan file hasil setelan masih terbaca benar.
-- File suara yang nadanya disetel ditandai `tuning` di `public/audio/hsk1/manifest.json`; log keputusan di `data/hsk1/tone-fix-log.json`. Angka dan metode lengkap: `docs/tasks/task-4c-hasil.md`.
+- **torchaudio MMS_FA** (penyelarasan paksa wav2vec2/MMS; kode torchaudio BSD-2-Clause, bobot model MMS **CC BY-NC 4.0**): hanya di workflow untuk menemukan batas suku kata saat mengukur; tidak ada bagian model atau keluarannya yang dipakai sebagai materi, yang disimpan hanya angka ukuran.
+- **faster-whisper medium** (`Systran/faster-whisper-medium`, MIT): pengenal ucapan kedua untuk standar 1a (hanya mengukur, `scripts/tts-hsk1/asr2.py`).
+- Halaman uji dengar `public/samples-tone.html` (untuk pemilik, tidak ditautkan dari menu) memutar 10 rekaman Lingua Libre dari `public/audio/native/` sebagai pembanding tersembunyi; penulis, lisensi dan tautan tiap rekaman tercantum di halaman itu dan di `data/hsk1/native-audio.json`.
+- File suara yang nadanya disetel ditandai `tuning` di `public/audio/hsk1/manifest.json` dan `public/audio/basics/manifest.json`; log keputusan di `data/hsk1/tone-fix-log.json` dan `data/basics/tone-fix-log.json`. Huruf contoh Tahap 0 yang diganti (bunyinya tidak stabil di suara P3) beserta alasannya: `data/basics/example-replacements.json`. Angka dan metode lengkap: `docs/tasks/task-4c-hasil.md`.
 
 ## Versi santai dan dialog
 

@@ -16,58 +16,78 @@ Total 10570 rekaman, 19 penutur; 9 penutur punya cukup suku kata bernada (>= 25)
 Cek sumber lain:
 
 - **Tatoeba** (cek segar ekspor resmi): {"cmnSentencesWithAudio": 5825, "licenses": {"(kosong)": 5741, "CC BY-NC 4.0": 84}, "usable": 0}
-- **Common Voice zh-CN**: Common Voice zh-CN tidak diunduh: unduhan resmi (Mozilla Data Collective) memerlukan akun + persetujuan syarat, dan salinan Hugging Face bersifat gated (login). Membuat akun adalah urusan pemilik; dilewati. Cek akses: {"commonvoice.mozilla.org": "HTTP 200", "datacollective.mozillafoundation.org": "HTTP 200", "huggingface.co/mozilla-foundation/common_voice_17_0": "HTTP 200"}
+- **Common Voice zh-CN**: Common Voice zh-CN tidak diunduh. Halaman web situsnya terbuka (HTTP 200, lihat probes), tetapi berkas data audio dibagikan lewat Mozilla Data Collective yang memerlukan akun + persetujuan syarat (dan salinan Hugging Face-nya gated: login). Tidak dicoba mengunduh data: membuat akun adalah urusan pemilik; dilewati. Cek akses: {"commonvoice.mozilla.org": "HTTP 200", "datacollective.mozillafoundation.org": "HTTP 200", "huggingface.co/mozilla-foundation/common_voice_17_0": "HTTP 200"}
 - **Tone Perfect**: tidak dipakai (belum ada izin MSU).
 
-## 2. Metode (B)
+## 2. Metode (B, ronde 2)
 
-- F0: Praat (praat-parselmouth 0.4.7) dua lintasan (60-500 Hz lalu sekitar median), perbaikan lompatan oktaf, satuan semitone terhadap 100 Hz, relatif median tiap penutur.
-- Pemotongan suku kata: satu suku kata = bagian bersuara terbesar; beberapa suku kata = DP lembah intensitas dengan jumlah suku kata dari pinyin (tanpa Whisper; alasan dan kelemahan di docstring `tone_analysis.py`).
-- Nada diharapkan: data kata/ungkapan (`pinyinNumbered`, 不/一 resmi 2025), kalimat/dialog dari pypinyin; 3+3 -> 2+3; erhua 儿 tidak dihitung; nada ringan dihitung terpisah (tidak masuk akurasi 1-4).
-- Pengenal nada: MLP/LR pada 26 fitur kontur 10 titik (relatif median penutur) + durasi bersuara; dilatih pada rujukan; dites silang antar penutur (leave-one-speaker-out; penutur kecil digabung per lipatan).
-- Kelas panjang: `syl` = daftar suku kata audio-cmn (dibaca lambat; hanya untuk templat/pengenal), `single` = kata 1 suku kata, `word` = 2-4 suku kata, `sent` = >= 5 (tidak ada rujukan kalimat bebas: kalimat dibanding kelas `word`, ambang durasi x0.6).
+- F0: Praat (praat-parselmouth 0.4.7) dua lintasan (60-500 Hz lalu sekitar median), perbaikan lompatan oktaf, semitone terhadap 100 Hz, relatif median tiap penutur.
+- Pemotongan suku kata: penyelarasan paksa (torchaudio MMS_FA; 7026 rekaman multi-suku-kata) **dan** pemotongan DP lembah intensitas; pengenal melihat kedua kontur ("dua pemotongan"). Suku kata tunggal: bagian bersuara terbesar.
+- Nada diharapkan: data kata/ungkapan (`pinyinNumbered`, 不/一 resmi 2025), kalimat/dialog dari pypinyin + aturan 不/一; 3+3 -> 2+3; erhua 儿 tidak dihitung; nada ringan tidak masuk akurasi 1-4.
+- Pengenal nada (1b): gradient boosting (scikit-learn HistGradientBoosting) dengan fitur kontur + konteks tri-tone (nada dan kontur tetangga kiri/kanan, posisi), durasi, intensitas, HNR/derit, bagian bersuara, kontur DP; dites silang antar penutur (leave-one-speaker-out; penutur kecil digabung per lipatan). Suara kita dinilai dengan model yang dilatih pada SEMUA rujukan.
+- Verifikasi (1c): skor GOP-gaya log(P(nada diharapkan) / P(nada lain)); ambang = persentil-10 skor rujukan asli (lintas penutur).
+- Kelas panjang: `syl` = daftar suku kata audio-cmn (dibaca lambat), `single` = kata 1 suku kata, `word` = 2-4, `sent` = >= 5.
 
-## 3. Pengenal nada: akurasi pada rujukan asli (batas atas)
+## 3. Pengukur nada pada rujukan asli (1b, batas atas)
 
-Model terpilih **mlp** (LR 82.6%, MLP 85.5%); akurasi lintas penutur **85.5%** pada 17516 suku kata.
+Akurasi lintas penutur **91.2%** pada 17600 suku kata (>= 90 %: standar 1b tercapai untuk keseluruhan).
+
+| Langkah (ablasi) | semua | kata 2-4 | nada 3 |
+|---|---|---|---|
+| ronde 1: MLP, 26 fitur kontur | 85.4% | 83.7% | 67.2% |
+| GBM, 26 fitur kontur | 85.3% | 83.1% | 65.7% |
+| + konteks (nada tetangga, kontur tetangga, posisi, durasi, ringkasan ujaran) | 87.8% | 85.8% | 67.5% |
+| + fitur ronde 2 (bersuara per bagian, intensitas, HNR/derit, awal-akhir bersuara) | 90.3% | 89.0% | 79.3% |
+| + dua pemotongan (kontur DP lembah intensitas di samping kontur penyelarasan paksa) | 91.2% | 90.0% | 80.9% |
 
 | Nada | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| akurasi | 93.0% | 87.5% | 70.5% | 86.6% |
+| akurasi | 95.3% | 91.6% | 80.9% | 93.2% |
 
-| Kelas | n | akurasi |
-|---|---|---|
-| syl | 1660 | 95.2% |
-| single | 1678 | 93.2% |
-| word | 14105 | 83.5% |
-| sent | 73 | 68.5% |
+| Kelas | n | akurasi | >= 90 %? |
+|---|---|---|---|
+| syl | 1660 | 97.9% | ya |
+| single | 1678 | 94.8% | ya |
+| word | 14186 | 90.0% | ya |
+| sent | 76 | 82.9% | tidak |
 
 Matriks kekeliruan (baris = nada sebenarnya, kolom = dikenali 1-4):
 
 |  | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| 1 | 3608 | 82 | 73 | 117 |
-| 2 | 134 | 3680 | 279 | 115 |
-| 3 | 88 | 455 | 2082 | 329 |
-| 4 | 101 | 130 | 636 | 5607 |
+| 1 | 3685 | 71 | 48 | 62 |
+| 2 | 132 | 3909 | 155 | 73 |
+| 3 | 25 | 351 | 2412 | 192 |
+| 4 | 65 | 132 | 244 | 6044 |
 
-| Penutur | n | akurasi (disisihkan) |
+| Penutur (disisihkan saat dilatih) | n | akurasi |
 |---|---|---|
-| yue-tan | 11393 | 87.0% |
-| chen-wang | 1660 | 95.2% |
-| ll:fake-estate | 1511 | 79.7% |
-| ll:canonni | 1125 | 68.7% |
-| ll:luilui6666 | 836 | 84.6% |
-| ll:jouketou | 646 | 83.4% |
+| yue-tan | 11426 | 92.8% |
+| chen-wang | 1660 | 97.9% |
+| ll:fake-estate | 1524 | 82.9% |
+| ll:canonni | 1147 | 79.2% |
+| ll:luilui6666 | 837 | 91.2% |
+| ll:jouketou | 655 | 88.4% |
+| ll:levi-highway | 208 | 92.8% |
+| ll:雲角 | 109 | 78.9% |
+| ll:vickylin77amis | 34 | 70.6% |
+
+Nada 3 dipecah: penuh (suku kata terakhir): 74.8% (n=1790); setengah-3 (bukan terakhir): 90.2% (n=1190); nada 2 sebelum nada 3 (umumnya hasil sandhi 3+3): 95.6% (n=495).
+
+Penyelarasan paksa vs DP saja (GBM konteks, rekaman sama): DP 89.4% (kata 87.9%), penyelarasan 87.8% (kata 85.8%). Penyelarasan sendirian TIDAK lebih baik; gabungan keduanya (baris terakhir ablasi) yang terbaik, jadi itu yang dipakai.
+
+Verifikasi 1c: ambang = 0.102 (persentil-10 rujukan asli); lolos pada rujukan per kelas: syl 97.5%, single 94.3%, word 88.7%, sent 82.9%.
+
+**Keputusan 1b:** keseluruhan, `syl`, `single` dan `word` >= 90 % pada rujukan asli. `sent` di bawah 90 % tetapi rujukannya hanya 76 suku kata (Tatoeba bebas = 0 rekaman); untuk kalimat dipakai cadangan yang disetujui: target suara kita = >= 90 % dari angka rujukan asli (kolom "lolos relatif" di bawah). Alasan: tidak ada rekaman kalimat berlisensi bebas yang cukup.
 
 ## 4. Templat (rata-rata kontur 10 titik, semitone relatif median penutur)
 
 | Nada | n | t1 | t2 | t3 | t4 | t5 | t6 | t7 | t8 | t9 | t10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | 3880 | 3.72 | 3.63 | 3.56 | 3.52 | 3.53 | 3.57 | 3.59 | 3.54 | 3.43 | 3.31 |
-| 2 | 4208 | -1.26 | -2.27 | -2.68 | -2.66 | -2.29 | -1.55 | -0.41 | 0.88 | 1.85 | 2.09 |
-| 3 | 2954 | -0.91 | -2.09 | -2.95 | -3.59 | -4.03 | -4.17 | -4.1 | -3.7 | -3.04 | -2.58 |
-| 4 | 6474 | 3.92 | 3.76 | 3.15 | 2.0 | 0.48 | -0.91 | -1.86 | -2.36 | -2.63 | -2.64 |
+| 1 | 3866 | 3.51 | 3.49 | 3.48 | 3.48 | 3.48 | 3.52 | 3.56 | 3.59 | 3.55 | 3.45 |
+| 2 | 4269 | -0.92 | -1.92 | -2.47 | -2.65 | -2.47 | -1.87 | -0.83 | 0.54 | 1.69 | 2.03 |
+| 3 | 2980 | -0.69 | -1.83 | -2.78 | -3.53 | -4.04 | -4.21 | -4.16 | -3.8 | -3.17 | -2.73 |
+| 4 | 6485 | 3.56 | 3.52 | 3.17 | 2.27 | 0.86 | -0.62 | -1.74 | -2.36 | -2.68 | -2.74 |
 
 Durasi dan rentang per kelas/nada (detik; semitone, p95-p5 per suku kata):
 
@@ -81,30 +101,100 @@ Durasi dan rentang per kelas/nada (detik; semitone, p95-p5 per suku kata):
 | syl/2 | 415 | 0.28 | 0.31 | 0.43 | 0.56 | 5.734 | 7.76 |
 | syl/3 | 415 | 0.48 | 0.52 | 0.68 | 0.84 | 4.83 | 6.04 |
 | syl/4 | 415 | 0.247 | 0.27 | 0.37 | 0.48 | 5.744 | 7.39 |
-| word/0 | 261 | 0.14 | 0.16 | 0.22 | 0.3 | 1.064 | 2.765 |
-| word/1 | 3041 | 0.24 | 0.28 | 0.36 | 0.44 | 0.52 | 1.05 |
-| word/2 | 3468 | 0.24 | 0.26 | 0.38 | 0.48 | 2.385 | 5.57 |
-| word/3 | 2275 | 0.22 | 0.26 | 0.38 | 0.49 | 2.08 | 4.48 |
-| word/4 | 5505 | 0.22 | 0.24 | 0.34 | 0.42 | 4.14 | 7.99 |
+| word/0 | 263 | 0.16 | 0.17 | 0.23 | 0.368 | 1.248 | 3.565 |
+| word/1 | 3011 | 0.23 | 0.26 | 0.36 | 0.44 | 0.51 | 1.03 |
+| word/2 | 3518 | 0.21 | 0.25 | 0.38 | 0.49 | 2.235 | 5.62 |
+| word/3 | 2275 | 0.2 | 0.24 | 0.36 | 0.49 | 2.23 | 4.67 |
+| word/4 | 5483 | 0.22 | 0.25 | 0.34 | 0.44 | 4.24 | 8.03 |
 
-Templat menurut nada berikutnya ada di `data/hsk1/tone-templates.json` (`tones.<n>.next`).
+## 5. Standar 1a-1g: Tahap 0 (public/audio/basics)
 
-## 5. Audio sekarang, sebelum (C)
+Sebelum = audio di commit `936a6e0` (162 file, termasuk 8 yang gagal cek). Sesudah = audio sekarang.
 
-| jenis | file | suku kata 1-4 | akurasi nada | file semua benar | suku kata pendek | rentang vs rujukan (median) | skor rata-rata |
-|---|---|---|---|---|---|---|---|
-| word | 300 | 422 | 59.2% | 48.0% | 109 | 0.755 | 0.6357 |
-| word-slow | 300 | 422 | 42.2% | 32.3% | 27 | 0.75 | 0.5644 |
-| casual | 72 | 136 | 50.0% | 29.2% | 45 | 0.77 | 0.5859 |
-| casual-slow | 72 | 136 | 43.4% | 18.1% | 10 | 0.86 | 0.5544 |
-| dialog | 125 | 698 | 53.0% | 10.4% | 59 | 0.82 | 0.6267 |
-| sentence | 1555 | 8492 | 57.6% | 8.0% | 593 | 0.74 | 0.6441 |
+| ukuran | rujukan asli | sebelum | sesudah | lolos (sesudah) | butir |
+|---|---|---|---|---|---|
+| 1a Whisper large-v3 (lolos cek) | - | 154/162 (95.1%) | - | - | 162 |
+| 1a pengenal kedua Whisper medium | - | 89/162 (54.9%), CER 580.9% | - | info | 162 |
+| 1b nada benar (semua) | 91.2% | 63.6% | - | tidak | 187 |
+| 1c verifikasi di atas ambang (semua) | 90.0% | 62.6% | - | - | 187 |
+| 1d jarak kontur DTW median (semua; batas 2.903) | 1.073 | 1.49 | None | - | 187 |
+| 1e rentang nada / rujukan, median (semua) | 1.00 | 0.72 | None | - | 187 |
+| 1f suku kata di bawah p5 rujukan (semua) | 3.8% | 31.2% | - | - | 187 |
+| 1g teknis (-16 LUFS +-1, puncak <= -1.5 dBTP, tanpa klik/potong) | - | 159/162 | - | - | 162 |
+| 1b nada benar (1 suku kata) | 94.8% | 60.3% | - | tidak | 131 |
+| 1c verifikasi di atas ambang (1 suku kata) | 94.3% | 58.8% | - | - | 131 |
+| 1d jarak kontur DTW median (1 suku kata; batas 2.721) | 1.108 | 1.6 | None | - | 131 |
+| 1e rentang nada / rujukan, median (1 suku kata) | 1.00 | 0.72 | None | - | 131 |
+| 1f suku kata di bawah p5 rujukan (1 suku kata) | 4.3% | 36.6% | - | - | 131 |
+| 1b nada benar (kata 2-4) | 90.0% | 71.4% | - | tidak | 56 |
+| 1c verifikasi di atas ambang (kata 2-4) | 88.7% | 71.4% | - | - | 56 |
+| 1d jarak kontur DTW median (kata 2-4; batas 2.903) | 1.073 | 1.055 | None | - | 56 |
+| 1e rentang nada / rujukan, median (kata 2-4) | 1.00 | 0.72 | None | - | 56 |
+| 1f suku kata di bawah p5 rujukan (kata 2-4) | 3.8% | 20.6% | - | - | 56 |
 
-Bendera (jumlah file): word: {'terlalu_pendek': 100, 'nada_salah': 156, 'nada_lemah': 74}; word-slow: {'terlalu_pendek': 27, 'nada_salah': 203, 'nada_lemah': 51}; casual: {'terlalu_pendek': 35, 'nada_salah': 51, 'nada_lemah': 15}; casual-slow: {'terlalu_pendek': 10, 'nada_salah': 59, 'nada_lemah': 6}; dialog: {'terlalu_pendek': 46, 'nada_salah': 97, 'nada_lemah': 11}; sentence: {'terlalu_pendek': 453, 'nada_salah': 1226, 'nada_lemah': 174}
+## 6. Standar 1a-1g: HSK 1 (public/audio/hsk1)
 
-## 7. Catatan penting
+| ukuran | rujukan asli | sebelum | sesudah | lolos (sesudah) | butir |
+|---|---|---|---|---|---|
+| 1a Whisper large-v3 (lolos cek) | - | 2357/2448 (96.3%) | - | - | 2448 |
+| 1a pengenal kedua Whisper medium | - | 1944/2448 (79.4%), CER 13.2% | - | info | 2448 |
+| 1b nada benar (semua) | 91.2% | 67.7% | - | tidak | 10306 |
+| 1c verifikasi di atas ambang (semua) | 90.0% | 64.3% | - | - | 10306 |
+| 1d jarak kontur DTW median (semua; batas 2.903) | 1.073 | 1.71 | None | - | 10306 |
+| 1e rentang nada / rujukan, median (semua) | 1.00 | 0.71 | None | - | 10306 |
+| 1f suku kata di bawah p5 rujukan (semua) | 3.8% | 6.2% | - | - | 10306 |
+| 1g teknis (-16 LUFS +-1, puncak <= -1.5 dBTP, tanpa klik/potong) | - | 1834/2424 | - | - | 2424 |
+| 1b nada benar (1 suku kata) | 94.8% | 49.5% | - | tidak | 291 |
+| 1c verifikasi di atas ambang (1 suku kata) | 94.3% | 47.1% | - | - | 291 |
+| 1d jarak kontur DTW median (1 suku kata; batas 2.721) | 1.108 | 1.86 | None | - | 291 |
+| 1e rentang nada / rujukan, median (1 suku kata) | 1.00 | 0.74 | None | - | 291 |
+| 1f suku kata di bawah p5 rujukan (1 suku kata) | 4.3% | 17.2% | - | - | 291 |
+| 1b nada benar (kata 2-4) | 90.0% | 64.5% | - | tidak | 2013 |
+| 1c verifikasi di atas ambang (kata 2-4) | 88.7% | 62.1% | - | - | 2013 |
+| 1d jarak kontur DTW median (kata 2-4; batas 2.903) | 1.073 | 1.67 | None | - | 2013 |
+| 1e rentang nada / rujukan, median (kata 2-4) | 1.00 | 0.76 | None | - | 2013 |
+| 1f suku kata di bawah p5 rujukan (kata 2-4) | 3.8% | 20.1% | - | - | 2013 |
+| 1b nada benar (kalimat >= 5) | 82.9% | 69.2% | - | tidak | 8002 |
+| 1c verifikasi di atas ambang (kalimat >= 5) | 82.9% | 65.5% | - | - | 8002 |
+| 1d jarak kontur DTW median (kalimat >= 5; batas 2.458) | 1.327 | 1.71 | None | - | 8002 |
+| 1e rentang nada / rujukan, median (kalimat >= 5) | 1.00 | 0.7 | None | - | 8002 |
+| 1f suku kata di bawah p5 rujukan (kalimat >= 5) | 2.6% | 2.2% | - | - | 8002 |
 
-- **Menjalankan ulang `build-audio.yml` dengan `retry_failed` atau `recheck` dapat membuat ulang file dan menimpa file yang sudah disetel**, tetapi hanya yang gagal Whisper (file yang lolos dengan hash sama tidak disentuh). Setelah itu jalankan `tone-fix.yml` lagi (file berstempel `tuning` dilewati; file baru diproses).
-- `manifest.version` dinaikkan tiap ada penggantian; `index.json` ikut (`v`). Catatan jujur: `src/lib/audio.ts` belum memakai `v` untuk membuat URL mp3 unik, jadi peramban memperbarui lewat validasi cache biasa (GitHub Pages: max-age 10 menit).
-- Pengukur nada dilatih pada rekaman penutur asli lalu dipakai untuk menilai dan menyetel suara TTS: bagian dari kenaikan skor adalah penyesuaian ke proksi yang sama. Whisper (arti benar) dan telinga pemilik adalah pemeriksa independen.
+### HSK 1 per jenis, sebelum
+
+| jenis | file | suku kata 1-4 | 1b nada benar | 1c verifikasi | 1d DTW | 1e rentang | 1f pendek | bendera (file) |
+|---|---|---|---|---|---|---|---|---|
+| word | 300 | 422 | 65.9% | 64.7% | 1.535 | 0.75 | 18.7% | {'terlalu_pendek': 86, 'nada_salah': 132, 'nada_lemah': 75} |
+| word-slow | 300 | 422 | 54.5% | 50.7% | 1.865 | 0.75 | 3.8% | {'terlalu_pendek': 18, 'nada_salah': 172, 'nada_lemah': 62} |
+| casual | 72 | 136 | 60.3% | 59.6% | 1.57 | 0.77 | 20.9% | {'terlalu_pendek': 28, 'nada_salah': 42, 'nada_lemah': 19} |
+| casual-slow | 72 | 136 | 47.1% | 42.6% | 2.015 | 0.795 | 4.6% | {'terlalu_pendek': 7, 'nada_salah': 55, 'nada_lemah': 8} |
+| dialog | 125 | 698 | 69.8% | 64.3% | 1.65 | 0.79 | 4.5% | {'terlalu_pendek': 33, 'nada_salah': 76, 'nada_lemah': 17} |
+| sentence | 1555 | 8492 | 68.8% | 65.4% | 1.7 | 0.7 | 5.6% | {'terlalu_pendek': 417, 'nada_salah': 1001, 'nada_lemah': 296} |
+
+## 7. Penyetelan (tone-fix.yml)
+
+### Tahap 0: belum dijalankan
+
+### HSK 1: belum dijalankan
+
+## 8. Delapan item Tahap 0 yang dulu gagal
+
+| audioId lama | huruf lama | tindakan | cek Whisper sekarang | transkrip |
+|---|---|---|---|---|
+| ph-n5 | 五 wǔ | tidak berubah | BELUM lolos | 呜。 | x3: 呜。呜。呜。 |
+| py-f-ai | 爱 ài | huruf diganti 爱 -> 菜 cài | lolos | 塞。 | x3: 彩。彩。彩。 |
+| py-f-u | 五 wǔ | tidak berubah | BELUM lolos | 呜。 | x3: 呜。呜。呜。 |
+| py-i-w | 乌 wū | huruf diganti 乌 -> 问 wèn | lolos | 问。 |
+| rd-ji1-673a | 机 jī | tidak berubah | BELUM lolos | 记忆。 | x3: 进。进。进。 |
+| rd-shei2-8c01 | 谁 shéi | huruf diganti 谁 -> 谢 xiè | lolos | 接。 |
+| tn-n-mama | 妈妈 māma | huruf diganti 妈妈 -> 哥哥 gēge | lolos | 哥哥。 |
+| tn-yi3 | 椅 yǐ | tidak berubah | BELUM lolos | 唯一。 | x3: 录音室。 |
+
+## 9. Catatan penting (jujur)
+
+- **Masalah proksi:** pengukur nada dilatih pada rekaman penutur asli lalu dipakai untuk MENYETEL dan MENILAI suara TTS. Sebagian kenaikan angka 1b-1e adalah penyesuaian ke pengukur yang sama (penyetelan mendorong kontur ke templat yang juga dipakai pengukur). Pemeriksa yang tidak dipakai saat menyetel: Whisper large-v3 (wajib lolos), Whisper medium (1a, informasi) dan telinga pemilik (`public/samples-tone.html`: uji A/B buta + uji tebak nada dengan jangkar rekaman asli). Hanya lapis 3 yang menentukan.
+- Claude tidak bisa mendengar; tidak ada klaim "terdengar bagus" di dokumen ini.
+- **Satu jalur audio, bisa dipakai ulang** (mis. task 6c stage 3 untuk kalimat/dialog baru): (1) `build-audio.yml` membuat mp3 baru + cek Whisper seperti biasa; (2) `tone-score.yml` (label `before`) mengukur semua file -> `audio-tone-report.json`; (3) `tone-fix.yml` (`collection=hsk1`, atau `basics` untuk Tahap 0) memproses file berbendera yang belum ber-`tuning` dan hanya mengganti bila skor naik + Whisper lolos + volume/puncak lolos; (4) `tone-score.yml` (label `after`) dan `tone_report_md.py` menulis ulang dokumen ini. File yang sudah disetel (`tuning` di manifest) dilewati, jadi menjalankan ulang aman.
+- Menjalankan ulang `build-audio.yml` dengan `retry_failed`/`recheck`, atau `basics-audio.yml`, dapat membuat ulang file yang GAGAL cek Whisper (file yang lolos tidak disentuh). Setelah itu jalankan langkah (2)-(4) lagi.
+- `manifest.version` dinaikkan tiap ada penggantian; `index.json` HSK 1 ikut (`v`).
 

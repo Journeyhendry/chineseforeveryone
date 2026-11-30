@@ -33,7 +33,7 @@ def pc(x):
 
 def table(head, rows):
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
-    out += ["| " + " | ".join(str(c) for c in r) + " |" for r in rows]
+    out += ["| " + " | ".join("-" if c is None else str(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
 
 

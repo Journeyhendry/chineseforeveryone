@@ -52,7 +52,10 @@ SENT_SHORT_TARGET = 1.0  # kalimat: target = p5 kelas "word" x SENT_SHORT_FACTOR
 MIN_GAIN = 0.02
 SENT_MIN_GAIN = 0.10  # kalimat: hanya diganti bila skor naik jelas (>= 0.10); tanpa telinga, metode ini belum terbukti aman di kalimat
 SAMPLE_RATE = 24000
-PRIORITY = {"word": 0, "word-slow": 1, "casual": 2, "casual-slow": 3, "dialog": 4, "sentence": 5}
+PRIORITY = {"word": 0, "word-slow": 1, "casual": 2, "casual-slow": 3, "dialog": 4, "scene": 5, "sentence": 6}
+# Jenis kelas kalimat: dibatasi --sentences (FIX_SENTENCES) dan butuh kenaikan skor SENT_MIN_GAIN. Baris adegan (task 6c)
+# diurutkan sebelum kalimat Tatoeba (PRIORITY), jadi kalimat lama yang sudah dicoba tidak menghabiskan jatahnya.
+SENTENCE_KINDS = {"sentence", "scene"}
 
 
 def log(*a):
@@ -321,9 +324,9 @@ def make_plan(report: dict, manifest: dict, sentences: int, control: int, limit:
     def rank(k):
         return (PRIORITY.get(manifest["files"][k]["kind"], 9), files[k]["S"], k)
 
-    chosen = sorted((k for k in flagged if manifest["files"][k]["kind"] != "sentence"), key=rank)
-    sent = sorted((k for k in flagged if manifest["files"][k]["kind"] == "sentence"), key=rank)[:sentences]
-    ctrl_pool = [k for k in files if not files[k]["flags"] and manifest["files"][k]["kind"] != "sentence"
+    chosen = sorted((k for k in flagged if manifest["files"][k]["kind"] not in SENTENCE_KINDS), key=rank)
+    sent = sorted((k for k in flagged if manifest["files"][k]["kind"] in SENTENCE_KINDS), key=rank)[:sentences]
+    ctrl_pool = [k for k in files if not files[k]["flags"] and manifest["files"][k]["kind"] not in SENTENCE_KINDS
                  and not manifest["files"][k].get("tuning")]
     ctrl = sorted(ctrl_pool, key=lambda k: hashlib.sha1(k.encode()).hexdigest())[:control]
     plan = chosen + sent + ctrl
@@ -402,7 +405,7 @@ def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
     before, cands, info = candidates(env, key)
     tg = env.target(key)
     e = env.manifest["files"][key]
-    gain = SENT_MIN_GAIN if tg["kind"] == "sentence" else MIN_GAIN
+    gain = SENT_MIN_GAIN if tg["kind"] in SENTENCE_KINDS else MIN_GAIN
     ranked = ranked_candidates(before, cands, gain)
     res = {"key": key, "collection": env.collection, "kind": tg["kind"],
            "before": {k: before[k] for k in ("S", "acc", "conf", "rr", "dist", "short", "flags")},
@@ -628,10 +631,10 @@ def cmd_merge(a):
         b = by_kind.setdefault(e["kind"], {"passed": 0, "total": 0})
         b["total"] += 1
         b["passed"] += 1 if e["ok"] else 0
-    wh["byKind"] = {k: by_kind[k] for k in hsk1_items.KINDS}
+    wh["byKind"] = {k: by_kind.get(k, {"passed": 0, "total": 0}) for k in hsk1_items.KINDS}
     wh["passed"] = sum(b["passed"] for b in by_kind.values())
     wh["total"] = sum(b["total"] for b in by_kind.values())
-    wh["wordsPassed"], wh["wordsTotal"] = by_kind["word"]["passed"], by_kind["word"]["total"]
+    wh["wordsPassed"], wh["wordsTotal"] = wh["byKind"]["word"]["passed"], wh["byKind"]["word"]["total"]
     manifest["version"] = manifest["version"] + 1 if replaced else manifest["version"]
     manifest["tuning"] = {"task": "4c", "replaced": sum(1 for e in files.values() if e.get("tuning")),
                           "note": "file ber-`tuning` disetel nadanya (PSOLA) oleh tone-fix.yml; build-audio.yml dengan "

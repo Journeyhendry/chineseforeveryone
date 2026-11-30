@@ -304,6 +304,42 @@ def test_rebuild_make_plan_priorities_and_skip_tuned():
     assert "d" in rb.make_plan(report, manifest, sentences=1, control=0)
 
 
+def test_rebuild_make_plan_scene_lines_are_sentence_class_and_go_first():
+    """Baris adegan (task 6c) memakai jatah kalimat (--sentences) dan diambil sebelum kalimat Tatoeba."""
+    import rebuild_tone as rb
+
+    kinds = {"w": "word", "s1": "sentence", "s2": "sentence", "x1": "scene", "x2": "scene", "xc": "scene"}
+    manifest = {"files": {k: {"kind": v} for k, v in kinds.items()}}
+    report = {"files": {"w": {"S": 0.5, "flags": ["nada_salah"]}, "s1": {"S": 0.1, "flags": ["nada_salah"]},
+                        "s2": {"S": 0.2, "flags": ["nada_salah"]}, "x1": {"S": 0.6, "flags": ["nada_salah"]},
+                        "x2": {"S": 0.7, "flags": ["terlalu_pendek"]}, "xc": {"S": 0.9, "flags": []}}}
+    assert rb.make_plan(report, manifest, sentences=0, control=0) == ["w"]
+    assert rb.make_plan(report, manifest, sentences=2, control=0) == ["w", "x1", "x2"]
+    assert rb.make_plan(report, manifest, sentences=3, control=5) == ["w", "x1", "x2", "s1"]  # adegan tidak jadi kontrol
+    assert "scene" in rb.SENTENCE_KINDS
+
+
+def test_scene_items_voice_dedupe_and_index_order():
+    """Kalimat/dialog adegan (word-sentences.json + basics scene-dialogs.json): suara dari gender tokoh, teks+suara yang
+    sudah ada dilewati, dan setiap baris layar punya item (jenis apa pun) dengan teks dan suara yang sama."""
+    import hsk1_items as hi
+
+    items = hi.build_items()
+    genders = hi.speaker_genders()
+    have = {(i["text"], i["voice"]) for i in items if i["kind"] in hi.INDEX_KINDS}
+    scene = [i for i in items if i["kind"] == "scene"]
+    assert scene and len({(i["text"], i["voice"]) for i in scene}) == len(scene)
+    before = {(i["text"], i["voice"]) for i in items if i["kind"] in hi.INDEX_KINDS and i["kind"] != "scene"}
+    assert not any((i["text"], i["voice"]) in before for i in scene)
+    for wid, e in hi.scene_sources():
+        lines = [(e["sentence"]["hanzi"], e["sentence"].get("speaker"))] + [(ln["hanzi"], ln["who"]) for ln in (e.get("dialog") or {}).get("lines", [])]
+        for text, who in lines:
+            voice = "L3" if genders[who] == "male" else "P3"
+            assert (text, voice) in have, (wid, text, voice)
+    assert hi.INDEX_KINDS[-1] == "scene" and "scene" in hi.KINDS
+    assert hi.clean_pinyin("Hǎo!") == "Hǎo" and hi.clean_pinyin("Nǐ hǎo! Qǐng jìn!") == "Nǐ hǎo Qǐng jìn"
+
+
 # ---- ronde 2: sandhi 不/一, penyelarasan (parsing), model konteks + verifikasi ------
 
 def test_yi_bu_sandhi_rules():

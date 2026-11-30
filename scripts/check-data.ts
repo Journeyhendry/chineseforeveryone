@@ -59,6 +59,27 @@ const errors = checkDataLinks(data)
       d.lines.map((l, n) => `dialog|${d.id}-${String(n + 1).padStart(2, '0')}|${l.cmn}|${l.gender === 'male' ? 'L3' : 'P3'}`),
     ),
   ]
+  // Word-scene lines (task 6c stage 3, same rule as scripts/tts-hsk1/hsk1_items.py add_scene_lines): sentence + dialog
+  // lines of data/hsk1/word-sentences.json then data/basics/scene-dialogs.json; voice from the speaker's gender
+  // (dialogs-natural.json, as WordScene); a text + voice pair that already has an item is skipped.
+  {
+    type SceneEntry = { wordId: string; sentence: { hanzi: string; speaker: string | null }; dialog: { lines: { who: string; hanzi: string }[] } | null }
+    const genders = hsk1<{ speakers: Record<string, { gender: string }> }>('dialogs-natural.json').speakers
+    const have = new Set(expected.filter((e) => !e.startsWith('word-slow|') && !e.startsWith('casual-slow|')).map((e) => e.split('|').slice(2).join('|')))
+    const scenes = [
+      ...(existsSync(fileUrl(WORD_SENTENCES)) ? read<{ entries: SceneEntry[] }>(WORD_SENTENCES).entries : []),
+      ...read<{ entries: SceneEntry[] }>('data/basics/scene-dialogs.json').entries,
+    ]
+    for (const e of scenes) {
+      const lines = [{ part: 's', who: e.sentence.speaker, hanzi: e.sentence.hanzi }, ...(e.dialog?.lines ?? []).map((l, n) => ({ part: `d${String(n + 1).padStart(2, '0')}`, who: l.who, hanzi: l.hanzi }))]
+      for (const l of lines) {
+        const voice = l.who && genders[l.who]?.gender === 'male' ? 'L3' : 'P3'
+        if (have.has(`${l.hanzi}|${voice}`)) continue
+        have.add(`${l.hanzi}|${voice}`)
+        expected.push(`scene|${e.wordId}-${l.part}|${l.hanzi}|${voice}`)
+      }
+    }
+  }
   const actual = audioItems.map((i) => `${i.kind}|${i.key.slice(i.kind.length + 1)}|${i.text}|${i.voice}`)
   if (JSON.stringify(expected) !== JSON.stringify(actual)) {
     errors.push('data/hsk1/audio-items.json is out of date with words/sentences/casual/dialogs: run `python3 scripts/tts-hsk1/hsk1_items.py` and commit, then run the "Build HSK 1 audio" workflow')

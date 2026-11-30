@@ -6,6 +6,7 @@ import {
   loadAudioIndex,
   playRecording,
   resetAudioForTests,
+  SLOW_RATE,
   speak,
   stopAudio,
   waitForAudio,
@@ -14,8 +15,8 @@ import {
 
 const INDEX = {
   v: 1,
-  P3: { 你好: 'word/L1-0001', 我走了: 'sentence/9' },
-  L3: { 我走了: 'dialog/n-u01-03' },
+  P3: { 你好: 'word/L1-0001', 我走了: 'sentence/9', '你好！请进！': 'scene/L1-0517-s' },
+  L3: { 我走了: 'dialog/n-u01-03', '好，谢谢！': 'scene/L1-0001-d02' },
   slow: { 你好: 'word-slow/L1-0001' },
 }
 
@@ -97,6 +98,19 @@ describe('audio.ts (file playback)', () => {
     speak('我走了', { rate: 0.75 })
     expect(FakeAudio.made[1].url).toMatch(/sentence\/9\.mp3$/)
     expect(FakeAudio.made[1].playbackRate).toBe(0.75)
+  })
+
+  it('plays word-scene lines (scene/ files) slowly from the normal file at SLOW_RATE, never the device voice', async () => {
+    stubDevice(true)
+    stubFetch(true)
+    await loadAudioIndex()
+    speak('你好！请进！', { rate: SLOW_RATE, voice: 'female' })
+    expect(FakeAudio.made[0].url).toMatch(/hsk1\/scene\/L1-0517-s\.mp3$/)
+    expect(FakeAudio.made[0].playbackRate).toBe(SLOW_RATE)
+    speak('好，谢谢！', { rate: SLOW_RATE, voice: 'male' })
+    expect(FakeAudio.made[1].url).toMatch(/hsk1\/scene\/L1-0001-d02\.mp3$/)
+    expect(FakeAudio.made[1].playbackRate).toBe(SLOW_RATE)
+    expect(spoken).toEqual([])
   })
 
   it('picks the male voice (L3) for male dialog lines and falls back to P3 when there is no L3 file', async () => {

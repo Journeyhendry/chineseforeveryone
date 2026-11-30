@@ -25,6 +25,9 @@ on:
       - data/hsk1/sentences.json
       - data/hsk1/casual.json
       - data/hsk1/dialogs.json
+      - data/hsk1/dialogs-natural.json
+      - data/hsk1/word-sentences.json
+      - data/basics/scene-dialogs.json
       - data/hsk1/audio-items.json
       - .github/workflows/build-audio.yml
 

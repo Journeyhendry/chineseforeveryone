@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -20,7 +21,9 @@ OUT = DATA / "audio-items.json"
 # Naikkan bila cara membuat/mengolah audio berubah (semua hash ikut berubah).
 SETTINGS_VERSION = 1
 SLOW_SPEED = 0.75
-KINDS = ["word", "word-slow", "sentence", "casual", "casual-slow", "dialog"]
+KINDS = ["word", "word-slow", "sentence", "casual", "casual-slow", "dialog", "scene"]
+# Jenis yang masuk peta index.json (teks -> berkas per suara), urutan = prioritas bila teks sama.
+INDEX_KINDS = ["word", "casual", "sentence", "dialog", "scene"]
 
 
 def load(path: Path):
@@ -71,7 +74,52 @@ def build_items() -> list[dict]:
     for d in dialogs:
         for n, line in enumerate(d["lines"], 1):
             add("dialog", f"{d['id']}-{n:02d}", line["cmn"], "L3" if line["gender"] == "male" else "P3", 1.0, line.get("pinyin"))
+    add_scene_lines(items, add)
     return items
+
+
+def scene_sources() -> list[tuple[str, dict]]:
+    """Adegan kata (task 6c): (wordId, entri) dari data/hsk1/word-sentences.json lalu data/basics/scene-dialogs.json."""
+    out = [(e["wordId"], e) for e in load(DATA / "word-sentences.json")["entries"]]
+    out += [(e["wordId"], e) for e in load(ROOT / "data" / "basics" / "scene-dialogs.json")["entries"]]
+    return out
+
+
+def speaker_genders() -> dict[str, str]:
+    """Tokoh -> gender; sumber yang sama dengan layar (build-lessons.ts / build-basics-scenes.ts: dialogs-natural.json)."""
+    return {k: v["gender"] for k, v in load(DATA / "dialogs-natural.json")["speakers"].items()}
+
+
+def scene_voice(who: str | None, genders: dict[str, str]) -> str:
+    """Sama dengan WordScene.voiceOf: laki-laki -> L3, selain itu (termasuk tanpa tokoh) -> P3."""
+    if who and who not in genders:
+        raise ValueError(f"tokoh tidak dikenal: {who}")
+    return "L3" if who and genders[who] == "male" else "P3"
+
+
+def clean_pinyin(p: str | None) -> str | None:
+    """Pinyin layar ("Hǎo!") tanpa tanda baca, supaya pengecek suku kata tunggal (check.py) membacanya ("Hǎo")."""
+    if not p:
+        return None
+    return re.sub(r"\s+", " ", re.sub(r"[!?.,;:！？。，、；：…\"“”]", " ", p)).strip() or None
+
+
+def add_scene_lines(items: list[dict], add) -> None:
+    """Kalimat dan baris dialog adegan kata (jenis `scene`). Teks yang sudah punya item dengan suara yang sama
+    (kata/ungkapan/kalimat/dialog, atau baris adegan sebelumnya) dilewati: index.json dikunci per teks, jadi
+    berkas kedua tidak akan pernah diputar."""
+    genders = speaker_genders()
+    have = {(i["text"], i["voice"]) for i in items if i["kind"] in INDEX_KINDS}
+    for wid, e in scene_sources():
+        lines = [("s", e["sentence"]["hanzi"], e["sentence"].get("speaker"), e["sentence"].get("pinyin"))]
+        for n, ln in enumerate((e.get("dialog") or {}).get("lines", []), 1):
+            lines.append((f"d{n:02d}", ln["hanzi"], ln["who"], ln.get("pinyin")))
+        for suffix, text, who, pinyin in lines:
+            voice = scene_voice(who, genders)
+            if (text, voice) in have:
+                continue
+            have.add((text, voice))
+            add("scene", f"{wid}-{suffix}", text, voice, 1.0, clean_pinyin(pinyin))
 
 
 def render() -> str:

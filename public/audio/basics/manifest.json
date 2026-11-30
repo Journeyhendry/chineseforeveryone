@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "scriptVersion": 5,
   "checkVersion": 4,
   "generatedAt": "2026-11-30T01:46:25Z",
@@ -2479,42 +2479,70 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.98,
-        "e": 3.81,
-        "mn": 3.27,
-        "mx": 4.15,
+        "s": 4.23,
+        "e": 4.18,
+        "mn": 3.9,
+        "mx": 4.31,
         "pmn": 0.35,
-        "mean": 3.62,
+        "mean": 4.08,
         "frames": 26
       },
       "reason": null,
       "tuning": {
-        "method": "psola-tone-4c",
-        "strength": 0.5,
+        "method": "psola-tone-4c-r3",
+        "round": 3,
+        "choice": "psola-0.75",
+        "strength": 0.75,
+        "neutralMode": null,
         "mode": "level",
         "stretch": 1.0,
+        "source": "sebelum penyetelan 4c (git e76f54fb22)",
+        "why": "batas rentang (rentang berlebih dikurangi)",
         "before": {
-          "S": 0.4655,
-          "acc": 0.0,
-          "conf": 0.437,
-          "rr": 3.54,
-          "dist": 2.62,
+          "S": 0.9828,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.5,
+          "rrMax": 1.5,
+          "dist": 1.01,
           "short": 0,
-          "flags": [
-            "nada_salah"
-          ]
+          "flags": [],
+          "neu": null,
+          "neuMin": null,
+          "nNeu": 0
         },
         "after": {
-          "S": 0.9772,
+          "S": 0.964,
           "acc": 1.0,
-          "conf": 0.997,
-          "rr": 1.5,
-          "dist": 1.33,
+          "conf": 0.999,
+          "rr": 0.87,
+          "rrMax": 0.87,
+          "dist": 0.59,
           "short": 0,
-          "flags": []
+          "flags": [],
+          "neu": null,
+          "neuMin": null,
+          "nNeu": 0
         },
-        "sha": "68828f5894",
-        "bytesBefore": 6764
+        "m2Before": {
+          "m2": 0.9995,
+          "m2acc": 1.0,
+          "m2neu": null,
+          "n": 1,
+          "nNeu": 0,
+          "mos": 2.743
+        },
+        "m2After": {
+          "m2": 0.9996,
+          "m2acc": 1.0,
+          "m2neu": null,
+          "n": 1,
+          "nNeu": 0,
+          "mos": 2.599
+        },
+        "sha": "dc6eabc824",
+        "bytesBefore": 6764,
+        "previousMethod": "psola-tone-4c"
       }
     },
     "py-f-iao": {
@@ -3351,7 +3379,7 @@
     },
     "tn-n-gege": {
       "path": "tn-n-gege.mp3",
-      "durationSec": 0.75,
+      "durationSec": 0.81,
       "transcript": "哥哥。",
       "ok": true,
       "attempts": 1,
@@ -3365,7 +3393,66 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
-      "pitchSource": null
+      "pitchSource": null,
+      "tuning": {
+        "method": "psola-tone-4c-r3",
+        "round": 3,
+        "choice": "psola-0.75-rel",
+        "strength": 0.75,
+        "neutralMode": "rel",
+        "mode": "level",
+        "stretch": 1.238,
+        "source": "sekarang",
+        "why": "M2 naik",
+        "before": {
+          "S": 0.3147,
+          "acc": 0.0,
+          "conf": 0.023,
+          "rr": 4.05,
+          "rrMax": 4.05,
+          "dist": 2.46,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ],
+          "neu": 0.973,
+          "neuMin": 0.973,
+          "nNeu": 1
+        },
+        "after": {
+          "S": 0.9906,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.03,
+          "rrMax": 1.03,
+          "dist": 0.55,
+          "short": 0,
+          "flags": [],
+          "neu": 1.0,
+          "neuMin": 1.0,
+          "nNeu": 1
+        },
+        "m2Before": {
+          "m2": 0.5359,
+          "m2acc": 0.5,
+          "m2neu": null,
+          "n": 2,
+          "nNeu": 0,
+          "mos": 3.442
+        },
+        "m2After": {
+          "m2": 0.9981,
+          "m2acc": 1.0,
+          "m2neu": null,
+          "n": 2,
+          "nNeu": 0,
+          "mos": 3.208
+        },
+        "sha": "7a5a721ca7",
+        "bytesBefore": 6764,
+        "previousMethod": null
+      }
     },
     "tn-n-baba": {
       "pitchSource": null,
@@ -5061,42 +5148,70 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.44,
-        "e": 4.18,
-        "mn": 4.09,
-        "mx": 4.54,
-        "pmn": 0.38,
-        "mean": 4.22,
+        "s": 4.21,
+        "e": 4.06,
+        "mn": 4.01,
+        "mx": 4.27,
+        "pmn": 0.44,
+        "mean": 4.08,
         "frames": 24
       },
       "reason": null,
       "tuning": {
-        "method": "psola-tone-4c",
+        "method": "psola-tone-4c-r3",
+        "round": 3,
+        "choice": "psola-0.75",
         "strength": 0.75,
+        "neutralMode": null,
         "mode": "level",
         "stretch": 1.029,
+        "source": "sebelum penyetelan 4c (git e76f54fb22)",
+        "why": "M2 naik",
         "before": {
-          "S": 0.3875,
-          "acc": 0.0,
-          "conf": 0.18,
-          "rr": 5.5,
-          "dist": 3.45,
-          "short": 0,
-          "flags": [
-            "nada_salah"
-          ]
-        },
-        "after": {
-          "S": 0.9859,
+          "S": 0.9917,
           "acc": 1.0,
           "conf": 0.999,
           "rr": 1.38,
-          "dist": 0.84,
+          "rrMax": 1.38,
+          "dist": 0.49,
           "short": 0,
-          "flags": []
+          "flags": [],
+          "neu": null,
+          "neuMin": null,
+          "nNeu": 0
         },
-        "sha": "9fdf1bf7b7",
-        "bytesBefore": 6188
+        "after": {
+          "S": 0.9875,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 1.0,
+          "rrMax": 1.0,
+          "dist": 0.75,
+          "short": 0,
+          "flags": [],
+          "neu": null,
+          "neuMin": null,
+          "nNeu": 0
+        },
+        "m2Before": {
+          "m2": 0.6425,
+          "m2acc": 1.0,
+          "m2neu": null,
+          "n": 1,
+          "nNeu": 0,
+          "mos": 2.555
+        },
+        "m2After": {
+          "m2": 0.6734,
+          "m2acc": 1.0,
+          "m2neu": null,
+          "n": 1,
+          "nNeu": 0,
+          "mos": 2.842
+        },
+        "sha": "1607bfa460",
+        "bytesBefore": 6188,
+        "previousMethod": "psola-tone-4c"
       }
     },
     "rd-ming2-660e": {
@@ -7748,7 +7863,7 @@
   },
   "tuning": {
     "task": "4c",
-    "replaced": 116,
+    "replaced": 117,
     "note": "file ber-`tuning` disetel nadanya (PSOLA, pengukur ronde 2) oleh tone-fix.yml (collection=basics)."
   }
 }

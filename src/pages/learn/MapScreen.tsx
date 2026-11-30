@@ -67,8 +67,8 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 
       <div className="map-layout">
         <div className="map-main">
-          <BasicsMapCard />
           <ContinueBar step={next} units={units} lang={lang} fresh={fresh} />
+          <BasicsMapCard />
           <section className="card unit-path-card" aria-labelledby="path-title">
             <h2 id="path-title" className="sr-only">
               {t('learn.map.pathLabel')}
@@ -130,7 +130,7 @@ function ContinueBar({ step, units, lang, fresh }: { step: NextStep; units: Less
           {t('learn.map.nextLabel')}
         </h2>
         <p className="continue-what">
-          <span className="continue-step">{what}</span>
+          <span className="continue-step">{what}</span>{' '}
           {unit ? <span className="continue-unit">{unit.title[lang]}</span> : null}
         </p>
       </div>
@@ -213,7 +213,7 @@ function LessonStep({ up, d }: { up: UnitPath; d: LessonDot }) {
       </li>
     )
   }
-  const state = d.state === 'done' ? t('learn.stars', { n: d.stars }) : d.current ? t('learn.dot.current') : t('learn.dot.new')
+  const state = d.state === 'done' ? t('learn.stars', { n: d.stars }) : d.current ? t('learn.dot.current').toLowerCase() : t('learn.dot.new')
   return (
     <li className={cls}>
       {d.current ? (
@@ -225,7 +225,7 @@ function LessonStep({ up, d }: { up: UnitPath; d: LessonDot }) {
         {d.state === 'done' ? <CheckIcon /> : <span className="dot-no">{d.n}</span>}
       </a>
       <span className="dot-caption" aria-hidden="true">
-        {d.state === 'done' ? <Stars stars={d.stars} className="dot-stars" /> : d.n}
+        {d.state === 'done' ? <Stars stars={d.stars} className="dot-stars" /> : d.current ? null : d.n}
       </span>
     </li>
   )
@@ -250,7 +250,7 @@ function ExamStep({ up, e }: { up: UnitPath; e: ExamDot }) {
     )
   }
   const state =
-    e.state === 'passed' ? (e.gold ? t('learn.dot.gold') : t('learn.dot.passed')) : e.state === 'skipped' ? t('learn.dot.skipped') : e.current ? t('learn.dot.current') : t('learn.dot.open')
+    e.state === 'passed' ? (e.gold ? t('learn.dot.gold') : t('learn.dot.passed')) : e.state === 'skipped' ? t('learn.dot.skipped') : e.current ? t('learn.dot.current').toLowerCase() : t('learn.dot.open')
   return (
     <li className={cls}>
       {e.current ? (

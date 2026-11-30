@@ -29,7 +29,7 @@
           ],
           "props": [
             {
-              "id": "basket",
+              "id": "shopping-bag",
               "x": 0,
               "y": 40,
               "hold": [
@@ -73,17 +73,17 @@
               "from": 0,
               "x": 6,
               "y": 40,
-              "w": 241,
+              "w": 178,
               "h": 53,
-              "text": "我要两个苹果。",
+              "text": "我要苹果。",
               "line": 1
             }
           ]
         }
       ],
       "alt": {
-        "id": "Di pasar, penjual buah menyapa Nenek dengan sopan: \"您好！您要什么？\" Nenek menunjuk apel: \"我要两个苹果。\"",
-        "en": "At the market, the fruit seller greets Grandma politely: \"您好！您要什么？\" Grandma points at the apples: \"我要两个苹果。\""
+        "id": "Di pasar, penjual buah menyapa Nenek dengan sopan: \"您好！您要什么？\" Nenek membawa tas belanja kosong dan menunjuk apel: \"我要苹果。\"",
+        "en": "At the market, the fruit seller greets Grandma politely: \"您好！您要什么？\" Grandma, carrying an empty shopping bag, points at the apples: \"我要苹果。\""
       },
       "play": "point"
     },
@@ -131,7 +131,15 @@
               "act": "arm-left"
             }
           ],
-          "props": [],
+          "props": [
+            {
+              "id": "digit",
+              "value": "4",
+              "x": 322,
+              "y": 160,
+              "scale": 0.8
+            }
+          ],
           "bubbles": [
             {
               "from": 4,
@@ -139,7 +147,7 @@
               "y": 4,
               "w": 168,
               "h": 88,
-              "text": "你们好！几个人？",
+              "text": "你们好！几位？",
               "highlight": true,
               "line": 0
             },
@@ -156,8 +164,8 @@
         }
       ],
       "alt": {
-        "id": "Keluarga Xiǎo masuk restoran. Pelayan menyapa mereka semua: \"你们好！几个人？\" Ayah mengacungkan empat jari: \"四个人。\"",
-        "en": "The Xiǎo family walks into a restaurant. The waiter greets them all: \"你们好！几个人？\" Dad holds up four fingers: \"四个人。\""
+        "id": "Keluarga Xiǎo masuk restoran. Pelayan menyapa mereka semua: \"你们好！几位？\" Ayah mengacungkan empat jari (angka 4): \"四个人。\"",
+        "en": "The Xiǎo family walks into a restaurant. The waiter greets them all: \"你们好！几位？\" Dad holds up four fingers (the number 4): \"四个人。\""
       },
       "play": "beckon"
     },
@@ -326,16 +334,16 @@
               "y": 4,
               "w": 180,
               "h": 90,
-              "text": "早上好！吃早饭吧！",
-              "highlight": true,
+              "text": "早！吃早饭吧！",
+              "highlight": false,
               "line": 1
             }
           ]
         }
       ],
       "alt": {
-        "id": "Pagi hari, matahari terlihat di jendela dapur. Adik baru bangun dan merentangkan tangan: \"妈妈，早上好！\" Ibu menunjuk sarapan di meja: \"早上好！吃早饭吧！\"",
-        "en": "Morning: the sun shows in the kitchen window. Little Sister has just got up and stretches: \"妈妈，早上好！\" Mom points to breakfast on the table: \"早上好！吃早饭吧！\""
+        "id": "Pagi hari, matahari terlihat di jendela dapur. Adik baru bangun dan merentangkan tangan: \"妈妈，早上好！\" Ibu menunjuk sarapan di meja: \"早！吃早饭吧！\"",
+        "en": "Morning: the sun shows in the kitchen window. Little Sister has just got up and stretches: \"妈妈，早上好！\" Mom points to breakfast on the table: \"早！吃早饭吧！\""
       },
       "play": "wave"
     }

@@ -106,14 +106,16 @@
     "B0-nimenhao": {
       "word": "你们好",
       "sentence": {
-        "hanzi": "你们好！几个人？",
-        "pinyin": "Nǐmen hǎo! Jǐ ge rén?",
+        "hanzi": "你们好！几位？",
+        "pinyin": "Nǐmen hǎo! Jǐ wèi?",
         "id": "Halo, semuanya! Berapa orang?",
-        "en": "Hello, everyone! How many of you?",
+        "en": "Hello, everyone! How many?",
         "source": "buatan",
         "sourceId": null,
         "speaker": "waiter",
-        "outsideWords": []
+        "outsideWords": [
+          "位"
+        ]
       },
       "dialog": {
         "reason": {
@@ -123,11 +125,13 @@
         "lines": [
           {
             "who": "waiter",
-            "hanzi": "你们好！几个人？",
-            "pinyin": "Nǐmen hǎo! Jǐ ge rén?",
+            "hanzi": "你们好！几位？",
+            "pinyin": "Nǐmen hǎo! Jǐ wèi?",
             "id": "Halo, semuanya! Berapa orang?",
-            "en": "Hello, everyone! How many of you?",
-            "outsideWords": []
+            "en": "Hello, everyone! How many?",
+            "outsideWords": [
+              "位"
+            ]
           },
           {
             "who": "baba",
@@ -168,10 +172,10 @@
           },
           {
             "who": "nainai",
-            "hanzi": "我要两个苹果。",
-            "pinyin": "Wǒ yào liǎng ge píngguǒ.",
-            "id": "Saya mau dua apel.",
-            "en": "I'd like two apples.",
+            "hanzi": "我要苹果。",
+            "pinyin": "Wǒ yào píngguǒ.",
+            "id": "Saya mau apel.",
+            "en": "I'd like some apples.",
             "outsideWords": []
           }
         ]
@@ -191,8 +195,8 @@
       },
       "dialog": {
         "reason": {
-          "id": "Salam pagi lebih mudah dipahami bila terlihat dibalas.",
-          "en": "A morning greeting is easier to understand when you see it answered."
+          "id": "Salam pagi lebih mudah dipahami bila terlihat dibalas. Di rumah orang sering cukup bilang 早！",
+          "en": "A morning greeting is easier to understand when you see it answered. At home people often just say 早!"
         },
         "lines": [
           {
@@ -205,10 +209,10 @@
           },
           {
             "who": "mama",
-            "hanzi": "早上好！吃早饭吧！",
-            "pinyin": "Zǎoshang hǎo! Chī zǎofàn ba!",
-            "id": "Selamat pagi! Ayo sarapan!",
-            "en": "Good morning! Come and have breakfast!",
+            "hanzi": "早！吃早饭吧！",
+            "pinyin": "Zǎo! Chī zǎofàn ba!",
+            "id": "Pagi! Ayo sarapan!",
+            "en": "Morning! Come have breakfast!",
             "outsideWords": []
           }
         ]

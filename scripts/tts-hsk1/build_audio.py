@@ -48,6 +48,14 @@ import tone  # noqa: E402
 AUDIO_DIR = ROOT / "public" / "audio" / "hsk1"
 ITEMS_FILE = ROOT / "data" / "hsk1" / "audio-items.json"
 ISSUES_FILE = ROOT / "data" / "hsk1" / "audio-issues.json"
+
+
+def issue_entry(key: str, e: dict) -> dict:
+    """Satu catatan audio-issues.json dari satu entri manifest yang gagal Whisper (kind dan text ada di entri manifest)."""
+    return {"key": key, "kind": e["kind"], "text": e["text"], "transcript": e["transcript"],
+            **{k: e[k] for k in ("carrierTranscript", "x3Transcript") if k in e},
+            "check": e["check"], **({"tone": e["tone"]} if "tone" in e else {}),
+            **({"pitchFixTried": True} if e.get("pitchFixTried") else {}), "attempts": e["attempts"]}
 SAMPLE_RATE = 24000
 MAX_ATTEMPTS = 3
 R3_EXTRA_ATTEMPTS = 3  # ronde 3: variasi sintesis tambahan untuk item yang tetap gagal
@@ -744,14 +752,7 @@ def cmd_merge(args):
             idx["slow"].setdefault(it["text"], mp3_rel(it)[:-4])
     dump_json(AUDIO_DIR / "index.json", idx, indent=None)
 
-    issues = []
-    for it in items:
-        e = files.get(it["key"])
-        if e and not e["ok"]:
-            issues.append({"key": it["key"], "kind": it["kind"], "text": it["text"], "transcript": e["transcript"],
-                           **{k: e[k] for k in ("carrierTranscript", "x3Transcript") if k in e},
-                           "check": e["check"], **({"tone": e["tone"]} if "tone" in e else {}),
-                           **({"pitchFixTried": True} if e.get("pitchFixTried") else {}), "attempts": e["attempts"]})
+    issues = [issue_entry(it["key"], files[it["key"]]) for it in items if it["key"] in files and not files[it["key"]]["ok"]]
     dump_json(ISSUES_FILE, {"version": 1, "issues": issues})
 
     log(f"[merge] Whisper lolos {passed}/{total}; kata (300, normal) {wp}/{wt}; nada diluruskan {pitch_fixed}; masalah {len(issues)}")

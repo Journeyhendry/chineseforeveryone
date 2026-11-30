@@ -19,9 +19,24 @@ const HAN = /[\u3400-\u9fff\uf900-\ufaff]/g
 
 // File data yang TIDAK tampil di website, jadi hurufnya tidak perlu ada di font:
 // - audio-issues.json: catatan cek audio (transkrip Whisper yang salah dengar, mis. 导演 untuk 到).
+// - tone-refs.json (task 4c): ukuran rujukan penutur asli; huruf Han hanya di nama penutur dan teks kata (tidak tampil)
 // - native-audio.json: huruf Han hanya ada di nama perekam (baris kredit .native-credit, memakai
 //   --font-body Nunito/system-ui, bukan LXGW WenKai) dan di sourceUrl (hanya href, tidak tampil).
-const NOT_DISPLAYED = new Set(['audio-issues.json', 'native-audio.json'])
+// - audio-tone-report.json, audio-tone-report-after.json (task 4c): laporan ukuran nada; huruf Han hanya transkrip Whisper (tidak tampil)
+// - tone-fix-log.json (task 4c): log penggantian audio; huruf Han hanya transkrip Whisper (tidak tampil)
+// - asr2-report.json, asr2-report-after.json (task 4c): laporan cek ulang Whisper; huruf Han hanya transkrip salah dengar (tidak tampil)
+// - tone-templates.json (task 4c): templat kontur nada; huruf Han hanya teks kata contoh (tidak tampil)
+const NOT_DISPLAYED = new Set([
+  'audio-issues.json',
+  'native-audio.json',
+  'tone-refs.json',
+  'audio-tone-report.json',
+  'audio-tone-report-after.json',
+  'tone-fix-log.json',
+  'asr2-report.json',
+  'asr2-report-after.json',
+  'tone-templates.json',
+])
 
 function hanIn(text: string): Set<string> {
   return new Set(text.match(HAN) ?? [])

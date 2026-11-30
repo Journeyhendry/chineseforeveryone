@@ -1,8 +1,8 @@
 {
-  "version": 1,
+  "version": 3,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-11-25T18:21:36Z",
+  "generatedAt": "2026-11-30T01:46:25Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,17 +21,17 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 154,
+    "passed": 162,
     "total": 162
   },
   "toneCheck": {
     "method": "praat-parselmouth F0, aturan di scripts/tts-basics/tonecheck.py",
     "refSemitones": [
-      93.8,
+      93.83,
       99.13
     ],
     "refHz": [
-      225,
+      226,
       307
     ]
   },
@@ -46,14 +46,14 @@
       "commit": "f759a0f18f27690742957619e1248ed91e9b3f2c",
       "nativeRefHz": [
         153,
-        320
+        317
       ]
     },
     "counts": {
       "audio-cmn": 19,
       "standard": 2
     },
-    "notFixed": 6
+    "notFixed": 4
   },
   "complete": true,
   "pending": [],
@@ -61,7 +61,7 @@
     "py-i-b": {
       "pitchSource": null,
       "path": "py-i-b.mp3",
-      "durationSec": 0.71,
+      "durationSec": 0.73,
       "transcript": "吧。",
       "ok": true,
       "attempts": 1,
@@ -72,17 +72,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.69,
-        "e": 2.22,
-        "mn": 1.79,
-        "mx": 4.9,
+        "s": 3.7,
+        "e": 3.51,
+        "mn": 3.37,
+        "mx": 4.68,
         "pmn": 0.0,
-        "mean": 3.19,
-        "frames": 34
+        "mean": 3.96,
+        "frames": 36
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3695,
+          "acc": 0.0,
+          "conf": 0.08,
+          "rr": 5.35,
+          "dist": 3.02,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.979,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 2.37,
+          "dist": 1.17,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "319b581bee",
+        "bytesBefore": 6380
+      }
     },
     "py-i-p": {
       "pitchSource": null,
@@ -139,7 +167,7 @@
     "py-i-f": {
       "pitchSource": null,
       "path": "py-i-f.mp3",
-      "durationSec": 0.59,
+      "durationSec": 0.71,
       "transcript": "发声。",
       "ok": true,
       "attempts": 1,
@@ -152,24 +180,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.67,
-        "e": 3.15,
-        "mn": 3.15,
-        "mx": 3.7,
-        "pmn": 0.94,
-        "mean": 3.4,
-        "frames": 24
+        "s": 4.14,
+        "e": 4.01,
+        "mn": 3.95,
+        "mx": 4.18,
+        "pmn": 1.0,
+        "mean": 4.05,
+        "frames": 32
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.333,
+        "before": {
+          "S": 0.8672,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 1.81,
+          "dist": 1.92,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.9603,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.88,
+          "dist": 0.93,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "221c66f208",
+        "bytesBefore": 5420
+      }
     },
     "py-i-d": {
       "pitchSource": null,
       "path": "py-i-d.mp3",
-      "durationSec": 0.57,
-      "transcript": "得。",
+      "durationSec": 0.7,
+      "transcript": "4. | x3: 嘚 嘚 嘚",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "德",
       "pinyin": "dé",
@@ -178,15 +234,46 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 1.66,
-        "e": 4.05,
-        "mn": 1.66,
-        "mx": 4.05,
-        "pmn": 0.08,
-        "mean": 2.61,
-        "frames": 21
+        "s": 0.52,
+        "e": 3.22,
+        "mn": 0.14,
+        "mx": 4.11,
+        "pmn": 0.27,
+        "mean": 1.21,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.7821,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.48,
+          "dist": 0.76,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8814,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.96,
+          "dist": 0.56,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "e01ad82ca1",
+        "bytesBefore": 5228
+      }
     },
     "py-i-t": {
       "pitchSource": null,
@@ -217,8 +304,8 @@
     "py-i-n": {
       "pitchSource": "audio-cmn",
       "path": "py-i-n.mp3",
-      "durationSec": 0.67,
-      "transcript": " | x3: 那。那。那。",
+      "durationSec": 0.77,
+      "transcript": "NOT | x3: 那,那,那。",
       "ok": true,
       "attempts": 7,
       "check": "sound(x3)+f0",
@@ -230,74 +317,158 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 3.2,
-        "e": 4.3,
-        "mn": 3.13,
-        "mx": 4.42,
-        "pmn": 0.0,
-        "mean": 3.54,
-        "frames": 31
+        "s": 0.43,
+        "e": 3.53,
+        "mn": 0.11,
+        "mx": 4.27,
+        "pmn": 0.29,
+        "mean": 1.25,
+        "frames": 42
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.342,
+        "before": {
+          "S": 0.1216,
+          "acc": 0.0,
+          "conf": 0.003,
+          "rr": 0.27,
+          "dist": 1.98,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9756,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.93,
+          "dist": 0.53,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "13b22edf36",
+        "bytesBefore": 5996
+      }
     },
     "py-i-l": {
       "pitchSource": null,
       "path": "py-i-l.mp3",
-      "durationSec": 0.75,
-      "transcript": "了。 | x3: 啦。啦。啦。",
+      "durationSec": 0.76,
+      "transcript": "啦。",
       "ok": true,
       "attempts": 3,
-      "check": "exact(x3)",
+      "check": "exact",
       "variant": "text + 。, speed 0.9",
       "hanzi": "拉",
       "pinyin": "lā",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.75,
-        "e": 2.09,
-        "mn": 2.09,
-        "mx": 4.76,
-        "pmn": 0.88,
-        "mean": 3.26,
+        "s": 4.54,
+        "e": 4.16,
+        "mn": 4.16,
+        "mx": 4.75,
+        "pmn": 0.85,
+        "mean": 4.42,
         "frames": 38
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8995,
+          "acc": 1.0,
+          "conf": 0.757,
+          "rr": 3.54,
+          "dist": 2.39,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9893,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 1.3,
+          "dist": 0.64,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "aba751af86",
+        "bytesBefore": 6764
+      }
     },
     "py-i-g": {
       "pitchSource": null,
       "path": "py-i-g.mp3",
-      "durationSec": 0.63,
-      "transcript": "歌。",
+      "durationSec": 0.71,
+      "transcript": " | x3: 歌。歌。歌。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "哥",
       "pinyin": "gē",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 2,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.75,
-        "e": 3.01,
-        "mn": 1.55,
-        "mx": 3.25,
-        "pmn": 0.28,
-        "mean": 2.37,
-        "frames": 27
+        "s": 4.35,
+        "e": 4.28,
+        "mn": 3.99,
+        "mx": 4.42,
+        "pmn": 0.35,
+        "mean": 4.18,
+        "frames": 34
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.241,
+        "before": {
+          "S": 0.2776,
+          "acc": 0.0,
+          "conf": 0.114,
+          "rr": 4.76,
+          "dist": 3.06,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9371,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.75,
+          "dist": 0.77,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "5dc0738a7e",
+        "bytesBefore": 5804
+      }
     },
     "py-i-k": {
       "pitchSource": null,
       "path": "py-i-k.mp3",
-      "durationSec": 0.97,
+      "durationSec": 0.99,
       "transcript": "呵呵。",
       "ok": true,
       "attempts": 5,
@@ -308,43 +479,99 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 4,
+      "toneDetected": 1,
       "f0": {
-        "s": 5.84,
-        "e": 1.98,
-        "mn": 1.98,
-        "mx": 6.02,
+        "s": 5.03,
+        "e": 4.08,
+        "mn": 4.08,
+        "mx": 5.04,
         "pmn": 0.93,
-        "mean": 4.05,
+        "mean": 4.59,
         "frames": 23
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3836,
+          "acc": 0.0,
+          "conf": 0.057,
+          "rr": 5.25,
+          "dist": 1.84,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9928,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.25,
+          "dist": 0.42,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "ae210fd6a4",
+        "bytesBefore": 8492
+      }
     },
     "py-i-h": {
       "pitchSource": null,
       "path": "py-i-h.mp3",
-      "durationSec": 0.68,
-      "transcript": "和。 | x3: 喝。喝。喝。",
+      "durationSec": 0.72,
+      "transcript": "喝。",
       "ok": true,
       "attempts": 3,
-      "check": "exact(x3)",
+      "check": "exact",
       "variant": "plain, speed 1.0",
       "hanzi": "喝",
       "pinyin": "hē",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 3,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.49,
-        "e": 2.58,
-        "mn": 1.82,
-        "mx": 3.83,
-        "pmn": 0.38,
-        "mean": 2.44,
+        "s": 4.15,
+        "e": 3.7,
+        "mn": 3.35,
+        "mx": 4.31,
+        "pmn": 0.44,
+        "mean": 3.64,
         "frames": 24
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8438,
+          "acc": 1.0,
+          "conf": 0.558,
+          "rr": 3.71,
+          "dist": 2.75,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9774,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.67,
+          "dist": 1.34,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "43f6f75fda",
+        "bytesBefore": 6188
+      }
     },
     "py-i-j": {
       "pitchSource": "audio-cmn",
@@ -362,17 +589,47 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.72,
-        "e": 4.75,
-        "mn": 4.69,
-        "mx": 4.84,
-        "pmn": 0.38,
-        "mean": 4.72,
+        "s": 4.78,
+        "e": 4.94,
+        "mn": 4.77,
+        "mx": 4.96,
+        "pmn": 0.44,
+        "mean": 4.82,
         "frames": 24
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 6
+      "pitchTried": 6,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8562,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.29,
+          "dist": 0.1,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8853,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.43,
+          "dist": 0.04,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "5d0d883d6c",
+        "bytesBefore": 7148
+      }
     },
     "py-i-q": {
       "pitchSource": null,
@@ -404,7 +661,7 @@
       "pitchSource": "audio-cmn",
       "path": "py-i-x.mp3",
       "durationSec": 0.82,
-      "transcript": "温馨。 | x3: 欧西。欧西。欧西。",
+      "transcript": "押忍。 | x3: 欧西。欧西。欧西。",
       "ok": true,
       "attempts": 13,
       "check": "sound(x3)+f0",
@@ -416,22 +673,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.94,
-        "e": 5.01,
-        "mn": 4.94,
-        "mx": 5.02,
-        "pmn": 0.69,
-        "mean": 4.95,
+        "s": 4.8,
+        "e": 4.98,
+        "mn": 4.8,
+        "mx": 4.98,
+        "pmn": 0.12,
+        "mean": 4.85,
         "frames": 25
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 7
+      "pitchTried": 7,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8388,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.22,
+          "dist": 0.3,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8793,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.4,
+          "dist": 0.04,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "e56529a78c",
+        "bytesBefore": 7340
+      }
     },
     "py-i-zh": {
       "pitchSource": "standard",
       "path": "py-i-zh.mp3",
-      "durationSec": 0.7,
+      "durationSec": 1.01,
       "transcript": "音质。",
       "ok": true,
       "attempts": 14,
@@ -444,22 +731,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 5.4,
-        "e": 5.32,
-        "mn": 5.31,
-        "mx": 5.4,
-        "pmn": 1.0,
-        "mean": 5.36,
-        "frames": 35
+        "s": 4.8,
+        "e": 4.86,
+        "mn": 4.76,
+        "mx": 4.93,
+        "pmn": 0.0,
+        "mean": 4.83,
+        "frames": 36
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 8
+      "pitchTried": 8,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.029,
+        "before": {
+          "S": 0.8291,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.2,
+          "dist": 0.65,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8814,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.41,
+          "dist": 0.03,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "1fdd710bdd",
+        "bytesBefore": 6380
+      }
     },
     "py-i-ch": {
       "pitchSource": null,
       "path": "py-i-ch.mp3",
-      "durationSec": 0.66,
+      "durationSec": 0.72,
       "transcript": "吃。",
       "ok": true,
       "attempts": 1,
@@ -470,17 +787,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 3,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.37,
-        "e": 2.41,
-        "mn": 1.78,
-        "mx": 2.55,
-        "pmn": 0.47,
-        "mean": 2.16,
-        "frames": 26
+        "s": 3.54,
+        "e": 3.57,
+        "mn": 3.26,
+        "mx": 3.7,
+        "pmn": 0.5,
+        "mean": 3.45,
+        "frames": 29
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.091,
+        "before": {
+          "S": 0.8052,
+          "acc": 1.0,
+          "conf": 0.849,
+          "rr": 1.24,
+          "dist": 3.43,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.9111,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.7,
+          "dist": 1.73,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "2ab03c8794",
+        "bytesBefore": 5996
+      }
     },
     "py-i-sh": {
       "pitchSource": "audio-cmn",
@@ -513,11 +858,11 @@
     "py-i-r": {
       "pitchSource": null,
       "path": "py-i-r.mp3",
-      "durationSec": 0.56,
-      "transcript": "日日。",
+      "durationSec": 0.64,
+      "transcript": "日。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "日",
       "pinyin": "rì",
@@ -526,21 +871,50 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.08,
-        "e": 1.51,
-        "mn": 1.13,
-        "mx": 5.91,
+        "s": 5.34,
+        "e": 0.67,
+        "mn": 0.44,
+        "mx": 5.62,
         "pmn": 1.0,
-        "mean": 3.89,
-        "frames": 27
+        "mean": 3.39,
+        "frames": 29
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.107,
+        "before": {
+          "S": 0.8228,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.68,
+          "dist": 0.77,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9416,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.76,
+          "dist": 0.6,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "da1ea1f5ab",
+        "bytesBefore": 5228
+      }
     },
     "py-i-z": {
       "pitchSource": "audio-cmn",
       "path": "py-i-z.mp3",
-      "durationSec": 0.69,
-      "transcript": "字幕由 Amara.org 社群 | x3: 字 字 字",
+      "durationSec": 0.71,
+      "transcript": "字幕由 Amara.org 社群 | x3: 字、字、字",
       "ok": true,
       "attempts": 9,
       "check": "sound(x3)+f0",
@@ -552,48 +926,107 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.91,
-        "e": 5.03,
-        "mn": 4.89,
-        "mx": 5.13,
+        "s": 4.85,
+        "e": 4.94,
+        "mn": 4.78,
+        "mx": 5.02,
         "pmn": 0.0,
-        "mean": 5.06,
-        "frames": 30
+        "mean": 4.95,
+        "frames": 32
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 3
+      "pitchTried": 3,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.059,
+        "before": {
+          "S": 0.8895,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.47,
+          "dist": 0.26,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9967,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.07,
+          "dist": 0.19,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "9495a9bc17",
+        "bytesBefore": 6188
+      }
     },
     "py-i-c": {
       "pitchSource": null,
       "path": "py-i-c.mp3",
-      "durationSec": 0.64,
-      "transcript": "词。",
+      "durationSec": 0.79,
+      "transcript": "3、4、5、6、7、8 | x3: 词。词。词。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "词",
       "pinyin": "cí",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 0,
+      "toneDetected": 2,
       "f0": {
-        "s": 3.08,
-        "e": 2.94,
-        "mn": 2.03,
-        "mx": 3.38,
-        "pmn": 0.38,
-        "mean": 2.53,
-        "frames": 24
+        "s": 0.91,
+        "e": 3.38,
+        "mn": 0.46,
+        "mx": 4.09,
+        "pmn": 0.27,
+        "mean": 1.48,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.477,
+        "before": {
+          "S": 0.6836,
+          "acc": 1.0,
+          "conf": 0.771,
+          "rr": 0.31,
+          "dist": 1.27,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.858,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.82,
+          "dist": 0.28,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "700272a72c",
+        "bytesBefore": 5804
+      }
     },
     "py-i-s": {
       "pitchSource": null,
       "path": "py-i-s.mp3",
-      "durationSec": 0.6,
+      "durationSec": 0.71,
       "transcript": "嘶。",
       "ok": true,
       "attempts": 1,
@@ -606,21 +1039,49 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.79,
-        "e": 2.82,
-        "mn": 2.82,
-        "mx": 4.11,
-        "pmn": 0.92,
-        "mean": 3.74,
-        "frames": 20
+        "s": 4.22,
+        "e": 3.96,
+        "mn": 3.86,
+        "mx": 4.4,
+        "pmn": 1.0,
+        "mean": 4.22,
+        "frames": 26
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.286,
+        "before": {
+          "S": 0.8525,
+          "acc": 1.0,
+          "conf": 0.917,
+          "rr": 1.27,
+          "dist": 1.6,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.9321,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.74,
+          "dist": 0.86,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "13cabfcceb",
+        "bytesBefore": 5612
+      }
     },
     "py-i-y": {
       "pitchSource": "audio-cmn",
       "path": "py-i-y.mp3",
-      "durationSec": 0.7,
-      "transcript": "压。",
+      "durationSec": 0.79,
+      "transcript": "亚。",
       "ok": true,
       "attempts": 7,
       "check": "sound+f0",
@@ -632,55 +1093,111 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 3.07,
-        "e": 4.4,
-        "mn": 2.72,
-        "mx": 4.68,
-        "pmn": 0.0,
-        "mean": 3.51,
-        "frames": 32
+        "s": 0.41,
+        "e": 3.39,
+        "mn": 0.1,
+        "mx": 4.23,
+        "pmn": 0.26,
+        "mean": 1.22,
+        "frames": 40
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.266,
+        "before": {
+          "S": 0.211,
+          "acc": 0.0,
+          "conf": 0.2,
+          "rr": 0.45,
+          "dist": 1.74,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9724,
+          "acc": 1.0,
+          "conf": 0.99,
+          "rr": 0.92,
+          "dist": 0.55,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "204274716a",
+        "bytesBefore": 6380
+      }
     },
     "py-i-w": {
-      "pitchSource": null,
       "path": "py-i-w.mp3",
-      "durationSec": 0.7,
-      "transcript": "Woof! | x3: 卧。卧。卧。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> first, speed 0.9",
-      "hanzi": "乌",
-      "pinyin": "wū",
+      "durationSec": 0.76,
+      "transcript": "问。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "plain, speed 1.0",
+      "hanzi": "问",
+      "pinyin": "wèn",
       "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 1,
-      "toneDetected": 1,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
       "f0": {
-        "s": 4.01,
-        "e": 4.31,
-        "mn": 3.75,
-        "mx": 4.68,
-        "pmn": 0.0,
-        "mean": 4.4,
-        "frames": 33
+        "s": 4.88,
+        "e": 1.14,
+        "mn": 0.73,
+        "mx": 5.34,
+        "pmn": 0.72,
+        "mean": 2.91,
+        "frames": 37
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'wu'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'"
+      "reason": null,
+      "pitchSource": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8848,
+          "acc": 1.0,
+          "conf": 0.984,
+          "rr": 0.55,
+          "dist": 1.28,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9169,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.67,
+          "dist": 0.94,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "a7bdfa3196",
+        "bytesBefore": 6764
+      }
     },
     "py-f-a": {
       "pitchSource": "audio-cmn",
       "path": "py-f-a.mp3",
-      "durationSec": 0.74,
-      "transcript": "哇。 | x3: 嗯啊。嗯啊。嗯啊。",
+      "durationSec": 0.75,
+      "transcript": "嗯啊。",
       "ok": true,
       "attempts": 13,
-      "check": "sound(x3)+f0",
+      "check": "sound+f0",
       "variant": "pitch audio-cmn on variant 6",
       "hanzi": "阿",
       "pinyin": "ā",
@@ -689,48 +1206,107 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.64,
-        "e": 4.76,
-        "mn": 4.63,
-        "mx": 4.76,
+        "s": 4.68,
+        "e": 4.85,
+        "mn": 4.67,
+        "mx": 4.88,
         "pmn": 0.0,
-        "mean": 4.72,
-        "frames": 33
+        "mean": 4.78,
+        "frames": 35
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 7
+      "pitchTried": 7,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9077,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.56,
+          "dist": 0.25,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.946,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.74,
+          "dist": 0.11,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "df506e4b24",
+        "bytesBefore": 6572
+      }
     },
     "py-f-o": {
       "pitchSource": null,
       "path": "py-f-o.mp3",
-      "durationSec": 0.57,
-      "transcript": "播放。 | x3: 啵。啵。啵。",
+      "durationSec": 0.69,
+      "transcript": "播放。",
       "ok": true,
       "attempts": 3,
-      "check": "exact(x3)",
+      "check": "sound+f0",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "波",
       "pinyin": "bō",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 4.31,
-        "e": 2.47,
-        "mn": 2.47,
-        "mx": 4.31,
-        "pmn": 0.93,
-        "mean": 3.83,
-        "frames": 22
+        "s": 4.75,
+        "e": 4.86,
+        "mn": 4.74,
+        "mx": 4.92,
+        "pmn": 0.0,
+        "mean": 4.81,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.7601,
+          "acc": 1.0,
+          "conf": 0.54,
+          "rr": 3.2,
+          "dist": 1.49,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8856,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.43,
+          "dist": 0.02,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "1e9caf9afc",
+        "bytesBefore": 5228
+      }
     },
     "py-f-e": {
       "pitchSource": null,
       "path": "py-f-e.mp3",
-      "durationSec": 0.68,
+      "durationSec": 0.79,
       "transcript": "噁心。",
       "ok": true,
       "attempts": 4,
@@ -743,15 +1319,44 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 3.37,
-        "e": 4.31,
-        "mn": 3.27,
-        "mx": 4.6,
-        "pmn": 0.26,
-        "mean": 3.52,
-        "frames": 28
+        "s": 0.63,
+        "e": 3.44,
+        "mn": 0.1,
+        "mx": 4.26,
+        "pmn": 0.33,
+        "mean": 1.24,
+        "frames": 39
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.303,
+        "before": {
+          "S": 0.123,
+          "acc": 0.0,
+          "conf": 0.001,
+          "rr": 0.27,
+          "dist": 1.87,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9739,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.92,
+          "dist": 0.53,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "35ab26cde1",
+        "bytesBefore": 6188
+      }
     },
     "py-f-i": {
       "pitchSource": null,
@@ -782,37 +1387,74 @@
     "py-f-u": {
       "pitchSource": null,
       "path": "py-f-u.mp3",
-      "durationSec": 0.76,
-      "transcript": "呜。 | x3: 呜。呜。呜。",
-      "ok": false,
+      "durationSec": 0.79,
+      "transcript": "无。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
+      "check": "sound+f0",
       "variant": "text + 。, speed 0.85",
       "hanzi": "五",
       "pinyin": "wǔ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 4,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.41,
-        "e": 1.02,
-        "mn": 0.97,
-        "mx": 4.37,
-        "pmn": 0.93,
-        "mean": 3.02,
-        "frames": 39
+        "s": 0.2,
+        "e": 0.5,
+        "mn": -0.81,
+        "mx": 1.1,
+        "pmn": 0.41,
+        "mean": -0.19,
+        "frames": 41
       },
-      "reason": "nada: F0 terdeteksi nada 4, target nada 3",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3639,
+          "acc": 0.0,
+          "conf": 0.027,
+          "rr": 1.26,
+          "dist": 2.57,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8907,
+          "acc": 1.0,
+          "conf": 0.888,
+          "rr": 0.63,
+          "dist": 0.44,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "131363bebd",
+        "bytesBefore": 6764
+      },
+      "copiedFrom": {
+        "audioId": "ph-n5",
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "task": "4c",
+        "reason": "bunyi sama persis (wǔ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "py-f-v": {
       "pitchSource": null,
       "path": "py-f-v.mp3",
-      "durationSec": 0.68,
-      "transcript": "预设",
+      "durationSec": 0.74,
+      "transcript": "语音。",
       "ok": true,
       "attempts": 1,
       "check": "sound+f0",
@@ -824,49 +1466,77 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 3.13,
-        "e": 2.15,
-        "mn": 1.91,
-        "mx": 3.25,
-        "pmn": 0.72,
-        "mean": 2.7,
-        "frames": 27
+        "s": 0.33,
+        "e": 0.53,
+        "mn": -0.79,
+        "mx": 1.1,
+        "pmn": 0.41,
+        "mean": -0.14,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.2,
+        "before": {
+          "S": 0.2957,
+          "acc": 0.0,
+          "conf": 0.157,
+          "rr": 1.0,
+          "dist": 2.61,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9031,
+          "acc": 1.0,
+          "conf": 0.89,
+          "rr": 0.68,
+          "dist": 0.33,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "e02aecff78",
+        "bytesBefore": 6188
+      }
     },
     "py-f-ai": {
-      "pitchSource": null,
       "path": "py-f-ai.mp3",
-      "durationSec": 0.77,
-      "transcript": "喂。 | x3: 喂。喂。喂。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "text + 。, speed 0.85",
-      "hanzi": "爱",
-      "pinyin": "ài",
+      "durationSec": 0.69,
+      "transcript": "塞。 | x3: 彩。彩。彩。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound(x3)+f0",
+      "variant": "plain, speed 1.0",
+      "hanzi": "菜",
+      "pinyin": "cài",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 3.66,
-        "e": -0.19,
-        "mn": -0.36,
-        "mx": 5.8,
-        "pmn": 0.89,
-        "mean": 3.21,
-        "frames": 41
+        "s": 4.79,
+        "e": 0.53,
+        "mn": -0.09,
+        "mx": 4.97,
+        "pmn": 0.71,
+        "mean": 1.99,
+        "frames": 26
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ai'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4"
+      "reason": null,
+      "pitchSource": null
     },
     "py-f-ei": {
       "pitchSource": null,
       "path": "py-f-ei.mp3",
-      "durationSec": 0.73,
+      "durationSec": 0.75,
       "transcript": "背。",
       "ok": true,
       "attempts": 1,
@@ -877,22 +1547,50 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.77,
-        "e": 2.73,
-        "mn": 2.27,
-        "mx": 3.77,
-        "pmn": 0.45,
-        "mean": 2.79,
+        "s": 4.05,
+        "e": 3.74,
+        "mn": 3.52,
+        "mx": 4.05,
+        "pmn": 0.5,
+        "mean": 3.73,
         "frames": 30
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8252,
+          "acc": 1.0,
+          "conf": 0.512,
+          "rr": 3.42,
+          "dist": 3.16,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9711,
+          "acc": 1.0,
+          "conf": 0.991,
+          "rr": 1.4,
+          "dist": 1.6,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "43578c2964",
+        "bytesBefore": 6572
+      }
     },
     "py-f-ui": {
       "pitchSource": null,
       "path": "py-f-ui.mp3",
-      "durationSec": 0.73,
+      "durationSec": 0.74,
       "transcript": "对。",
       "ok": true,
       "attempts": 1,
@@ -905,24 +1603,52 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 3.96,
-        "e": 1.23,
-        "mn": 0.09,
-        "mx": 4.54,
-        "pmn": 0.53,
-        "mean": 1.72,
-        "frames": 28
+        "s": 5.43,
+        "e": 0.55,
+        "mn": 0.3,
+        "mx": 5.78,
+        "pmn": 1.0,
+        "mean": 2.52,
+        "frames": 30
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9227,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 0.67,
+          "dist": 0.64,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9561,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.85,
+          "dist": 0.82,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "f1162f4d81",
+        "bytesBefore": 6572
+      }
     },
     "py-f-ao": {
       "pitchSource": null,
       "path": "py-f-ao.mp3",
-      "durationSec": 0.69,
-      "transcript": "好。",
+      "durationSec": 0.76,
+      "transcript": "噪音。 | x3: 好。好。好。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "好",
       "pinyin": "hǎo",
@@ -931,20 +1657,50 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 3.27,
-        "e": 2.03,
-        "mn": 1.27,
-        "mx": 3.85,
-        "pmn": 0.59,
-        "mean": 2.03,
-        "frames": 26
+        "s": -0.65,
+        "e": 1.37,
+        "mn": -0.72,
+        "mx": 1.46,
+        "pmn": 0.15,
+        "mean": 0.01,
+        "frames": 30
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.135,
+        "before": {
+          "S": 0.3663,
+          "acc": 0.0,
+          "conf": 0.009,
+          "rr": 1.04,
+          "dist": 2.16,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.785,
+          "acc": 1.0,
+          "conf": 0.572,
+          "rr": 0.51,
+          "dist": 0.6,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "f89b1b5bda",
+        "bytesBefore": 6188
+      }
     },
     "py-f-ou": {
       "pitchSource": null,
       "path": "py-f-ou.mp3",
-      "durationSec": 0.68,
+      "durationSec": 0.74,
       "transcript": "够了。",
       "ok": true,
       "attempts": 2,
@@ -957,24 +1713,53 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.83,
-        "e": 1.96,
-        "mn": 1.88,
-        "mx": 3.13,
-        "pmn": 1.0,
-        "mean": 2.34,
-        "frames": 29
+        "s": 0.94,
+        "e": 1.08,
+        "mn": -0.06,
+        "mx": 1.56,
+        "pmn": 0.39,
+        "mean": 0.49,
+        "frames": 35
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.235,
+        "before": {
+          "S": 0.1833,
+          "acc": 0.0,
+          "conf": 0.022,
+          "rr": 0.55,
+          "dist": 1.93,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8728,
+          "acc": 1.0,
+          "conf": 0.681,
+          "rr": 0.82,
+          "dist": 0.68,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "7de94d00cb",
+        "bytesBefore": 6188
+      }
     },
     "py-f-iu": {
       "pitchSource": null,
       "path": "py-f-iu.mp3",
-      "durationSec": 0.65,
-      "transcript": "6.",
+      "durationSec": 0.67,
+      "transcript": "略。 | x3: 流。流。流。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound(x3)+f0",
       "variant": "plain, speed 1.0",
       "hanzi": "六",
       "pinyin": "liù",
@@ -983,15 +1768,41 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 4.24,
-        "e": -0.31,
-        "mn": -0.31,
-        "mx": 4.98,
-        "pmn": 0.9,
-        "mean": 2.8,
-        "frames": 29
+        "s": 5.7,
+        "e": 0.45,
+        "mn": 0.35,
+        "mx": 6.03,
+        "pmn": 1.0,
+        "mean": 2.83,
+        "frames": 31
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9261,
+          "acc": 1.0,
+          "conf": 0.996,
+          "rr": 0.73,
+          "dist": 1.13,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9495,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.81,
+          "dist": 0.74,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "a4acc53887",
+        "bytesBefore": 5996
+      }
     },
     "py-f-ie": {
       "pitchSource": "audio-cmn",
@@ -1050,11 +1861,11 @@
     "py-f-er": {
       "pitchSource": null,
       "path": "py-f-er.mp3",
-      "durationSec": 0.58,
-      "transcript": "二。",
+      "durationSec": 0.65,
+      "transcript": "耳朵。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound+f0",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "二",
       "pinyin": "èr",
@@ -1063,46 +1874,103 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 4.88,
-        "e": 1.56,
-        "mn": 1.56,
-        "mx": 5.12,
-        "pmn": 0.71,
-        "mean": 2.83,
-        "frames": 22
+        "s": 5.68,
+        "e": 0.41,
+        "mn": 0.41,
+        "mx": 5.99,
+        "pmn": 0.89,
+        "mean": 2.65,
+        "frames": 27
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.148,
+        "before": {
+          "S": 0.8116,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 0.58,
+          "dist": 0.22,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9495,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.81,
+          "dist": 0.74,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "812bc7a53d",
+        "bytesBefore": 5420
+      }
     },
     "py-f-an": {
       "pitchSource": null,
       "path": "py-f-an.mp3",
-      "durationSec": 0.76,
-      "transcript": "3.",
+      "durationSec": 0.78,
+      "transcript": " | x3: 三、三、三",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "三",
       "pinyin": "sān",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 2,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.3,
-        "e": 3.16,
-        "mn": 1.7,
-        "mx": 3.16,
+        "s": 4.12,
+        "e": 4.4,
+        "mn": 4.0,
+        "mx": 4.4,
         "pmn": 0.24,
-        "mean": 2.41,
+        "mean": 4.19,
         "frames": 26
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.4121,
+          "acc": 0.0,
+          "conf": 0.252,
+          "rr": 3.77,
+          "dist": 3.05,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9872,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.25,
+          "dist": 0.76,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "791d26e729",
+        "bytesBefore": 6764
+      }
     },
     "py-f-en": {
       "pitchSource": null,
       "path": "py-f-en.mp3",
-      "durationSec": 0.81,
+      "durationSec": 0.82,
       "transcript": "无痕。",
       "ok": true,
       "attempts": 1,
@@ -1115,15 +1983,45 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 3.75,
-        "e": 2.58,
-        "mn": 1.62,
-        "mx": 4.48,
-        "pmn": 0.47,
-        "mean": 2.42,
-        "frames": 28
+        "s": 1.47,
+        "e": 1.82,
+        "mn": 0.42,
+        "mx": 2.07,
+        "pmn": 0.39,
+        "mean": 1.07,
+        "frames": 27
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3408,
+          "acc": 0.0,
+          "conf": 0.033,
+          "rr": 0.88,
+          "dist": 2.6,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.7795,
+          "acc": 1.0,
+          "conf": 0.549,
+          "rr": 0.55,
+          "dist": 1.06,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "3bf318809f",
+        "bytesBefore": 7148
+      }
     },
     "py-f-in": {
       "pitchSource": "audio-cmn",
@@ -1156,7 +2054,7 @@
     "py-f-un": {
       "pitchSource": null,
       "path": "py-f-un.mp3",
-      "durationSec": 0.69,
+      "durationSec": 0.72,
       "transcript": "孙。",
       "ok": true,
       "attempts": 1,
@@ -1167,17 +2065,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.92,
-        "e": 3.36,
-        "mn": 2.44,
-        "mx": 3.45,
-        "pmn": 0.25,
-        "mean": 2.85,
+        "s": 4.21,
+        "e": 4.55,
+        "mn": 4.14,
+        "mx": 4.67,
+        "pmn": 0.19,
+        "mean": 4.29,
         "frames": 25
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.475,
+          "acc": 0.0,
+          "conf": 0.455,
+          "rr": 2.03,
+          "dist": 2.32,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9389,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.8,
+          "dist": 1.25,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "77fdc1e83f",
+        "bytesBefore": 6188
+      }
     },
     "py-f-vn": {
       "pitchSource": null,
@@ -1208,33 +2134,63 @@
     "py-f-ang": {
       "pitchSource": null,
       "path": "py-f-ang.mp3",
-      "durationSec": 0.76,
-      "transcript": "忙。",
+      "durationSec": 0.79,
+      "transcript": "满意。 | x3: 忙。忙。忙。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "忙",
       "pinyin": "máng",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 2,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.44,
-        "e": 3.43,
-        "mn": 1.69,
-        "mx": 3.52,
-        "pmn": 0.38,
-        "mean": 2.63,
-        "frames": 32
+        "s": 0.84,
+        "e": 1.64,
+        "mn": 0.22,
+        "mx": 2.17,
+        "pmn": 0.39,
+        "mean": 0.75,
+        "frames": 34
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.055,
+        "before": {
+          "S": 0.3046,
+          "acc": 0.0,
+          "conf": 0.055,
+          "rr": 0.6,
+          "dist": 1.75,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9288,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.67,
+          "dist": 0.22,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "dc28018b4c",
+        "bytesBefore": 6764
+      }
     },
     "py-f-eng": {
       "pitchSource": null,
       "path": "py-f-eng.mp3",
-      "durationSec": 0.77,
+      "durationSec": 0.78,
       "transcript": "冷。",
       "ok": true,
       "attempts": 3,
@@ -1245,17 +2201,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 0,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.8,
-        "e": 1.88,
-        "mn": 1.74,
-        "mx": 4.34,
-        "pmn": 0.74,
-        "mean": 3.0,
-        "frames": 41
+        "s": 0.54,
+        "e": 0.62,
+        "mn": -0.8,
+        "mx": 1.3,
+        "pmn": 0.39,
+        "mean": -0.08,
+        "frames": 42
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.2814,
+          "acc": 0.0,
+          "conf": 0.046,
+          "rr": 0.57,
+          "dist": 2.64,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9029,
+          "acc": 1.0,
+          "conf": 0.852,
+          "rr": 0.75,
+          "dist": 0.61,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "22901c14c1",
+        "bytesBefore": 6956
+      }
     },
     "py-f-ing": {
       "pitchSource": null,
@@ -1312,33 +2296,61 @@
     "py-f-uo": {
       "pitchSource": null,
       "path": "py-f-uo.mp3",
-      "durationSec": 0.72,
-      "transcript": "我。",
+      "durationSec": 0.77,
+      "transcript": "What? | x3: 我。我。我。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "text + 。, speed 0.9",
       "hanzi": "我",
       "pinyin": "wǒ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 4,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.37,
-        "e": 1.3,
-        "mn": 1.3,
-        "mx": 4.51,
-        "pmn": 0.91,
-        "mean": 3.11,
-        "frames": 35
+        "s": 0.5,
+        "e": 0.99,
+        "mn": -0.81,
+        "mx": 1.4,
+        "pmn": 0.42,
+        "mean": -0.05,
+        "frames": 38
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.077,
+        "before": {
+          "S": 0.3101,
+          "acc": 0.0,
+          "conf": 0.012,
+          "rr": 0.73,
+          "dist": 2.33,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.922,
+          "acc": 1.0,
+          "conf": 0.913,
+          "rr": 0.75,
+          "dist": 0.37,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "314b5f1074",
+        "bytesBefore": 6380
+      }
     },
     "py-f-ia": {
       "pitchSource": "audio-cmn",
       "path": "py-f-ia.mp3",
-      "durationSec": 1.02,
+      "durationSec": 1.03,
       "transcript": "家家。",
       "ok": true,
       "attempts": 10,
@@ -1351,22 +2363,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.69,
-        "e": 4.55,
-        "mn": 4.49,
-        "mx": 4.72,
-        "pmn": 0.7,
-        "mean": 4.59,
+        "s": 4.71,
+        "e": 4.65,
+        "mn": 4.62,
+        "mx": 4.74,
+        "pmn": 0.65,
+        "mean": 4.67,
         "frames": 29
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 4
+      "pitchTried": 4,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.865,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.34,
+          "dist": 0.17,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.885,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.43,
+          "dist": 0.05,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "0c53204705",
+        "bytesBefore": 8876
+      }
     },
     "py-f-ian": {
       "pitchSource": null,
       "path": "py-f-ian.mp3",
-      "durationSec": 0.75,
+      "durationSec": 0.78,
       "transcript": "天。",
       "ok": true,
       "attempts": 1,
@@ -1377,26 +2419,54 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 3,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.17,
-        "e": 2.92,
-        "mn": 1.74,
-        "mx": 3.58,
+        "s": 3.98,
+        "e": 3.81,
+        "mn": 3.27,
+        "mx": 4.15,
         "pmn": 0.35,
-        "mean": 2.49,
+        "mean": 3.62,
         "frames": 26
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.4655,
+          "acc": 0.0,
+          "conf": 0.437,
+          "rr": 3.54,
+          "dist": 2.62,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9772,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 1.5,
+          "dist": 1.33,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "68828f5894",
+        "bytesBefore": 6764
+      }
     },
     "py-f-iao": {
       "pitchSource": null,
       "path": "py-f-iao.mp3",
-      "durationSec": 0.71,
-      "transcript": "微笑。",
+      "durationSec": 0.77,
+      "transcript": "小。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "plain, speed 1.0",
       "hanzi": "小",
       "pinyin": "xiǎo",
@@ -1405,24 +2475,52 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.88,
-        "e": 1.76,
-        "mn": 1.29,
-        "mx": 3.36,
-        "pmn": 0.43,
-        "mean": 1.82,
-        "frames": 22
+        "s": -0.76,
+        "e": 1.11,
+        "mn": -0.76,
+        "mx": 1.48,
+        "pmn": 0.12,
+        "mean": -0.1,
+        "frames": 26
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.105,
+        "before": {
+          "S": 0.3717,
+          "acc": 0.0,
+          "conf": 0.017,
+          "rr": 1.01,
+          "dist": 1.96,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9401,
+          "acc": 1.0,
+          "conf": 0.955,
+          "rr": 0.79,
+          "dist": 0.4,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "afb11424ea",
+        "bytesBefore": 6380
+      }
     },
     "tn-ma1": {
       "pitchSource": null,
       "path": "tn-ma1.mp3",
-      "durationSec": 0.55,
-      "transcript": "妈妈。",
+      "durationSec": 0.68,
+      "transcript": "妈。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "妈",
       "pinyin": "mā",
@@ -1431,20 +2529,51 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.29,
-        "e": 3.66,
-        "mn": 3.29,
-        "mx": 3.7,
+        "s": 3.93,
+        "e": 4.24,
+        "mn": 3.93,
+        "mx": 4.26,
         "pmn": 0.0,
-        "mean": 3.44,
-        "frames": 26
+        "mean": 4.07,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.286,
+        "before": {
+          "S": 0.7854,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 0.6,
+          "dist": 2.04,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8792,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.48,
+          "dist": 1.0,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "80904258ae",
+        "bytesBefore": 5036
+      }
     },
     "tn-ma2": {
       "pitchSource": null,
       "path": "tn-ma2.mp3",
-      "durationSec": 0.57,
+      "durationSec": 0.75,
       "transcript": "妈妈。",
       "ok": true,
       "attempts": 1,
@@ -1457,20 +2586,49 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.97,
-        "e": 3.47,
-        "mn": 1.45,
-        "mx": 3.6,
-        "pmn": 0.32,
-        "mean": 2.39,
-        "frames": 28
+        "s": 0.86,
+        "e": 3.55,
+        "mn": 0.36,
+        "mx": 4.09,
+        "pmn": 0.26,
+        "mean": 1.48,
+        "frames": 40
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.477,
+        "before": {
+          "S": 0.7697,
+          "acc": 1.0,
+          "conf": 0.971,
+          "rr": 0.46,
+          "dist": 0.91,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9549,
+          "acc": 1.0,
+          "conf": 0.986,
+          "rr": 0.82,
+          "dist": 0.34,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "d2956bd599",
+        "bytesBefore": 5228
+      }
     },
     "tn-ma3": {
       "pitchSource": null,
       "path": "tn-ma3.mp3",
-      "durationSec": 0.58,
+      "durationSec": 0.72,
       "transcript": "吗?",
       "ok": true,
       "attempts": 4,
@@ -1481,17 +2639,46 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 1,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.96,
-        "e": 3.35,
-        "mn": 3.02,
-        "mx": 3.98,
-        "pmn": 0.59,
-        "mean": 3.42,
-        "frames": 26
+        "s": 0.72,
+        "e": 0.72,
+        "mn": -0.78,
+        "mx": 1.35,
+        "pmn": 0.46,
+        "mean": -0.05,
+        "frames": 38
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.0929,
+          "acc": 0.0,
+          "conf": 0.002,
+          "rr": 0.31,
+          "dist": 4.17,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9834,
+          "acc": 1.0,
+          "conf": 0.965,
+          "rr": 1.0,
+          "dist": 0.47,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "9f65135750",
+        "bytesBefore": 5420
+      }
     },
     "tn-ma4": {
       "pitchSource": null,
@@ -1522,37 +2709,65 @@
     "tn-ba1": {
       "pitchSource": null,
       "path": "tn-ba1.mp3",
-      "durationSec": 0.75,
-      "transcript": "吧!",
+      "durationSec": 0.77,
+      "transcript": "umba! | x3: 嗯吧。嗯吧。嗯吧。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound(x3)+f0",
       "variant": "text + 。, speed 0.85",
       "hanzi": "八",
       "pinyin": "bā",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.36,
-        "e": 2.2,
-        "mn": 1.88,
-        "mx": 4.72,
+        "s": 4.77,
+        "e": 4.86,
+        "mn": 4.73,
+        "mx": 4.93,
         "pmn": 0.0,
-        "mean": 3.01,
-        "frames": 37
+        "mean": 4.81,
+        "frames": 40
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.4401,
+          "acc": 0.0,
+          "conf": 0.353,
+          "rr": 3.98,
+          "dist": 2.89,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9948,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 2.79,
+          "dist": 0.3,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "eeea7be147",
+        "bytesBefore": 6764
+      }
     },
     "tn-ba2": {
       "pitchSource": null,
       "path": "tn-ba2.mp3",
-      "durationSec": 0.65,
-      "transcript": "吧!",
+      "durationSec": 0.78,
+      "transcript": "Bad | x3: 吧。吧。吧。",
       "ok": true,
       "attempts": 4,
-      "check": "sound+f0",
+      "check": "sound(x3)+f0",
       "variant": "frame X，X。 -> first, speed 1.0",
       "hanzi": "拔",
       "pinyin": "bá",
@@ -1561,21 +2776,52 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 4.33,
-        "e": 4.33,
-        "mn": 3.13,
-        "mx": 4.33,
-        "pmn": 0.35,
-        "mean": 3.72,
-        "frames": 31
+        "s": 1.95,
+        "e": 4.26,
+        "mn": 1.47,
+        "mx": 4.42,
+        "pmn": 0.26,
+        "mean": 2.5,
+        "frames": 39
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.384,
+        "before": {
+          "S": 0.1555,
+          "acc": 0.0,
+          "conf": 0.007,
+          "rr": 0.39,
+          "dist": 1.46,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.899,
+          "acc": 1.0,
+          "conf": 0.955,
+          "rr": 0.62,
+          "dist": 0.83,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "7c40492269",
+        "bytesBefore": 5996
+      }
     },
     "tn-ba3": {
       "pitchSource": null,
       "path": "tn-ba3.mp3",
-      "durationSec": 0.77,
-      "transcript": "吧!",
+      "durationSec": 0.79,
+      "transcript": "吧。",
       "ok": true,
       "attempts": 3,
       "check": "sound+f0",
@@ -1587,21 +2833,49 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.86,
-        "e": 2.39,
-        "mn": 1.97,
-        "mx": 5.06,
-        "pmn": 0.59,
-        "mean": 2.88,
-        "frames": 41
+        "s": 0.34,
+        "e": 0.73,
+        "mn": -0.8,
+        "mx": 1.29,
+        "pmn": 0.38,
+        "mean": -0.12,
+        "frames": 43
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.2925,
+          "acc": 0.0,
+          "conf": 0.038,
+          "rr": 0.63,
+          "dist": 2.58,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9303,
+          "acc": 1.0,
+          "conf": 0.965,
+          "rr": 0.73,
+          "dist": 0.42,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "4e4b6430a9",
+        "bytesBefore": 6956
+      }
     },
     "tn-ba4": {
       "pitchSource": "standard",
       "path": "tn-ba4.mp3",
-      "durationSec": 0.78,
-      "transcript": "嗯吧。",
+      "durationSec": 1.08,
+      "transcript": "嘣吧!",
       "ok": true,
       "attempts": 19,
       "check": "sound+f0",
@@ -1613,17 +2887,45 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.74,
-        "e": 1.84,
-        "mn": 1.46,
-        "mx": 5.92,
+        "s": 5.87,
+        "e": 0.59,
+        "mn": 0.38,
+        "mx": 6.2,
         "pmn": 1.0,
-        "mean": 3.78,
-        "frames": 43
+        "mean": 2.98,
+        "frames": 42
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 13
+      "pitchTried": 13,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9264,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.68,
+          "dist": 0.49,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9595,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.87,
+          "dist": 0.83,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "cab3994ce4",
+        "bytesBefore": 6956
+      }
     },
     "tn-yi1": {
       "pitchSource": null,
@@ -1654,7 +2956,7 @@
     "tn-yi2": {
       "pitchSource": null,
       "path": "tn-yi2.mp3",
-      "durationSec": 0.71,
+      "durationSec": 0.79,
       "transcript": "一。",
       "ok": true,
       "attempts": 1,
@@ -1665,43 +2967,82 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 1,
+      "toneDetected": 2,
       "f0": {
-        "s": 3.12,
-        "e": 2.68,
-        "mn": 2.68,
-        "mx": 3.37,
-        "pmn": 0.91,
-        "mean": 3.1,
-        "frames": 33
+        "s": 0.35,
+        "e": 3.69,
+        "mn": 0.11,
+        "mx": 4.45,
+        "pmn": 0.26,
+        "mean": 1.34,
+        "frames": 39
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.166,
+        "before": {
+          "S": 0.1198,
+          "acc": 0.0,
+          "conf": 0.003,
+          "rr": 0.2,
+          "dist": 1.26,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9671,
+          "acc": 1.0,
+          "conf": 0.976,
+          "rr": 0.93,
+          "dist": 0.78,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "0aeb17e7db",
+        "bytesBefore": 6380
+      }
     },
     "tn-yi3": {
+      "pitchSource": null,
       "path": "tn-yi3.mp3",
-      "durationSec": 0.74,
-      "transcript": "唯一。 | x3: 录音室。",
-      "ok": false,
+      "durationSec": 0.76,
+      "transcript": "红叶。 | x3: 同意。同意。同意。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X。 -> first, speed 0.85",
+      "check": "sound(x3)+f0",
+      "variant": "pitch audio-cmn on variant 6",
       "hanzi": "椅",
       "pinyin": "yǐ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 0,
+      "toneDetected": 3,
       "f0": {
-        "s": 4.25,
-        "e": 3.0,
-        "mn": 2.84,
-        "mx": 4.97,
+        "s": 1.89,
+        "e": 0.77,
+        "mn": 0.62,
+        "mx": 2.07,
         "pmn": 1.0,
-        "mean": 4.14,
+        "mean": 1.44,
         "frames": 39
       },
-      "reason": "nada: F0 terdeteksi tidak jelas, target nada 3",
-      "pitchSource": null
+      "reason": null,
+      "pitchVersion": 1,
+      "pitchTried": 14,
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'yi'",
+      "copiedFrom": {
+        "audioId": "rd-yi3-6905",
+        "hanzi": "椅",
+        "pinyin": "yǐ",
+        "task": "4c",
+        "reason": "bunyi sama persis (yǐ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "tn-yi4": {
       "pitchSource": null,
@@ -1758,11 +3099,11 @@
     "tn-tang2": {
       "pitchSource": null,
       "path": "tn-tang2.mp3",
-      "durationSec": 0.6,
+      "durationSec": 0.75,
       "transcript": "疼。 | x3: 糖。糖。糖。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "exact(x3)",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "糖",
       "pinyin": "táng",
@@ -1771,24 +3112,55 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 1.64,
-        "e": 4.85,
-        "mn": 1.64,
-        "mx": 4.85,
-        "pmn": 0.0,
-        "mean": 3.04,
-        "frames": 20
+        "s": 0.48,
+        "e": 3.51,
+        "mn": 0.15,
+        "mx": 4.22,
+        "pmn": 0.25,
+        "mean": 1.28,
+        "frames": 30
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.477,
+        "before": {
+          "S": 0.8188,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.66,
+          "dist": 0.72,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8651,
+          "acc": 1.0,
+          "conf": 0.989,
+          "rr": 0.87,
+          "dist": 0.37,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "230b9381ec",
+        "bytesBefore": 5612
+      }
     },
     "tn-tang3": {
       "pitchSource": "audio-cmn",
       "path": "tn-tang3.mp3",
-      "durationSec": 0.76,
-      "transcript": "一趟。",
+      "durationSec": 0.77,
+      "transcript": "一行。 | x3: 一汤。一汤。一汤。",
       "ok": true,
       "attempts": 7,
-      "check": "sound+f0",
+      "check": "sound(x3)+f0",
       "variant": "pitch audio-cmn on existing file",
       "hanzi": "躺",
       "pinyin": "tǎng",
@@ -1797,22 +3169,50 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 1.7,
-        "e": 2.2,
-        "mn": 1.59,
-        "mx": 2.26,
-        "pmn": 0.0,
-        "mean": 2.0,
-        "frames": 29
+        "s": 0.15,
+        "e": 0.96,
+        "mn": -0.79,
+        "mx": 1.51,
+        "pmn": 0.41,
+        "mean": -0.08,
+        "frames": 40
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.27,
+          "acc": 0.0,
+          "conf": 0.004,
+          "rr": 0.5,
+          "dist": 1.86,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9201,
+          "acc": 1.0,
+          "conf": 0.926,
+          "rr": 0.73,
+          "dist": 0.44,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "638e3857bb",
+        "bytesBefore": 6764
+      }
     },
     "tn-tang4": {
       "pitchSource": null,
       "path": "tn-tang4.mp3",
-      "durationSec": 0.62,
+      "durationSec": 0.67,
       "transcript": "烫。",
       "ok": true,
       "attempts": 1,
@@ -1825,38 +3225,66 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.63,
-        "e": 1.56,
-        "mn": 1.53,
-        "mx": 6.01,
+        "s": 5.73,
+        "e": 0.46,
+        "mn": 0.39,
+        "mx": 6.06,
         "pmn": 1.0,
-        "mean": 3.13,
+        "mean": 2.6,
         "frames": 23
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9167,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.62,
+          "dist": 0.43,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.956,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.85,
+          "dist": 0.83,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "6f40f137d4",
+        "bytesBefore": 5612
+      }
     },
-    "tn-n-mama": {
-      "pitchSource": null,
-      "path": "tn-n-mama.mp3",
-      "durationSec": 0.81,
-      "transcript": "那么。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
+    "tn-n-gege": {
+      "path": "tn-n-gege.mp3",
+      "durationSec": 0.75,
+      "transcript": "哥哥。",
+      "ok": true,
+      "attempts": 1,
+      "check": "text",
       "variant": "plain, speed 1.0",
-      "hanzi": "妈妈",
-      "pinyin": "māma",
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
       "checkVersion": 4,
       "sound": null,
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": "transkrip '那么' != '妈妈'"
+      "reason": null,
+      "pitchSource": null
     },
     "tn-n-baba": {
       "pitchSource": null,
       "path": "tn-n-baba.mp3",
-      "durationSec": 0.75,
+      "durationSec": 0.77,
       "transcript": "Baba。",
       "ok": true,
       "attempts": 3,
@@ -1869,12 +3297,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9057,
+          "acc": 1.0,
+          "conf": 0.988,
+          "rr": 0.62,
+          "dist": 0.92,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9905,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 1.0,
+          "dist": 0.52,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "d8a28dc336",
+        "bytesBefore": 6764
+      }
     },
     "tn-n-xiexie": {
       "pitchSource": null,
       "path": "tn-n-xiexie.mp3",
-      "durationSec": 0.9,
+      "durationSec": 0.91,
       "transcript": "谢谢。",
       "ok": true,
       "attempts": 1,
@@ -1887,12 +3343,38 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8984,
+          "acc": 1.0,
+          "conf": 0.972,
+          "rr": 0.71,
+          "dist": 2.2,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9938,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 1.05,
+          "dist": 0.33,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "59cdc8efab",
+        "bytesBefore": 7916
+      }
     },
     "tn-n-haoma": {
       "pitchSource": null,
       "path": "tn-n-haoma.mp3",
-      "durationSec": 0.76,
+      "durationSec": 0.8,
       "transcript": "好吗?",
       "ok": true,
       "attempts": 4,
@@ -1905,12 +3387,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3508,
+          "acc": 0.0,
+          "conf": 0.003,
+          "rr": 1.12,
+          "dist": 2.99,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9529,
+          "acc": 1.0,
+          "conf": 0.891,
+          "rr": 0.94,
+          "dist": 0.47,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "6a1e89ed11",
+        "bytesBefore": 6764
+      }
     },
     "tn-n-wode": {
       "pitchSource": null,
       "path": "tn-n-wode.mp3",
-      "durationSec": 0.74,
+      "durationSec": 0.77,
       "transcript": "我的。",
       "ok": true,
       "attempts": 1,
@@ -1923,7 +3433,35 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.043,
+        "before": {
+          "S": 0.335,
+          "acc": 0.0,
+          "conf": 0.013,
+          "rr": 0.79,
+          "dist": 1.57,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9586,
+          "acc": 1.0,
+          "conf": 0.947,
+          "rr": 0.88,
+          "dist": 0.25,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "ce856fbd48",
+        "bytesBefore": 6572
+      }
     },
     "sd-nihao": {
       "pitchSource": null,
@@ -1964,7 +3502,7 @@
     "sd-keyi": {
       "pitchSource": null,
       "path": "sd-keyi.mp3",
-      "durationSec": 0.78,
+      "durationSec": 0.85,
       "transcript": "可以。",
       "ok": true,
       "attempts": 1,
@@ -1977,12 +3515,42 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.333,
+        "before": {
+          "S": 0.8436,
+          "acc": 1.0,
+          "conf": 0.895,
+          "rr": 0.705,
+          "dist": 1.27,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.8864,
+          "acc": 1.0,
+          "conf": 0.84,
+          "rr": 0.685,
+          "dist": 0.63,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "84ea616543",
+        "bytesBefore": 6956
+      }
     },
     "sd-shuiguo": {
       "pitchSource": null,
       "path": "sd-shuiguo.mp3",
-      "durationSec": 0.85,
+      "durationSec": 0.89,
       "transcript": "水果。",
       "ok": true,
       "attempts": 1,
@@ -1995,12 +3563,38 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.043,
+        "before": {
+          "S": 0.9217,
+          "acc": 1.0,
+          "conf": 0.835,
+          "rr": 0.9,
+          "dist": 1.01,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9781,
+          "acc": 1.0,
+          "conf": 0.934,
+          "rr": 1.02,
+          "dist": 0.32,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "cde72c643e",
+        "bytesBefore": 7532
+      }
     },
     "sd-bushi": {
       "pitchSource": null,
       "path": "sd-bushi.mp3",
-      "durationSec": 0.82,
+      "durationSec": 0.84,
       "transcript": "不是。",
       "ok": true,
       "attempts": 1,
@@ -2013,12 +3607,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.042,
+        "before": {
+          "S": 0.8925,
+          "acc": 1.0,
+          "conf": 0.945,
+          "rr": 0.575,
+          "dist": 0.53,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9759,
+          "acc": 1.0,
+          "conf": 0.977,
+          "rr": 0.955,
+          "dist": 0.56,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "d20e3d2fde",
+        "bytesBefore": 7340
+      }
     },
     "sd-budui": {
       "pitchSource": null,
       "path": "sd-budui.mp3",
-      "durationSec": 0.72,
+      "durationSec": 0.82,
       "transcript": "不对。",
       "ok": true,
       "attempts": 1,
@@ -2031,7 +3653,38 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.8403,
+          "acc": 1.0,
+          "conf": 0.941,
+          "rr": 0.595,
+          "dist": 0.84,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9168,
+          "acc": 1.0,
+          "conf": 0.985,
+          "rr": 0.89,
+          "dist": 0.45,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "a9ac1c7121",
+        "bytesBefore": 6380
+      }
     },
     "sd-buyao": {
       "pitchSource": null,
@@ -2054,7 +3707,7 @@
     "sd-buhao": {
       "pitchSource": null,
       "path": "sd-buhao.mp3",
-      "durationSec": 0.79,
+      "durationSec": 0.86,
       "transcript": "不好。",
       "ok": true,
       "attempts": 1,
@@ -2067,12 +3720,43 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.316,
+        "before": {
+          "S": 0.5386,
+          "acc": 0.5,
+          "conf": 0.496,
+          "rr": 0.555,
+          "dist": 1.29,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.6561,
+          "acc": 0.5,
+          "conf": 0.521,
+          "rr": 0.79,
+          "dist": 0.43,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "sha": "951160360e",
+        "bytesBefore": 6956
+      }
     },
     "sd-buchi": {
       "pitchSource": null,
       "path": "sd-buchi.mp3",
-      "durationSec": 0.81,
+      "durationSec": 0.87,
       "transcript": "不吃。",
       "ok": true,
       "attempts": 1,
@@ -2085,12 +3769,41 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.25,
+        "before": {
+          "S": 0.6179,
+          "acc": 0.5,
+          "conf": 0.5,
+          "rr": 2.28,
+          "dist": 1.93,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.952,
+          "acc": 1.0,
+          "conf": 0.978,
+          "rr": 0.805,
+          "dist": 0.21,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "a5aba7db2c",
+        "bytesBefore": 7148
+      }
     },
     "sd-bulai": {
       "pitchSource": null,
       "path": "sd-bulai.mp3",
-      "durationSec": 0.74,
+      "durationSec": 0.83,
       "transcript": "不来。",
       "ok": true,
       "attempts": 1,
@@ -2103,7 +3816,36 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.8631,
+          "acc": 1.0,
+          "conf": 0.996,
+          "rr": 0.64,
+          "dist": 0.83,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9784,
+          "acc": 1.0,
+          "conf": 0.993,
+          "rr": 0.935,
+          "dist": 0.42,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "61f0d8008d",
+        "bytesBefore": 6572
+      }
     },
     "sd-yi": {
       "pitchSource": null,
@@ -2134,7 +3876,7 @@
     "sd-diyi": {
       "pitchSource": null,
       "path": "sd-diyi.mp3",
-      "durationSec": 0.91,
+      "durationSec": 0.95,
       "transcript": "第一,",
       "ok": true,
       "attempts": 1,
@@ -2147,12 +3889,41 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.182,
+        "before": {
+          "S": 0.6442,
+          "acc": 0.5,
+          "conf": 0.629,
+          "rr": 1.515,
+          "dist": 2.29,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9811,
+          "acc": 1.0,
+          "conf": 0.982,
+          "rr": 2.105,
+          "dist": 0.87,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "643d93c3bb",
+        "bytesBefore": 7916
+      }
     },
     "sd-yitian": {
       "pitchSource": null,
       "path": "sd-yitian.mp3",
-      "durationSec": 0.84,
+      "durationSec": 0.86,
       "transcript": "一天。",
       "ok": true,
       "attempts": 1,
@@ -2165,12 +3936,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.042,
+        "before": {
+          "S": 0.666,
+          "acc": 0.5,
+          "conf": 0.504,
+          "rr": 1.565,
+          "dist": 2.1,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9714,
+          "acc": 1.0,
+          "conf": 0.966,
+          "rr": 1.465,
+          "dist": 1.21,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "a5a02688dd",
+        "bytesBefore": 7532
+      }
     },
     "sd-yinian": {
       "pitchSource": null,
       "path": "sd-yinian.mp3",
-      "durationSec": 0.79,
+      "durationSec": 0.85,
       "transcript": "一年。",
       "ok": true,
       "attempts": 1,
@@ -2183,12 +3982,43 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.19,
+        "before": {
+          "S": 0.7808,
+          "acc": 1.0,
+          "conf": 0.841,
+          "rr": 0.465,
+          "dist": 1.35,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8927,
+          "acc": 1.0,
+          "conf": 0.989,
+          "rr": 0.77,
+          "dist": 0.52,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "f386791644",
+        "bytesBefore": 6956
+      }
     },
     "sd-yige": {
       "pitchSource": null,
       "path": "sd-yige.mp3",
-      "durationSec": 0.8,
+      "durationSec": 0.83,
       "transcript": "一个。",
       "ok": true,
       "attempts": 1,
@@ -2201,12 +4031,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.042,
+        "before": {
+          "S": 0.8608,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.36,
+          "dist": 0.59,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9904,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.96,
+          "dist": 0.09,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "669b41cddb",
+        "bytesBefore": 7148
+      }
     },
     "sd-yixia": {
       "pitchSource": null,
       "path": "sd-yixia.mp3",
-      "durationSec": 0.97,
+      "durationSec": 0.99,
       "transcript": "一下。",
       "ok": true,
       "attempts": 3,
@@ -2219,12 +4077,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.6616,
+          "acc": 0.5,
+          "conf": 0.543,
+          "rr": 0.835,
+          "dist": 0.97,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9781,
+          "acc": 1.0,
+          "conf": 0.996,
+          "rr": 0.94,
+          "dist": 0.53,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "aa0d22ad1e",
+        "bytesBefore": 8492
+      }
     },
     "sd-yiban": {
       "pitchSource": null,
       "path": "sd-yiban.mp3",
-      "durationSec": 0.78,
+      "durationSec": 0.84,
       "transcript": "一半。",
       "ok": true,
       "attempts": 1,
@@ -2237,33 +4123,90 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.19,
+        "before": {
+          "S": 0.8554,
+          "acc": 1.0,
+          "conf": 0.973,
+          "rr": 0.595,
+          "dist": 0.41,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9771,
+          "acc": 1.0,
+          "conf": 0.99,
+          "rr": 0.945,
+          "dist": 0.56,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "52bdee6c6e",
+        "bytesBefore": 6956
+      }
     },
     "rd-ni3-4f60": {
       "pitchSource": null,
       "path": "rd-ni3-4f60.mp3",
-      "durationSec": 0.7,
-      "transcript": "逆。 | x3: 你,你,你。",
+      "durationSec": 0.75,
+      "transcript": "逆。",
       "ok": true,
       "attempts": 3,
-      "check": "exact(x3)",
+      "check": "sound+f0",
       "variant": "plain, speed 1.0",
       "hanzi": "你",
       "pinyin": "nǐ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 0,
+      "toneDetected": 3,
       "f0": {
-        "s": 2.54,
-        "e": 2.46,
-        "mn": 2.3,
-        "mx": 3.09,
-        "pmn": 0.0,
-        "mean": 2.72,
-        "frames": 31
+        "s": 0.2,
+        "e": 0.44,
+        "mn": -0.78,
+        "mx": 1.05,
+        "pmn": 0.39,
+        "mean": -0.2,
+        "frames": 35
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.135,
+        "before": {
+          "S": 0.2248,
+          "acc": 0.0,
+          "conf": 0.011,
+          "rr": 0.38,
+          "dist": 3.24,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9249,
+          "acc": 1.0,
+          "conf": 0.929,
+          "rr": 0.75,
+          "dist": 0.44,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "e49f8f00a0",
+        "bytesBefore": 6380
+      }
     },
     "rd-ta1-4ed6": {
       "pitchSource": null,
@@ -2372,28 +4315,56 @@
     "rd-he1-559d": {
       "pitchSource": null,
       "path": "rd-he1-559d.mp3",
-      "durationSec": 0.68,
-      "transcript": "和。 | x3: 喝。喝。喝。",
+      "durationSec": 0.71,
+      "transcript": "喝。",
       "ok": true,
       "attempts": 3,
-      "check": "exact(x3)",
+      "check": "exact",
       "variant": "plain, speed 1.0",
       "hanzi": "喝",
       "pinyin": "hē",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 3,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.37,
-        "e": 2.61,
-        "mn": 1.85,
-        "mx": 3.74,
-        "pmn": 0.38,
-        "mean": 2.42,
-        "frames": 25
+        "s": 4.49,
+        "e": 4.28,
+        "mn": 4.05,
+        "mx": 4.56,
+        "pmn": 0.44,
+        "mean": 4.21,
+        "frames": 24
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8386,
+          "acc": 1.0,
+          "conf": 0.537,
+          "rr": 3.62,
+          "dist": 2.74,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9881,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 1.05,
+          "dist": 0.71,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "942f69c911",
+        "bytesBefore": 6188
+      }
     },
     "rd-jiao4-53eb": {
       "pitchSource": null,
@@ -2424,37 +4395,65 @@
     "rd-chang4-5531": {
       "pitchSource": null,
       "path": "rd-chang4-5531.mp3",
-      "durationSec": 0.67,
-      "transcript": "唱。",
+      "durationSec": 0.71,
+      "transcript": "上。 | x3: 唱。唱。唱。",
       "ok": true,
       "attempts": 5,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "frame X，X，X。 -> first, speed 0.9",
       "hanzi": "唱",
       "pinyin": "chàng",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 4,
-      "toneDetected": 0,
+      "toneDetected": 4,
       "f0": {
-        "s": 4.91,
-        "e": 2.32,
-        "mn": 2.29,
-        "mx": 5.38,
-        "pmn": 0.79,
-        "mean": 3.38,
+        "s": 5.83,
+        "e": 0.82,
+        "mn": 0.74,
+        "mx": 6.13,
+        "pmn": 1.0,
+        "mean": 3.09,
         "frames": 28
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8923,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.52,
+          "dist": 0.61,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9485,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.8,
+          "dist": 0.68,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "992b2b0fa5",
+        "bytesBefore": 5996
+      }
     },
     "rd-ma1-5988": {
       "pitchSource": null,
       "path": "rd-ma1-5988.mp3",
-      "durationSec": 0.55,
-      "transcript": "妈妈。",
+      "durationSec": 0.68,
+      "transcript": "妈。",
       "ok": true,
       "attempts": 2,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "妈",
       "pinyin": "mā",
@@ -2463,21 +4462,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.26,
-        "e": 3.66,
-        "mn": 3.26,
-        "mx": 3.69,
-        "pmn": 0.06,
-        "mean": 3.44,
-        "frames": 26
+        "s": 3.93,
+        "e": 4.24,
+        "mn": 3.91,
+        "mx": 4.26,
+        "pmn": 0.05,
+        "mean": 4.06,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.286,
+        "before": {
+          "S": 0.7934,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.64,
+          "dist": 2.04,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8812,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.49,
+          "dist": 1.0,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "989423f20f",
+        "bytesBefore": 5036
+      }
     },
     "rd-jie3-59d0": {
       "pitchSource": null,
       "path": "rd-jie3-59d0.mp3",
-      "durationSec": 0.85,
-      "transcript": "终结。",
+      "durationSec": 0.87,
+      "transcript": "空姐。",
       "ok": true,
       "attempts": 3,
       "check": "sound+f0",
@@ -2489,24 +4519,54 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.72,
-        "e": 1.43,
-        "mn": 1.24,
-        "mx": 3.16,
-        "pmn": 0.53,
-        "mean": 1.78,
-        "frames": 26
+        "s": 0.13,
+        "e": 1.42,
+        "mn": 0.03,
+        "mx": 1.62,
+        "pmn": 0.21,
+        "mean": 0.51,
+        "frames": 28
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3137,
+          "acc": 0.0,
+          "conf": 0.015,
+          "rr": 0.73,
+          "dist": 2.16,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8957,
+          "acc": 1.0,
+          "conf": 0.963,
+          "rr": 0.56,
+          "dist": 0.42,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "6964b1ec09",
+        "bytesBefore": 7532
+      }
     },
     "rd-mei4-59b9": {
       "pitchSource": null,
       "path": "rd-mei4-59b9.mp3",
-      "durationSec": 0.54,
+      "durationSec": 0.64,
       "transcript": "妹妹。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "妹",
       "pinyin": "mèi",
@@ -2515,15 +4575,44 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 4.88,
-        "e": 1.73,
-        "mn": 1.35,
-        "mx": 5.74,
+        "s": 5.38,
+        "e": 0.82,
+        "mn": 0.53,
+        "mx": 5.54,
         "pmn": 1.0,
-        "mean": 4.2,
-        "frames": 25
+        "mean": 3.57,
+        "frames": 29
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.192,
+        "before": {
+          "S": 0.8189,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.65,
+          "dist": 0.64,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9411,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.75,
+          "dist": 0.52,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "a7455efbe9",
+        "bytesBefore": 5036
+      }
     },
     "rd-ta1-5979": {
       "pitchSource": null,
@@ -2554,11 +4643,11 @@
     "rd-mei2-6ca1": {
       "pitchSource": null,
       "path": "rd-mei2-6ca1.mp3",
-      "durationSec": 0.55,
-      "transcript": " | x3: 每每每",
+      "durationSec": 0.73,
+      "transcript": "眉毛。",
       "ok": true,
       "attempts": 2,
-      "check": "sound(x3)+f0",
+      "check": "sound+f0",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "没",
       "pinyin": "méi",
@@ -2567,15 +4656,46 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.63,
-        "e": 3.84,
-        "mn": 1.57,
-        "mx": 3.84,
-        "pmn": 0.35,
-        "mean": 2.48,
-        "frames": 26
+        "s": 0.53,
+        "e": 3.55,
+        "mn": 0.1,
+        "mx": 4.21,
+        "pmn": 0.27,
+        "mean": 1.23,
+        "frames": 38
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.783,
+          "acc": 1.0,
+          "conf": 0.987,
+          "rr": 0.51,
+          "dist": 0.95,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8715,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.89,
+          "dist": 0.36,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "bd7d81cb07",
+        "bytesBefore": 5036
+      }
     },
     "rd-han4-6c49": {
       "pitchSource": null,
@@ -2632,31 +4752,68 @@
     "rd-ji1-673a": {
       "pitchSource": null,
       "path": "rd-ji1-673a.mp3",
-      "durationSec": 0.59,
-      "transcript": "记忆。 | x3: 进。进。进。",
-      "ok": false,
+      "durationSec": 0.8,
+      "transcript": "5G。 | x3: 无稽。无稽。无稽。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> middle syllable",
+      "check": "sound(x3)+f0",
+      "variant": "pitch audio-cmn on variant 3",
       "hanzi": "机",
       "pinyin": "jī",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 4,
+      "toneDetected": 1,
       "f0": {
-        "s": 5.32,
-        "e": 0.96,
-        "mn": 0.96,
-        "mx": 5.53,
-        "pmn": 0.8,
-        "mean": 2.8,
-        "frames": 23
+        "s": 4.78,
+        "e": 4.94,
+        "mn": 4.77,
+        "mx": 4.96,
+        "pmn": 0.44,
+        "mean": 4.82,
+        "frames": 24
       },
-      "reason": "nada: F0 terdeteksi nada 4, target nada 1",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ji'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ji'",
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8562,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.29,
+          "dist": 0.1,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8853,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.43,
+          "dist": 0.04,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "5d0d883d6c",
+        "bytesBefore": 7148
+      },
+      "copiedFrom": {
+        "audioId": "py-i-j",
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "task": "4c",
+        "reason": "bunyi sama persis (jī); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "rd-yi3-6905": {
       "pitchSource": "audio-cmn",
@@ -2689,8 +4846,8 @@
     "rd-zhuo1-684c": {
       "pitchSource": null,
       "path": "rd-zhuo1-684c.mp3",
-      "durationSec": 0.69,
-      "transcript": "卓。",
+      "durationSec": 0.71,
+      "transcript": "桌。",
       "ok": true,
       "attempts": 1,
       "check": "exact",
@@ -2700,22 +4857,50 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.47,
-        "e": 2.27,
-        "mn": 2.01,
-        "mx": 3.71,
+        "s": 4.44,
+        "e": 4.18,
+        "mn": 4.09,
+        "mx": 4.54,
         "pmn": 0.38,
-        "mean": 2.47,
+        "mean": 4.22,
         "frames": 24
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.029,
+        "before": {
+          "S": 0.3875,
+          "acc": 0.0,
+          "conf": 0.18,
+          "rr": 5.5,
+          "dist": 3.45,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9859,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.38,
+          "dist": 0.84,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "9fdf1bf7b7",
+        "bytesBefore": 6188
+      }
     },
     "rd-ming2-660e": {
       "pitchSource": null,
       "path": "rd-ming2-660e.mp3",
-      "durationSec": 0.76,
+      "durationSec": 0.78,
       "transcript": "名。",
       "ok": true,
       "attempts": 1,
@@ -2726,26 +4911,54 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 3,
+      "toneDetected": 2,
       "f0": {
-        "s": 3.04,
-        "e": 2.94,
-        "mn": 1.89,
-        "mx": 3.37,
-        "pmn": 0.45,
-        "mean": 2.58,
-        "frames": 33
+        "s": 0.66,
+        "e": 3.58,
+        "mn": 0.12,
+        "mx": 4.24,
+        "pmn": 0.29,
+        "mean": 1.27,
+        "frames": 36
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.055,
+        "before": {
+          "S": 0.7712,
+          "acc": 1.0,
+          "conf": 0.725,
+          "rr": 0.3,
+          "dist": 1.2,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9633,
+          "acc": 1.0,
+          "conf": 0.956,
+          "rr": 0.92,
+          "dist": 0.58,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "c4a066b8ac",
+        "bytesBefore": 6764
+      }
     },
     "rd-zao3-65e9": {
       "pitchSource": null,
       "path": "rd-zao3-65e9.mp3",
-      "durationSec": 0.69,
-      "transcript": "早。",
+      "durationSec": 0.77,
+      "transcript": "噪。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound+f0",
       "variant": "plain, speed 1.0",
       "hanzi": "早",
       "pinyin": "zǎo",
@@ -2754,24 +4967,52 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.39,
-        "e": 1.93,
-        "mn": 1.6,
-        "mx": 2.91,
-        "pmn": 0.29,
-        "mean": 1.96,
-        "frames": 26
+        "s": -0.69,
+        "e": 1.2,
+        "mn": -0.76,
+        "mx": 1.59,
+        "pmn": 0.15,
+        "mean": -0.1,
+        "frames": 30
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.135,
+        "before": {
+          "S": 0.3417,
+          "acc": 0.0,
+          "conf": 0.018,
+          "rr": 0.84,
+          "dist": 1.84,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9409,
+          "acc": 1.0,
+          "conf": 0.932,
+          "rr": 0.82,
+          "dist": 0.37,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "d1c765bfcc",
+        "bytesBefore": 6188
+      }
     },
     "rd-shi2-65f6": {
       "pitchSource": "audio-cmn",
       "path": "rd-shi2-65f6.mp3",
-      "durationSec": 0.6,
-      "transcript": "是。",
+      "durationSec": 0.68,
+      "transcript": "10.",
       "ok": true,
       "attempts": 7,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "pitch audio-cmn on existing file",
       "hanzi": "时",
       "pinyin": "shí",
@@ -2780,17 +5021,48 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.66,
-        "e": 4.29,
-        "mn": 2.66,
-        "mx": 4.42,
-        "pmn": 0.0,
-        "mean": 3.33,
-        "frames": 18
+        "s": 0.42,
+        "e": 3.63,
+        "mn": 0.13,
+        "mx": 4.24,
+        "pmn": 0.24,
+        "mean": 1.32,
+        "frames": 26
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.6288,
+          "acc": 1.0,
+          "conf": 0.521,
+          "rr": 0.37,
+          "dist": 1.53,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8713,
+          "acc": 1.0,
+          "conf": 0.996,
+          "rr": 0.89,
+          "dist": 0.34,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "9db9061655",
+        "bytesBefore": 5612
+      }
     },
     "rd-wan3-665a": {
       "pitchSource": "audio-cmn",
@@ -2808,23 +5080,53 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.54,
-        "e": 0.4,
-        "mn": 0.33,
-        "mx": 2.56,
-        "pmn": 1.0,
-        "mean": 1.58,
-        "frames": 33
+        "s": 0.19,
+        "e": 1.12,
+        "mn": -0.78,
+        "mx": 1.12,
+        "pmn": 0.36,
+        "mean": -0.08,
+        "frames": 37
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8479,
+          "acc": 1.0,
+          "conf": 0.76,
+          "rr": 0.68,
+          "dist": 1.69,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9063,
+          "acc": 1.0,
+          "conf": 0.909,
+          "rr": 0.68,
+          "dist": 0.42,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "3bb5682ec6",
+        "bytesBefore": 6956
+      }
     },
     "rd-da3-6253": {
       "pitchSource": null,
       "path": "rd-da3-6253.mp3",
-      "durationSec": 0.75,
-      "transcript": "大雨。",
+      "durationSec": 0.77,
+      "transcript": "打音。",
       "ok": true,
       "attempts": 1,
       "check": "sound+f0",
@@ -2836,15 +5138,45 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.74,
-        "e": 2.53,
-        "mn": 1.91,
-        "mx": 3.37,
-        "pmn": 0.32,
-        "mean": 2.3,
-        "frames": 33
+        "s": 0.33,
+        "e": 0.84,
+        "mn": -0.76,
+        "mx": 1.41,
+        "pmn": 0.4,
+        "mean": -0.12,
+        "frames": 37
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.024,
+        "before": {
+          "S": 0.2891,
+          "acc": 0.0,
+          "conf": 0.036,
+          "rr": 0.61,
+          "dist": 2.51,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.916,
+          "acc": 1.0,
+          "conf": 0.942,
+          "rr": 0.68,
+          "dist": 0.33,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "8b35a42224",
+        "bytesBefore": 6764
+      }
     },
     "rd-zhao3-627e": {
       "pitchSource": "audio-cmn",
@@ -2929,7 +5261,7 @@
     "rd-qing3-8bf7": {
       "pitchSource": null,
       "path": "rd-qing3-8bf7.mp3",
-      "durationSec": 0.59,
+      "durationSec": 0.73,
       "transcript": "请。",
       "ok": true,
       "attempts": 2,
@@ -2940,81 +5272,139 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 2,
+      "toneDetected": 3,
       "f0": {
-        "s": 2.4,
-        "e": 3.83,
-        "mn": 2.37,
-        "mx": 3.83,
-        "pmn": 0.15,
-        "mean": 3.13,
-        "frames": 20
+        "s": 0.76,
+        "e": 1.44,
+        "mn": 0.0,
+        "mx": 1.8,
+        "pmn": 0.32,
+        "mean": 0.63,
+        "frames": 28
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.448,
+        "before": {
+          "S": 0.1186,
+          "acc": 0.0,
+          "conf": 0.002,
+          "rr": 0.39,
+          "dist": 3.59,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.3983,
+          "acc": 0.0,
+          "conf": 0.356,
+          "rr": 0.58,
+          "dist": 0.4,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "sha": "316d796d58",
+        "bytesBefore": 5420
+      }
     },
-    "rd-shei2-8c01": {
-      "pitchSource": null,
-      "path": "rd-shei2-8c01.mp3",
-      "durationSec": 0.6,
-      "transcript": "水。 | x3: 水。水。水。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> middle syllable",
-      "hanzi": "谁",
-      "pinyin": "shéi",
+    "rd-xie4-8c22": {
+      "path": "rd-xie4-8c22.mp3",
+      "durationSec": 0.7,
+      "transcript": "接。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "plain, speed 1.0",
+      "hanzi": "谢",
+      "pinyin": "xiè",
       "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 2,
-      "toneDetected": 2,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
       "f0": {
-        "s": 1.24,
-        "e": 3.89,
-        "mn": 1.24,
-        "mx": 3.89,
-        "pmn": 0.08,
-        "mean": 2.5,
-        "frames": 20
+        "s": 4.7,
+        "e": -0.06,
+        "mn": -0.06,
+        "mx": 4.91,
+        "pmn": 0.79,
+        "mean": 2.18,
+        "frames": 22
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'shei'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'shei'"
+      "reason": null,
+      "pitchSource": null
     },
     "rd-mang2-5fd9": {
       "pitchSource": null,
       "path": "rd-mang2-5fd9.mp3",
-      "durationSec": 0.76,
-      "transcript": " | x3: 忙。忙。忙。",
+      "durationSec": 0.79,
+      "transcript": "满意。 | x3: 忙。忙。忙。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "exact(x3)",
       "variant": "plain, speed 1.0",
       "hanzi": "忙",
       "pinyin": "máng",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 2,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.49,
-        "e": 3.41,
-        "mn": 1.68,
-        "mx": 3.55,
-        "pmn": 0.38,
-        "mean": 2.64,
-        "frames": 32
+        "s": 1.4,
+        "e": 2.16,
+        "mn": 0.4,
+        "mx": 2.66,
+        "pmn": 0.36,
+        "mean": 1.16,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.055,
+        "before": {
+          "S": 0.3158,
+          "acc": 0.0,
+          "conf": 0.048,
+          "rr": 0.67,
+          "dist": 1.81,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8841,
+          "acc": 1.0,
+          "conf": 0.936,
+          "rr": 0.54,
+          "dist": 0.47,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "084605720f",
+        "bytesBefore": 6764
+      }
     },
     "rd-xiang3-60f3": {
       "pitchSource": null,
       "path": "rd-xiang3-60f3.mp3",
-      "durationSec": 0.69,
-      "transcript": "像。",
+      "durationSec": 0.76,
+      "transcript": "响。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "plain, speed 1.0",
       "hanzi": "想",
       "pinyin": "xiǎng",
@@ -3023,20 +5413,49 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 3.2,
-        "e": 2.26,
-        "mn": 1.78,
-        "mx": 3.66,
-        "pmn": 0.5,
-        "mean": 2.33,
-        "frames": 27
+        "s": 0.3,
+        "e": 0.71,
+        "mn": -0.78,
+        "mx": 1.2,
+        "pmn": 0.4,
+        "mean": -0.14,
+        "frames": 31
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.167,
+        "before": {
+          "S": 0.2089,
+          "acc": 0.0,
+          "conf": 0.021,
+          "rr": 0.72,
+          "dist": 2.42,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9018,
+          "acc": 1.0,
+          "conf": 0.864,
+          "rr": 0.71,
+          "dist": 0.37,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "8b8cdc2c19",
+        "bytesBefore": 6188
+      }
     },
     "rd-nin2-60a8": {
       "pitchSource": null,
       "path": "rd-nin2-60a8.mp3",
-      "durationSec": 0.74,
+      "durationSec": 0.77,
       "transcript": "您好。",
       "ok": true,
       "attempts": 2,
@@ -3049,15 +5468,44 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.58,
-        "e": 3.39,
-        "mn": 1.96,
-        "mx": 3.43,
-        "pmn": 0.43,
-        "mean": 2.59,
-        "frames": 32
+        "s": 0.92,
+        "e": 3.68,
+        "mn": 0.48,
+        "mx": 4.36,
+        "pmn": 0.3,
+        "mean": 1.55,
+        "frames": 34
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.107,
+        "before": {
+          "S": 0.7385,
+          "acc": 1.0,
+          "conf": 0.941,
+          "rr": 0.36,
+          "dist": 1.12,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9546,
+          "acc": 1.0,
+          "conf": 0.974,
+          "rr": 0.84,
+          "dist": 0.42,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "e3dd075eaa",
+        "bytesBefore": 6572
+      }
     },
     "rd-zen3-600e": {
       "pitchSource": "audio-cmn",
@@ -3090,11 +5538,11 @@
     "rd-cai4-83dc": {
       "pitchSource": null,
       "path": "rd-cai4-83dc.mp3",
-      "durationSec": 0.62,
-      "transcript": "菜籽。",
+      "durationSec": 0.68,
+      "transcript": "菜。",
       "ok": true,
       "attempts": 2,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "菜",
       "pinyin": "cài",
@@ -3103,21 +5551,49 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.64,
-        "e": 1.29,
-        "mn": 1.29,
-        "mx": 5.98,
-        "pmn": 0.93,
-        "mean": 3.13,
-        "frames": 22
+        "s": 5.98,
+        "e": 0.46,
+        "mn": 0.44,
+        "mx": 6.1,
+        "pmn": 1.0,
+        "mean": 2.84,
+        "frames": 24
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.033,
+        "before": {
+          "S": 0.9169,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.63,
+          "dist": 0.47,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9517,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.82,
+          "dist": 0.73,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "81f0317b27",
+        "bytesBefore": 5612
+      }
     },
     "rd-cha2-8336": {
       "pitchSource": "audio-cmn",
       "path": "rd-cha2-8336.mp3",
       "durationSec": 0.85,
-      "transcript": "以上。 | x3: 语差。语差。语差。",
+      "transcript": "以下。 | x3: 语差。语差。语差。",
       "ok": true,
       "attempts": 12,
       "check": "sound(x3)+f0",
@@ -3129,26 +5605,54 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.92,
-        "e": 4.29,
-        "mn": 2.91,
-        "mx": 4.48,
-        "pmn": 0.15,
-        "mean": 3.38,
-        "frames": 31
+        "s": 1.05,
+        "e": 4.69,
+        "mn": 0.96,
+        "mx": 4.93,
+        "pmn": 0.0,
+        "mean": 2.73,
+        "frames": 30
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 6
+      "pitchTried": 6,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.2467,
+          "acc": 0.0,
+          "conf": 0.024,
+          "rr": 0.35,
+          "dist": 1.76,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9567,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.83,
+          "dist": 0.48,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "298e94f8c8",
+        "bytesBefore": 7532
+      }
     },
     "rd-ping2-82f9": {
       "pitchSource": null,
       "path": "rd-ping2-82f9.mp3",
-      "durationSec": 0.65,
-      "transcript": " | x3: 平 平 平",
+      "durationSec": 0.75,
+      "transcript": "评。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "苹",
       "pinyin": "píng",
@@ -3157,24 +5661,55 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.01,
-        "e": 3.96,
-        "mn": 1.67,
-        "mx": 3.96,
-        "pmn": 0.19,
-        "mean": 2.75,
-        "frames": 24
+        "s": 0.69,
+        "e": 3.81,
+        "mn": 0.35,
+        "mx": 4.22,
+        "pmn": 0.2,
+        "mean": 1.62,
+        "frames": 31
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.303,
+        "before": {
+          "S": 0.7835,
+          "acc": 1.0,
+          "conf": 0.99,
+          "rr": 0.49,
+          "dist": 0.72,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8637,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.85,
+          "dist": 0.36,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "632addc719",
+        "bytesBefore": 5996
+      }
     },
     "rd-jia1-5bb6": {
       "pitchSource": "audio-cmn",
       "path": "rd-jia1-5bb6.mp3",
-      "durationSec": 0.7,
-      "transcript": " | x3: 加。加。加。",
+      "durationSec": 0.73,
+      "transcript": "接下来。 | x3: 假。假。假。",
       "ok": true,
       "attempts": 10,
-      "check": "exact(x3)",
+      "check": "sound(x3)+f0",
       "variant": "pitch audio-cmn on variant 5",
       "hanzi": "家",
       "pinyin": "jiā",
@@ -3183,26 +5718,57 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.74,
-        "e": 4.62,
-        "mn": 4.53,
-        "mx": 4.75,
-        "pmn": 0.7,
-        "mean": 4.64,
-        "frames": 29
+        "s": 4.77,
+        "e": 4.84,
+        "mn": 4.75,
+        "mx": 4.88,
+        "pmn": 0.0,
+        "mean": 4.81,
+        "frames": 31
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 4
+      "pitchTried": 4,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.091,
+        "before": {
+          "S": 0.7526,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.28,
+          "dist": 0.2,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8815,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.41,
+          "dist": 0.03,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "60ebbcce84",
+        "bytesBefore": 6380
+      }
     },
     "rd-zi4-5b57": {
       "pitchSource": null,
       "path": "rd-zi4-5b57.mp3",
-      "durationSec": 0.55,
-      "transcript": "字典。",
+      "durationSec": 0.65,
+      "transcript": "字。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "字",
       "pinyin": "zì",
@@ -3211,24 +5777,53 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.75,
-        "e": 1.17,
-        "mn": 1.17,
-        "mx": 5.96,
-        "pmn": 0.85,
-        "mean": 3.17,
-        "frames": 20
+        "s": 5.85,
+        "e": 0.35,
+        "mn": 0.34,
+        "mx": 6.1,
+        "pmn": 1.0,
+        "mean": 2.74,
+        "frames": 25
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.292,
+        "before": {
+          "S": 0.8296,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.69,
+          "dist": 0.49,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9582,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.86,
+          "dist": 0.82,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "b9d44335da",
+        "bytesBefore": 5036
+      }
     },
     "rd-ke4-5ba2": {
       "pitchSource": null,
       "path": "rd-ke4-5ba2.mp3",
-      "durationSec": 0.6,
-      "transcript": "课。",
+      "durationSec": 0.65,
+      "transcript": "客气。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound+f0",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "客",
       "pinyin": "kè",
@@ -3237,15 +5832,43 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.36,
-        "e": 1.12,
-        "mn": 1.09,
-        "mx": 5.9,
+        "s": 5.74,
+        "e": 0.45,
+        "mn": 0.38,
+        "mx": 6.09,
         "pmn": 1.0,
-        "mean": 2.91,
-        "frames": 21
+        "mean": 2.79,
+        "frames": 20
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.033,
+        "before": {
+          "S": 0.9325,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.69,
+          "dist": 0.32,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.956,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.85,
+          "dist": 0.83,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "3c0cbed353",
+        "bytesBefore": 5612
+      }
     },
     "rd-fan4-996d": {
       "pitchSource": null,
@@ -3276,7 +5899,7 @@
     "rd-jiao3-997a": {
       "pitchSource": null,
       "path": "rd-jiao3-997a.mp3",
-      "durationSec": 0.62,
+      "durationSec": 0.75,
       "transcript": "脚。",
       "ok": true,
       "attempts": 2,
@@ -3287,22 +5910,51 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 2,
+      "toneDetected": 3,
       "f0": {
-        "s": 1.12,
-        "e": 4.23,
-        "mn": 1.03,
-        "mx": 4.23,
-        "pmn": 0.12,
-        "mean": 2.47,
-        "frames": 26
+        "s": 0.25,
+        "e": 0.7,
+        "mn": -0.79,
+        "mx": 1.34,
+        "pmn": 0.39,
+        "mean": -0.12,
+        "frames": 35
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.355,
+        "before": {
+          "S": 0.2223,
+          "acc": 0.0,
+          "conf": 0.006,
+          "rr": 0.77,
+          "dist": 1.99,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.906,
+          "acc": 1.0,
+          "conf": 0.868,
+          "rr": 0.73,
+          "dist": 0.42,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "23638d0e8a",
+        "bytesBefore": 5612
+      }
     },
     "rd-wen4-95ee": {
       "pitchSource": null,
       "path": "rd-wen4-95ee.mp3",
-      "durationSec": 0.74,
+      "durationSec": 0.76,
       "transcript": "问。",
       "ok": true,
       "attempts": 1,
@@ -3313,26 +5965,54 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 4,
-      "toneDetected": 3,
+      "toneDetected": 4,
       "f0": {
-        "s": 4.42,
-        "e": 2.03,
-        "mn": 0.67,
-        "mx": 4.71,
-        "pmn": 0.64,
-        "mean": 2.53,
-        "frames": 37
+        "s": 5.46,
+        "e": 0.9,
+        "mn": 0.83,
+        "mx": 5.54,
+        "pmn": 1.0,
+        "mean": 3.02,
+        "frames": 38
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8855,
+          "acc": 1.0,
+          "conf": 0.983,
+          "rr": 0.55,
+          "dist": 1.21,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9329,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.73,
+          "dist": 0.76,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "d87d160ca5",
+        "bytesBefore": 6572
+      }
     },
     "rd-jian1-95f4": {
       "pitchSource": null,
       "path": "rd-jian1-95f4.mp3",
-      "durationSec": 0.57,
-      "transcript": "中文字幕——YK | x3: 间。间。间。",
+      "durationSec": 0.71,
+      "transcript": "间奏。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "sound+f0",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "间",
       "pinyin": "jiān",
@@ -3341,24 +6021,52 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.84,
-        "e": 3.48,
-        "mn": 3.4,
-        "mx": 3.87,
+        "s": 4.25,
+        "e": 4.07,
+        "mn": 4.05,
+        "mx": 4.29,
         "pmn": 0.5,
-        "mean": 3.54,
-        "frames": 22
+        "mean": 4.12,
+        "frames": 29
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.333,
+        "before": {
+          "S": 0.8615,
+          "acc": 1.0,
+          "conf": 0.947,
+          "rr": 2.27,
+          "dist": 1.51,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.9424,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.78,
+          "dist": 0.81,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "7a99c22e55",
+        "bytesBefore": 5228
+      }
     },
     "rd-zhe4-8fd9": {
       "pitchSource": null,
       "path": "rd-zhe4-8fd9.mp3",
-      "durationSec": 0.58,
-      "transcript": "这段视频就分享到这里,谢谢观 | x3: 这 这 这",
+      "durationSec": 0.66,
+      "transcript": "热点。 | x3: 这。这。这。",
       "ok": true,
       "attempts": 2,
-      "check": "sound(x3)+f0",
+      "check": "exact(x3)",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "这",
       "pinyin": "zhè",
@@ -3367,24 +6075,52 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.95,
-        "e": 1.16,
-        "mn": 1.15,
-        "mx": 6.05,
-        "pmn": 1.0,
-        "mean": 3.13,
-        "frames": 24
+        "s": 5.91,
+        "e": 0.35,
+        "mn": 0.34,
+        "mx": 6.24,
+        "pmn": 0.94,
+        "mean": 2.8,
+        "frames": 27
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.148,
+        "before": {
+          "S": 0.8491,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.79,
+          "dist": 0.51,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "after": {
+          "S": 0.9604,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.88,
+          "dist": 0.92,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "c212aa7fea",
+        "bytesBefore": 5420
+      }
     },
     "rd-hai2-8fd8": {
       "pitchSource": null,
       "path": "rd-hai2-8fd8.mp3",
-      "durationSec": 0.69,
-      "transcript": "嗨!",
+      "durationSec": 0.77,
+      "transcript": "嘿。 | x3: 海。海。海。",
       "ok": true,
       "attempts": 1,
-      "check": "sound+f0",
+      "check": "sound(x3)+f0",
       "variant": "plain, speed 1.0",
       "hanzi": "还",
       "pinyin": "hái",
@@ -3393,20 +6129,51 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.05,
-        "e": 3.46,
-        "mn": 1.65,
-        "mx": 3.49,
-        "pmn": 0.22,
-        "mean": 2.46,
-        "frames": 27
+        "s": 0.94,
+        "e": 3.49,
+        "mn": 0.31,
+        "mx": 3.94,
+        "pmn": 0.29,
+        "mean": 1.39,
+        "frames": 32
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.197,
+        "before": {
+          "S": 0.7545,
+          "acc": 1.0,
+          "conf": 0.917,
+          "rr": 0.45,
+          "dist": 0.89,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8601,
+          "acc": 1.0,
+          "conf": 0.982,
+          "rr": 0.86,
+          "dist": 0.44,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "304d59e1b9",
+        "bytesBefore": 6188
+      }
     },
     "rd-bian1-8fb9": {
       "pitchSource": null,
       "path": "rd-bian1-8fb9.mp3",
-      "durationSec": 0.64,
+      "durationSec": 0.7,
       "transcript": "编。",
       "ok": true,
       "attempts": 1,
@@ -3417,52 +6184,107 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 2,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.55,
-        "e": 3.31,
-        "mn": 1.72,
-        "mx": 3.31,
-        "pmn": 0.25,
-        "mean": 2.56,
-        "frames": 30
+        "s": 3.61,
+        "e": 4.04,
+        "mn": 3.29,
+        "mx": 4.04,
+        "pmn": 0.3,
+        "mean": 3.64,
+        "frames": 34
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.161,
+        "before": {
+          "S": 0.2724,
+          "acc": 0.0,
+          "conf": 0.069,
+          "rr": 2.74,
+          "dist": 2.69,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9763,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 1.37,
+          "dist": 1.39,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "a8151256a6",
+        "bytesBefore": 5804
+      }
     },
     "rd-dao4-9053": {
       "pitchSource": null,
       "path": "rd-dao4-9053.mp3",
-      "durationSec": 0.7,
-      "transcript": "到。",
+      "durationSec": 0.72,
+      "transcript": "等到。",
       "ok": true,
       "attempts": 1,
-      "check": "exact",
+      "check": "sound+f0",
       "variant": "text + 。, speed 0.9",
       "hanzi": "道",
       "pinyin": "dào",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 4,
-      "toneDetected": 3,
+      "toneDetected": 4,
       "f0": {
-        "s": 2.46,
-        "e": -0.14,
-        "mn": -0.14,
-        "mx": 5.81,
-        "pmn": 0.9,
-        "mean": 2.86,
+        "s": 4.69,
+        "e": -2.55,
+        "mn": -2.8,
+        "mx": 4.69,
+        "pmn": 0.95,
+        "mean": 1.2,
         "frames": 32
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8899,
+          "acc": 1.0,
+          "conf": 0.96,
+          "rr": 1.56,
+          "dist": 7.52,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9578,
+          "acc": 1.0,
+          "conf": 0.992,
+          "rr": 1.18,
+          "dist": 2.41,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "7142cc107e",
+        "bytesBefore": 6380
+      }
     },
     "cp-hao3": {
       "pitchSource": null,
       "path": "cp-hao3.mp3",
-      "durationSec": 0.76,
-      "transcript": "后期。 | x3: 好。好。好。",
+      "durationSec": 0.79,
+      "transcript": "号机。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "sound+f0",
       "variant": "plain, speed 1.0",
       "hanzi": "好",
       "pinyin": "hǎo",
@@ -3471,21 +6293,51 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 3.64,
-        "e": 2.0,
-        "mn": 1.26,
-        "mx": 4.2,
-        "pmn": 0.61,
-        "mean": 2.12,
-        "frames": 27
+        "s": 0.41,
+        "e": 1.22,
+        "mn": -0.06,
+        "mx": 1.43,
+        "pmn": 0.31,
+        "mean": 0.36,
+        "frames": 25
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3691,
+          "acc": 0.0,
+          "conf": 0.017,
+          "rr": 1.04,
+          "dist": 2.1,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8078,
+          "acc": 1.0,
+          "conf": 0.725,
+          "rr": 0.41,
+          "dist": 0.33,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "c364dae6f0",
+        "bytesBefore": 6764
+      }
     },
     "cp-ming2": {
       "pitchSource": null,
       "path": "cp-ming2.mp3",
-      "durationSec": 0.75,
-      "transcript": "名。",
+      "durationSec": 0.78,
+      "transcript": "鸣。",
       "ok": true,
       "attempts": 1,
       "check": "exact",
@@ -3495,17 +6347,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 2,
-      "toneDetected": 3,
+      "toneDetected": 2,
       "f0": {
-        "s": 3.06,
-        "e": 2.99,
-        "mn": 1.92,
-        "mx": 3.41,
-        "pmn": 0.45,
-        "mean": 2.58,
-        "frames": 33
+        "s": 1.01,
+        "e": 3.6,
+        "mn": 0.52,
+        "mx": 4.3,
+        "pmn": 0.35,
+        "mean": 1.57,
+        "frames": 35
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.055,
+        "before": {
+          "S": 0.7792,
+          "acc": 1.0,
+          "conf": 0.752,
+          "rr": 0.3,
+          "dist": 1.13,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9502,
+          "acc": 1.0,
+          "conf": 0.99,
+          "rr": 0.79,
+          "dist": 0.31,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "56f07562a3",
+        "bytesBefore": 6764
+      }
     },
     "cp-xiu1": {
       "pitchSource": null,
@@ -3536,11 +6416,11 @@
     "cp-zi4": {
       "pitchSource": null,
       "path": "cp-zi4.mp3",
-      "durationSec": 0.55,
-      "transcript": "字幕由 Amara.org 社群 | x3: 字字字",
+      "durationSec": 0.65,
+      "transcript": "字。",
       "ok": true,
       "attempts": 1,
-      "check": "sound(x3)+f0",
+      "check": "exact",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "字",
       "pinyin": "zì",
@@ -3549,15 +6429,44 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.73,
-        "e": 1.21,
-        "mn": 1.21,
-        "mx": 5.96,
-        "pmn": 0.92,
-        "mean": 3.18,
-        "frames": 20
+        "s": 5.84,
+        "e": 0.29,
+        "mn": 0.26,
+        "mx": 6.08,
+        "pmn": 1.0,
+        "mean": 2.71,
+        "frames": 25
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.292,
+        "before": {
+          "S": 0.8284,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.69,
+          "dist": 0.56,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.958,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.86,
+          "dist": 0.83,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "ae84665199",
+        "bytesBefore": 5036
+      }
     },
     "cp-nan2": {
       "pitchSource": null,
@@ -3614,7 +6523,7 @@
     "cp-wen4": {
       "pitchSource": null,
       "path": "cp-wen4.mp3",
-      "durationSec": 0.74,
+      "durationSec": 0.76,
       "transcript": "问。",
       "ok": true,
       "attempts": 1,
@@ -3625,17 +6534,45 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 4,
-      "toneDetected": 3,
+      "toneDetected": 4,
       "f0": {
-        "s": 4.72,
-        "e": 2.02,
-        "mn": 0.62,
-        "mx": 4.72,
-        "pmn": 0.62,
-        "mean": 2.52,
-        "frames": 36
+        "s": 5.94,
+        "e": 0.66,
+        "mn": 0.38,
+        "mx": 6.03,
+        "pmn": 1.0,
+        "mean": 3.2,
+        "frames": 39
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.887,
+          "acc": 1.0,
+          "conf": 0.986,
+          "rr": 0.55,
+          "dist": 1.17,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.947,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.8,
+          "dist": 0.76,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "ab838705b7",
+        "bytesBefore": 6572
+      }
     },
     "ph-n1": {
       "pitchSource": null,
@@ -3666,7 +6603,7 @@
     "ph-n2": {
       "pitchSource": null,
       "path": "ph-n2.mp3",
-      "durationSec": 0.58,
+      "durationSec": 0.65,
       "transcript": "二。",
       "ok": true,
       "attempts": 2,
@@ -3679,20 +6616,49 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 4.87,
-        "e": 1.42,
-        "mn": 1.42,
-        "mx": 5.11,
-        "pmn": 0.67,
-        "mean": 2.72,
-        "frames": 23
+        "s": 5.5,
+        "e": 0.69,
+        "mn": 0.43,
+        "mx": 5.78,
+        "pmn": 1.0,
+        "mean": 2.76,
+        "frames": 27
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.148,
+        "before": {
+          "S": 0.8102,
+          "acc": 1.0,
+          "conf": 0.997,
+          "rr": 0.58,
+          "dist": 0.3,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9419,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.76,
+          "dist": 0.6,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "83d7f8d61f",
+        "bytesBefore": 5420
+      }
     },
     "ph-n3": {
       "pitchSource": null,
       "path": "ph-n3.mp3",
-      "durationSec": 0.76,
+      "durationSec": 0.79,
       "transcript": "3.",
       "ok": true,
       "attempts": 1,
@@ -3703,22 +6669,50 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 2,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.24,
-        "e": 3.25,
-        "mn": 1.72,
-        "mx": 3.25,
-        "pmn": 0.19,
-        "mean": 2.39,
+        "s": 3.53,
+        "e": 4.02,
+        "mn": 3.29,
+        "mx": 4.02,
+        "pmn": 0.25,
+        "mean": 3.57,
         "frames": 25
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.364,
+          "acc": 0.0,
+          "conf": 0.047,
+          "rr": 3.82,
+          "dist": 2.87,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9769,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 1.79,
+          "dist": 1.37,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "5c623899b3",
+        "bytesBefore": 6764
+      }
     },
     "ph-n4": {
       "pitchSource": null,
       "path": "ph-n4.mp3",
-      "durationSec": 0.59,
+      "durationSec": 0.72,
       "transcript": "嘶。",
       "ok": true,
       "attempts": 2,
@@ -3731,44 +6725,103 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.37,
-        "e": 1.31,
-        "mn": 1.24,
-        "mx": 5.61,
+        "s": 5.86,
+        "e": 0.53,
+        "mn": 0.33,
+        "mx": 6.1,
         "pmn": 1.0,
-        "mean": 2.91,
-        "frames": 21
+        "mean": 2.89,
+        "frames": 27
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.409,
+        "before": {
+          "S": 0.8218,
+          "acc": 1.0,
+          "conf": 0.996,
+          "rr": 0.65,
+          "dist": 0.43,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9573,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.86,
+          "dist": 0.87,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "3f8cb9e9d3",
+        "bytesBefore": 5420
+      }
     },
     "ph-n5": {
       "pitchSource": null,
       "path": "ph-n5.mp3",
-      "durationSec": 0.76,
-      "transcript": "呜。 | x3: 呜。呜。呜。",
-      "ok": false,
+      "durationSec": 0.79,
+      "transcript": "无。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
+      "check": "sound+f0",
       "variant": "text + 。, speed 0.85",
       "hanzi": "五",
       "pinyin": "wǔ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 4,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.38,
-        "e": 0.98,
-        "mn": 0.98,
-        "mx": 4.38,
-        "pmn": 0.92,
-        "mean": 3.05,
-        "frames": 38
+        "s": 0.2,
+        "e": 0.5,
+        "mn": -0.81,
+        "mx": 1.1,
+        "pmn": 0.41,
+        "mean": -0.19,
+        "frames": 41
       },
-      "reason": "nada: F0 terdeteksi nada 4, target nada 3",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3639,
+          "acc": 0.0,
+          "conf": 0.027,
+          "rr": 1.26,
+          "dist": 2.57,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8907,
+          "acc": 1.0,
+          "conf": 0.888,
+          "rr": 0.63,
+          "dist": 0.44,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "131363bebd",
+        "bytesBefore": 6764
+      }
     },
     "ph-n6": {
       "pitchSource": null,
@@ -3825,7 +6878,7 @@
     "ph-n8": {
       "pitchSource": null,
       "path": "ph-n8.mp3",
-      "durationSec": 0.71,
+      "durationSec": 0.73,
       "transcript": "吧。",
       "ok": true,
       "attempts": 3,
@@ -3836,52 +6889,109 @@
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.61,
-        "e": 2.15,
-        "mn": 1.73,
-        "mx": 4.77,
+        "s": 3.7,
+        "e": 3.51,
+        "mn": 3.37,
+        "mx": 4.68,
         "pmn": 0.0,
-        "mean": 3.11,
-        "frames": 34
+        "mean": 3.96,
+        "frames": 36
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.5,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3695,
+          "acc": 0.0,
+          "conf": 0.08,
+          "rr": 5.35,
+          "dist": 3.02,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.979,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 2.37,
+          "dist": 1.17,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "319b581bee",
+        "bytesBefore": 6380
+      }
     },
     "ph-n9": {
       "pitchSource": null,
       "path": "ph-n9.mp3",
-      "durationSec": 0.6,
-      "transcript": "酒酒。",
+      "durationSec": 0.74,
+      "transcript": " | x3: 9、9、9。",
       "ok": true,
       "attempts": 3,
-      "check": "exact",
+      "check": "exact(x3)",
       "variant": "frame X，X，X。 -> middle syllable",
       "hanzi": "九",
       "pinyin": "jiǔ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 2,
+      "toneDetected": 3,
       "f0": {
-        "s": 1.68,
-        "e": 3.93,
-        "mn": 1.36,
-        "mx": 4.06,
-        "pmn": 0.19,
-        "mean": 2.58,
-        "frames": 24
+        "s": 0.52,
+        "e": 0.37,
+        "mn": -0.78,
+        "mx": 1.17,
+        "pmn": 0.45,
+        "mean": -0.09,
+        "frames": 33
       },
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.448,
+        "before": {
+          "S": 0.1851,
+          "acc": 0.0,
+          "conf": 0.002,
+          "rr": 0.61,
+          "dist": 2.25,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9609,
+          "acc": 1.0,
+          "conf": 0.933,
+          "rr": 0.93,
+          "dist": 0.5,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "fac2dc03cc",
+        "bytesBefore": 5612
+      }
     },
     "ph-n10": {
       "pitchSource": "audio-cmn",
       "path": "ph-n10.mp3",
-      "durationSec": 0.61,
-      "transcript": "是。",
+      "durationSec": 0.69,
+      "transcript": "10。",
       "ok": true,
       "attempts": 7,
-      "check": "sound+f0",
+      "check": "exact",
       "variant": "pitch audio-cmn on existing file",
       "hanzi": "十",
       "pinyin": "shí",
@@ -3890,22 +7000,53 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 2.66,
-        "e": 4.22,
-        "mn": 2.66,
-        "mx": 4.43,
-        "pmn": 0.0,
-        "mean": 3.3,
-        "frames": 18
+        "s": 0.33,
+        "e": 3.89,
+        "mn": 0.14,
+        "mx": 4.21,
+        "pmn": 0.19,
+        "mean": 1.34,
+        "frames": 25
       },
       "reason": null,
       "pitchVersion": 1,
-      "pitchTried": 1
+      "pitchTried": 1,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.2348,
+          "acc": 0.0,
+          "conf": 0.347,
+          "rr": 0.37,
+          "dist": 1.56,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8727,
+          "acc": 1.0,
+          "conf": 0.999,
+          "rr": 0.9,
+          "dist": 0.42,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek"
+          ]
+        },
+        "sha": "18a619ed9b",
+        "bytesBefore": 5612
+      }
     },
     "ph-nihao": {
       "pitchSource": null,
       "path": "ph-nihao.mp3",
-      "durationSec": 0.84,
+      "durationSec": 0.88,
       "transcript": "你好。",
       "ok": true,
       "attempts": 1,
@@ -3918,7 +7059,37 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.043,
+        "before": {
+          "S": 0.3302,
+          "acc": 0.0,
+          "conf": 0.032,
+          "rr": 0.775,
+          "dist": 1.97,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.3567,
+          "acc": 0.0,
+          "conf": 0.051,
+          "rr": 0.745,
+          "dist": 0.3,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "sha": "e938517df4",
+        "bytesBefore": 7340
+      }
     },
     "ph-ninhao": {
       "pitchSource": null,
@@ -3941,7 +7112,7 @@
     "ph-nimenhao": {
       "pitchSource": null,
       "path": "ph-nimenhao.mp3",
-      "durationSec": 0.96,
+      "durationSec": 1.04,
       "transcript": "你们好。",
       "ok": true,
       "attempts": 1,
@@ -3954,12 +7125,44 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.333,
+        "before": {
+          "S": 0.5129,
+          "acc": 0.5,
+          "conf": 0.385,
+          "rr": 0.545,
+          "dist": 2.04,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8392,
+          "acc": 1.0,
+          "conf": 0.772,
+          "rr": 0.67,
+          "dist": 0.27,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "sha": "98e30eb276",
+        "bytesBefore": 8300
+      }
     },
     "ph-laoshihao": {
       "pitchSource": null,
       "path": "ph-laoshihao.mp3",
-      "durationSec": 1.04,
+      "durationSec": 1.12,
       "transcript": "老师好。",
       "ok": true,
       "attempts": 1,
@@ -3972,7 +7175,36 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.182,
+        "before": {
+          "S": 0.7134,
+          "acc": 0.667,
+          "conf": 0.616,
+          "rr": 0.99,
+          "dist": 2.32,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9589,
+          "acc": 1.0,
+          "conf": 0.866,
+          "rr": 1.06,
+          "dist": 0.46,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "5427cdb883",
+        "bytesBefore": 9068
+      }
     },
     "ph-zaoshanghao": {
       "pitchSource": null,
@@ -3995,7 +7227,7 @@
     "ph-xiexie": {
       "pitchSource": null,
       "path": "ph-xiexie.mp3",
-      "durationSec": 0.9,
+      "durationSec": 0.91,
       "transcript": "谢谢。",
       "ok": true,
       "attempts": 1,
@@ -4008,12 +7240,38 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.9259,
+          "acc": 1.0,
+          "conf": 0.902,
+          "rr": 1.12,
+          "dist": 2.97,
+          "short": 0,
+          "flags": []
+        },
+        "after": {
+          "S": 0.9587,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 0.91,
+          "dist": 1.31,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "6746f1d761",
+        "bytesBefore": 7916
+      }
     },
     "ph-bukeqi": {
       "pitchSource": null,
       "path": "ph-bukeqi.mp3",
-      "durationSec": 0.96,
+      "durationSec": 1.05,
       "transcript": "不客气。",
       "ok": true,
       "attempts": 1,
@@ -4026,12 +7284,41 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.5,
+        "before": {
+          "S": 0.8416,
+          "acc": 1.0,
+          "conf": 0.924,
+          "rr": 0.565,
+          "dist": 1.15,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9776,
+          "acc": 1.0,
+          "conf": 0.992,
+          "rr": 0.945,
+          "dist": 0.56,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "f4216e4acf",
+        "bytesBefore": 8492
+      }
     },
     "ph-duibuqi": {
       "pitchSource": null,
       "path": "ph-duibuqi.mp3",
-      "durationSec": 0.95,
+      "durationSec": 1.02,
       "transcript": "对不起。",
       "ok": true,
       "attempts": 1,
@@ -4044,12 +7331,41 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.389,
+        "before": {
+          "S": 0.6352,
+          "acc": 0.5,
+          "conf": 0.621,
+          "rr": 0.8,
+          "dist": 1.3,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.9151,
+          "acc": 1.0,
+          "conf": 0.752,
+          "rr": 0.955,
+          "dist": 0.84,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "5a7ca90438",
+        "bytesBefore": 8300
+      }
     },
     "ph-meiguanxi": {
       "pitchSource": null,
       "path": "ph-meiguanxi.mp3",
-      "durationSec": 1.03,
+      "durationSec": 1.05,
       "transcript": "没关系。",
       "ok": true,
       "attempts": 1,
@@ -4062,12 +7378,40 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.652,
+          "acc": 0.5,
+          "conf": 0.5,
+          "rr": 3.38,
+          "dist": 2.89,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.987,
+          "acc": 1.0,
+          "conf": 0.994,
+          "rr": 1.27,
+          "dist": 0.69,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "c5389b78bd",
+        "bytesBefore": 8876
+      }
     },
     "ph-zaijian": {
       "pitchSource": null,
       "path": "ph-zaijian.mp3",
-      "durationSec": 0.77,
+      "durationSec": 0.87,
       "transcript": "再见。",
       "ok": true,
       "attempts": 1,
@@ -4080,7 +7424,41 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null
+      "reason": null,
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.19,
+        "before": {
+          "S": 0.8608,
+          "acc": 1.0,
+          "conf": 0.995,
+          "rr": 0.62,
+          "dist": 0.72,
+          "short": 1,
+          "flags": [
+            "terlalu_pendek",
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.9688,
+          "acc": 1.0,
+          "conf": 0.998,
+          "rr": 0.88,
+          "dist": 0.4,
+          "short": 0,
+          "flags": []
+        },
+        "sha": "afdcac5d5f",
+        "bytesBefore": 6956
+      }
     }
+  },
+  "tuning": {
+    "task": "4c",
+    "replaced": 114,
+    "note": "file ber-`tuning` disetel nadanya (PSOLA, pengukur ronde 2) oleh tone-fix.yml (collection=basics)."
   }
 }

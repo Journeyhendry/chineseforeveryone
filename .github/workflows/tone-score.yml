@@ -1,0 +1,155 @@
+name: Tone score (task 4c)
+
+# Mengukur SEMUA audio P3/L3 (public/audio/hsk1) dan Tahap 0 (public/audio/basics) dengan pengukur ronde 2
+# (penyelarasan paksa MMS_FA + pengenal GBM konteks, standar docs/STANDAR-UKUR-SUARA.md 1b-1g) dan pengenal
+# kedua Whisper medium (standar 1a). Hanya laporan angka yang di-commit; audio tidak diubah.
+#   label=before -> data/hsk1/audio-tone-report.json, data/basics/audio-tone-report.json, data/hsk1/asr2-report.json
+#   label=after  -> ...-after.json (setelah tone-fix.yml)
+on:
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "before | after"
+        default: "before"
+      asr2:
+        description: "Jalankan juga pengenal kedua (Whisper medium)"
+        type: boolean
+        default: true
+  # push hanya bila workflow ini sendiri berubah (pengukuran "sebelum" pertama); pengukuran lain lewat workflow_dispatch
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - .github/workflows/tone-score.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tone-score-${{ github.ref }}-${{ inputs.label }}
+  cancel-in-progress: false
+
+env:
+  TONE_ALIGN: "1"
+  TONE_ALIGN_THREADS: "1"
+  HF_HUB_DISABLE_TELEMETRY: "1"
+
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch
+          key: mms-fa-model-v1
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r scripts/tts-hsk1/requirements-4c.txt
+          pip install -q torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Measure shard
+        run: |
+          set -euo pipefail
+          python scripts/tts-hsk1/tone_score.py score --measure-only --shard ${{ matrix.shard }} --shards 4 --procs 4 --cache parts/hsk1-${{ matrix.shard }}
+          python scripts/tts-hsk1/tone_score.py basics --measure-only --shard ${{ matrix.shard }} --shards 4 --procs 4 --cache parts/basics-${{ matrix.shard }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meas-${{ matrix.shard }}
+          path: parts/
+          retention-days: 5
+
+  asr2:
+    if: ${{ github.event_name == 'push' || inputs.asr2 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: faster-whisper-medium-v1
+      - run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q faster-whisper==1.1.1 "huggingface_hub>=0.25,<1" opencc-python-reimplemented==0.1.7 pypinyin==0.53.0 praat-parselmouth==0.4.7 numpy==1.26.4
+      - name: Second recognizer
+        run: |
+          set -euo pipefail
+          mkdir -p asr2
+          python scripts/tts-hsk1/asr2.py run --set hsk1 --shard ${{ matrix.shard }} --shards 6 --out asr2/hsk1-${{ matrix.shard }}.json
+          python scripts/tts-hsk1/asr2.py run --set basics --shard ${{ matrix.shard }} --shards 6 --out asr2/basics-${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asr2-${{ matrix.shard }}
+          path: asr2/
+          retention-days: 5
+
+  report:
+    needs: [measure, asr2]
+    if: ${{ !cancelled() && needs.measure.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LABEL: ${{ inputs.label || 'before' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -r scripts/tts-hsk1/requirements-4c.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: meas-*
+          path: ${{ runner.temp }}/meas
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: asr2-*
+          path: ${{ runner.temp }}/asr2
+          merge-multiple: true
+      - name: Reports
+        run: |
+          set -euo pipefail
+          suf=""; [ "$LABEL" = "after" ] && suf="-after"
+          python scripts/tts-hsk1/tone_score.py merge-cache --inputs "$RUNNER_TEMP"/meas/*/hsk1-*/meas.json --out "$RUNNER_TEMP/cache/meas.json"
+          python scripts/tts-hsk1/tone_score.py merge-cache --inputs "$RUNNER_TEMP"/meas/*/basics-*/basics.json --out "$RUNNER_TEMP/cache/basics.json"
+          python scripts/tts-hsk1/tone_score.py score --cache "$RUNNER_TEMP/cache" --out "data/hsk1/audio-tone-report$suf.json"
+          python scripts/tts-hsk1/tone_score.py basics --cache "$RUNNER_TEMP/cache" --out "data/basics/audio-tone-report$suf.json"
+          if ls "$RUNNER_TEMP"/asr2/*.json >/dev/null 2>&1; then
+            python scripts/tts-hsk1/asr2.py merge --inputs "$RUNNER_TEMP"/asr2/*.json --out "data/hsk1/asr2-report$suf.json"
+          fi
+      - name: Commit
+        env:
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/hsk1/audio-tone-report*.json data/basics/audio-tone-report*.json data/hsk1/asr2-report*.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Data: tone score $LABEL (task 4c) [skip ci]"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break
+              sleep $((i * 10))
+            done
+          fi

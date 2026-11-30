@@ -97,7 +97,10 @@ def rows_from_refs(doc: dict, min_spk_syl: int = MIN_SPK_SYL, relabel: bool = Tr
         cls = "syl" if r["src"] == "audio-cmn-syl" else ta.length_class(len(r["tones"]))
         for i, (t, s) in enumerate(zip(r["tones"], r["syl"])):
             c_rel = [round(x / 10 - meds[r["spk"]], 2) for x in s["c"]] if s["c"] else None
+            c0 = s.get("c0", s["c"]) if "c0" in s else s["c"]
+            c0_rel = [round(x / 10 - meds[r["spk"]], 2) for x in c0] if c0 else None
             rows.append({"tone": t, "next": nx[i], "cls": cls, "spk": r["spk"], "c_rel": c_rel, "d": s["d"], "vd": s["vd"],
+                         "c0_rel": c0_rel, "d0": s.get("d0", s["d"]), "vd0": s.get("vd0", s["vd"]),
                          "r": s["r"], "pos": i, "n": len(r["tones"]), "rid": r["id"], "text": r["text"],
                          "vf": s.get("vf"), "inn": s.get("inn"), "hn": s.get("hn"), "vs": s.get("vs"), "ve": s.get("ve")})
     return rows, meds
@@ -146,11 +149,12 @@ def train(rows: list[dict], seed: int = 0) -> tuple[dict, dict]:
     # --- ablasi GBM
     steps = [("GBM, 26 fitur kontur", ("base",)),
              ("+ konteks (nada tetangga, kontur tetangga, posisi, durasi, ringkasan ujaran)", ("base", "tones", "nbr", "pos", "dur", "utt")),
-             ("+ fitur ronde 2 (bersuara per bagian, intensitas, HNR/derit, awal-akhir bersuara)", tuple(tm.GROUPS))]
+             ("+ fitur ronde 2 (bersuara per bagian, intensitas, HNR/derit, awal-akhir bersuara)", tuple(g for g in tm.GROUPS if g != "dp")),
+             ("+ dua pemotongan (kontur DP lembah intensitas di samping kontur penyelarasan paksa)", tuple(tm.GROUPS))]
     Pfull = None
     for name, groups in steps:
         cols = tm.columns(*groups)
-        if groups == tuple(tm.GROUPS) and not np.any(X[:, tm.columns("extra")[0]:tm.columns("extra")[-1] + 1]):
+        if "extra" in groups and not np.any(X[:, tm.columns("extra")[0]:tm.columns("extra")[-1] + 1]):
             continue  # rujukan lama tanpa fitur tambahan
         P = tm.loso_proba(X[:, cols], y, spk, folds=folds)
         ab.append(_acc_row(name, P.argmax(1) + 1, y, cls))

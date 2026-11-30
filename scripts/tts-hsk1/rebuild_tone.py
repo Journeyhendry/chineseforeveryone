@@ -165,43 +165,78 @@ def resynth(src_wav: Path, dst_wav: Path, times, new_st, orig_st, syl, factors, 
 # Satu file
 # --------------------------------------------------------------------------
 
+BASICS_AUDIO = ROOT / "public" / "audio" / "basics"
+BASICS_DATA = ROOT / "data" / "basics"
+
+
 class Env:
-    def __init__(self, work: Path):
+    """collection = "hsk1" (public/audio/hsk1) atau "basics" (Tahap 0, public/audio/basics). Pengukur = pengukur ronde 2
+    (tone_score.Judge: GBM konteks + verifikasi, batas suku kata dari penyelarasan paksa bila TONE_ALIGN=1), sama dengan
+    laporan "sebelum"/"sesudah" (tone-score.yml)."""
+
+    def __init__(self, work: Path, collection: str = "hsk1", judge: bool = True):
+        self.collection = collection
         self.tpl = load_json(DATA / "tone-templates.json")
-        self.report = load_json(DATA / "audio-tone-report.json")
-        self.manifest = load_json(AUDIO / "manifest.json")
-        self.items = {i["key"]: i for i in load_json(DATA / "audio-items.json")["items"]}
+        if collection == "basics":
+            self.report = load_json(BASICS_DATA / "audio-tone-report.json")
+            self.manifest = load_json(BASICS_AUDIO / "manifest.json")
+            self.audio = BASICS_AUDIO
+            self.items = {}
+        else:
+            self.report = load_json(DATA / "audio-tone-report.json")
+            self.manifest = load_json(AUDIO / "manifest.json")
+            self.audio = AUDIO
+            self.items = {i["key"]: i for i in load_json(DATA / "audio-items.json")["items"]}
         self.words, self.casual = ts.load_lookup()
         self.med = self.report["voiceMedianSt"]
+        self.judge = ts.Judge(self.tpl) if judge else None
         self.work = work
         work.mkdir(parents=True, exist_ok=True)
 
+    def target(self, key: str) -> dict:
+        """Nada, huruf pinyin (untuk penyelarasan), suara, berkas sumber dan jenis satu file."""
+        e = self.manifest["files"][key]
+        if self.collection == "basics":
+            bt = ts.basics_tones(e["hanzi"], e["pinyin"])
+            if not bt:
+                raise RuntimeError("nada tak terurai dari pinyin")
+            return {"tones": bt[0], "letters": bt[1], "voice": "P3", "src": self.audio / e["path"], "kind": "basics-" + key.split("-")[0]}
+        it = self.items[key]
+        return {"tones": ts.item_tones(it, self.words, self.casual), "letters": ts.item_letters(it, self.words, self.casual),
+                "voice": e["voice"], "src": self.audio / e["path"], "kind": it["kind"]}
 
-def score_wav(env: Env, wav: Path, tones, voice: str):
-    snd = ta.load_sound(wav, env.work / "m.wav", sr=16000)
-    times, st, inten = ta.track(snd)
-    meas = ta.measure(times, st, inten, tones)
+
+def measure_path(env: Env, path: Path, tones, letters):
+    """Ukuran mentah satu berkas (jalur sama dengan tone_score.measure_item: analyze_file + penyelarasan)."""
+    return ta.analyze_file(path, tones, env.work / "m.wav", letters=letters)
+
+
+def summarize_meas(env: Env, meas: dict, voice: str) -> dict:
+    syl = ts.score_syllables(meas, env.med[voice], env.tpl, env.judge)
+    return {**ts.file_summary(syl, env.judge.thr if env.judge else None), "syl": syl}
+
+
+def score_wav(env: Env, wav: Path, tones, voice: str, letters=None):
+    meas = measure_path(env, wav, tones, letters)
     if meas is None:
         return None
-    syl = ts.score_syllables(meas, env.med[voice], env.tpl)
-    return {**ts.file_summary(syl), "syl": syl}
+    return summarize_meas(env, meas, voice)
 
 
 def candidates(env: Env, key: str, strengths=STRENGTHS):
-    """Hasil: (before, [(strength, wav, summary)]) -- before = ukuran file asli dengan kode yang sama."""
-    it, e = env.items[key], env.manifest["files"][key]
-    tones = ts.item_tones(it, env.words, env.casual)
-    src = AUDIO / e["path"]
-    voice = e["voice"]
-    w = env.work / "src24.wav"
-    snd24 = ta.load_sound(src, w, sr=24000)
-    times, st, inten = ta.track(snd24)
-    meas = ta.measure(times, st, inten, tones)
+    """Hasil: (before, [(strength, wav, summary)], info) -- before = ukuran file asli dengan pengukur yang sama."""
+    tg = env.target(key)
+    tones, letters, voice = tg["tones"], tg["letters"], tg["voice"]
+    if not tones:
+        raise RuntimeError("tanpa nada")
+    meas = measure_path(env, tg["src"], tones, letters)
     if meas is None:
         raise RuntimeError("tidak terukur")
+    before = summarize_meas(env, meas, voice)
     med = env.med[voice]
-    before_syl = ts.score_syllables(meas, med, env.tpl)
-    before = {**ts.file_summary(before_syl), "syl": before_syl}
+    w = env.work / "src24.wav"
+    snd24 = ta.load_sound(tg["src"], w, sr=24000)
+    times, st, _inten = ta.track(snd24)
     cls = ta.length_class(len(tones))
     mode = "shape" if cls == "sent" else "level"
     factors = stretch_factors(meas["syl"], env.tpl, cls)
@@ -211,10 +246,10 @@ def candidates(env: Env, key: str, strengths=STRENGTHS):
         new_st = target_track(st, times, meas["syl"], env.tpl, med, s, mode, cls)
         dst = env.work / f"cand-{s}.wav"
         resynth(w, dst, times, new_st, st, meas["syl"], factors, med_hz)
-        sm = score_wav(env, dst, tones, voice)
+        sm = score_wav(env, dst, tones, voice, letters)
         if sm:
             out.append((s, dst, sm))
-    return before, out, {"mode": mode, "stretch": max(factors) if factors else 1.0}
+    return before, out, {"mode": mode, "stretch": max(factors) if factors else 1.0, "al": meas.get("al", 0)}
 
 
 def pick(before: dict, cands: list, min_gain: float = MIN_GAIN):
@@ -299,9 +334,30 @@ def make_plan(report: dict, manifest: dict, sentences: int, control: int, limit:
     return plan
 
 
-def cmd_plan(a):
+def make_plan_basics(report: dict, manifest: dict, control: int) -> list[str]:
+    """Tahap 0: semua file berbendera atau gagal cek Whisper (8 item 4b/0), terburuk dulu, + kontrol acak tetap (tidak
+    berbendera). File yang sudah disetel (tuning) dilewati."""
+    files = report["files"]
+    mf = manifest["files"]
+    todo = [k for k in mf if not mf[k].get("tuning") and k in files and (files[k]["flags"] or not mf[k].get("ok"))]
+    todo.sort(key=lambda k: (mf[k].get("ok", True), files[k]["S"], k))
+    pool = [k for k in mf if k in files and not files[k]["flags"] and mf[k].get("ok") and not mf[k].get("tuning")]
+    ctrl = sorted(pool, key=lambda k: hashlib.sha1(k.encode()).hexdigest())[:control]
+    return todo + ctrl
+
+
+def plan_for(a, env_like: dict | None = None) -> list[str]:
+    if a.collection == "basics":
+        report, manifest = load_json(BASICS_DATA / "audio-tone-report.json"), load_json(BASICS_AUDIO / "manifest.json")
+        plan = make_plan_basics(report, manifest, a.control)
+        limit = int(os.environ.get("FIX_LIMIT", "0"))
+        return plan[:: max(1, len(plan) // limit)][:limit] if limit else plan
     report, manifest = load_json(DATA / "audio-tone-report.json"), load_json(AUDIO / "manifest.json")
-    plan = make_plan(report, manifest, a.sentences, a.control)
+    return make_plan(report, manifest, a.sentences, a.control)
+
+
+def cmd_plan(a):
+    plan = plan_for(a)
     per = a.per_shard
     n = min(a.max_shards, max(1, math.ceil(len(plan) / per))) if plan else 0
     log(f"[plan] {len(plan)} file ({n} shard)")
@@ -312,73 +368,106 @@ def cmd_plan(a):
 # shard (dengan Whisper)
 # --------------------------------------------------------------------------
 
+def control_keys(env: Env, a) -> set[str]:
+    """Kunci sampel kontrol (tidak berbendera) dalam rencana: dicatat di log supaya hasilnya bisa dibandingkan."""
+    rep = env.report["files"]
+    return {k for k in plan_for(a) if k in rep and not rep[k]["flags"] and env.manifest["files"][k].get("ok", True)}
+
+
+def whisper_check(env: Env, ctx, key: str, mp3: Path) -> dict:
+    """Whisper large-v3 dengan aturan cek kumpulan itu (HSK 1: build_audio.evaluate; Tahap 0: basics.Checker.check)."""
+    if env.collection == "basics":
+        e = env.manifest["files"][key]
+        r = ctx.check(mp3, {"hanzi": e["hanzi"], "pinyin": e["pinyin"]}, env.work)
+        return {"ok": bool(r["ok"]), "transcript": r["transcript"], "check": r["check"], "via": "basics", "full": r}
+    import build_audio as ba
+
+    it = env.items[key]
+    cand = ba.evaluate(ctx, it, mp3, it["speed"])
+    return {"ok": cand["ok"], "transcript": cand["transcript"], "check": cand["check"], "via": cand["via"], "dur": cand["dur"]}
+
+
 def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
-    """Satu file: kandidat -> (urut) encode -> ukur ulang -> Whisper; kandidat pertama yang lolos semuanya dipakai."""
+    """Satu file: kandidat -> (urut) encode -> ukur ulang -> volume/puncak -> Whisper; kandidat pertama yang lolos semuanya
+    dipakai. File yang sebelumnya gagal Whisper hanya diganti bila penggantinya LOLOS."""
     before, cands, info = candidates(env, key)
-    it, e = env.items[key], env.manifest["files"][key]
-    gain = SENT_MIN_GAIN if it["kind"] == "sentence" else MIN_GAIN
+    tg = env.target(key)
+    e = env.manifest["files"][key]
+    gain = SENT_MIN_GAIN if tg["kind"] == "sentence" else MIN_GAIN
     ranked = ranked_candidates(before, cands, gain)
-    res = {"key": key, "before": {k: before[k] for k in ("S", "acc", "conf", "rr", "dist", "short", "flags")},
+    res = {"key": key, "collection": env.collection, "kind": tg["kind"],
+           "before": {k: before[k] for k in ("S", "acc", "conf", "rr", "dist", "short", "flags")},
            "candidates": {str(c[0]): {k: c[2][k] for k in ("S", "acc", "conf", "rr", "short")} for c in cands}, **info}
     if not ranked:
         res["decision"] = "tetap (tidak ada kandidat yang lebih baik)"
         return res
-    tones = ts.item_tones(it, env.words, env.casual)
     notes = []
     for s, wav, _ in ranked[:3]:
         mp3 = out_dir / (key + ".mp3")
         mp3.parent.mkdir(parents=True, exist_ok=True)
         dur = encode(wav, mp3, env.work)
-        snd = ta.load_sound(mp3, env.work / "m.wav", sr=16000)
-        times, st, inten = ta.track(snd)
-        meas = ta.measure(times, st, inten, tones)
-        if not meas:
+        after = score_wav(env, mp3, tg["tones"], tg["voice"], tg["letters"])
+        if not after:
             mp3.unlink(missing_ok=True)
             notes.append(f"{s}: mp3 tidak terukur")
             continue
-        after = ts.file_summary(ts.score_syllables(meas, env.med[e["voice"]], env.tpl))
         if not ts.better(after, before, gain):
             mp3.unlink(missing_ok=True)
             notes.append(f"{s}: setelah enkode skor tidak lebih baik")
             continue
-        res["strength"], res["durationSec"] = s, dur
+        tech = ts.technical(mp3)
+        if not ts.tech_ok(tech):
+            mp3.unlink(missing_ok=True)
+            notes.append(f"{s}: volume/puncak/klik tidak lolos ({tech})")
+            continue
+        res["strength"], res["durationSec"], res["tech"] = s, dur, tech
         res["after"] = {k: after[k] for k in ("S", "acc", "conf", "rr", "dist", "short", "flags")}
         if ctx is not None:
-            import build_audio as ba
-
-            cand = ba.evaluate(ctx, it, mp3, it["speed"])
-            res["whisper"] = {"ok": cand["ok"], "transcript": cand["transcript"], "check": cand["check"], "via": cand["via"]}
-            if not cand["ok"]:
+            w = whisper_check(env, ctx, key, mp3)
+            if not w["ok"]:
                 mp3.unlink(missing_ok=True)
-                notes.append(f"{s}: Whisper tidak lolos ('{cand['transcript']}')")
-                res.pop("whisper")
+                notes.append(f"{s}: Whisper tidak lolos ('{w['transcript']}')")
                 continue
-            res["durationSec"] = cand["dur"]
-            if second is not None:
-                res["whisper2"] = {"before": second_ok(second, ctx, it, AUDIO / e["path"]), "after": second_ok(second, ctx, it, mp3)}
+            res["whisper"] = {k: v for k, v in w.items() if k != "dur"}
+            res["durationSec"] = w.get("dur", dur)
+            if second is not None and env.collection == "hsk1":
+                res["whisper2"] = {"before": second_ok(second, ctx, env.items[key], tg["src"]), "after": second_ok(second, ctx, env.items[key], mp3)}
+        elif not e.get("ok", True):
+            mp3.unlink(missing_ok=True)
+            notes.append(f"{s}: file lama gagal Whisper; tanpa Whisper tidak bisa dipastikan")
+            continue
         res["decision"] = "ganti"
         if notes:
             res["triedBefore"] = notes
         return res
-    res.pop("after", None)
-    res.pop("strength", None)
+    for k in ("after", "strength", "tech", "durationSec"):
+        res.pop(k, None)
     res["decision"] = "tetap (" + "; ".join(notes) + ")"
     return res
 
 
 def cmd_shard(a):
-    env = Env(Path(a.work) / "tmp")
-    plan = make_plan(env.report, env.manifest, a.sentences, a.control)[a.shard::a.shards]
+    env = Env(Path(a.work) / "tmp", a.collection)
+    plan = plan_for(a)[a.shard::a.shards]
+    ctrl = control_keys(env, a)
     out = Path(a.work) / "out"
     shutil.rmtree(out, ignore_errors=True)
     (out / "mp3").mkdir(parents=True)
     log(f"[shard {a.shard}/{a.shards}] {len(plan)} file")
     ctx = None
-    if not a.no_whisper:
+    if not a.no_whisper and a.collection == "basics":
+        sys.path.insert(0, str(ROOT / "scripts" / "tts-basics"))
+        import basics as bs
+
+        ctx = bs.Checker()
+        refs = [BASICS_AUDIO / e["path"] for e in env.manifest["files"].values()
+                if e.get("ok") and not e.get("pitchSource") and len(e["hanzi"]) == 1 and not e.get("tuning")]
+        ctx.set_speaker_ref(refs)  # rentang F0 P3 untuk cek nada, sama dengan basics.py (file yang tidak diubah)
+    elif not a.no_whisper:
         import build_audio as ba
 
         ctx = ba.Ctx(Path(a.work))
-    second = load_second() if (ctx is not None and os.environ.get("SECOND_RECOGNIZER", "1") == "1") else None
+    second = load_second() if (ctx is not None and a.collection == "hsk1" and os.environ.get("SECOND_RECOGNIZER", "1") == "1") else None
     results, t0 = [], time.time()
     budget = float(os.environ.get("SHARD_BUDGET_MIN", "100")) * 60
     for n, key in enumerate(plan, 1):
@@ -390,6 +479,7 @@ def cmd_shard(a):
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             r = {"key": key, "decision": f"tetap (galat: {type(e).__name__}: {str(e)[:120]})"}
+        r["control"] = key in ctrl
         results.append(r)
         b, af = r.get("before", {}), r.get("after", {})
         log(f"  {n}/{len(plan)} {key}: {r['decision']} S {b.get('S')} -> {af.get('S')} acc {b.get('acc')} -> {af.get('acc')}"
@@ -403,7 +493,65 @@ def cmd_shard(a):
 # merge
 # --------------------------------------------------------------------------
 
+def merge_basics(inputs: list[str]) -> None:
+    """Tahap 0: pasang pemenang di public/audio/basics, perbarui manifest (hasil cek Whisper basics.Checker) dan
+    data/basics/audio-issues.json (item yang kini lolos dikeluarkan), naikkan versi manifest, tulis data/basics/tone-fix-log.json."""
+    man_p = BASICS_AUDIO / "manifest.json"
+    manifest = load_json(man_p)
+    files = manifest["files"]
+    replaced, rows = 0, []
+    for d in map(Path, inputs):
+        rp = d / "results.json"
+        if not rp.exists():
+            continue
+        for r in load_json(rp):
+            if r.get("collection") != "basics":
+                continue
+            k = r["key"]
+            rows.append(r)
+            mp3 = d / "mp3" / (k + ".mp3")
+            if r["decision"] != "ganti" or k not in files or not mp3.exists():
+                continue
+            e = files[k]
+            dst = BASICS_AUDIO / e["path"]
+            before_size = dst.stat().st_size
+            shutil.copy(mp3, dst)
+            e["durationSec"] = round(float(r.get("durationSec") or e["durationSec"]), 2)
+            full = (r.get("whisper") or {}).get("full") or {}
+            for f in ("ok", "transcript", "check", "sound", "toneTarget", "toneDetected", "f0", "reason"):
+                if f in full:
+                    e[f] = full[f]
+            e["tuning"] = {"method": "psola-tone-4c", "strength": r["strength"], "mode": r["mode"], "stretch": r["stretch"],
+                           "before": r["before"], "after": r["after"], "sha": hashlib.sha1(dst.read_bytes()).hexdigest()[:10],
+                           "bytesBefore": before_size}
+            replaced += 1
+    passed = sum(1 for e in files.values() if e.get("ok"))
+    manifest["whisper"]["passed"] = passed
+    manifest["whisper"]["total"] = len(files)
+    if replaced:
+        manifest["version"] = manifest.get("version", 1) + 1
+    manifest["tuning"] = {"task": "4c", "replaced": sum(1 for e in files.values() if e.get("tuning")),
+                          "note": "file ber-`tuning` disetel nadanya (PSOLA, pengukur ronde 2) oleh tone-fix.yml (collection=basics)."}
+    man_p.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    iss_p = BASICS_DATA / "audio-issues.json"
+    iss = load_json(iss_p)
+    iss["items"] = [i for i in iss["items"] if not files.get(i["audioId"], {}).get("ok")]
+    iss["whisper"] = manifest["whisper"]
+    iss_p.write_text(json.dumps(iss, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    (BASICS_DATA / "tone-fix-log.json").write_text(json.dumps(
+        {"version": 1, "replaced": manifest["tuning"]["replaced"],
+         "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    log(f"[merge basics] diganti {replaced}; Whisper {passed}/{len(files)}; manifest versi {manifest.get('version')}")
+
+
+LOG_KEYS = ("key", "kind", "control", "decision", "strength", "mode", "stretch", "al", "before", "after", "whisper", "whisper2",
+            "candidates", "tech")
+
+
 def cmd_merge(a):
+    if a.collection == "basics":
+        merge_basics(a.inputs)
+        return
     import hsk1_items  # noqa: E402
     import make_samples as ms
 
@@ -418,6 +566,8 @@ def cmd_merge(a):
             continue
         for r in load_json(rp):
             k = r["key"]
+            if r.get("collection", "hsk1") != "hsk1":
+                continue
             if r["decision"] != "ganti" or k not in files:
                 kept += 1
                 log_rows.append(r)
@@ -461,13 +611,12 @@ def cmd_merge(a):
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     (DATA / "tone-fix-log.json").write_text(json.dumps(
         {"version": 1, "replaced": sum(1 for e in files.values() if e.get("tuning")),
-         "results": [{k: v for k, v in r.items() if k in ("key", "decision", "strength", "mode", "stretch", "before", "after", "whisper", "whisper2", "candidates")}
-                     for r in log_rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+         "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in log_rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"[merge] diganti {replaced}, tetap {kept}; manifest versi {manifest['version']}; Whisper {wh['passed']}/{wh['total']}")
 
 
 def cmd_local(a):
-    env = Env(Path(a.work))
+    env = Env(Path(a.work), a.collection, judge=not a.no_judge)
     for key in a.keys:
         r = process(env, key, Path(a.work) / "out", None)
         log(json.dumps({k: v for k, v in r.items() if k != "candidates"}, ensure_ascii=False))
@@ -489,6 +638,8 @@ def main():
         s.add_argument("--no-whisper", action="store_true")
         s.add_argument("--inputs", nargs="*", default=[])
         s.add_argument("--keys", nargs="*", default=[])
+        s.add_argument("--collection", choices=["hsk1", "basics"], default=os.environ.get("FIX_COLLECTION", "hsk1"))
+        s.add_argument("--no-judge", action="store_true", help="local: pengenal MLP ronde 1 (cepat, tanpa melatih GBM)")
         s.set_defaults(fn=fn)
     a = ap.parse_args()
     a.fn(a)

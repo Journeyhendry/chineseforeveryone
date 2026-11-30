@@ -112,8 +112,16 @@ def syl_dicts(meas: dict, med: float) -> list[dict]:
     for s in meas["syl"]:
         out.append({"tone": s["tone"], "c_rel": (np.asarray(s["c"]) - med).tolist() if s["c"] is not None else None,
                     "d": s["d"], "vd": s["vd"], "r": s["r"], "vf": s.get("vf"), "inn": s.get("inn"), "hn": s.get("hn"),
-                    "vs": s.get("vs"), "ve": s.get("ve")})
+                    "vs": s.get("vs"), "ve": s.get("ve"), **dp_fields(s, med)})
     return out
+
+
+def dp_fields(s: dict, med: float) -> dict:
+    """Kontur pemotongan DP (bila file diselaraskan, analyze_file menyimpannya di s['dp']) untuk fitur 'dp' tone_model."""
+    dp = s.get("dp")
+    if not dp or dp.get("c") is None:
+        return {}
+    return {"c0_rel": (np.asarray(dp["c"]) - med).tolist(), "d0": dp["d"], "vd0": dp["vd"]}
 
 
 def score_syllables(meas: dict, med: float, tpl: dict, judge: "Judge | None" = None) -> list[dict]:
@@ -281,7 +289,24 @@ def measure_jobs(jobs: list[tuple], sigs: dict, cached: dict, cache: Path | None
     return cached
 
 
-def measure_all(only: set[str] | None, cache: Path | None, procs: int):
+def shard_of(key: str, shards: int) -> int:
+    """Pembagian file ke shard yang stabil (tidak bergantung urutan manifest)."""
+    import hashlib
+
+    return int(hashlib.sha1(key.encode()).hexdigest()[:8], 16) % max(1, shards)
+
+
+def merge_caches(paths: list[Path], dst: Path) -> int:
+    """Gabungkan cache ukuran beberapa shard (workflow tone-score.yml) menjadi satu."""
+    out: dict = json.loads(dst.read_text(encoding="utf-8")) if dst.exists() else {}
+    for p in paths:
+        out.update(json.loads(Path(p).read_text(encoding="utf-8")))
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    dst.write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
+    return len(out)
+
+
+def measure_all(only: set[str] | None, cache: Path | None, procs: int, shard: int = 0, shards: int = 1):
     manifest = json.loads((AUDIO / "manifest.json").read_text(encoding="utf-8"))
     items = {i["key"]: i for i in json.loads((DATA / "audio-items.json").read_text(encoding="utf-8"))["items"]}
     words, casual = load_lookup()
@@ -290,6 +315,8 @@ def measure_all(only: set[str] | None, cache: Path | None, procs: int):
     al = os.environ.get("TONE_ALIGN", "0")
     for key, e in manifest["files"].items():
         if only and e["kind"] not in only:
+            continue
+        if shards > 1 and shard_of(key, shards) != shard:
             continue
         sig = f"{e['hash']}|{e.get('tuning', {}).get('method', '')}|{e.get('tuning', {}).get('sha', '')}|{SCORER_VERSION}|al{al}"
         sigs[key] = sig
@@ -420,7 +447,9 @@ def cmd_score(a):
     cache = Path(a.cache) / "meas.json" if a.cache else None
     if cache:
         cache.parent.mkdir(parents=True, exist_ok=True)
-    manifest, items, cached, skipped = measure_all(set(a.only) if a.only else None, cache, a.procs)
+    manifest, items, cached, skipped = measure_all(set(a.only) if a.only else None, cache, a.procs, a.shard, a.shards)
+    if a.measure_only:
+        return
     meas = {k: v["m"] for k, v in cached.items() if v.get("m") and k in manifest["files"]}
     med = {}
     for voice in ("P3", "L3"):
@@ -497,6 +526,8 @@ def cmd_basics(a):
     al = os.environ.get("TONE_ALIGN", "0")
     jobs, sigs, skipped = [], {}, {}
     for key, e in man["files"].items():
+        if a.shards > 1 and shard_of(key, a.shards) != a.shard:
+            continue
         bt = basics_tones(e["hanzi"], e["pinyin"])
         if not bt:
             skipped[key] = "nada tak terurai dari pinyin"
@@ -508,6 +539,8 @@ def cmd_basics(a):
         jobs.append((key, str(BASICS_AUDIO / e["path"]), bt[0], bt[1]))
     log(f"[basics] {len(jobs)} file diukur, {len(skipped)} dilewati")
     measure_jobs(jobs, sigs, cached, cache, a.procs)
+    if a.measure_only:
+        return
     meas = {k: v["m"] for k, v in cached.items() if v.get("m") and k in man["files"]}
     med = {"P3": round(voice_median(list(meas.values())), 2) if meas else 0.0}
     judge = None if a.legacy else Judge(tpl)
@@ -563,6 +596,14 @@ def main():
     b.add_argument("--out", default=str(ROOT / "data" / "basics" / "audio-tone-report.json"))
     b.add_argument("--legacy", action="store_true")
     b.set_defaults(fn=cmd_basics)
+    for p in (s, b):
+        p.add_argument("--shard", type=int, default=0)
+        p.add_argument("--shards", type=int, default=1)
+        p.add_argument("--measure-only", action="store_true", help="hanya ukur (isi cache shard), tanpa laporan")
+    mc = sub.add_parser("merge-cache")
+    mc.add_argument("--inputs", nargs="+")
+    mc.add_argument("--out", required=True)
+    mc.set_defaults(fn=lambda a: log(f"[cache] {merge_caches([Path(x) for x in a.inputs], Path(a.out))} entri -> {a.out}"))
     a = ap.parse_args()
     a.fn(a)
 

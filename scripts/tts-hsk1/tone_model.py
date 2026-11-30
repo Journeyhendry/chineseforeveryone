@@ -42,7 +42,7 @@ def utterance_stats(sib: list[dict]) -> tuple[list[float], float]:
     return [float(a.mean()), float(a.min()), float(a.max()), float(a.std())], float(sum(s["d"] for s in sib))
 
 
-GROUPS = {"base": 26, "tones": 24, "nbr": 56, "pos": 5, "dur": 5, "utt": 5, "extra": 11, "nbx": 3}
+GROUPS = {"base": 26, "tones": 24, "nbr": 56, "pos": 5, "dur": 5, "utt": 5, "extra": 11, "nbx": 3, "dp": 28}
 _OFF: dict[str, tuple[int, int]] = {}
 _o = 0
 for _k, _n in GROUPS.items():
@@ -68,6 +68,14 @@ def _ex(s) -> list[float]:
     return [*map(float, vf), *map(float, inn), float(s.get("hn") or 0) / 10, float(s.get("vs") or 0), float(s.get("ve") or 0)]
 
 
+def _dp(s) -> list[float]:
+    """Ronde 2, iterasi 2 ("dua pemotongan"): kontur + durasi dari pemotongan DP lembah intensitas (c0_rel/d0/vd0) di samping
+    kontur hasil penyelarasan paksa. Bila tidak ada (rekaman tanpa penyelarasan), sama dengan kontur utama."""
+    c = s.get("c0_rel") or s["c_rel"]
+    vd = s.get("vd0", s["vd"]) or s["vd"]
+    return [*ta.clf_features(c, max(vd, 0.01)), float(s.get("d0", s["d"])), float(vd)]
+
+
 def features(sib: list[dict], i: int, ustat=None) -> np.ndarray:
     r = sib[i]
     n = len(sib)
@@ -84,7 +92,7 @@ def features(sib: list[dict], i: int, ustat=None) -> np.ndarray:
         [i, n - 1 - i, n, float(i == n - 1), float(i == 0)],
         [r["d"], r["vd"], r["vd"] / max(r["d"], 0.03), r["r"], r["d"] / max(tot, 0.03)],
         utt, [float(cm.mean() - utt[0])],
-        _ex(r), nbx,
+        _ex(r), nbx, _dp(r),
     ]).astype(float)
     assert len(f) == N_FEATURES, (len(f), N_FEATURES)
     return f

@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "scriptVersion": 5,
   "checkVersion": 4,
   "generatedAt": "2026-11-30T01:46:25Z",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 159,
+    "passed": 162,
     "total": 162
   },
   "toneCheck": {
@@ -1387,31 +1387,68 @@
     "py-f-u": {
       "pitchSource": null,
       "path": "py-f-u.mp3",
-      "durationSec": 0.76,
-      "transcript": "呜。 | x3: 呜。呜。呜。",
-      "ok": false,
+      "durationSec": 0.79,
+      "transcript": "无。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
+      "check": "sound+f0",
       "variant": "text + 。, speed 0.85",
       "hanzi": "五",
       "pinyin": "wǔ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 4,
+      "toneDetected": 3,
       "f0": {
-        "s": 3.41,
-        "e": 1.02,
-        "mn": 0.97,
-        "mx": 4.37,
-        "pmn": 0.93,
-        "mean": 3.02,
-        "frames": 39
+        "s": 0.2,
+        "e": 0.5,
+        "mn": -0.81,
+        "mx": 1.1,
+        "pmn": 0.41,
+        "mean": -0.19,
+        "frames": 41
       },
-      "reason": "nada: F0 terdeteksi nada 4, target nada 3",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 1.0,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.3639,
+          "acc": 0.0,
+          "conf": 0.027,
+          "rr": 1.26,
+          "dist": 2.57,
+          "short": 0,
+          "flags": [
+            "nada_salah"
+          ]
+        },
+        "after": {
+          "S": 0.8907,
+          "acc": 1.0,
+          "conf": 0.888,
+          "rr": 0.63,
+          "dist": 0.44,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "131363bebd",
+        "bytesBefore": 6764
+      },
+      "copiedFrom": {
+        "audioId": "ph-n5",
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "task": "4c",
+        "reason": "bunyi sama persis (wǔ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "py-f-v": {
       "pitchSource": null,
@@ -2974,31 +3011,38 @@
     "tn-yi3": {
       "pitchSource": null,
       "path": "tn-yi3.mp3",
-      "durationSec": 0.74,
-      "transcript": "唯一。 | x3: 录音室。",
-      "ok": false,
+      "durationSec": 0.76,
+      "transcript": "红叶。 | x3: 同意。同意。同意。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X。 -> first, speed 0.85",
+      "check": "sound(x3)+f0",
+      "variant": "pitch audio-cmn on variant 6",
       "hanzi": "椅",
       "pinyin": "yǐ",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 3,
-      "toneDetected": 0,
+      "toneDetected": 3,
       "f0": {
-        "s": 4.25,
-        "e": 3.0,
-        "mn": 2.84,
-        "mx": 4.97,
+        "s": 1.89,
+        "e": 0.77,
+        "mn": 0.62,
+        "mx": 2.07,
         "pmn": 1.0,
-        "mean": 4.14,
+        "mean": 1.44,
         "frames": 39
       },
-      "reason": "nada: F0 terdeteksi tidak jelas, target nada 3",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'yi'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'yi'",
+      "copiedFrom": {
+        "audioId": "rd-yi3-6905",
+        "hanzi": "椅",
+        "pinyin": "yǐ",
+        "task": "4c",
+        "reason": "bunyi sama persis (yǐ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "tn-yi4": {
       "pitchSource": null,
@@ -4708,31 +4752,68 @@
     "rd-ji1-673a": {
       "pitchSource": null,
       "path": "rd-ji1-673a.mp3",
-      "durationSec": 0.59,
-      "transcript": "记忆。 | x3: 进。进。进。",
-      "ok": false,
+      "durationSec": 0.8,
+      "transcript": "5G。 | x3: 无稽。无稽。无稽。",
+      "ok": true,
       "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> middle syllable",
+      "check": "sound(x3)+f0",
+      "variant": "pitch audio-cmn on variant 3",
       "hanzi": "机",
       "pinyin": "jī",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 4,
+      "toneDetected": 1,
       "f0": {
-        "s": 5.32,
-        "e": 0.96,
-        "mn": 0.96,
-        "mx": 5.53,
-        "pmn": 0.8,
-        "mean": 2.8,
-        "frames": 23
+        "s": 4.78,
+        "e": 4.94,
+        "mn": 4.77,
+        "mx": 4.96,
+        "pmn": 0.44,
+        "mean": 4.82,
+        "frames": 24
       },
-      "reason": "nada: F0 terdeteksi nada 4, target nada 1",
+      "reason": null,
       "pitchVersion": 1,
       "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ji'"
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ji'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ji'",
+      "tuning": {
+        "method": "psola-tone-4c",
+        "strength": 0.75,
+        "mode": "level",
+        "stretch": 1.0,
+        "before": {
+          "S": 0.8562,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.29,
+          "dist": 0.1,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "after": {
+          "S": 0.8853,
+          "acc": 1.0,
+          "conf": 1.0,
+          "rr": 0.43,
+          "dist": 0.04,
+          "short": 0,
+          "flags": [
+            "nada_lemah"
+          ]
+        },
+        "sha": "5d0d883d6c",
+        "bytesBefore": 7148
+      },
+      "copiedFrom": {
+        "audioId": "py-i-j",
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "task": "4c",
+        "reason": "bunyi sama persis (jī); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+      }
     },
     "rd-yi3-6905": {
       "pitchSource": "audio-cmn",

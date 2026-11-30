@@ -1,37 +1,84 @@
 {
   "version": 1,
   "task": "4c",
-  "note": "Huruf contoh Tahap 0 yang diganti karena suara P3 tidak stabil untuk huruf lama (gagal BUNYI di cek Whisper large-v3 task 0 dan 14 percobaan metode A; penyetelan nada PSOLA tidak bisa memperbaiki bunyi). Pengganti = huruf HSK 1 dengan bunyi yang sama-sama mewakili materi (bunyi awal/akhir/nada ringan/radikal yang sama) dan suaranya sudah lolos cek di audio Tahap 0 atau HSK 1. Item yang gagal hanya karena NADA (五 wǔ x2, 椅 yǐ, 机 jī) tidak diganti: diperbaiki lewat tone-fix.yml (collection=basics).",
+  "note": "Huruf contoh Tahap 0 yang diganti karena suara P3 tidak stabil untuk huruf lama (gagal BUNYI di cek Whisper large-v3 task 0 dan 14 percobaan metode A; penyetelan nada PSOLA tidak bisa memperbaiki bunyi). Pengganti = huruf HSK 1 dengan bunyi yang sama-sama mewakili materi (bunyi awal/akhir/nada ringan/radikal yang sama) dan suaranya sudah lolos cek di audio Tahap 0 atau HSK 1. Item yang gagal hanya karena NADA (五 wǔ x2, 椅 yǐ, 机 jī) tidak diganti: diperbaiki lewat tone-fix.yml (collection=basics). Tiga item yang tetap gagal setelah penyetelan memakai salinan file item lain yang bunyinya sama persis dan lolos cek (aturan yang sama dengan basics.py untuk huruf+pinyin sama; 机 jī memakai bunyi 鸡 jī): lihat sharedAudio.",
   "items": [
     {
       "audioId": "py-i-w",
       "where": "pinyin.initials (bunyi awal w)",
-      "from": { "hanzi": "乌", "pinyin": "wū" },
-      "to": { "hanzi": "问", "pinyin": "wèn" },
+      "from": {
+        "hanzi": "乌",
+        "pinyin": "wū"
+      },
+      "to": {
+        "hanzi": "问",
+        "pinyin": "wèn"
+      },
       "reason": "乌 wū: Whisper mendengar 'Woof!' / 卧 wò (bunyi salah) di semua percobaan. 问 wèn juga diawali w (u + en), huruf HSK 1, suara P3-nya lolos persis (rd-wen4-95ee: transkrip '问')."
     },
     {
       "audioId": "py-f-ai",
       "where": "pinyin.finals (bunyi akhir ai)",
-      "from": { "hanzi": "爱", "pinyin": "ài" },
-      "to": { "hanzi": "菜", "pinyin": "cài" },
+      "from": {
+        "hanzi": "爱",
+        "pinyin": "ài"
+      },
+      "to": {
+        "hanzi": "菜",
+        "pinyin": "cài"
+      },
       "reason": "爱 ài: tanpa bunyi awal, P3 terdengar 喂 wèi (bunyi salah) di semua percobaan. 菜 cài memuat bunyi akhir ai dengan nada sama (4), huruf HSK 1, suara P3-nya lolos (rd-cai4-83dc)."
     },
     {
       "audioId": "tn-n-gege",
       "replaces": "tn-n-mama",
       "where": "tones.neutral (nada ringan)",
-      "from": { "hanzi": "妈妈", "pinyin": "māma" },
-      "to": { "hanzi": "哥哥", "pinyin": "gēge" },
+      "from": {
+        "hanzi": "妈妈",
+        "pinyin": "māma"
+      },
+      "to": {
+        "hanzi": "哥哥",
+        "pinyin": "gēge"
+      },
       "reason": "妈妈 māma: Whisper mendengar 那么 nàme di semua percobaan. 哥哥 gēge = pola sama (nada 1 + ringan), kata HSK 1 yang suaranya lolos persis di audio HSK 1. 妈 mā tetap ada sebagai contoh radikal 女."
     },
     {
       "audioId": "rd-xie4-8c22",
       "replaces": "rd-shei2-8c01",
       "where": "radicals 讠 (contoh huruf)",
-      "from": { "hanzi": "谁", "pinyin": "shéi" },
-      "to": { "hanzi": "谢", "pinyin": "xiè" },
+      "from": {
+        "hanzi": "谁",
+        "pinyin": "shéi"
+      },
+      "to": {
+        "hanzi": "谢",
+        "pinyin": "xiè"
+      },
       "reason": "谁 shéi: Whisper mendengar 水 shuǐ (bunyi salah) di semua percobaan. 谢 xiè juga berradikal 讠, huruf HSK 1 (谢谢)."
+    }
+  ],
+  "sharedAudio": [
+    {
+      "audioId": "py-f-u",
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "usesFileOf": "ph-n5",
+      "reason": "bunyi sama persis (wǔ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+    },
+    {
+      "audioId": "tn-yi3",
+      "hanzi": "椅",
+      "pinyin": "yǐ",
+      "usesFileOf": "rd-yi3-6905",
+      "reason": "bunyi sama persis (yǐ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
+    },
+    {
+      "audioId": "rd-ji1-673a",
+      "hanzi": "机",
+      "pinyin": "jī",
+      "usesFileOf": "py-i-j",
+      "reason": "bunyi sama persis (jī); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
     }
   ]
 }

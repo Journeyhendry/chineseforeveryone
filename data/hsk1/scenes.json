@@ -5769,6 +5769,309 @@
         "en": "In front of the gate a friend waves goodbye to Big Brother: \"下个星期见！\""
       },
       "play": "wave"
+    },
+    {
+      "wordId": "L1-0124",
+      "hanzi": "工作",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "office",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":86,"scale":1.1,"act":"arm-left"},{"id":"baba","pose":"sit","expression":"happy","x":268,"y":300}],
+          "props": [
+            {"id":"chair","x":268,"y":330,"scale":1.2},
+            {"id":"desk","x":330,"y":336,"scale":1.45,"front":true},
+            {"id":"computer","x":372,"y":235,"scale":0.95,"front":true},
+            {"id":"paper-stack","x":200,"y":235,"scale":0.9,"front":true}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":30,"w":176,"h":97,"text":"爸爸在公司工作。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik mengunjungi kantor Ayah; Ayah duduk di meja kerja di depan komputer: \"爸爸在公司工作。\"",
+        "en": "Little Sister visits Dad's office; Dad sits at his desk in front of a computer: \"爸爸在公司工作。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0316",
+      "hanzi": "上班",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home-left",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"wave","expression":"happy","x":96,"scale":1.05},{"id":"mama","pose":"waveBye","expression":"happy","x":300,"view":"side","roles":["mover","from-left"]}],
+          "props": [
+            {"id":"clock","x":220,"y":110,"value":"0800","scale":0.8},
+            {"id":"door","x":410,"y":336,"variant":"open"},
+            {"id":"handbag","x":4,"y":34,"hold":[1,"right"],"scale":1.1}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":6,"w":176,"h":97,"text":"妈妈八点去上班。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Jam dinding menunjukkan pukul delapan; Ibu membawa tas dan berjalan ke pintu. Adik melambai: \"妈妈八点去上班。\"",
+        "en": "The wall clock shows eight o'clock; Mom takes her bag and walks to the door. Little Sister waves: \"妈妈八点去上班。\""
+      },
+      "play": "move-to"
+    },
+    {
+      "wordId": "L1-0390",
+      "hanzi": "下班",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home-left",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"armsOpen","expression":"happy","x":190,"scale":1.05,"act":"char"},{"id":"baba","pose":"wave","expression":"happy","x":370,"flip":true}],
+          "props": [
+            {"id":"moon","x":72,"y":98,"scale":0.5},
+            {"id":"door","x":420,"y":336,"variant":"open"},
+            {"id":"briefcase","x":0,"y":40,"hold":[1,"right"],"scale":1.1}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":30,"w":210,"h":53,"text":"爸爸下班回家了。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Malam hari Ayah masuk rumah membawa tas kerja; Adik berlari menyambut: \"爸爸下班回家了。\"",
+        "en": "In the evening Dad comes in with his briefcase and Little Sister runs to meet him: \"爸爸下班回家了。\""
+      },
+      "play": "jump"
+    },
+    {
+      "wordId": "L1-0230",
+      "hanzi": "忙",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "office",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"shrug","expression":"surprised","x":86,"act":"char"},{"id":"mama","pose":"holdEar","expression":"surprised","x":320}],
+          "props": [
+            {"id":"phone","x":0,"y":30,"hold":[1,"left"],"scale":0.9},
+            {"id":"desk","x":320,"y":336,"scale":1.5,"front":true},
+            {"id":"laptop","x":300,"y":231,"scale":1.4,"front":true},
+            {"id":"paper-stack","x":400,"y":231,"scale":1.1,"front":true},
+            {"id":"paper-stack","x":230,"y":231,"scale":0.9,"front":true},
+            {"id":"sweat","x":368,"y":128}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":8,"w":196,"h":53,"text":"妈妈今天很忙。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu menelepon sambil bekerja di laptop dengan tumpukan kertas di meja; Kakak berkata: \"妈妈今天很忙。\"",
+        "en": "Mom is on the phone while working on her laptop, with piles of paper on the desk. Big Brother says: \"妈妈今天很忙。\""
+      },
+      "play": "shrug"
+    },
+    {
+      "wordId": "L1-0417",
+      "hanzi": "休息",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"baba","pose":"sit","expression":"happy","x":190,"y":304,"act":"head"},{"id":"gege","pose":"sit","expression":"happy","x":300,"y":304}],
+          "props": [
+            {"id":"tree","x":420,"y":270,"scale":1.2},
+            {"id":"bench","x":246,"y":336,"scale":2.6},
+            {"id":"water-bottle","x":0,"y":24,"hold":[1,"left"],"scale":0.8},
+            {"id":"sweat","x":236,"y":120},
+            {"id":"sweat","x":342,"y":126}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":14,"w":210,"h":53,"text":"我们休息一下吧。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ayah dan Kakak yang lelah dan berkeringat duduk di bangku taman; Kakak memegang sebotol air. Ayah: \"我们休息一下吧。\"",
+        "en": "Tired, sweaty Dad and Big Brother sit on a park bench; Big Brother holds a bottle of water. Dad: \"我们休息一下吧。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0335",
+      "hanzi": "事",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "kitchen",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"reach","expression":"happy","x":190,"scale":1.05,"act":"arm-left"},{"id":"mama","pose":"hold","expression":"surprised","x":300,"flip":true,"act":"head"}],
+          "props": [
+            {"id":"stove","x":410,"y":336,"scale":1.3},
+            {"id":"wok","x":30,"y":4,"hold":[1,"left"],"scale":1},
+            {"id":"steam","x":420,"y":230,"scale":0.7}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":40,"w":176,"h":97,"text":"妈妈，我有事问你。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Ibu sedang memasak di dapur; Adik menarik lengan baju Ibu: \"妈妈，我有事问你。\"",
+        "en": "Mom is cooking in the kitchen; Little Sister tugs at her sleeve: \"妈妈，我有事问你。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0235",
+      "hanzi": "没事",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "park",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"reach","expression":"surprised","x":140,"act":"arm-left"},{"id":"meimei","pose":"sit","expression":"happy","x":300,"y":336,"scale":1.05}],
+          "props": [
+            {"id":"tree","x":430,"y":270},
+            {"id":"ball","x":400,"y":336},
+            {"id":"dust","x":340,"y":330,"scale":1.4}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":176,"h":53,"text":"你没事吧？","highlight":true,"line":0},{"from":1,"x":260,"y":70,"w":196,"h":53,"text":"没事，没事！","highlight":true,"line":1}]
+        }
+      ],
+      "alt": {
+        "id": "Adik jatuh terduduk di taman; Kakak membungkuk mengulurkan tangan: \"你没事吧？\" Adik tersenyum: \"没事，没事！\"",
+        "en": "Little Sister has fallen and sits on the ground in the park; Big Brother reaches out his hand: \"你没事吧？\" She smiles: \"没事，没事！\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0028",
+      "hanzi": "病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"friend","pose":"holdObject","expression":"happy","x":110,"act":"head"},{"id":"gege","pose":"sitHold","expression":"sad","x":330,"y":300}],
+          "props": [
+            {"id":"basket","x":0,"y":40,"hold":[0,"left"],"scale":1},
+            {"id":"sofa","x":330,"y":336,"scale":1.1},
+            {"id":"blanket","x":330,"y":306,"scale":1,"front":true},
+            {"id":"mug","x":8,"y":10,"hold":[1,"left"],"scale":0.8}
+          ],
+          "bubbles": [{"from":0,"x":120,"y":8,"w":196,"h":53,"text":"你的病好了吗？","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Teman datang menjenguk membawa sekeranjang buah; Kakak duduk di sofa berselimut: \"你的病好了吗？\"",
+        "en": "A friend comes to visit with a basket of fruit; Big Brother sits on the sofa under a blanket: \"你的病好了吗？\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0329",
+      "hanzi": "生病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "room",
+      "panels": [
+        {
+          "characters": [{"id":"gege","expression":"sad","x":325,"y":228,"scale":0.9,"rotate":-90},{"id":"mama","pose":"offer","expression":"sad","x":420,"flip":true,"act":"arm-left"}],
+          "props": [
+            {"id":"bed","x":250,"y":336,"scale":1.6},
+            {"id":"blanket","x":250,"y":336,"scale":1.6,"front":true},
+            {"id":"towel","x":128,"y":226,"rotate":-90,"scale":0.85,"front":true},
+            {"id":"glass","x":-14,"y":4,"hold":[1,"left"],"color":"#D0EBFF"}
+          ],
+          "bubbles": [{"from":1,"x":10,"y":10,"w":220,"h":97,"text":"哥哥生病了，在家休息。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Kakak berbaring sakit di tempat tidur dengan kompres di dahi; Ibu membawa segelas air: \"哥哥生病了，在家休息。\"",
+        "en": "Big Brother lies sick in bed with a cool cloth on his forehead; Mom brings him a glass of water: \"哥哥生病了，在家休息。\""
+      },
+      "play": "nod"
+    },
+    {
+      "wordId": "L1-0193",
+      "hanzi": "看病",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "home",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"reach","expression":"angry","x":190,"scale":1.05,"flip":true,"act":"char"},{"id":"mama","pose":"reach","expression":"happy","x":350,"flip":true}],
+          "props": [
+            {"id":"door","x":96,"y":336},
+            {"id":"handbag","x":0,"y":30,"hold":[1,"right"]}
+          ],
+          "bubbles": [{"from":0,"x":96,"y":10,"w":200,"h":97,"text":"妈妈，我不想去看病！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik berpegangan pada pintu, tidak mau ke dokter; Ibu menggandeng tangannya dengan sabar: \"妈妈，我不想去看病！\"",
+        "en": "Little Sister clings to the door, not wanting to go to the doctor; Mom patiently holds her hand: \"妈妈，我不想去看病！\""
+      },
+      "play": "shake-head"
+    },
+    {
+      "wordId": "L1-0429",
+      "hanzi": "医生",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "clinic",
+      "panels": [
+        {
+          "characters": [{"id":"gege","pose":"bow","expression":"happy","x":140,"act":"char"},{"id":"doctor","pose":"stand","expression":"happy","x":340,"flip":true}],
+          "props": [
+            {"id":"desk","x":430,"y":336,"front":true},
+            {"id":"medicine-box","x":440,"y":266}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":196,"h":53,"text":"医生，谢谢您！","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Di ruang periksa Kakak membungkuk berterima kasih kepada dokter berjas putih: \"医生，谢谢您！\"",
+        "en": "In the doctor's room Big Brother bows to thank the doctor in a white coat: \"医生，谢谢您！\""
+      },
+      "play": "bow"
+    },
+    {
+      "wordId": "L1-0430",
+      "hanzi": "医院",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "street",
+      "panels": [
+        {
+          "characters": [{"id":"driver","pose":"point","expression":"happy","x":170,"act":"arm-left"}],
+          "props": [
+            {"id":"car","x":60,"y":336,"variant":"taxi","scale":0.8},
+            {"id":"hospital","x":370,"y":330,"scale":0.85}
+          ],
+          "bubbles": [{"from":0,"x":40,"y":20,"w":176,"h":53,"text":"医院在那边。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Sopir taksi menunjuk gedung rumah sakit bertanda palang merah di ujung jalan: \"医院在那边。\"",
+        "en": "The taxi driver points at the hospital building with a red cross at the end of the street: \"医院在那边。\""
+      },
+      "play": "point"
+    },
+    {
+      "wordId": "L1-0202",
+      "hanzi": "口",
+      "unitId": "u18",
+      "type": "comic",
+      "background": "living",
+      "panels": [
+        {
+          "characters": [{"id":"meimei","pose":"point","expression":"happy","x":96,"scale":1.15,"act":"arm-left"}],
+          "props": [
+            {"id":"family-photo","x":310,"y":202,"scale":1.15},
+            {"id":"digit","x":440,"y":300,"value":"6","scale":0.9}
+          ],
+          "bubbles": [{"from":0,"x":8,"y":20,"w":166,"h":97,"text":"我家有六口人。","highlight":true,"line":0}]
+        }
+      ],
+      "alt": {
+        "id": "Adik menunjuk foto keluarga di dinding: Kakek, Nenek, Ayah, Ibu, Kakak dan Adik, enam orang: \"我家有六口人。\"",
+        "en": "Little Sister points at the family photo on the wall: Grandpa, Grandma, Dad, Mom, Big Brother and her, six people: \"我家有六口人。\""
+      },
+      "play": "point"
     }
   ]
 }

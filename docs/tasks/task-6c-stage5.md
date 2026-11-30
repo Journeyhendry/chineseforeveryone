@@ -22,3 +22,12 @@ Audio file untuk kalimat/dialog baru (stage 3, menunggu 4c; sementara suara pera
 - Keyboard (Tab ke tombol buka, Enter/Spasi memutar), kurangi gerak = diam & balon penuh, axe 0 pelanggaran terang & gelap, tanpa scroll samping 375 px & 1920 px.
 - Halaman awal tidak bertambah berat berarti (adegan dimuat hanya saat dibuka).
 - `npm ci`, typecheck, lint, test, `check:data`, `check:visuals`, build, deploy lolos.
+
+## Hasil penilaian pemeriksa kedua (Sonnet, 2026-11-30)
+Ronde 1: 您好 / 你们好 / 早上好 nilai kewajaran 3 (apel di pasar tidak dibeli "两个"; pelayan biasa bilang 几位; di rumah cukup 早). Ronde 2 setelah diperbaiki:
+| Dialog | Kewajaran | Kejelasan | Alur |
+|---|---|---|---|
+| 您好 (您好！您要什么？ / 我要苹果。) | 4 | 4 | 5 |
+| 你们好 (你们好！几位？ / 四个人。) — 位 di luar HSK 1 | 4 | 5 | 5 |
+| 老师好 (老师好！ / 同学们好！请坐。) | 5 | 4 | 5 |
+| 早上好 (妈妈，早上好！ / 早！吃早饭吧！) | 4 | 5 | 5 |

@@ -25,6 +25,10 @@ const wordSentences = read<{ entries: SceneLinesEntry[] }>('word-sentences.json'
 errors.push(...checkAllSceneLines(scenes, wordSentences))
 const lineScenes = scenes.filter((s) => s.panels.some((p) => (p.bubbles ?? []).some((b) => b.line !== undefined))).length
 const mustLine = wordSentences.filter(mustSayLines).length
+// task 6c stage 4: every HSK 1 word has its scene
+const sceneWordIds = new Set(scenes.map((s) => s.wordId))
+const withoutScene = words.filter((w) => !sceneWordIds.has(w.id))
+for (const w of withoutScene) errors.push(`${w.id}: no scene`)
 
 const counts = countByType(visuals.items ?? [])
 console.log(`visuals.json: ${visuals.items?.length ?? 0} items for ${words.length} words`)
@@ -32,6 +36,7 @@ for (const [type, n] of Object.entries(counts)) console.log(`  ${type.padEnd(8)}
 const pairs = (visuals.items ?? []).filter((it) => it.pairWordId).length
 const props = new Set((visuals.items ?? []).flatMap((it) => it.props)).size
 console.log(`  with pairWordId: ${pairs}, distinct props: ${props}`)
+console.log(`scenes.json: ${words.length - withoutScene.length} of ${words.length} words have a scene`)
 console.log(`scenes.json: ${lineScenes} of ${scenes.length} scenes say their sentence / dialog line by line (${mustLine} must: old scenes + units ${SCENE_UNITS_DONE[0]}–${SCENE_UNITS_DONE.at(-1)})`)
 
 if (errors.length) {

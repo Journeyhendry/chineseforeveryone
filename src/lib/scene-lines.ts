@@ -18,9 +18,9 @@ export const LINE_FITS = ['keep', 'rebubble', 'redraw']
 
 /**
  * Units whose scenes are complete (task 6c stage 4): every word of these units must have a scene that
- * says its sentence / dialog. Stage 4 part A drew u17–u19; part B adds u20 and u21 here.
+ * says its sentence / dialog. Stage 4 part A drew u17–u19 and part B u20–u21, so all 21 units (300 words) are done.
  */
-export const SCENE_UNITS_DONE: readonly string[] = ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10', 'u11', 'u12', 'u13', 'u14', 'u15', 'u16', 'u17', 'u18', 'u19', 'u20']
+export const SCENE_UNITS_DONE: readonly string[] = ['u01', 'u02', 'u03', 'u04', 'u05', 'u06', 'u07', 'u08', 'u09', 'u10', 'u11', 'u12', 'u13', 'u14', 'u15', 'u16', 'u17', 'u18', 'u19', 'u20', 'u21']
 
 /** Whether a word's scene must say its lines: an old scene kept / rebubbled / redrawn, or a new scene of a finished unit. */
 export const mustSayLines = (e: SceneLinesEntry) => LINE_FITS.includes(e.scene.fit) || SCENE_UNITS_DONE.includes(e.unit)

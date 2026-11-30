@@ -49,6 +49,12 @@ function band(pts: [number, number][], w: number, fill: string, outline = true, 
 /** Group whose local origin is (x, y): the CSS idle animations (blink, wag) pivot there. */
 const pivot = (x: number, y: number, body: string) => el('g', { transform: `translate(${num(x)} ${num(y)})` }, body)
 
+/** One slanted rain streak from (x, y), `len` long and 2·w wide, as a closed path (filled, not stroked). */
+function rainStreak(x: number, y: number, len: number, w: number): string {
+  const dx = -len * 0.3
+  return `M${num(x - w)} ${num(y)}L${num(x + w)} ${num(y)}L${num(x + dx + w)} ${num(y + len)}L${num(x + dx - w)} ${num(y + len)}Z`
+}
+
 const RED = '#E5484D'
 const LEAF = '#4CAF50'
 const WOOD = '#C98B5B'
@@ -1463,13 +1469,22 @@ export const PROPS: Record<string, Draw> = {
       line(d('M', -20, -40, 'L', -10, -40, 'M', 20, -40, 'L', 10, -40), 3, 0.5),
     ].join('')
   },
-  /** A piece of clothing on a hanger; variant 'shirt' | 'dress' | 'trousers'. Origin: hook top. */
+  /** A piece of clothing on a hanger; variant 'shirt' | 'dress' | 'flower-dress' | 'trousers'. Origin: hook top. */
   garment: (o) => {
     const v = o.variant ?? 'shirt'
     const c = o.color ?? (v === 'dress' ? '#F06595' : v === 'trousers' ? '#3B5BDB' : '#74C0FC')
     const hanger = [shape(d('M', 0, -4, 'Q', 0, -14, 6, -12), 'none', { sw: 3 }), line(d('M', -26, 10, 'L', 0, -2, 'L', 26, 10), 3.5)].join('')
     let g = ''
     if (v === 'dress') g = shape(d('M', -12, 6, 'Q', 0, 12, 12, 6, 'L', 16, 40, 'L', 34, 96, 'L', -34, 96, 'L', -16, 40, 'Z'), c)
+    else if (v === 'flower-dress') {
+      // a dress with little flowers (task 6c stage 4)
+      const flower = (x: number, y: number, p: string) => [...[0, 72, 144, 216, 288].map((a) => circle(x + 4.5 * Math.cos((a * Math.PI) / 180), y + 4.5 * Math.sin((a * Math.PI) / 180), 3.6, p, { sw: 1.5 })), circle(x, y, 2.6, YELLOW, { sw: 1.5 })].join('')
+      g = [
+        shape(d('M', -12, 6, 'Q', 0, 12, 12, 6, 'L', 16, 40, 'L', 34, 96, 'L', -34, 96, 'L', -16, 40, 'Z'), o.color ?? '#A5D8FF'),
+        rect(-17, 36, 34, 8, 3, '#F06595', 2.5),
+        flower(-4, 22, WHITE), flower(-18, 62, '#F783AC'), flower(10, 58, WHITE), flower(-4, 82, '#FFD43B'), flower(20, 84, '#F783AC'),
+      ].join('')
+    }
     else if (v === 'trousers') g = [rect(-24, 8, 48, 10, 3, c), shape(d('M', -24, 16, 'L', 24, 16, 'L', 28, 100, 'L', 6, 100, 'L', 0, 40, 'L', -6, 100, 'L', -28, 100, 'Z'), c)].join('')
     else g = shape(d('M', -14, 6, 'Q', 0, 12, 14, 6, 'L', 34, 16, 'L', 28, 34, 'L', 20, 30, 'L', 20, 76, 'L', -20, 76, 'L', -20, 30, 'L', -28, 34, 'L', -34, 16, 'Z'), c)
     return g + hanger
@@ -1878,13 +1893,15 @@ export const PROPS: Record<string, Draw> = {
     const heavy = o.variant === 'heavy'
     const n = heavy ? 46 : 24
     const out: string[] = []
+    const len = heavy ? 22 : 16
+    const w = heavy ? 2 : 1.75
     for (let i = 0; i < n; i++) {
       const x = -110 + ((i * 53) % 220)
       const y = -240 + ((i * 89) % 220)
-      const len = heavy ? 22 : 16
-      out.push(`M${x} ${y}l${-len * 0.3} ${len}`)
+      out.push(rainStreak(x, y, len, w))
     }
-    return el('path', { d: out.join(''), fill: 'none', stroke: o.color ?? '#4C9BE8', 'stroke-width': heavy ? 4 : 3.5 })
+    // streaks are thin filled bands (scene strokes are always ink)
+    return el('path', { d: out.join(''), fill: o.color ?? '#4C9BE8', stroke: 'none' })
   },
   /** Falling snow: white flakes with a thin outline over a 220x240 area (origin: bottom centre). */
   snow: () => {
@@ -1944,8 +1961,8 @@ export const PROPS: Record<string, Draw> = {
     } else if (v === 'rain') {
       inside.push(`<g transform="translate(-8 -118) scale(1.25)">${PROPS.cloud({ color: '#868E96' })}</g>`)
       const streaks: string[] = []
-      for (let i = 0; i < 24; i++) streaks.push(`M${-72 + ((i * 37) % 146)} ${-108 + ((i * 53) % 88)}l-6 20`)
-      inside.push(el('path', { d: streaks.join(''), fill: 'none', stroke: '#1C7ED6', 'stroke-width': 4 }))
+      for (let c = 0; c < 8; c++) for (let r = 0; r < 4; r++) streaks.push(rainStreak(-64 + c * 19 + (r % 2) * 9, -110 + r * 24 + (c % 3) * 5, 18, 2.2))
+      inside.push(el('path', { d: streaks.join(''), fill: '#1C7ED6', stroke: 'none' }))
       inside.push(flat(-80, -24, 160, 14, '#8E9AAF'))
     } else {
       inside.push(shape(d('M', -80, -44, 'L', -40, -70, 'L', 0, -44, 'L', 0, -10, 'L', -80, -10, 'Z'), '#E9ECEF', { sw: 3 }))

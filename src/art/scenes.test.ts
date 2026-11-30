@@ -165,6 +165,14 @@ describe('task 6c: balloons say the sentence / dialog of the word', () => {
     expect(data.scenes).toHaveLength(done.reduce((n, u) => n + u.words.length, 0))
   })
 
+  it('gives all 300 HSK 1 words a scene that says its sentence / dialog (stage 4 complete)', () => {
+    expect(SCENE_UNITS_DONE).toEqual(units.map((u) => u.id))
+    expect(words.size).toBe(300)
+    const sceneIds = new Set(data.scenes.map((s) => s.wordId))
+    expect([...words.keys()].filter((id) => !sceneIds.has(id))).toEqual([])
+    expect(data.scenes).toHaveLength(300)
+  })
+
   it('catches a finished-unit word without a scene', () => {
     const e = entries.find((x) => x.scene.fit === 'new' && SCENE_UNITS_DONE.includes(x.unit))!
     expect(e).toBeTruthy()

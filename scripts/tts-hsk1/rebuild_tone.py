@@ -739,6 +739,8 @@ def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None, reve
             return False, "kembali-4b: kealamian tidak naik cukup"
         if neu_gain(old_a, old_b) < -1e-9:
             return False, "kembali-4b: nada ringan turun"
+        if old_a["short"] > old_b["short"]:
+            return False, "kembali-4b: suku kata terlalu pendek bertambah"
         return True, "kembali-4b: M2 tidak turun, kealamian naik"
     if not old_not_worse(old_a, old_b):
         return False, "pengukur lama turun"

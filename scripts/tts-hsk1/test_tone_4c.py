@@ -711,3 +711,16 @@ def test_m2_calibration_agreement():
     ag = m2.agreement(rows, "d", 0.05)
     assert ag["n"] == 4 and ag["agree3"] == 3 and ag["decisive"] == 3 and ag["agreeSign"] == 2
     assert ag["pred"]["c"] == "sama"
+
+
+def test_gate_r3_revert_rules():
+    import rebuild_tone as rb
+
+    b = {"S": 0.95, "acc": 1.0, "short": 0, "neu": 0.8}
+    a = {"S": 0.40, "acc": 0.0, "short": 0, "neu": 0.8}         # pengukur lama turun jauh: boleh untuk kembali-4b
+    m2b, m2a = {"m2": 0.5, "mos": 2.0}, {"m2": 0.5, "mos": 2.5}
+    assert rb.gate_r3(a, b, m2a, m2b, revert=True)[0]
+    assert not rb.gate_r3(a, b, {"m2": 0.5, "mos": 2.1}, m2b, revert=True)[0]   # kealamian tidak naik cukup
+    assert not rb.gate_r3(a, b, {"m2": 0.4, "mos": 2.9}, m2b, revert=True)[0]   # GOP nada turun
+    assert not rb.gate_r3({**a, "short": 1}, b, m2a, m2b, revert=True)[0]       # suku kata pendek bertambah
+    assert not rb.gate_r3({**a, "neu": 0.7}, b, m2a, m2b, revert=True)[0]       # nada ringan turun

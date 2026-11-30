@@ -216,6 +216,11 @@ class M2:
             if self.mos is None and require_mos:
                 raise RuntimeError("UTMOS wajib untuk gerbang ronde 3 tetapi tidak bisa dimuat")
 
+    def substitute(self, base: str, tone: int) -> str | None:
+        ids = sorted(self.groups.by.get((base, tone), set()))
+        inv = {i: t for t, i in self.vocab.items()}
+        return inv[ids[0]] if ids else None
+
     def naturalness(self, x: np.ndarray) -> float | None:
         if self.mos is None:
             return None
@@ -237,6 +242,9 @@ class M2:
         with torch.inference_mode():
             logits = self.model(inp).logits[0]
         logp = torch.log_softmax(logits.float(), dim=-1)
+        # huruf di luar kosakata model (mis. 椅): diganti huruf lain dengan bacaan SAMA (suku kata + nada) untuk penyelarasan;
+        # yang diukur adalah massa per nada suku kata itu, jadi pengganti berbacaan sama tidak mengubah ukuran
+        readings = [(c if c in self.vocab else self.substitute(b, t) or c, b, t) for c, b, t in readings]
         ids = [self.vocab.get(c, self.unk) for c, _, _ in readings]
         if any(i is None for i in ids) or logp.shape[0] < len(ids):
             return {"m2": None, "err": "huruf di luar kosakata / klip terlalu pendek"}

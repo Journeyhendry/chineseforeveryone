@@ -17,6 +17,25 @@ export interface BasicsBankFile {
   questions: BasicsBankQuestion[]
 }
 
+/** Kata isi sebuah arti (ID + EN), untuk mengecek arti yang bertumpang ("hello" / "hello (polite)", "speech" / "speech, words"). */
+const STOP = new Set(['the', 'and', 'for', 'with', 'yang', 'dan', 'untuk', 'dengan'])
+export function meaningWords(m: { id: string; en: string }): Set<string> {
+  const out = new Set<string>()
+  for (const t of `${m.id} ${m.en}`.toLowerCase().split(/[^\p{L}]+/u)) if (t.length >= 3 && !STOP.has(t)) out.add(t)
+  return out
+}
+export const meaningsOverlap = (a: { id: string; en: string }, b: { id: string; en: string }) => {
+  const wa = meaningWords(a)
+  return [...meaningWords(b)].some((t) => wa.has(t))
+}
+
+/** Dari `pool` (urutan dipertahankan), ambil yang artinya tidak bertumpang dengan `answer` maupun yang sudah diambil. */
+function distinct<T>(pool: readonly T[], answer: { id: string; en: string }, meaning: (x: T) => { id: string; en: string }): T[] {
+  const kept: T[] = []
+  for (const x of pool) if (!meaningsOverlap(meaning(x), answer) && kept.every((k) => !meaningsOverlap(meaning(k), meaning(x)))) kept.push(x)
+  return kept
+}
+
 /** Kode huruf untuk id (id soal hanya boleh ASCII). */
 const cp = (s: string) => [...s].map((c) => c.codePointAt(0)!.toString(16)).join('-')
 
@@ -75,8 +94,9 @@ export function buildBasicsBank(d: BasicsData, hasAudio: (item: AudioItem) => bo
       const id = `b.ri.${e.audioId}`
       const r = rngFor(id)
       const exclude = new Set([rad.radical, ...(e.also ?? [])])
-      const pool = shuffle(d.radicals.items.filter((x) => !exclude.has(x.radical)), r).map(radicalChoice)
-      out.push({ id, part: 'radikal', kind: 'radical-in', audio: hasAudio(e) ? e : undefined, prompt: { hanzi: e.hanzi, meaning: e.meaning }, ...withAnswer(radicalChoice(rad), pool, r), reveal: { hanzi: e.hanzi, pinyin: e.pinyin, meaning: e.meaning } })
+      // Soal hanya menampilkan hurufnya (arti huruf seperti "ucapan" untuk 话 bisa membocorkan radikal 讠 "ucapan, kata").
+      const pool = distinct(shuffle(d.radicals.items.filter((x) => !exclude.has(x.radical)), r), rad.meaning, (x) => x.meaning).map(radicalChoice)
+      out.push({ id, part: 'radikal', kind: 'radical-in', audio: hasAudio(e) ? e : undefined, prompt: { hanzi: e.hanzi }, ...withAnswer(radicalChoice(rad), pool, r), reveal: { hanzi: e.hanzi, pinyin: e.pinyin, meaning: e.meaning } })
     }
   }
   for (const rad of d.radicals.items) {
@@ -87,24 +107,25 @@ export function buildBasicsBank(d: BasicsData, hasAudio: (item: AudioItem) => bo
       part: 'radikal',
       kind: 'radical-meaning',
       prompt: { radical: rad.radical },
-      ...withAnswer(meaningChoice(rad.meaning), shuffle(d.radicals.items.filter((x) => x !== rad), r).map((x) => meaningChoice(x.meaning)), r),
+      ...withAnswer(meaningChoice(rad.meaning), distinct(shuffle(d.radicals.items.filter((x) => x !== rad), r), rad.meaning, (x) => x.meaning).map((x) => meaningChoice(x.meaning)), r),
       reveal: { hanzi: rad.radical, pinyin: rad.pinyin, meaning: rad.meaning },
     })
   }
 
   for (const group of [d.phrases.numbers, d.phrases.greetings] as const) {
     for (const it of group as readonly (AudioItem & { meaning: { id: string; en: string } })[]) {
+      // Pengecoh yang artinya bertumpang (你好 "hello" / 您好 "hello (polite)" / 老师好) tidak dipakai bersama.
       const others = (group as readonly (AudioItem & { meaning: { id: string; en: string } })[]).filter((x) => x !== it)
       const reveal = { hanzi: it.hanzi, pinyin: it.pinyin, meaning: it.meaning }
       const audio = hasAudio(it) ? it : undefined
       if (audio) {
         const id = `b.lm.${it.audioId}`
         const r = rngFor(id)
-        out.push({ id, part: 'ungkapan', kind: 'listen-meaning', audio, prompt: {}, ...withAnswer(meaningChoice(it.meaning), shuffle(others, r).map((x) => meaningChoice(x.meaning)), r), reveal })
+        out.push({ id, part: 'ungkapan', kind: 'listen-meaning', audio, prompt: {}, ...withAnswer(meaningChoice(it.meaning), distinct(shuffle(others, r), it.meaning, (x) => x.meaning).map((x) => meaningChoice(x.meaning)), r), reveal })
       }
       const id = `b.hm.${it.audioId}`
       const r = rngFor(id)
-      out.push({ id, part: 'ungkapan', kind: 'hanzi-meaning', audio, prompt: { hanzi: it.hanzi, pinyin: it.pinyin }, ...withAnswer(meaningChoice(it.meaning), shuffle(others, r).map((x) => meaningChoice(x.meaning)), r), reveal })
+      out.push({ id, part: 'ungkapan', kind: 'hanzi-meaning', audio, prompt: { hanzi: it.hanzi, pinyin: it.pinyin }, ...withAnswer(meaningChoice(it.meaning), distinct(shuffle(others, r), it.meaning, (x) => x.meaning).map((x) => meaningChoice(x.meaning)), r), reveal })
     }
   }
   return { version: 1, generatedBy: QUESTION_BANK_GENERATED_BY, questions: out }
@@ -132,6 +153,10 @@ export function checkBasicsBank(file: BasicsBankFile, hasAudio: (item: AudioItem
     if (new Set(q.choices.map(choiceText)).size !== q.choices.length) errors.push(`${where}: duplicate choice text`)
     if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= q.choices.length) errors.push(`${where}: answer out of range`)
     if (q.kind.startsWith('listen-') && (!q.audio || !hasAudio(q.audio))) errors.push(`${where}: listening question without audio file`)
+    const meanings = q.choices.flatMap((c) => (c.type === 'meaning' || c.type === 'radical' ? [c.meaning] : []))
+    for (let a = 0; a < meanings.length; a++) for (let b = a + 1; b < meanings.length; b++) if (meaningsOverlap(meanings[a], meanings[b])) errors.push(`${where}: choices "${meanings[a].en}" / "${meanings[b].en}" overlap in meaning`)
+    const ans = q.choices[q.answer]
+    if (q.prompt.meaning && ans && (ans.type === 'radical' || ans.type === 'meaning') && meaningsOverlap(q.prompt.meaning, ans.meaning)) errors.push(`${where}: prompt meaning gives away the answer`)
     if (q.kind !== 'sandhi') {
       const shown = [q.prompt.hanzi, q.prompt.pinyin, q.prompt.radical].filter(Boolean).join(' ')
       const answer = choiceText(q.choices[q.answer] ?? q.choices[0])

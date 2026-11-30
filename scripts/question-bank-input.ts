@@ -11,7 +11,7 @@ export const HSK1_BANK = 'data/hsk1/question-bank.json'
 export const BASICS_BANK = 'data/basics/question-bank.json'
 export const bankUrl = (path: string) => new URL(path, root)
 
-/** Unit dari public/data/hsk1 (hasil build:lessons), suara P3 dari public/audio/hsk1/index.json, adegan dari public/art/scenes. */
+/** Unit dari public/data/hsk1 (hasil build:lessons), suara P3 dari public/audio/hsk1/index.json, adegan dari public/art/scenes, jenis visual dari data/hsk1/visuals.json. */
 export function loadBankInput(): BankInput {
   const index = read<LessonIndex>('public/data/hsk1/index.json')
   const files = new Set(readdirSync(new URL('public/data/hsk1/units/', root)))
@@ -23,7 +23,8 @@ export function loadBankInput(): BankInput {
     })
   const p3 = existsSync(new URL('public/audio/hsk1/index.json', root)) ? read<{ P3: Record<string, string> }>('public/audio/hsk1/index.json').P3 : {}
   const scenes = read<{ scenes: Record<string, unknown> }>('public/art/scenes/index.json').scenes
-  return { units, hasAudio: (hanzi) => p3[hanzi] !== undefined, hasScene: (id) => scenes[id] !== undefined }
+  const visuals = new Map(read<{ items: { wordId: string; type: string }[] }>('data/hsk1/visuals.json').items.map((v) => [v.wordId, v.type]))
+  return { units, hasAudio: (hanzi) => p3[hanzi] !== undefined, hasScene: (id) => scenes[id] !== undefined, visualType: (id) => visuals.get(id) }
 }
 
 export function loadBasicsBankInput(): { data: BasicsData; hasAudio: (item: AudioItem) => boolean } {

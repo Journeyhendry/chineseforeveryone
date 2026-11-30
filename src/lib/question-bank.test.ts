@@ -2,11 +2,11 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { BASICS_BANK, bankUrl, HSK1_BANK, loadBankInput, loadBasicsBankInput } from '../../scripts/question-bank-input'
-import { buildBasicsBank, checkBasicsBank } from './basics-bank'
+import { buildBasicsBank, checkBasicsBank, meaningsOverlap } from './basics-bank'
 import { drawExam, drawSkip, EXAM_LENGTH, overlapShare, reviewCount } from './exam'
 import { isConfusable } from './confusables'
 import { emptyProgress, isUnitDone, isUnitUnlocked, normalizeProgress, recordExamOutcome, recordUnitResult } from './progress'
-import { BLANK, buildQuestionBank, checkQuestionBank, fillFor, formatQuestionBank, MIN_QUESTIONS_PER_UNIT, seedOf, type BankQuestion, type QuestionBankFile } from './question-bank'
+import { BLANK, buildQuestionBank, checkQuestionBank, fillFor, formatQuestionBank, glossInText, MIN_QUESTIONS_PER_UNIT, pictureable, replyFitsAnyway, sandhiSyllables, seedOf, type BankQuestion, type QuestionBankFile } from './question-bank'
 import { buildLexicon } from '../games/sentence'
 
 const input = loadBankInput()
@@ -66,6 +66,55 @@ describe('bank soal HSK 1', () => {
   it('seedOf stabil', () => {
     expect(seedOf('hm.L1-0001')).toBe(seedOf('hm.L1-0001'))
     expect(seedOf('hm.L1-0001')).not.toBe(seedOf('hm.L1-0002'))
+  })
+})
+
+describe('aturan pemeriksa bank soal (ronde 2)', () => {
+  const byHanzi = (h: string) => [...words.values()].find((w) => w.hanzi === h)!
+  const has = (id: string) => bank.some((q) => q.id === id)
+
+  it('soal nada melewati suku kata yang berubah nada (3+3, 一, 不)', () => {
+    expect([...sandhiSyllables(byHanzi('你好'))]).toEqual([0])
+    expect([...sandhiSyllables(byHanzi('水果'))]).toEqual([0])
+    expect([...sandhiSyllables(byHanzi('不客气'))]).toEqual([0])
+    expect([...sandhiSyllables(byHanzi('妈妈'))]).toEqual([])
+    for (const id of ['tn.L1-0517.0', 'tn.L1-0251.0', 'tn.L1-0530.0', 'tn.L1-0346.0', 'tn.L1-0512.0']) expect(has(id), id).toBe(false)
+    for (const q of bank.filter((x) => x.kind === 'tone')) expect(sandhiSyllables(words.get(q.wordId)!).has(q.syllable!), q.id).toBe(false)
+  })
+
+  it('arti pengecoh yang tertulis di terjemahan terdeteksi', () => {
+    expect(glossInText(byHanzi('电话'), { id: 'Berhenti main ponsel!', en: 'Stop playing on your phone!' })).toBe(true)
+    expect(glossInText(byHanzi('真'), { id: 'Aku merasa panas sekali.', en: 'I feel really hot.' })).toBe(true)
+    // Sengaja ketat: satu kata arti yang sama ("laki", "brother") sudah cukup untuk menolak pengecoh.
+    expect(glossInText(byHanzi('弟弟'), { id: 'Kakak laki-laki di mana?', en: "Where's big brother?" })).toBe(true)
+    expect(glossInText(byHanzi('猫'), { id: 'Kakak laki-laki di mana?', en: "Where's big brother?" })).toBe(false)
+  })
+
+  it('soal gambar hanya untuk kata yang bisa digambar', () => {
+    expect(pictureable(byHanzi('的'), input.visualType(byHanzi('的').id))).toBe(false)
+    expect(pictureable(byHanzi('件'), input.visualType(byHanzi('件').id))).toBe(false)
+    expect(pictureable(byHanzi('三'), input.visualType(byHanzi('三').id))).toBe(false)
+    for (const id of ['pic.L1-0067', 'pic.L1-0510', 'pic.L1-0128', 'pic.L1-0340', 'pic.L1-0193']) expect(has(id), id).toBe(false)
+    // Pasangan arti dekat tidak pernah jadi pengecoh satu sama lain (上学/学校, 到/来, 电话/手机 …).
+    const choices = (id: string) => bank.find((q) => q.id === id)?.choices.map((c) => words.get(c)!.hanzi) ?? []
+    expect(choices('pic.L1-0323')).not.toContain('学校')
+    expect(choices('pic.L1-0064')).not.toContain('来')
+    expect(choices('pic.L1-0078')).not.toContain('手机')
+  })
+
+  it('pengecoh dialog bukan balasan yang juga pas', () => {
+    expect(replyFitsAnyway('给你。', '好！')).toBe(true)
+    expect(replyFitsAnyway('你几点吃饭？', '六点。')).toBe(true)
+    expect(replyFitsAnyway('你要哪本？', '这本！')).toBe(true)
+    expect(replyFitsAnyway('对不起！', '没关系！')).toBe(true)
+    expect(replyFitsAnyway('你是哪国人？', '我在书店。')).toBe(false)
+    for (const id of ['dlg.n-u01.1', 'dlg.n-u10.4', 'dlg.n-u03.1', 'dlg.n-u07.4', 'dlg.n-u17.3']) expect(has(id), id).toBe(false)
+  })
+
+  it('Tahap 0: arti bertumpang terdeteksi', () => {
+    expect(meaningsOverlap({ id: 'halo', en: 'hello' }, { id: 'halo (sopan)', en: 'hello (polite)' })).toBe(true)
+    expect(meaningsOverlap({ id: 'ucapan', en: 'speech' }, { id: 'ucapan, kata', en: 'speech, words' })).toBe(true)
+    expect(meaningsOverlap({ id: 'satu', en: 'one' }, { id: 'dua', en: 'two' })).toBe(false)
   })
 })
 

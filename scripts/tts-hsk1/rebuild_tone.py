@@ -722,11 +722,24 @@ def neu_gain(after: dict, before: dict) -> float:
     return float(after["neu"]) - float(before["neu"])
 
 
-def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None) -> tuple[bool, str]:
+MOS_REVERT = 0.3  # kembali ke versi 4b hanya bila kealamian (UTMOS) naik jelas dan GOP nada M2 tidak turun
+
+
+def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None, revert: bool = False) -> tuple[bool, str]:
     """Aturan ronde 3: ganti hanya bila pengukur lama TIDAK lebih buruk, M2 TIDAK lebih buruk, dan (M2 membaik ATAU nada
-    ringan membaik). Hasil (lolos?, alasan)."""
+    ringan membaik). revert=True (kembali ke file 4b sebelum penyetelan, khusus butir bernada ringan yang dirusak penyetelan
+    lama): dipilih oleh pengukur BARU saja -- M2 tidak turun, kealamian naik >= MOS_REVERT, nada ringan tidak turun.
+    Hasil (lolos?, alasan)."""
     import tone_m2
 
+    if revert:
+        if not tone_m2.not_worse(m2_a, m2_b):
+            return False, "kembali-4b: M2 turun"
+        if (m2_a or {}).get("mos") is None or (m2_b or {}).get("mos") is None or m2_a["mos"] < m2_b["mos"] + MOS_REVERT:
+            return False, "kembali-4b: kealamian tidak naik cukup"
+        if neu_gain(old_a, old_b) < -1e-9:
+            return False, "kembali-4b: nada ringan turun"
+        return True, "kembali-4b: M2 tidak turun, kealamian naik"
     if not old_not_worse(old_a, old_b):
         return False, "pengukur lama turun"
     if not tone_m2.not_worse(m2_a, m2_b):
@@ -838,7 +851,7 @@ def process_r3(env: Env, key: str, out_dir: Path, ctx=None, m2=None, transplant=
     rd = readings_for(env, key)
     m2_b = m2.score(tg["src"], rd) if m2 is not None else None
     res["m2Before"] = {k: v for k, v in (m2_b or {}).items() if k != "syl"} or None
-    ok = [c for c in cands if old_not_worse(c["sm"], before)]
+    ok = [c for c in cands if old_not_worse(c["sm"], before) or (c["name"] == "kembali-4b" and 0 in tg["tones"])]
     if not ok:
         res["decision"] = "tetap (semua kandidat menurunkan pengukur lama)"
         return res
@@ -860,7 +873,7 @@ def process_r3(env: Env, key: str, out_dir: Path, ctx=None, m2=None, transplant=
             notes.append(f"{c['name']}: rentang {after.get('rrMax')} > {lim:.2f} x rujukan")
             continue
         m2_a = m2.score(mp3, rd) if m2 is not None else None
-        good, why = gate_r3(after, before, m2_a, m2_b) if m2 is not None else (old_not_worse(after, before) and neu_gain(after, before) >= NEU_GAIN, "tanpa M2 (uji lokal)")
+        good, why = gate_r3(after, before, m2_a, m2_b, revert=c["name"] == "kembali-4b") if m2 is not None else (old_not_worse(after, before) and neu_gain(after, before) >= NEU_GAIN, "tanpa M2 (uji lokal)")
         c.update(after=after, m2=m2_a, mp3p=mp3, why=why)
         if not good:
             notes.append(f"{c['name']}: {why}")

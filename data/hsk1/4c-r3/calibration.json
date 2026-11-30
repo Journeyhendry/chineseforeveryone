@@ -736,130 +736,216 @@
   }
  },
  "note": "agree3 = vonis 3 arah sama dengan pemilik (pita 'sama' = |delta| <= band); agreeSign = arah benar pada butir yang pemilik pilih sebelum/sesudah. Butir sedikit (25): selang kepercayaan lebar (+-19 poin).",
+ "grid": {
+  "0.3": {
+   "accepted": 10,
+   "ownerAfter": 9,
+   "ownerBefore": 1,
+   "ownerSame": 0
+  },
+  "0.5": {
+   "accepted": 13,
+   "ownerAfter": 9,
+   "ownerBefore": 1,
+   "ownerSame": 3
+  },
+  "0.7": {
+   "accepted": 14,
+   "ownerAfter": 9,
+   "ownerBefore": 2,
+   "ownerSame": 3
+  }
+ },
+ "mosGuard": {
+  "tol": 0.3,
+  "accepted": 12,
+  "ownerAfter": 10,
+  "ownerBeforeRejected": 3
+ },
  "gate": {
   "rows": [
    {
     "id": "word-slow-L1-0212",
     "owner": "sesudah",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "dialog-n-u03-03",
     "owner": "sama",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": true
    },
    {
     "id": "word-L1-0119",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "ph-n9",
     "owner": "sama",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "sentence-4956714",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": true
    },
    {
     "id": "py-i-n",
     "owner": "sesudah",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "casual-c-u07-07",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "py-i-g",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "tn-ma3",
     "owner": "sesudah",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "ph-n5",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
+   },
+   {
+    "id": "word-L1-0325",
+    "owner": "sesudah",
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "dialog-n-u05-05",
     "owner": "sesudah",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": true,
+    "m2Improves": false
    },
    {
     "id": "word-L1-0381",
     "owner": "sama",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": true
    },
    {
     "id": "word-L1-0118",
     "owner": "sebelum",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": true
    },
    {
     "id": "word-L1-0245",
     "owner": "sama",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "py-f-e",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "word-slow-L1-0245",
     "owner": "sesudah",
-    "gate": "tolak"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "rd-ji1-673a",
     "owner": "sebelum",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "word-L1-0425",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": true
    },
    {
     "id": "py-f-u",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "word-L1-0199",
     "owner": "sama",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "sentence-4147188",
     "owner": "sebelum",
-    "gate": "sesudah"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    },
    {
     "id": "rd-bian1-8fb9",
     "owner": "sesudah",
-    "gate": "sesudah"
+    "gate": "sesudah",
+    "m2NotWorse": true,
+    "m2Improves": true
    },
    {
     "id": "casual-slow-c-u03-07",
     "owner": "sebelum",
-    "gate": "tolak"
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
+   },
+   {
+    "id": "tn-yi3",
+    "owner": "sama",
+    "gate": "tolak",
+    "m2NotWorse": false,
+    "m2Improves": false
    }
   ],
-  "n": 23,
-  "agree": 13,
-  "agreeRate": 0.565,
-  "passed": 14,
-  "ownerAfterAmongPassed": 9,
-  "ownerBeforeRejected": 1,
+  "n": 25,
+  "agree": 17,
+  "agreeRate": 0.68,
+  "passed": 9,
+  "ownerAfterAmongPassed": 8,
+  "ownerBeforeRejected": 3,
   "ownerBefore": 4
  }
 }

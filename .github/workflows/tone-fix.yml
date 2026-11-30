@@ -3,6 +3,10 @@ name: Tone fix (task 4c)
 # Memperbaiki nada/durasi file P3/L3 yang berbendera (data/hsk1/audio-tone-report.json) lewat PSOLA,
 # memverifikasi tiap file pengganti dengan Whisper large-v3 (fungsi evaluate() build_audio.py), lalu
 # mengganti file hanya bila skor membaik dan Whisper tidak turun. Terpisah dari build-audio.yml.
+# Ronde 3 (round=3, docs/tasks/task-4c.md): rencana dari data/hsk1/4c-r3/*report-before.json (tone-score.yml label=r3);
+#   sumber = file sebelum penyetelan 4c (git, fetch-depth 0); nada ringan tidak pernah memakai templat nada 1-4; rentang
+#   <= 1,3x rujukan; gerbang = pengukur lama tidak turun + M2 (tone_m2.py) tidak turun + (M2 naik atau nada ringan naik)
+#   + Whisper large-v3 + volume; Tahap 0: coba pindah kontur rekaman asli ke suara P3 untuk 五/椅/机鸡.
 on:
   workflow_dispatch:
     inputs:
@@ -25,6 +29,12 @@ on:
         description: "Jangan commit hasil (hanya periksa jalur kerja)"
         type: boolean
         default: false
+      round:
+        description: "2 (penyetelan ronde 1-2) | 3 (ronde 3: nada ringan, batas rentang, gerbang M2)"
+        default: "2"
+      max_shards:
+        description: "Jumlah shard paling banyak"
+        default: "12"
   push:
     branches-ignore:
       - main
@@ -49,6 +59,7 @@ env:
   FIX_CONTROL: ${{ inputs.control || '80' }}
   # push ke cabang = uji asap saja (24 file, tanpa commit hasil); jalan sungguhan hanya lewat workflow_dispatch
   FIX_LIMIT: ${{ inputs.limit || (github.event_name == 'push' && '24' || '0') }}
+  FIX_ROUND: ${{ inputs.round || '2' }}
 
 jobs:
   plan:
@@ -72,7 +83,7 @@ jobs:
       - id: plan
         run: |
           set -euo pipefail
-          json="$(python scripts/tts-hsk1/rebuild_tone.py plan)"
+          json="$(python scripts/tts-hsk1/rebuild_tone.py plan --max-shards ${{ inputs.max_shards || '12' }})"
           echo "$json"
           echo "count=$(echo "$json" | python -c 'import json,sys; print(json.load(sys.stdin)["count"])')" >> "$GITHUB_OUTPUT"
           echo "shards=$(echo "$json" | python -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["shards"]))')" >> "$GITHUB_OUTPUT"
@@ -91,6 +102,8 @@ jobs:
       WORK: ${{ github.workspace }}/.tone-work
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ inputs.round == '3' && '0' || '1' }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -110,6 +123,15 @@ jobs:
           restore-keys: |
             tts-hsk1-whisper-large-v3-${{ runner.os }}-
             tts-hsk1-${{ runner.os }}-
+      - name: Cache second measurer (ronde 3)
+        if: ${{ inputs.round == '3' }}
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/huggingface/hub/models--jonatasgrosman--wav2vec2-large-xlsr-53-chinese-zh-cn
+            ~/.cache/torch/hub
+            ~/.cache/audio-cmn
+          key: tone-fix-m2-v1
       - name: Install Python packages
         run: |
           set -euo pipefail
@@ -117,6 +139,7 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install --upgrade pip
           "$RUNNER_TEMP/venv/bin/pip" install -r scripts/tts-hsk1/requirements.txt
           "$RUNNER_TEMP/venv/bin/pip" install torchaudio==2.5.1 scikit-learn==1.5.2 --extra-index-url https://download.pytorch.org/whl/cpu
+          if [ "$FIX_ROUND" = "3" ]; then "$RUNNER_TEMP/venv/bin/pip" install transformers==4.46.3; fi
       - name: Tune and verify shard ${{ matrix.shard }}
         run: |
           set -euo pipefail
@@ -169,10 +192,11 @@ jobs:
           for f in data/hsk1/tone-fix-log.json data/basics/tone-fix-log.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
+          if [ -d data/hsk1/4c-r3 ]; then git add data/hsk1/4c-r3; fi
           if git diff --cached --quiet; then
             echo "No changes"
           else
-            git commit -m "Data: tone-tuned $FIX_COLLECTION audio (task 4c)"
+            git commit -m "Data: tone-tuned $FIX_COLLECTION audio (task 4c, ronde $FIX_ROUND)"
             for i in 1 2 3 4 5; do
               git pull --rebase origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break
               sleep $((i * 10))

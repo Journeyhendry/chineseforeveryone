@@ -461,10 +461,189 @@ Untuk kata 2 suku kata, tebak nada suku kata <strong>pertama</strong>. Di antara
         f" -> {OUT.relative_to(ROOT)}; sebelum: {len(list(BEFORE_DIR.glob('*.mp3')))} file, {sz / 1e3:.0f} KB")
 
 
+# --------------------------------------------------------------------------
+# Ronde 3: uji ulang terarah (bagian baru; bagian lama halaman tidak dibangun ulang)
+# --------------------------------------------------------------------------
+
+R3_DIR = AUDIO / "tone-samples" / "r3-before"
+R3_QUOTA = (("ringan", 14), ("nada3", 8), ("rentang", 3), ("kontrol", 5))
+R3_GROUP_NAME = {"ringan": "nada ringan (了 吗 呢 们 子 ...)", "nada3": "nada 3", "rentang": "rentang dibatasi (它 歌 课)",
+                 "kontrol": "kontrol (sudah lolos, bukan nada ringan)"}
+RANGE_CASES = {"dialog-n-u05-05", "word-L1-0119", "word-L1-0199"}
+M_START, M_END = "<!-- ronde3:mulai -->", "<!-- ronde3:selesai -->"
+
+
+def r3_candidates() -> list[dict]:
+    """Semua file yang sekarang BERBEDA dari versi sebelum penyetelan 4c (versi asli dari git / tone-samples/before)."""
+    import rebuild_tone as rb
+
+    man = load(AUDIO / "hsk1" / "manifest.json")["files"]
+    bman = load(AUDIO / "basics" / "manifest.json")["files"]
+    items = {i["key"]: i for i in load(DATA / "audio-items.json")["items"]}
+    words, casual = ts.load_lookup()
+    owner = {p["id"]: p for p in load(DATA / "4c-r3" / "owner-ab-r2.json")["pairs"]}
+    out = []
+    for coll, mf in (("hsk1", man), ("basics", bman)):
+        for k, e in mf.items():
+            tu = e.get("tuning")
+            if not tu or tu.get("method") == "revert-4b-r3":
+                continue
+            if coll == "hsk1":
+                if k not in items:
+                    continue
+                tones = ts.item_tones(items[k], words, casual) or []
+                text, py, rel = e["text"], items[k].get("pinyin") or "", f"public/audio/hsk1/{e['path']}"
+            else:
+                bt = ts.basics_tones(e["hanzi"], e["pinyin"])
+                tones, text, py, rel = (bt[0] if bt else []), e["hanzi"], e["pinyin"], f"public/audio/basics/{e['path']}"
+            if 0 in tones:
+                g = "ringan"
+            elif k in RANGE_CASES:
+                g = "rentang"
+            elif 3 in tones or (len(tones) >= 2 and tones[0] == 2 and tones[1] == 3):
+                g = "nada3"
+            else:
+                g = "kontrol"
+            r3 = tu.get("round") == 3
+            if g == "kontrol" and (r3 or owner.get(k, {}).get("owner") != "sesudah"):
+                continue  # kontrol = butir bukan nada ringan yang pemilik sudah pilih "sesudah" di ronde 2 dan tidak diubah lagi
+            if g in ("ringan", "nada3", "rentang") and not r3 and g != "nada3":
+                continue
+            out.append({"id": k, "coll": coll, "g": g, "text": text, "pinyin": py, "rel": rel, "kind": e.get("kind", "basics"),
+                        "tuning": tu, "r3": r3, "ownerR2": owner.get(k, {}).get("owner"), "bytesBefore": tu.get("bytesBefore")})
+    return out
+
+
+def r3_select(cands: list[dict]) -> list[dict]:
+    """Kuota per kelompok; dalam kelompok berselang-seling per jenis (kata, pelan, ungkapan, kalimat, dialog, adegan, Tahap 0),
+    butir ronde 3 dulu, urutan tetap (sha1 kunci)."""
+    out = []
+    for g, n in R3_QUOTA:
+        pool = sorted([c for c in cands if c["g"] == g], key=lambda c: (not c["r3"], stable(c["id"])))
+        by_kind: dict = {}
+        for c in pool:
+            by_kind.setdefault(c["kind"], []).append(c)
+        kinds = sorted(by_kind, key=lambda k: (not by_kind[k][0]["r3"], k))
+        took = []
+        while len(took) < n and any(by_kind.values()):
+            for k in kinds:
+                if by_kind[k] and len(took) < n:
+                    took.append(by_kind[k].pop(0))
+        out += took
+    return out
+
+
+def r3_before_bytes(c: dict) -> bytes | None:
+    import rebuild_tone as rb
+
+    p = BEFORE_DIR / f"{c['id']}.mp3"
+    if p.exists():
+        return p.read_bytes()
+    cur = (ROOT / c["rel"]).read_bytes()
+    got = rb.pretune_bytes(c["rel"], c["bytesBefore"], cur)
+    return got[0] if got else None
+
+
+def r3_nums(tu: dict) -> str:
+    b, a = tu.get("before") or {}, tu.get("after") or {}
+    if tu.get("round") != 3:
+        return f"Ronde 2 (tidak diubah di ronde 3) · pengukur lama: skor {b.get('S', 0):.2f} → {a.get('S', 0):.2f}"
+    bits = [f"pengukur lama: skor {b.get('S', 0):.2f} → {a.get('S', 0):.2f}"]
+    if a.get("neu") is not None:
+        bits.append(f"nada ringan {b.get('neu') or 0:.2f} → {a['neu']:.2f}")
+    mb, ma = tu.get("m2Before") or {}, tu.get("m2After") or {}
+    if ma.get("m2") is not None and mb.get("m2") is not None:
+        bits.append(f"pengukur kedua {mb['m2']:.2f} → {ma['m2']:.2f}")
+    return "Ronde 3 · " + " · ".join(bits)
+
+
+R3_JS = r"""
+(function(){
+var D=JSON.parse(document.getElementById('r3-data').textContent);var NAMES=JSON.parse(document.getElementById('r3-names').textContent);
+var el=document.getElementById('r3ab');var st={i:0,list:[],res:[]};var cur=null;
+function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function start(){st.list=shuffle(D.map(function(p){return {id:p.id,g:p.g,after:p.after,before:p.before,afterIsA:Math.random()<0.5};}));st.i=0;st.res=[];show();}
+function show(){if(st.i>=st.list.length){done();return;}var p=st.list[st.i];var a=p.afterIsA?p.after:p.before,b=p.afterIsA?p.before:p.after;
+el.innerHTML='<p class="prog">Pasangan '+(st.i+1)+' dari '+st.list.length+'</p><div class="btns"><button type="button" class="r3play" data-src="'+a+'">▶ Suara A</button><button type="button" class="r3play" data-src="'+b+'">▶ Suara B</button></div>'+
+'<p>Mana yang <strong>nadanya lebih jelas dan wajar</strong>?</p><div class="choices"><button type="button" data-c="A">A lebih baik</button><button type="button" data-c="B">B lebih baik</button><button type="button" data-c="=">Sama saja</button></div>';
+el.querySelectorAll('button.r3play').forEach(function(btn){btn.addEventListener('click',function(){play(btn.getAttribute('data-src'));});});
+el.querySelectorAll('button[data-c]').forEach(function(btn){btn.addEventListener('click',function(){var c=btn.getAttribute('data-c');var pick=c==='='?'sama':((c==='A')===p.afterIsA?'sesudah':'sebelum');st.res.push({id:p.id,g:p.g,pick:pick});st.i++;show();});});}
+function cnt(rs){var s=0,b=0,q=0;rs.forEach(function(r){if(r.pick==='sesudah')s++;else if(r.pick==='sebelum')b++;else q++;});return {n:rs.length,s:s,b:b,q:q,p:rs.length?Math.round(100*s/rs.length):0};}
+function done(){var all=cnt(st.res);var groups=Object.keys(NAMES).map(function(g){var c=cnt(st.res.filter(function(r){return r.g===g;}));return {g:g,c:c};}).filter(function(x){return x.c.n>0;});
+var neu=groups.filter(function(x){return x.g==='ringan';})[0];var neuP=neu?neu.c.p:0;var pass=all.p>=70&&neuP>=60;
+var per=groups.map(function(x){return NAMES[x.g]+': sesudah '+x.c.s+'/'+x.c.n+' ('+x.c.p+'%), sebelum '+x.c.b+', sama '+x.c.q;}).join('
+');
+var txt='Uji A/B ronde 3 (samples-tone.html), '+new Date().toISOString().slice(0,10)+'
+'+all.n+' pasangan: sesudah '+all.s+' ('+all.p+'%), sebelum '+all.b+', sama '+all.q+'
+'+per+'
+Lolos (sesudah >= 70% DAN nada ringan >= 60%): '+(pass?'YA':'TIDAK')+'
+Rinci: '+st.res.map(function(r){return r.id+'='+r.pick;}).join(', ');
+el.innerHTML='<p class="res">Selesai. Versi baru dipilih '+all.s+' dari '+all.n+' kali ('+all.p+'%). Kelompok nada ringan: '+neuP+'%.</p><p>Salin teks ini dan kirim ke Claude:</p><textarea readonly>'+txt+'</textarea><div class="btns"><button type="button" class="primary" id="r3-copy">Salin</button><button type="button" id="r3-again">Ulangi uji</button></div>';
+var ta=el.querySelector('textarea');document.getElementById('r3-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
+document.getElementById('r3-again').addEventListener('click',start);}
+document.getElementById('r3-start').addEventListener('click',start);
+})();
+"""
+
+
+def build_round3(args):
+    sel = r3_select(r3_candidates())
+    R3_DIR.mkdir(parents=True, exist_ok=True)
+    for old in R3_DIR.glob("*.mp3"):
+        old.unlink()
+    rows, cards = [], []
+    for c in sel:
+        data = r3_before_bytes(c)
+        if not data or data == (ROOT / c["rel"]).read_bytes():
+            log(f"[r3] {c['id']}: versi sebelum 4c tidak ada / sama, dilewati")
+            continue
+        (R3_DIR / f"{c['id']}.mp3").write_bytes(data)
+        before = f"audio/tone-samples/r3-before/{c['id']}.mp3"
+        after = c["rel"].removeprefix("public/")
+        rows.append({"id": c["id"], "g": c["g"], "before": before, "after": after})
+        tag = R3_GROUP_NAME[c["g"]]
+        cards.append(f'<article class="card"><div class="title"><span class="hz" lang="zh-CN">{h(c["text"])}</span><span>{h(c["pinyin"])}</span>'
+                     f'<span class="tag">{h(tag)}</span></div><div class="btns"><button type="button" class="play" data-src="{h(before)}">▶ Sebelum (asli)</button>'
+                     f'<button type="button" class="play after" data-src="{h(after)}">▶ Sesudah</button></div><p class="small">{h(r3_nums(c["tuning"]))}</p></article>')
+    counts = {g: sum(1 for r in rows if r["g"] == g) for g, _ in R3_QUOTA}
+    block = f"""{M_START}
+<h2 id="ronde3">4. Ronde 3: uji ulang terarah ({len(rows)} pasangan)</h2>
+<div class="box howto"><p><strong>Ini bagian baru.</strong> Setelah uji A/B Anda (60 %), suku kata nada ringan (了 吗 呢 们 子 ...) diukur terpisah dan disetel dengan cara lain, rentang nada dibatasi, dan ada pengukur kedua. Tiap pasangan: versi ASLI (sebelum penyetelan) dan versi SEKARANG, diacak tanpa label.</p>
+<p>Kelompok: {", ".join(f"{R3_GROUP_NAME[g]} {n}" for g, n in counts.items() if n)}. Syarat lolos: versi baru dipilih minimal 70 % DAN kelompok nada ringan minimal 60 %.</p></div>
+<div class="box test" id="r3ab"><p>Dengarkan A dan B, pilih yang nadanya lebih jelas dan wajar. Di akhir, salin hasilnya dan kirim ke Claude.</p>
+<div class="btns"><button type="button" class="primary" id="r3-start"{' disabled' if not rows else ''}>Mulai uji ronde 3</button></div></div>
+<details><summary>Lihat daftar pasangan ronde 3 (dengarkan bebas)</summary><div class="grid2">{''.join(cards)}</div></details>
+<script type="application/json" id="r3-data">{json.dumps(rows, ensure_ascii=False)}</script>
+<script type="application/json" id="r3-names">{json.dumps(R3_GROUP_NAME, ensure_ascii=False)}</script>
+<script>{R3_JS}</script>
+{M_END}"""
+    doc = OUT.read_text(encoding="utf-8")
+    if M_START in doc:
+        doc = doc[:doc.index(M_START)] + block + doc[doc.index(M_END) + len(M_END):]
+    else:
+        doc = doc.replace("</main>", block + "\n</main>", 1)
+    nav_old = '<a href="#tebak">3. Tebak nada</a></nav>'
+    if nav_old in doc:
+        doc = doc.replace(nav_old, '<a href="#tebak">3. Tebak nada</a><a href="#ronde3">4. Ronde 3 (baru)</a></nav>', 1)
+    OUT.write_text(doc, encoding="utf-8")
+    (DATA / "4c-r3" / "samples-r3.json").write_text(json.dumps({"version": 1, "pairs": rows, "groups": counts}, ensure_ascii=False, indent=1) + "\n",
+                                                   encoding="utf-8")
+    sz = sum(p.stat().st_size for p in R3_DIR.glob("*.mp3"))
+    log(f"[r3] {len(rows)} pasangan {counts}; sebelum: {sz / 1e3:.0f} KB")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--before-ref", required=True, help="commit sebelum penyetelan (mis. 936a6e0)")
-    build(ap.parse_args())
+    ap.add_argument("--before-ref", help="commit sebelum penyetelan (mis. 936a6e0)")
+    ap.add_argument("--round3", action="store_true", help="hanya bagian Ronde 3 (bagian lama halaman tidak diubah)")
+    a = ap.parse_args()
+    if a.round3:
+        build_round3(a)
+    elif not a.before_ref:
+        ap.error("--before-ref wajib (kecuali --round3)")
+    else:
+        build(a)
 
 
 if __name__ == "__main__":

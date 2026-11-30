@@ -51,6 +51,10 @@ EPS = 1e-6
 M2_TOL = 0.02
 M2_GAIN = 0.03
 MOS_REV = "v1.2.0"
+# Kealamian (UTMOS, skala MOS 1-5): "tidak lebih buruk" = turun <= MOS_TOL; "membaik" = naik >= MOS_GAIN.
+# MOS_TOL dipilih dari {0,3; 0,5; 0,7} pada 25 vonis pemilik (calibration.json; contoh kecil, dicatat jujur di task-4c-hasil.md).
+MOS_TOL = 0.3
+MOS_GAIN = 0.2
 
 
 def log(*a):
@@ -148,21 +152,27 @@ def summarize_file(syl: list[dict]) -> dict:
             "m2neu": round(float(np.mean(neu)), 4) if neu else None, "n": len(sc), "nNeu": len(neu)}
 
 
-def not_worse(after: dict | None, before: dict | None, tol: float = M2_TOL) -> bool:
-    """Gerbang: M2 tidak turun lebih dari tol (keseluruhan dan, bila ada, suku kata ringan). Tanpa angka -> tidak lolos."""
+def not_worse(after: dict | None, before: dict | None, tol: float = M2_TOL, mos_tol: float = MOS_TOL) -> bool:
+    """Gerbang M2 "tidak lebih buruk": GOP nada tidak turun > tol (keseluruhan dan suku kata ringan) DAN kealamian UTMOS
+    tidak turun > mos_tol (bila terukur). GOP nada tak terukur (huruf di luar kosakata) -> tidak lolos."""
     if not after or not before or after.get("m2") is None or before.get("m2") is None:
         return False
     if after["m2"] < before["m2"] - tol:
         return False
     if before.get("m2neu") is not None and after.get("m2neu") is not None and after["m2neu"] < before["m2neu"] - tol:
         return False
+    if before.get("mos") is not None and after.get("mos") is not None and after["mos"] < before["mos"] - mos_tol:
+        return False
     return True
 
 
-def improves(after: dict | None, before: dict | None, gain: float = M2_GAIN) -> bool:
+def improves(after: dict | None, before: dict | None, gain: float = M2_GAIN, mos_gain: float = MOS_GAIN) -> bool:
+    """M2 "membaik": GOP nada naik >= gain ATAU kealamian UTMOS naik >= mos_gain."""
     if not after or not before or after.get("m2") is None or before.get("m2") is None:
         return False
-    return after["m2"] >= before["m2"] + gain
+    if after["m2"] >= before["m2"] + gain:
+        return True
+    return before.get("mos") is not None and after.get("mos") is not None and after["mos"] >= before["mos"] + mos_gain
 
 
 # --------------------------------------------------------------------------
@@ -398,10 +408,21 @@ def cmd_calib(a):
     # dan (M2 naik atau nada ringan naik)
     gate = []
     for r in rows:
-        if r["dM2"] is None or r["dS"] is None:
+        k = r["id"]
+        b, af = m2.get("before:" + k, {}), m2.get("after:" + k, {})
+        if r["dS"] is None:
             continue
-        ok = (r["dS"] >= -0.02 and r["dM2"] >= -M2_TOL and (r["dM2"] >= M2_GAIN or (r["dNeu"] or 0) >= 0.05))
-        gate.append({"id": r["id"], "owner": r["owner"], "gate": "sesudah" if ok else "tolak"})
+        ok = (r["dS"] >= -0.02 and not_worse(af, b) and (improves(af, b) or (r["dNeu"] or 0) >= 0.05))
+        gate.append({"id": k, "owner": r["owner"], "gate": "sesudah" if ok else "tolak",
+                     "m2NotWorse": not_worse(af, b), "m2Improves": improves(af, b)})
+    out["grid"] = {}
+    for tol in (0.3, 0.5, 0.7):  # pilihan MOS_TOL: berapa butir "sesudah"/"sebelum" pemilik yang diterima gerbang M2
+        acc = [r for r in rows if not_worse(m2.get("after:" + r["id"]), m2.get("before:" + r["id"]), mos_tol=tol)]
+        out["grid"][str(tol)] = {"accepted": len(acc), "ownerAfter": sum(1 for r in acc if r["owner"] == "sesudah"),
+                                 "ownerBefore": sum(1 for r in acc if r["owner"] == "sebelum"), "ownerSame": sum(1 for r in acc if r["owner"] == "sama")}
+    mos_only = [r for r in rows if r["dMos"] is not None and r["dMos"] >= -MOS_TOL]
+    out["mosGuard"] = {"tol": MOS_TOL, "accepted": len(mos_only), "ownerAfter": sum(1 for r in mos_only if r["owner"] == "sesudah"),
+                       "ownerBeforeRejected": sum(1 for r in rows if r["owner"] == "sebelum" and r not in mos_only)}
     acc = sum(1 for g in gate if (g["gate"] == "sesudah") == (g["owner"] == "sesudah"))
     rej_bad = sum(1 for g in gate if g["gate"] == "tolak" and g["owner"] == "sebelum")
     out["gate"] = {"rows": gate, "n": len(gate), "agree": acc, "agreeRate": round(acc / max(1, len(gate)), 3),

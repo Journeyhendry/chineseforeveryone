@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "about": "Task 6c stage 5: tombol \"Lihat dalam kalimat\" di Tahap 0. Tiap angka, salam, dan radikal menunjuk satu adegan (sceneId = id kata HSK 1 di public/art/scenes, atau B0-... untuk salam yang bukan entri kata). Dicocokkan lewat huruf (hanzi), audioId hanya catatan; tautan yang tidak cocok lagi dengan basics.json tidak menampilkan tombol. Radikal: huruf contoh (hanzi) disorot di kalimat kata `word`.",
+  "numbers": [
+    {
+      "audioId": "ph-n1",
+      "hanzi": "一",
+      "sceneId": "L1-0427"
+    },
+    {
+      "audioId": "ph-n2",
+      "hanzi": "二",
+      "sceneId": "L1-0098"
+    },
+    {
+      "audioId": "ph-n3",
+      "hanzi": "三",
+      "sceneId": "L1-0311"
+    },
+    {
+      "audioId": "ph-n4",
+      "hanzi": "四",
+      "sceneId": "L1-0351"
+    },
+    {
+      "audioId": "ph-n5",
+      "hanzi": "五",
+      "sceneId": "L1-0382"
+    },
+    {
+      "audioId": "ph-n6",
+      "hanzi": "六",
+      "sceneId": "L1-0217"
+    },
+    {
+      "audioId": "ph-n7",
+      "hanzi": "七",
+      "sceneId": "L1-0286"
+    },
+    {
+      "audioId": "ph-n8",
+      "hanzi": "八",
+      "sceneId": "L1-0003"
+    },
+    {
+      "audioId": "ph-n9",
+      "hanzi": "九",
+      "sceneId": "L1-0185"
+    },
+    {
+      "audioId": "ph-n10",
+      "hanzi": "十",
+      "sceneId": "L1-0332"
+    }
+  ],
+  "greetings": [
+    {
+      "audioId": "ph-nihao",
+      "hanzi": "你好",
+      "sceneId": "L1-0517"
+    },
+    {
+      "audioId": "ph-ninhao",
+      "hanzi": "您好",
+      "sceneId": "B0-ninhao"
+    },
+    {
+      "audioId": "ph-nimenhao",
+      "hanzi": "你们好",
+      "sceneId": "B0-nimenhao"
+    },
+    {
+      "audioId": "ph-laoshihao",
+      "hanzi": "老师好",
+      "sceneId": "B0-laoshihao"
+    },
+    {
+      "audioId": "ph-zaoshanghao",
+      "hanzi": "早上好",
+      "sceneId": "B0-zaoshanghao"
+    },
+    {
+      "audioId": "ph-xiexie",
+      "hanzi": "谢谢",
+      "sceneId": "L1-0410"
+    },
+    {
+      "audioId": "ph-bukeqi",
+      "hanzi": "不客气",
+      "sceneId": "L1-0032"
+    },
+    {
+      "audioId": "ph-duibuqi",
+      "hanzi": "对不起",
+      "sceneId": "L1-0093"
+    },
+    {
+      "audioId": "ph-meiguanxi",
+      "hanzi": "没关系",
+      "sceneId": "L1-0233"
+    },
+    {
+      "audioId": "ph-zaijian",
+      "hanzi": "再见",
+      "sceneId": "L1-0454"
+    }
+  ],
+  "radicals": [
+    {
+      "radical": "亻",
+      "audioId": "rd-xiu1-4f11",
+      "hanzi": "休",
+      "sceneId": "L1-0417",
+      "word": "休息"
+    },
+    {
+      "radical": "口",
+      "audioId": "rd-chi1-5403",
+      "hanzi": "吃",
+      "sceneId": "L1-0046",
+      "word": "吃"
+    },
+    {
+      "radical": "女",
+      "audioId": "rd-ma1-5988",
+      "hanzi": "妈",
+      "sceneId": "L1-0224",
+      "word": "妈妈"
+    },
+    {
+      "radical": "氵",
+      "audioId": "rd-mei2-6ca1",
+      "hanzi": "没",
+      "sceneId": "L1-0236",
+      "word": "没有"
+    },
+    {
+      "radical": "木",
+      "audioId": "rd-zhuo1-684c",
+      "hanzi": "桌",
+      "sceneId": "L1-0487",
+      "word": "桌子"
+    },
+    {
+      "radical": "日",
+      "audioId": "rd-ming2-660e",
+      "hanzi": "明",
+      "sceneId": "L1-0248",
+      "word": "明天"
+    },
+    {
+      "radical": "扌",
+      "audioId": "rd-da3-6253",
+      "hanzi": "打",
+      "sceneId": "L1-0058",
+      "word": "打电话"
+    },
+    {
+      "radical": "讠",
+      "audioId": "rd-shuo1-8bf4",
+      "hanzi": "说",
+      "sceneId": "L1-0350",
+      "word": "说话"
+    },
+    {
+      "radical": "心",
+      "audioId": "rd-xiang3-60f3",
+      "hanzi": "想",
+      "sceneId": "L1-0400",
+      "word": "想"
+    },
+    {
+      "radical": "艹",
+      "audioId": "rd-cha2-8336",
+      "hanzi": "茶",
+      "sceneId": "L1-0036",
+      "word": "茶"
+    },
+    {
+      "radical": "宀",
+      "audioId": "rd-jia1-5bb6",
+      "hanzi": "家",
+      "sceneId": "L1-0169",
+      "word": "家"
+    },
+    {
+      "radical": "饣",
+      "audioId": "rd-jiao3-997a",
+      "hanzi": "饺",
+      "sceneId": "L1-0511",
+      "word": "饺子"
+    },
+    {
+      "radical": "门",
+      "audioId": "rd-jian1-95f4",
+      "hanzi": "间",
+      "sceneId": "L1-0101",
+      "word": "房间"
+    },
+    {
+      "radical": "辶",
+      "audioId": "rd-bian1-8fb9",
+      "hanzi": "边",
+      "sceneId": "L1-0465",
+      "word": "这边"
+    }
+  ]
+}

@@ -949,3 +949,93 @@
     flex-direction: column;
   }
 }
+
+/* Task 6c stage 5: "Lihat dalam kalimat" -> adegan kalimat/dialog dalam jendela */
+.number-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.number-item .sound-tile {
+  flex: 1 1 auto;
+}
+
+.btn-scene {
+  flex: none;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  min-height: var(--touch);
+  padding: 4px 12px;
+  border-width: 2px;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  box-shadow: none;
+}
+
+.btn-scene svg {
+  flex: none;
+}
+
+.btn-scene-word {
+  white-space: nowrap;
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.greet-scene {
+  flex: 1 1 100%;
+}
+
+.radical-scene {
+  align-self: stretch;
+  margin-top: auto;
+}
+
+.scene-dialog {
+  width: min(1040px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  padding: 0;
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.scene-dialog::backdrop {
+  background: rgb(20 16 40 / 0.62);
+}
+
+.scene-dialog-inner {
+  padding: var(--space-3);
+}
+
+.scene-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.scene-dialog-title {
+  margin: 0;
+  font-size: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.scene-dialog-title [lang='zh-CN'] {
+  font-family: var(--font-hanzi);
+}
+
+.scene-dialog .scene-card {
+  margin: 0;
+  box-shadow: none;
+}

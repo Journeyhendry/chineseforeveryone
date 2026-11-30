@@ -1,42 +1,40 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useT } from '../../i18n/context'
 import { waitForAudio } from '../../lib/audio'
-import { loadUnit, type LessonIndex, type LessonUnitInfo, type LessonWord } from '../../lib/lessons'
+import type { LessonIndex, LessonUnitInfo } from '../../lib/lessons'
 import { localDay } from '../../lib/dates'
+import { drawSkip, EXAM_LENGTH } from '../../lib/exam'
 import { recordAnswers } from '../../lib/leitner'
 import { isUnitUnlocked, recordSkipResult, SKIP_PASS } from '../../lib/progress'
-import { buildSkipQuiz, SKIP_QUIZ_LENGTH, type Question } from '../../lib/quiz'
+import type { BankQuestion } from '../../lib/question-bank'
 import { learnHref } from '../../lib/router'
 import { useSettings } from '../../lib/settings-context'
+import { loadExamData } from './exam/data'
+import { ExamRunner, type ExamResult } from './exam/ExamRunner'
 import { updateProgress, useDocumentTitle, useFocusOnChange, useProgress, useResource } from './hooks'
 import { BackLink, LoadState } from './parts'
-import { QuizRunner, type QuizResult } from './QuizRunner'
 import { ResultScreen } from './ResultScreen'
 
-type Phase = { name: 'intro' } | { name: 'quiz'; questions: Question[]; run: number } | { name: 'result'; r: QuizResult }
+type Phase = { name: 'intro' } | { name: 'quiz'; questions: BankQuestion[]; run: number } | { name: 'result'; r: ExamResult }
 
-export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUnitInfo }) {
+/** Tes loncat (dimuat malas): 15 soal acak dari bank soal unit-unit sebelum unit tujuan. */
+export default function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUnitInfo }) {
   const t = useT()
   const { settings } = useSettings()
   const lang = settings.lang
   const progress = useProgress()
   const [phase, setPhase] = useState<Phase>({ name: 'intro' })
   const [run, setRun] = useState(0)
-  const before = useMemo(() => index.units.filter((u) => u.order < info.order), [index, info.order])
-  const key = before.map((u) => u.id).join(',')
-  const units = useResource(`skip:${key}`, () => Promise.all(before.map((u) => loadUnit(u.id))))
-  const unitsData = units.status === 'ready' ? units.data : null
-  const words = useMemo(
-    () => new Map<string, LessonWord>((unitsData ?? []).flatMap((d) => d.words.map((w) => [w.id, w] as const))),
-    [unitsData],
-  )
+  const before = useMemo(() => index.units.filter((u) => u.order < info.order).map((u) => u.id), [index, info.order])
+  const data = useResource('exam-data', loadExamData)
+  const ready = data.status === 'ready' ? data.data : null
   const h1 = useRef<HTMLHeadingElement>(null)
   const title = t('learn.skip.title', { n: info.order })
   useDocumentTitle(phase.name === 'result' ? `${t('learn.result.screen')} · ${title}` : title)
   useFocusOnChange(h1, phase.name === 'intro' ? `skip:${info.id}:${run}` : null)
 
   // Hasil: lolos -> buka sampai unit ini; jawaban masuk jadwal ulang (sekali per hasil).
-  const savedFor = useRef<QuizResult | null>(null)
+  const savedFor = useRef<ExamResult | null>(null)
   useEffect(() => {
     if (phase.name !== 'result' || savedFor.current === phase.r) return
     savedFor.current = phase.r
@@ -47,11 +45,12 @@ export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUn
   const alreadyOpen = isUnitUnlocked(info, index.units, progress)
   const unitHref = learnHref({ screen: 'unit', unitId: info.id })
 
-  if (phase.name === 'quiz') {
+  if (phase.name === 'quiz' && ready) {
     return (
-      <QuizRunner
+      <ExamRunner
         questions={phase.questions}
-        words={words}
+        words={ready.words}
+        speakers={ready.speakers}
         session={`skip:${info.id}:${phase.run}`}
         exitHref={learnHref({ screen: 'map' })}
         exitLabel={t('learn.exitToMap')}
@@ -61,15 +60,15 @@ export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUn
     )
   }
 
-  if (phase.name === 'result') {
+  if (phase.name === 'result' && ready) {
     const score = phase.r.total ? phase.r.correct / phase.r.total : 0
     const pass = score >= SKIP_PASS
     return (
       <ResultScreen
         title={pass ? t('learn.skip.passTitle') : t('learn.skip.failTitle')}
         stars={null}
-        result={phase.r}
-        words={words}
+        result={{ correct: phase.r.correct, total: phase.r.total, wrong: [...new Set(phase.r.missed.map((q) => q.wordId))] }}
+        words={ready.words}
         message={pass ? t('learn.skip.pass', { n: info.order }) : t('learn.skip.fail')}
       >
         {pass ? (
@@ -96,10 +95,9 @@ export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUn
   }
 
   const start = async () => {
-    if (!unitsData) return
+    if (!ready) return
     const audio = await waitForAudio()
-    const groups = unitsData.map((d) => d.words)
-    setPhase({ name: 'quiz', run, questions: buildSkipQuiz(groups, { seed: Math.floor(Math.random() * 0x7fffffff), audio }) })
+    setPhase({ name: 'quiz', run, questions: drawSkip(ready.bank, before, { seed: Date.now() & 0x7fffffff, audio }) })
   }
 
   return (
@@ -124,7 +122,7 @@ export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUn
           <>
             <p>
               {t('learn.skip.intro', {
-                count: SKIP_QUIZ_LENGTH,
+                count: EXAM_LENGTH,
                 from: 1,
                 to: info.order - 1,
                 pct: Math.round(SKIP_PASS * 100),
@@ -132,14 +130,14 @@ export function SkipScreen({ index, info }: { index: LessonIndex; info: LessonUn
               })}
             </p>
             <p className="muted">{t('learn.skip.note')}</p>
-            {units.status === 'ready' ? (
+            {data.status === 'ready' ? (
               <div className="row-actions">
                 <button type="button" className="btn btn-big" onClick={() => void start()}>
                   {t('learn.skip.start')}
                 </button>
               </div>
             ) : (
-              <LoadState status={units.status} retry={units.retry} />
+              <LoadState status={data.status} retry={data.retry} />
             )}
           </>
         )}

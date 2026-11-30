@@ -1,0 +1,69 @@
+/* Ujian unit & tes loncat dari bank soal (task 11 stage C). Hanya token dari src/styles/theme.css. */
+
+.learn-exam {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Soal isian */
+.exam-fill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.exam-fill p {
+  margin: 0;
+}
+
+.exam-fill-hanzi {
+  font-family: var(--font-hanzi);
+  font-size: clamp(30px, 6vw, 44px);
+  font-weight: 700;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.exam-blank {
+  display: inline-block;
+  width: 2.2em;
+  height: 1.1em;
+  margin: 0 0.15em;
+  vertical-align: -0.15em;
+  border: 3px dashed var(--btn-purple);
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.exam-fill-pinyin {
+  font-weight: 800;
+  color: var(--text-soft);
+  overflow-wrap: anywhere;
+}
+
+.exam-fill-tr {
+  max-width: 60ch;
+}
+
+/* Pembuka ujian & lencana emas */
+.exam-last {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-weight: 800;
+}
+
+.result-extra .gold-badge {
+  font-size: 18px;
+  padding: 6px 14px;
+}
+
+/* Daftar soal yang salah: tautan ke pelajaran yang memuat kata itu */
+.wrong-link {
+  font-weight: 800;
+  color: var(--link);
+}

@@ -3,28 +3,18 @@
 import { buildMatchRound, type MatchRound } from '../games/match.ts'
 import { scramble, stripEnd, tokenize, usablePieces, type GameSentence, type Lexicon, type SentenceQuestion } from '../games/sentence.ts'
 import type { Answer } from './leitner.ts'
-import type { LessonWord } from './lesson-types.ts'
 import { isConfusable } from './confusables.ts'
+import { dialogFor, wordText, type DialogReply, type FlowWord } from './dialog-reply.ts'
 import { mulberry32, shuffle, type Question, type QuestionKind } from './quiz.ts'
 
 /** Jenis langkah latihan. `meaning` = huruf -> arti (pengganti `listen` bila tidak ada suara). */
 export const PRACTICE_KINDS = ['picture', 'listen', 'meaning', 'match', 'write', 'sentence', 'dialog'] as const
 export type PracticeKind = (typeof PRACTICE_KINDS)[number]
 
+export { dialogFor, wordText, type DialogReply, type FlowWord }
+
 export const PRACTICE_MIN = 8
 export const PRACTICE_MAX = 10
-
-export type FlowWord = Pick<LessonWord, 'id' | 'hanzi' | 'pinyin' | 'syllables' | 'en' | 'ind' | 'sentence' | 'dialog'>
-
-export interface DialogReply {
-  /** Kunci unik: `<wordId>:<baris>`. */
-  key: string
-  who: string
-  hanzi: string
-  pinyin: string
-  id: string
-  en: string
-}
 
 interface StepBase {
   /** Id stabil dalam satu pelajaran (`<jenis>:<wordId>`, `match`); langkah ulang berakhiran `:r`. */
@@ -70,14 +60,6 @@ export function sentenceFor(word: FlowWord, lex: Lexicon): GameSentence | null {
   return { key: `w:${word.id}`, text: stripEnd(s.hanzi), cmn: s.hanzi, pieces, tr: { id: s.id || null, en: s.en || null }, machine: false, tatoeba }
 }
 
-const replyOf = (w: FlowWord, i: number): DialogReply | null => {
-  const l = w.dialog?.lines[i]
-  return l ? { key: `${w.id}:${i}`, who: l.who, hanzi: l.hanzi, pinyin: l.pinyin, id: l.id, en: l.en } : null
-}
-const textKey = (s: string) => stripEnd(s).replace(/\s/g, '')
-
-/** Teks Mandarin yang tampil/diputar untuk kata ini (kalimat + semua baris dialog). */
-export const wordText = (w: FlowWord): string => [w.sentence?.hanzi ?? '', ...(w.dialog?.lines.map((l) => l.hanzi) ?? [])].join('\n')
 const soundKey = (w: FlowWord) => w.pinyin.trim().toLowerCase().replace(/[\s'-]/g, '')
 
 /**
@@ -102,34 +84,6 @@ export function choiceQuestion(kind: QuestionKind, word: FlowWord, unitWords: re
   if (picked.length < 3) return null
   const choices = shuffle([word, ...picked], rng)
   return { kind, wordId: word.id, choices: choices.map((w) => ({ type: 'word', wordId: w.id })), answer: choices.indexOf(word) }
-}
-
-/**
- * Mini dialog: baris 1 dialog kata + pilihan balasan (benar = baris 2; pengecoh = baris 2 dialog lain,
- * unit dulu lalu HSK 1, tanpa teks kembar). null bila kata tanpa dialog atau pengecoh < 2.
- */
-export function dialogFor(word: FlowWord, unitWords: readonly FlowWord[], allWords: readonly FlowWord[], rng: () => number): { prompt: DialogReply; choices: DialogReply[]; answer: number } | null {
-  const prompt = replyOf(word, 0)
-  const right = replyOf(word, 1)
-  if (!prompt || !right) return null
-  const used = new Set([textKey(prompt.hanzi), textKey(right.hanzi)])
-  // Balasan yang sebagian dari dialog ini (atau sebaliknya) bisa sama-sama pas: tidak dipakai.
-  const own = (word.dialog?.lines ?? []).map((l) => textKey(l.hanzi))
-  const overlaps = (t: string) => own.some((o) => o.includes(t) || t.includes(o))
-  const inUnit = new Set(unitWords.map((w) => w.id))
-  const others = (ws: readonly FlowWord[]) => shuffle(ws.filter((w) => w.id !== word.id), rng)
-  const pool = [...others(unitWords), ...others(allWords.filter((w) => !inUnit.has(w.id)))]
-  const wrong: DialogReply[] = []
-  for (const w of pool) {
-    if (wrong.length === 3) break
-    const r = replyOf(w, 1)
-    if (!r || used.has(textKey(r.hanzi)) || overlaps(textKey(r.hanzi))) continue
-    used.add(textKey(r.hanzi))
-    wrong.push(r)
-  }
-  if (wrong.length < 2) return null
-  const choices = shuffle([right, ...wrong], rng)
-  return { prompt, choices, answer: choices.indexOf(right) }
 }
 
 /** Jenis yang bisa dipakai untuk satu kata (tanpa `match`, yang mencakup semua kata sekaligus). */

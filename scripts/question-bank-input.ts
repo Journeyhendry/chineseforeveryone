@@ -1,0 +1,34 @@
+// Bahan bank soal (dipakai scripts/build-question-bank.ts dan scripts/check-data.ts).
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import type { AudioItem, BasicsData } from '../src/lib/basics.ts'
+import type { LessonIndex, UnitData } from '../src/lib/lesson-types.ts'
+import type { BankInput } from '../src/lib/question-bank.ts'
+
+const root = new URL('..', import.meta.url)
+const read = <T>(path: string): T => JSON.parse(readFileSync(new URL(path, root), 'utf8')) as T
+
+export const HSK1_BANK = 'data/hsk1/question-bank.json'
+export const BASICS_BANK = 'data/basics/question-bank.json'
+export const bankUrl = (path: string) => new URL(path, root)
+
+/** Unit dari public/data/hsk1 (hasil build:lessons), suara P3 dari public/audio/hsk1/index.json, adegan dari public/art/scenes. */
+export function loadBankInput(): BankInput {
+  const index = read<LessonIndex>('public/data/hsk1/index.json')
+  const files = new Set(readdirSync(new URL('public/data/hsk1/units/', root)))
+  const units = index.units
+    .filter((u) => files.has(`${u.id}.json`))
+    .map((u) => {
+      const d = read<UnitData>(`public/data/hsk1/units/${u.id}.json`)
+      return { id: u.id, order: u.order, words: d.words, dialog: d.dialog }
+    })
+  const p3 = existsSync(new URL('public/audio/hsk1/index.json', root)) ? read<{ P3: Record<string, string> }>('public/audio/hsk1/index.json').P3 : {}
+  const scenes = read<{ scenes: Record<string, unknown> }>('public/art/scenes/index.json').scenes
+  return { units, hasAudio: (hanzi) => p3[hanzi] !== undefined, hasScene: (id) => scenes[id] !== undefined }
+}
+
+export function loadBasicsBankInput(): { data: BasicsData; hasAudio: (item: AudioItem) => boolean } {
+  const data = read<BasicsData>('data/basics/basics.json')
+  // Sama dengan audioFileMap (src/lib/basics-audio.ts): hanya file yang lolos cek otomatis (`ok: true`) yang diputar.
+  const manifest = existsSync(new URL('public/audio/basics/manifest.json', root)) ? read<{ files: Record<string, { ok?: boolean }> }>('public/audio/basics/manifest.json') : { files: {} }
+  return { data, hasAudio: (item) => manifest.files[item.audioId]?.ok === true }
+}

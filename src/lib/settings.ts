@@ -1,4 +1,6 @@
-export type Lang = 'id' | 'en'
+import type { Lang } from './lang.ts'
+
+export type { Lang }
 export type DailyGoal = 10 | 20 | 30
 export const DAILY_GOALS: DailyGoal[] = [10, 20, 30]
 export type ThemeSetting = 'system' | 'light' | 'dark'

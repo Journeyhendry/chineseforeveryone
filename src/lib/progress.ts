@@ -284,8 +284,12 @@ export function recordGameResult(p: Progress, unitId: string, kind: GameKind, st
 
 // ---------- aturan buka unit ----------
 
+/**
+ * Unit selesai = ujian unit lulus (task 11), atau unit sudah selesai lewat latihan 12 soal lama (`units[...]` >= 1 bintang,
+ * juga yang tercatat setelah progres dipindah ke v2): kemajuan lama tidak pernah terkunci lagi.
+ */
 export function isUnitDone(p: Progress, unitId: string): boolean {
-  return (p.units[unitId]?.stars ?? 0) >= 1
+  return isExamPassed(p, unitId) || (p.units[unitId]?.stars ?? 0) >= 1
 }
 
 /** Unit order 1 selalu terbuka; unit N terbuka bila unit N-1 selesai atau skipUnlockedThrough >= N. */
@@ -390,6 +394,15 @@ export function recordExamResult(p: Progress, unitId: string, score: number, que
   if (old?.gold || s === 1) next.gold = true
   if (old?.migrated) next.migrated = true
   return { ...p, exams: { ...p.exams, [unitId]: next } }
+}
+
+/**
+ * Hasil ujian unit dari layar ujian: dicatat di `exams`; bila lulus (>= SKIP_PASS) juga sebagai nilai unit (bintang di
+ * peta/progres). Ujian yang belum lulus tidak menyentuh `units`, supaya nilai 60-79 % tidak membuka unit berikut.
+ */
+export function recordExamOutcome(p: Progress, unitId: string, score: number, questionIds: readonly string[], now: Date): Progress {
+  const next = recordExamResult(p, unitId, score, questionIds, now)
+  return clamp01(score) >= SKIP_PASS ? recordUnitResult(next, unitId, score, now) : next
 }
 
 // ---------- penyimpanan ----------

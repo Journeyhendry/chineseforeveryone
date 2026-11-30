@@ -24,7 +24,8 @@
     "build:strokes": "tsx scripts/build-strokes.ts",
     "build:font": "python3 scripts/font/build_font.py",
     "build:audio-items": "python3 scripts/tts-hsk1/hsk1_items.py",
-    "build:mini-lessons": "tsx scripts/build-mini-lessons.ts"
+    "build:mini-lessons": "tsx scripts/build-mini-lessons.ts",
+    "build:question-bank": "tsx scripts/build-question-bank.ts"
   },
   "dependencies": {
     "hanzi-writer": "3.7.3",

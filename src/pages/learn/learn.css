@@ -486,3 +486,15 @@ h3 {
   background: var(--surface-3);
   margin-bottom: var(--space-3);
 }
+
+/* Lencana unit emas (task 11) */
+.gold-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gold-badge svg {
+  width: 18px;
+  height: 18px;
+}

@@ -87,6 +87,17 @@ export function Badge({ children, tone = 'plain' }: { children: ReactNode; tone?
   return <span className={`badge badge-${tone}`}>{children}</span>
 }
 
+/** Lencana unit emas (ujian unit 100 %, task 11). */
+export function GoldBadge() {
+  const t = useT()
+  return (
+    <span className="badge badge-yellow gold-badge">
+      <StarIcon filled />
+      <span>{t('exam.gold')}</span>
+    </span>
+  )
+}
+
 export function MachineTag() {
   const t = useT()
   return <Badge tone="machine">{t('learn.machine')}</Badge>

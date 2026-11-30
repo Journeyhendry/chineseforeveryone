@@ -9,18 +9,18 @@ import { useDocumentTitle, useProgress, useResource } from './learn/hooks'
 import { LockedScreen } from './learn/LockedScreen'
 import { MapScreen } from './learn/MapScreen'
 import { LoadState } from './learn/parts'
-import { PracticeScreen } from './learn/PracticeScreen'
-import { SkipScreen } from './learn/SkipScreen'
 import { UnitScreen } from './learn/UnitScreen'
 import { WordScreen } from './learn/WordScreen'
 
 const BasicsRoute = lazy(() => import('./learn/basics/BasicsScreens').then((m) => ({ default: m.BasicsRoute })))
 // Game (task 7) dimuat malas supaya bundel awal tidak membengkak.
 const GamesRoute = lazy(() => import('./learn/games/GamesRoute'))
-// Pelajaran kecil (task 11) juga dimuat malas.
+// Pelajaran kecil, ujian unit & tes loncat (task 11) juga dimuat malas; bank soal baru diambil saat ujian dibuka.
 const LessonRoute = lazy(() => import('./learn/lesson/LessonScreen'))
+const ExamScreen = lazy(() => import('./learn/exam/ExamScreen'))
+const SkipScreen = lazy(() => import('./learn/SkipScreen'))
 
-/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, pelajaran kecil, latihan, tes loncat. */
+/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, pelajaran kecil, ujian unit, tes loncat. */
 export function LearnPage() {
   const route = parseLearnRoute(useRoute().segments)
   const index = useResource('index', loadIndex)
@@ -36,7 +36,13 @@ export function LearnPage() {
   if (route.screen === 'map') return <MapScreen index={index.data} />
   const info = index.data.units.find((u) => u.id === route.unitId)
   if (!info) return <LearnNotFound />
-  if (route.screen === 'skip') return <SkipScreen key={info.id} index={index.data} info={info} />
+  if (route.screen === 'skip') {
+    return (
+      <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
+        <SkipScreen key={info.id} index={index.data} info={info} />
+      </Suspense>
+    )
+  }
   return <UnitRoute key={info.id} route={route} index={index.data} info={info} />
 }
 
@@ -53,7 +59,12 @@ function UnitRoute({ route, index, info }: { route: LearnRoute; index: LessonInd
       if (route.index > data.data.words.length) return <LearnNotFound />
       return <WordScreen info={info} data={data.data} n={route.index} />
     case 'practice':
-      return <PracticeScreen index={index} info={info} data={data.data} />
+      // Latihan 12 soal lama diganti ujian unit (rute lama tetap dipakai).
+      return (
+        <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
+          <ExamScreen index={index} info={info} />
+        </Suspense>
+      )
     case 'lesson': {
       const lessons = lessonsOfUnit(info.id)
       const lesson = lessons.find((l) => l.order === route.n)

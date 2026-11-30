@@ -112,6 +112,7 @@ export function QuestionView(props: {
   const answered = picked !== null
   const right = answered && picked === q.answer
   const listen = q.kind === 'audio-hanzi' || q.kind === 'tone'
+  const canReplay = !props.prompt && (listen || q.kind === 'hanzi-meaning')
   useFocusOnChange(h1, props.focusKey, props.forceFocus)
 
   // Soal dengar: putar sekali saat soal tampil.
@@ -140,7 +141,8 @@ export function QuestionView(props: {
     } else if (e.key === ' ' || e.code === 'Space') {
       if (isInteractiveTarget(e.target)) return
       e.preventDefault()
-      if (available) play(word.hanzi)
+      // Sebelum menjawab, Spasi hanya memutar suara yang memang bagian soal (bukan jawaban soal arti -> huruf / isi sendiri).
+      if (available && (answered || canReplay)) play(word.hanzi)
     }
   })
 
@@ -163,7 +165,7 @@ export function QuestionView(props: {
       </div>
 
       <div className={`prompt card tone-box${props.prompt ? ' prompt-custom' : ''}`}>
-        {!props.prompt && (listen || q.kind === 'hanzi-meaning') ? (
+        {canReplay ? (
           <button
             type="button"
             className="prompt-audio"

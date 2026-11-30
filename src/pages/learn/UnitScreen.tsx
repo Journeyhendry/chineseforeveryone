@@ -3,14 +3,14 @@ import { useT } from '../../i18n/context'
 import { CheckIcon } from '../../components/icons'
 import { lessonsOfUnit } from '../../lib/lesson-list'
 import type { LessonUnitInfo, UnitData } from '../../lib/lessons'
-import { isLessonDone } from '../../lib/progress'
+import { isLessonDone, isUnitGold } from '../../lib/progress'
 import { learnHref } from '../../lib/router'
 import { useSettings } from '../../lib/settings-context'
 import { CasualBox } from './CasualCard'
 import { DialogCard } from './DialogCard'
 import { GameCards } from './games/GameCards'
 import { useDocumentTitle, useFocusOnChange, useProgress } from './hooks'
-import { BackLink, Stars, ToneHanzi, TonePinyin } from './parts'
+import { BackLink, GoldBadge, Stars, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
 import './unit.css'
 
@@ -38,6 +38,7 @@ export function UnitScreen({ info, data }: { info: LessonUnitInfo; data: UnitDat
         {best ? (
           <p className="unit-best">
             {t('learn.unit.best')} <Stars stars={best.stars} />
+            {isUnitGold(progress, info.id) ? <GoldBadge /> : null}
           </p>
         ) : null}
         <div className="unit-actions">

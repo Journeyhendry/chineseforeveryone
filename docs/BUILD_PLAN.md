@@ -135,6 +135,9 @@ Dikerjakan bertahap per unit (unit 1–3 dulu, lalu sisanya; satu sesi bisa meng
 ### 6c · Animasi per kalimat + dialog per kata, hybrid (Opus, pemeriksa Sonnet) — butuh: 6b tahap 1–3, 4b (4c untuk suara)
 - Pengganti 6b tahap 4 dst. PRD lengkap: `docs/tasks/task-6c.md`. **Mulai paling cepat 2026-11-26 01:00 WIB.**
 
+### 11 · Pelajaran kecil + ujian acak + kelulusan level (Opus, pemeriksa Sonnet) — butuh: 6c stage 2
+- PRD lengkap: `docs/tasks/task-11.md`. Disetujui pemilik 2026-11-30. Wajib selesai sebelum task 10 (rilis v1.0.0).
+
 ### 7 · Empat game (Opus) — butuh: 6
 Kartu bolak-balik, jodohkan dengan waktu (artboard 4), tebak nada, susun kalimat (seret + alternatif keyboard). Memakai kata unit yang sedang dibuka. Acceptance: semua jalan dengan mouse dan keyboard; tidak ada bug state saat diulang.
 

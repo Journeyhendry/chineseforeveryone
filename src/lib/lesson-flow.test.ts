@@ -263,7 +263,7 @@ describe('tidak ada soal berjawaban ganda (semua pelajaran, beberapa seed)', () 
         }
       }
       expect(checked).toBeGreaterThan(1000)
-    })
+    }, 60_000) // ribuan langkah; mesin CI lebih lambat dari batas bawaan 5 detik
   }
 
   it('contoh: 很 tidak jadi pengecoh 好 (kalimat 很好！), 你/您 tidak bersama', () => {

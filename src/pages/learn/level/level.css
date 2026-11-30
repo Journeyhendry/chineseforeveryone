@@ -1,0 +1,132 @@
+/* Ujian kelulusan level (task 11 stage E): pembuka, layar kunci, hasil. Hanya token dari src/styles/theme.css. */
+
+.learn-level {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Pembuka: lencana di samping teks; di layar sempit lencana di atas. */
+.level-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-5);
+}
+
+.level-intro-body {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.level-intro-body p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+.level-intro-body .card-title {
+  font-size: clamp(28px, 5vw, 36px);
+}
+
+.level-intro-body .row-actions {
+  margin-top: var(--space-2);
+}
+
+.level-passed-on,
+.level-result-date {
+  font-weight: 800;
+}
+
+/* Layar kunci */
+.level-locked-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.level-locked-head .locked-icon {
+  margin: 0;
+}
+
+.level-list-title {
+  font-size: 20px;
+  margin: var(--space-4) 0 0;
+}
+
+/* Daftar unit/bagian (belum selesai / perlu diulang) */
+.level-todo {
+  list-style: none;
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.level-todo-link {
+  height: 100%;
+  min-height: var(--touch);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px var(--space-3);
+  padding: var(--space-3);
+  border: 2px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+}
+
+.level-todo-link:hover {
+  transform: translateY(-2px);
+}
+
+.level-todo-no {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.level-todo-name {
+  flex-basis: 100%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.level-todo-count {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+/* Hasil */
+.level-result {
+  max-width: 1100px;
+}
+
+.level-result-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.level-review {
+  text-align: left;
+}

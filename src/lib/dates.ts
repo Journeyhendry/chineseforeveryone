@@ -46,3 +46,10 @@ export function formatDay(day: string, lang: 'id' | 'en'): string {
     timeZone: 'UTC',
   }).format(new Date(toUtc(day)))
 }
+
+/** Tanggal lengkap dari waktu ISO (mis. lencana kelulusan): "30 November 2026" / "November 30, 2026". Rusak -> ''. */
+export function formatLongDate(iso: string, lang: 'id' | 'en'): string {
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return new Intl.DateTimeFormat(lang === 'id' ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }).format(d)
+}

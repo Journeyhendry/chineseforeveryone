@@ -32,7 +32,7 @@ describe('parseBackup', () => {
     if (!r.ok) return
     expect(r.progress).toEqual(p)
     expect(r.settings).toEqual(settings)
-    expect(r.summary).toEqual({ unitsDone: 1, wordsTracked: 2, wordsMastered: 1, bestStreak: 2, lessonsDone: 0, unitsGold: 0, exportedAt: now.toISOString() })
+    expect(r.summary).toEqual({ unitsDone: 1, wordsTracked: 2, wordsMastered: 1, bestStreak: 2, lessonsDone: 0, unitsGold: 0, levelsPassed: 0, exportedAt: now.toISOString() })
   })
 
   it('terlalu besar', () => {

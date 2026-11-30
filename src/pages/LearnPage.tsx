@@ -20,8 +20,10 @@ const GamesRoute = lazy(() => import('./learn/games/GamesRoute'))
 const LessonRoute = lazy(() => import('./learn/lesson/LessonScreen'))
 const ExamScreen = lazy(() => import('./learn/exam/ExamScreen'))
 const SkipScreen = lazy(() => import('./learn/SkipScreen'))
+// Ujian kelulusan level (stage E): layar kunci, ujian, lencana; bank soal dimuat saat ujian dibuka.
+const LevelRoute = lazy(() => import('./learn/level/LevelExamScreen'))
 
-/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, pelajaran kecil, ujian unit, tes loncat. */
+/** Halaman Belajar: peta, Tahap 0, ringkasan unit, kenalan kata, pelajaran kecil, ujian unit, tes loncat, ujian level. */
 export function LearnPage() {
   const route = parseLearnRoute(useRoute().segments)
   const index = useResource('index', loadIndex)
@@ -35,6 +37,13 @@ export function LearnPage() {
   }
   if (index.status !== 'ready') return <LearnLoading status={index.status} retry={index.retry} />
   if (route.screen === 'map') return <MapScreen index={index.data} />
+  if (route.screen === 'level') {
+    return (
+      <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
+        <LevelRoute key={route.level} level={route.level} index={index.data} />
+      </Suspense>
+    )
+  }
   const info = index.data.units.find((u) => u.id === route.unitId)
   if (!info) return <LearnNotFound />
   if (route.screen === 'skip') {

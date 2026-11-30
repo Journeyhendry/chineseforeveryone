@@ -6,6 +6,7 @@ import { useSettings } from '../lib/settings-context'
 import { useProgress, useToday, useWordBank, type WordBank } from './learn/hooks'
 import { LoadState } from './learn/parts'
 import { BackupPanel } from './progress/BackupPanel'
+import { ExamsCard, LevelsCard } from './progress/ExamsPanel'
 import './progress/progress.css'
 
 function Stat({ label, value, note }: { label: string; value: string; note?: string }) {
@@ -32,7 +33,7 @@ function Summary({ bank }: { bank: WordBank }) {
   const units = bank.index.units
   return (
     <>
-      <section className="card" aria-labelledby="stats-title">
+      <section className="card progress-wide" aria-labelledby="stats-title">
         <h2 id="stats-title" className="sr-only">
           {t('progress.statsLabel')}
         </h2>
@@ -49,7 +50,10 @@ function Summary({ bank }: { bank: WordBank }) {
         </dl>
       </section>
 
-      <section className="card" aria-labelledby="boxes-title">
+      <LevelsCard progress={progress} units={units} />
+      <ExamsCard progress={progress} units={units} />
+
+      <section className="card progress-boxes" aria-labelledby="boxes-title">
         <h2 id="boxes-title" className="card-title">
           {t('progress.boxes.title')}
         </h2>

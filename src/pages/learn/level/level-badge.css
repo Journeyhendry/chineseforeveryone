@@ -1,0 +1,149 @@
+/* Lencana kelulusan level (task 11 stage E). Warna merek tetap (gambar), garis tinta di kedua tema. */
+.level-badge {
+  flex: none;
+  display: block;
+  overflow: visible;
+}
+
+.level-badge .lb-ribbon-a {
+  fill: #6741d9;
+  stroke: #231942;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.level-badge .lb-ribbon-b {
+  fill: #e8590c;
+  stroke: #231942;
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.level-badge .lb-medal {
+  fill: #ffd43b;
+  stroke: #231942;
+  stroke-width: 5;
+}
+
+.level-badge .lb-ring {
+  fill: none;
+  stroke: #231942;
+  stroke-width: 2.5;
+  stroke-dasharray: 5 5;
+  opacity: 0.55;
+}
+
+.level-badge .lb-star {
+  fill: #e8590c;
+  stroke: #231942;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.level-badge text {
+  fill: #231942;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.level-badge .lb-word {
+  letter-spacing: 0.12em;
+}
+
+/* Belum lulus: abu-abu, garis putus-putus. */
+.level-badge.is-unearned .lb-ribbon-a,
+.level-badge.is-unearned .lb-ribbon-b,
+.level-badge.is-unearned .lb-medal,
+.level-badge.is-unearned .lb-star {
+  fill: var(--surface-3);
+  stroke: var(--text-soft);
+  stroke-dasharray: 6 5;
+}
+
+.level-badge.is-unearned text {
+  fill: var(--text-soft);
+}
+
+.level-badge.is-unearned .lb-ring {
+  stroke: var(--text-soft);
+}
+
+/* Muncul dengan pantulan kecil di layar lulus (mati saat kurangi gerak: theme.css). */
+.level-badge.is-pop {
+  animation: badge-pop 600ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+
+@keyframes badge-pop {
+  0% {
+    transform: scale(0.4) rotate(-12deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08) rotate(3deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* Baris ujian level Tahap 0 (kartu peta & beranda Tahap 0) */
+.level-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 2px dashed var(--text-soft);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+
+.level-entry.is-open {
+  border: 3px solid var(--btn-orange);
+}
+
+.level-entry.is-passed {
+  border: 2px solid var(--line);
+}
+
+.level-entry-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.level-entry-link {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 19px;
+  line-height: 1.25;
+  color: var(--link);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.level-entry-state {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-soft);
+}
+
+/* Baris ujian level HSK 1 di akhir jalur peta */
+.path-level {
+  border: 3px dashed var(--text-soft);
+}
+
+.path-level.is-open {
+  border: 3px solid var(--btn-orange);
+}
+
+.path-level.is-cleared {
+  border: 3px solid var(--line);
+  background: var(--surface-2);
+}
+
+.path-level .level-map-go {
+  margin-top: var(--space-2);
+}

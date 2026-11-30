@@ -60,8 +60,25 @@ export interface Progress {
   games?: Record<string, Partial<Record<GameKind, GameProgress>>>
   /** Task 11: hasil pelajaran kecil (kunci = id pelajaran, mis. u01-l1). */
   lessons?: Record<string, LessonProgress>
-  /** Task 11: hasil ujian unit (kunci = id unit). Ruang untuk lencana level (stage E) ditambah sebagai kolom baru. */
+  /** Task 11: hasil ujian unit (kunci = id unit). */
   exams?: Record<string, ExamProgress>
+  /** Task 11 stage E: hasil ujian kelulusan level (Tahap 0, HSK 1) + lencana (passedAt). Tanpa data pribadi. */
+  levels?: Partial<Record<LevelId, LevelResult>>
+}
+
+/** Level yang punya ujian kelulusan: Tahap 0 (`basics`) dan HSK 1. */
+export const LEVELS = ['basics', 'hsk1'] as const
+export type LevelId = (typeof LEVELS)[number]
+export const isLevelId = (s: unknown): s is LevelId => typeof s === 'string' && (LEVELS as readonly string[]).includes(s)
+
+export interface LevelResult {
+  bestScore: number
+  lastScore: number
+  /** Id soal ujian level terakhir, supaya ujian berikut memilih soal lain. */
+  lastQuestionIds: string[]
+  attempts: number
+  /** Lencana: waktu pertama kali lulus (>= SKIP_PASS), ISO. Tidak pernah dicabut. */
+  passedAt?: string
 }
 
 export interface GameProgress {
@@ -156,6 +173,8 @@ export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>,
   if (basics) out.basics = basics
   const games = normalizeGames(o.games, known)
   if (games) out.games = games
+  const levels = normalizeLevels(o.levels)
+  if (levels) out.levels = levels
   if (o.version !== 2) return migrateV1(out, lessonIndex)
   const lessons = normalizeLessons(o.lessons, known)
   if (lessons) out.lessons = lessons
@@ -238,6 +257,22 @@ function normalizeExams(raw: unknown, known: Set<string> | null): Progress['exam
     if (!UNIT_ID.test(unitId) || (known && !known.has(unitId))) continue
     const e = normalizeExam(value)
     if (e) out[unitId] = e
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
+function normalizeLevels(raw: unknown): Progress['levels'] | undefined {
+  if (!isRecord(raw)) return undefined
+  const out: NonNullable<Progress['levels']> = {}
+  for (const level of LEVELS) {
+    const v = raw[level]
+    if (!isRecord(v)) continue
+    const last = clamp01(v.lastScore)
+    const best = Math.max(clamp01(v.bestScore), last)
+    const attempts = typeof v.attempts === 'number' && Number.isInteger(v.attempts) ? Math.min(MAX_ATTEMPTS, Math.max(0, v.attempts)) : 0
+    const r: LevelResult = { bestScore: best, lastScore: last, lastQuestionIds: normalizeQuestionIds(v.lastQuestionIds), attempts }
+    if (isTime(v.passedAt) && best >= SKIP_PASS) r.passedAt = v.passedAt
+    out[level] = r
   }
   return Object.keys(out).length ? out : undefined
 }
@@ -403,6 +438,28 @@ export function recordExamResult(p: Progress, unitId: string, score: number, que
 export function recordExamOutcome(p: Progress, unitId: string, score: number, questionIds: readonly string[], now: Date): Progress {
   const next = recordExamResult(p, unitId, score, questionIds, now)
   return clamp01(score) >= SKIP_PASS ? recordUnitResult(next, unitId, score, now) : next
+}
+
+// ---------- ujian kelulusan level (task 11 stage E) ----------
+
+export const isLevelPassed = (p: Progress, level: LevelId) => p.levels?.[level]?.passedAt !== undefined
+
+/**
+ * Simpan hasil ujian level: percobaan +1, nilai & soal terakhir ditimpa, nilai terbaik dijaga;
+ * >= SKIP_PASS memberi lencana (passedAt, sekali; tidak pernah dicabut walau ujian ulang gagal).
+ */
+export function recordLevelResult(p: Progress, level: LevelId, score: number, questionIds: readonly string[], now: Date): Progress {
+  const s = clamp01(score)
+  const old = p.levels?.[level]
+  const next: LevelResult = {
+    bestScore: Math.max(old?.bestScore ?? 0, s),
+    lastScore: s,
+    lastQuestionIds: normalizeQuestionIds(questionIds),
+    attempts: Math.min(MAX_ATTEMPTS, (old?.attempts ?? 0) + 1),
+  }
+  const passedAt = old?.passedAt ?? (s >= SKIP_PASS ? now.toISOString() : undefined)
+  if (passedAt) next.passedAt = passedAt
+  return { ...p, levels: { ...p.levels, [level]: next } }
 }
 
 // ---------- penyimpanan ----------

@@ -1,6 +1,8 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { isBasicsPart, type BasicsPart } from './basics.ts'
 import { isGameKind, type GameKind } from '../games/kinds.ts'
+import { LEVEL_SEGMENT, levelFromSegment } from './level.ts'
+import type { LevelId } from './progress.ts'
 
 export const ROUTES = ['belajar', 'ulang', 'kamus', 'progres', 'pengaturan', 'sumber'] as const
 export type RouteName = (typeof ROUTES)[number] | 'notfound'
@@ -84,6 +86,7 @@ export type LearnRoute =
   | { screen: 'basics-practice'; part: BasicsPart }
   | { screen: 'games'; unitId: string }
   | { screen: 'game'; unitId: string; game: GameKind }
+  | { screen: 'level'; level: LevelId }
   | { screen: 'notfound' }
 
 const UNIT_SEGMENT = /^[a-z0-9-]{1,32}$/
@@ -91,7 +94,8 @@ const UNIT_SEGMENT = /^[a-z0-9-]{1,32}$/
 /**
  * Segmen setelah `#/belajar`: [], unit/<id>, unit/<id>/kata/<n> (mulai 1), unit/<id>/latihan,
  * unit/<id>/pelajaran/<n> (pelajaran kecil, mulai 1), loncat/<id>,
- * unit/<id>/game, unit/<id>/game/<jenis>, dasar (Tahap 0), dasar/<bagian>, dasar/<bagian>/latihan.
+ * unit/<id>/game, unit/<id>/game/<jenis>, dasar (Tahap 0), dasar/<bagian>, dasar/<bagian>/latihan,
+ * ujian-level/hsk1 dan ujian-level/tahap-0 (ujian kelulusan level, task 11 stage E).
  */
 export function parseLearnRoute(segments: string[]): LearnRoute {
   const s = segments.map((x) => x.toLowerCase())
@@ -102,6 +106,10 @@ export function parseLearnRoute(segments: string[]): LearnRoute {
     if (s.length === 2) return { screen: 'basics-part', part: s[1] }
     if (s.length === 3 && s[2] === 'latihan') return { screen: 'basics-practice', part: s[1] }
     return { screen: 'notfound' }
+  }
+  if (s[0] === 'ujian-level') {
+    const level = s.length === 2 ? levelFromSegment(s[1]) : null
+    return level ? { screen: 'level', level } : { screen: 'notfound' }
   }
   const id = s[1]
   if (id === undefined || !UNIT_SEGMENT.test(id)) return { screen: 'notfound' }
@@ -144,6 +152,8 @@ export function learnHref(route: LearnRoute): string {
       return `#/belajar/unit/${route.unitId}/game`
     case 'game':
       return `#/belajar/unit/${route.unitId}/game/${route.game}`
+    case 'level':
+      return `#/belajar/ujian-level/${LEVEL_SEGMENT[route.level]}`
   }
 }
 

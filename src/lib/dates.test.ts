@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addDays, daysBetween, formatDay, isDay, localDay } from './dates'
+import { addDays, daysBetween, formatDay, formatLongDate, isDay, localDay } from './dates'
 
 describe('localDay', () => {
   it('memakai jam perangkat, dengan nol di depan', () => {
@@ -63,5 +63,13 @@ describe('formatDay', () => {
   it('mengikuti bahasa', () => {
     expect(formatDay('2026-11-25', 'id')).toMatch(/Rabu/)
     expect(formatDay('2026-11-25', 'en')).toMatch(/Wednesday/)
+  })
+})
+
+describe('formatLongDate', () => {
+  it('tanggal lengkap dua bahasa; rusak -> kosong', () => {
+    expect(formatLongDate('2026-11-30T10:00:00.000Z', 'id')).toMatch(/November 2026/)
+    expect(formatLongDate('2026-11-30T10:00:00.000Z', 'en')).toMatch(/November \d+, 2026/)
+    expect(formatLongDate('kemarin', 'id')).toBe('')
   })
 })

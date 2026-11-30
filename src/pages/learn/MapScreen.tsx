@@ -3,15 +3,18 @@
 import { useRef, type ReactNode } from 'react'
 import { ArrowRightIcon, CheckIcon, FlameIcon, LockIcon, StarIcon } from '../../components/icons'
 import { useT, type TFunction } from '../../i18n/context'
+import { formatLongDate } from '../../lib/dates'
 import { currentStreak, dueWords, trackedCount } from '../../lib/leitner'
 import type { LessonIndex, LessonUnitInfo } from '../../lib/lessons'
 import { buildPath, nextStep, type ExamDot, type LessonDot, type NextStep, type UnitPath } from '../../lib/path'
-import { doneCount, MINI_LESSON_INDEX } from '../../lib/progress'
+import { hsk1Remaining, levelState } from '../../lib/level'
+import { doneCount, MINI_LESSON_INDEX, type Progress } from '../../lib/progress'
 import { hrefFor, learnHref } from '../../lib/router'
 import type { Lang } from '../../lib/settings'
 import { useSettings } from '../../lib/settings-context'
 import { useDocumentTitle, useFocusOnChange, useProgress, useToday, useWordBank } from './hooks'
 import { BasicsMapCard } from './basics/MapCard'
+import { LevelBadge } from './level/LevelBadge'
 import { GoldBadge, Stars } from './parts'
 import '../review/review.css'
 import './map.css'
@@ -77,6 +80,7 @@ export function MapScreen({ index }: { index: LessonIndex }) {
               {path.map((up) => (
                 <UnitRow key={up.unit.id} up={up} lang={lang} />
               ))}
+              <LevelRow progress={progress} units={units} current={next.kind === 'level'} />
             </ol>
           </section>
         </div>
@@ -111,18 +115,21 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 function stepHref(step: NextStep): string {
   if (step.kind === 'lesson') return learnHref({ screen: 'lesson', unitId: step.unitId, n: step.n })
   if (step.kind === 'exam') return learnHref({ screen: 'practice', unitId: step.unitId })
+  if (step.kind === 'level') return learnHref({ screen: 'level', level: step.level })
   return hrefFor('ulang')
 }
 
 function ContinueBar({ step, units, lang, fresh }: { step: NextStep; units: LessonUnitInfo[]; lang: Lang; fresh: boolean }) {
   const t = useT()
-  const unit = step.kind === 'done' ? undefined : units.find((u) => u.id === step.unitId)
+  const unit = step.kind === 'done' || step.kind === 'level' ? undefined : units.find((u) => u.id === step.unitId)
   const what =
     step.kind === 'lesson' && unit
       ? t('learn.map.nextLesson', { u: unit.order, n: step.n })
       : step.kind === 'exam' && unit
         ? t('learn.map.nextExam', { u: unit.order })
-        : t('learn.map.allDone')
+        : step.kind === 'level'
+          ? t('learn.map.nextLevel')
+          : t('learn.map.allDone')
   return (
     <section className="continue-bar" aria-labelledby="continue-title">
       <div className="continue-text">
@@ -264,6 +271,43 @@ function ExamStep({ up, e }: { up: UnitPath; e: ExamDot }) {
       <span className="dot-caption" aria-hidden="true">
         {e.gold ? t('exam.gold') : t('learn.dot.examShort')}
       </span>
+    </li>
+  )
+}
+
+// ---------- ujian kelulusan HSK 1 (stage E): titik terakhir jalur ----------
+
+function LevelRow({ progress, units, current }: { progress: Progress; units: LessonUnitInfo[]; current: boolean }) {
+  const t = useT()
+  const { settings } = useSettings()
+  const state = levelState(progress, 'hsk1', units)
+  const left = hsk1Remaining(progress, units).length
+  const name = t('level.name.hsk1')
+  const passedAt = progress.levels?.hsk1?.passedAt
+  const href = learnHref({ screen: 'level', level: 'hsk1' })
+  const date = passedAt ? formatLongDate(passedAt, settings.lang) : ''
+  return (
+    <li className={`path-unit path-level is-${state === 'passed' ? 'cleared' : state}${current ? ' is-active' : ''}`} aria-labelledby="path-level-title">
+      <div className="path-unit-head">
+        <LevelBadge level="hsk1" earned={state === 'passed'} size={64} />
+        <div className="unit-body">
+          <span className="unit-no">{t('level.eyebrow')}</span>
+          <h3 className="unit-title" id="path-level-title">
+            <a href={href}>{t('level.title', { level: name })}</a>
+          </h3>
+          <p className="unit-desc">{t('level.map.desc.hsk1')}</p>
+          <p className="unit-meta">
+            <span className={`unit-status status-${state === 'passed' ? 'done' : state}`}>
+              {state === 'passed' ? t('level.passedOn', { date }) : state === 'open' ? t('level.state.open') : t('level.map.left.hsk1', { n: left })}
+            </span>
+          </p>
+          {state !== 'locked' ? (
+            <a className={`btn ${state === 'open' ? 'btn-orange' : 'btn-white'} level-map-go`} href={href}>
+              {state === 'open' ? t('level.start') : t('level.startAgain')}
+            </a>
+          ) : null}
+        </div>
+      </div>
     </li>
   )
 }

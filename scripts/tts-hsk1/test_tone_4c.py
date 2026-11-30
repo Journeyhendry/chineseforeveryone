@@ -487,3 +487,17 @@ def test_sync_issues_drops_passed_keeps_failed_adds_missing():
     assert out[0]["marker"] == 1                           # catatan lama dipertahankan apa adanya
     assert out[1] == {"key": "c", "kind": "word", "text": "三", "transcript": "x", "check": "beda", "attempts": 3}
     assert rb.sync_issues(files, out) == out               # idempoten
+
+
+def test_version_and_tuning_keep_cache_bust_monotonic():
+    import build_audio as ba
+
+    f1 = {"a": {"ok": True, "tuning": {"m": 1}}, "b": {"ok": True}}
+    prev = {"version": 2, "files": f1, "tuning": {"task": "4c", "replaced": 99, "note": "n"}}
+    ver, tun = ba.version_and_tuning(prev, {k: dict(v) for k, v in f1.items()})
+    assert ver == 2 and tun == {"task": "4c", "replaced": 1, "note": "n"}      # tak ada perubahan: versi tetap
+    assert ba.version_and_tuning(prev, {**f1, "b": {"ok": False}})[0] == 3     # entri berubah
+    assert ba.version_and_tuning(prev, {"a": f1["a"]})[0] == 3                 # file dibuang
+    assert ba.version_and_tuning(prev, {**f1, "c": {"ok": True}})[1]["replaced"] == 1
+    assert ba.version_and_tuning({"files": {}}, {})[0] == 1                    # tanpa manifest lama
+    assert ba.version_and_tuning({"files": {}}, {"a": {"ok": True}}) == (2, None)  # tanpa blok tuning lama: tidak dibuat

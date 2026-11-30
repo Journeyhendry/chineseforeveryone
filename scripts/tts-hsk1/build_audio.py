@@ -113,6 +113,18 @@ def read_manifest() -> dict:
     return load_json(p) if p.exists() else {"files": {}}
 
 
+def version_and_tuning(prev: dict, files: dict) -> tuple[int, dict | None]:
+    """Versi manifest (dipakai browser untuk cache-busting) tidak boleh turun: naik 1 bila isi file berubah (entri berubah,
+    ditambah, atau dibuang), selain itu tetap. Blok `tuning` task 4c dibawa dari manifest lama; `replaced` dihitung ulang."""
+    ver = prev.get("version", 1)
+    if prev.get("files") != files:
+        ver += 1
+    tuning = prev.get("tuning")
+    if tuning is not None:
+        tuning = {**tuning, "replaced": sum(1 for e in files.values() if e.get("tuning"))}
+    return ver, tuning
+
+
 def todo_items(items: list[dict], ck: "check.Checker | None" = None) -> list[tuple[dict, str]]:
     """(item, mode): 'build' (belum ada/hash berubah) | 'recheck' (cek ulang file yang ada).
     File yang lolos dengan versi cek yang cocok (check.PASS_COMPATIBLE) dan masih lolos aturan sekarang
@@ -727,8 +739,9 @@ def cmd_merge(args):
             m = f"{e['check']}/{e.get('via', 'plain')}" + ("/pitchFixed" if e.get("pitchFixed") else "")
             methods[m] = methods.get(m, 0) + 1
     pitch_fixed = sum(1 for e in files.values() if e.get("pitchFixed"))
+    version, tuning = version_and_tuning(read_manifest(), files)
     manifest = {
-        "version": 1,
+        "version": version,
         "settingsVersion": doc["settingsVersion"],
         "format": {"codec": "mp3", "channels": 1, "bitrate": "64k", "sampleRate": SAMPLE_RATE, "lufs": -16},
         "voices": voices,
@@ -738,11 +751,13 @@ def cmd_merge(args):
                     "byKind": {k: by_kind[k] for k in hsk1_items.KINDS}, "byMethod": dict(sorted(methods.items()))},
         "files": {it["key"]: files[it["key"]] for it in items if it["key"] in files},
     }
+    if tuning is not None:
+        manifest["tuning"] = tuning
     dump_json(AUDIO_DIR / "manifest.json", manifest, indent=1)
 
     # Indeks ringkas untuk website: teks -> berkas (tanpa .mp3), dimuat malas.
     # Urutan prioritas P3: kata > ungkapan > kalimat > dialog; L3 hanya dialog laki-laki.
-    idx: dict = {"v": 1, "P3": {}, "L3": {}, "slow": {}}
+    idx: dict = {"v": version, "P3": {}, "L3": {}, "slow": {}}
     order = {"word": 0, "casual": 1, "sentence": 2, "dialog": 3}
     for it in sorted((i for i in items if i["key"] in files and i["kind"] in order), key=lambda i: order[i["kind"]]):
         tbl = idx[it["voice"]]

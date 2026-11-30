@@ -1,5 +1,5 @@
 {
- "version": 8,
+ "version": 9,
  "settingsVersion": 1,
  "format": {
   "codec": "mp3",
@@ -948,41 +948,68 @@
    "voice": "P3",
    "speed": 1.0,
    "durationSec": 0.72,
-   "transcript": "吃。",
+   "transcript": "吃",
    "ok": true,
    "check": "exact",
-   "via": "plain",
+   "via": "carrier",
    "attempts": 1,
    "hash": "7cc96829241b9ccd",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
     "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.091,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.7357,
-     "acc": 1.0,
-     "conf": 0.598,
-     "rr": 1.08,
-     "dist": 3.83,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9966,
+     "S": 0.997,
      "acc": 1.0,
      "conf": 1.0,
      "rr": 1.96,
-     "dist": 0.2,
+     "rrMax": 1.96,
+     "dist": 0.18,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "f8ffa75c6c",
-    "bytesBefore": 5996
+    "after": {
+     "S": 0.9973,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.28,
+     "rrMax": 1.28,
+     "dist": 0.16,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.8702,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 3.183
+    },
+    "m2After": {
+     "m2": 0.9194,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 3.271
+    },
+    "sha": "ba1df82656",
+    "bytesBefore": 5996,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0051": {
@@ -1847,32 +1874,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3619,
-     "acc": 0.0,
-     "conf": 0.021,
-     "rr": 5.07,
-     "dist": 2.6,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9847,
+     "S": 0.9857,
      "acc": 1.0,
      "conf": 0.998,
      "rr": 2.17,
-     "dist": 0.89,
+     "rrMax": 2.17,
+     "dist": 0.83,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "0ea17602b2",
-    "bytesBefore": 6572
+    "after": {
+     "S": 0.9824,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.72,
+     "rrMax": 1.72,
+     "dist": 1.05,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9996,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.381
+    },
+    "m2After": {
+     "m2": 0.9997,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.34
+    },
+    "sha": "7f5f19e42c",
+    "bytesBefore": 6572,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0095": {
@@ -1891,32 +1946,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-tpl",
+    "strength": 0.5,
+    "neutralMode": "tpl",
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3532,
-     "acc": 0.0,
-     "conf": 0.118,
-     "rr": 4.84,
-     "dist": 4.58,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9799,
+     "S": 0.9809,
      "acc": 1.0,
      "conf": 0.993,
      "rr": 1.8,
-     "dist": 1.1,
+     "rrMax": 1.8,
+     "dist": 1.04,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 0.995,
+     "neuMin": 0.995,
+     "nNeu": 1
     },
-    "sha": "f6c3c6acb0",
-    "bytesBefore": 8108
+    "after": {
+     "S": 0.9626,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.02,
+     "rrMax": 1.02,
+     "dist": 2.17,
+     "short": 0,
+     "flags": [],
+     "neu": 0.995,
+     "neuMin": 0.995,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.343
+    },
+    "m2After": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.348
+    },
+    "sha": "02ced5ea6c",
+    "bytesBefore": 8108,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0091": {
@@ -4980,32 +5063,60 @@
    "hash": "443cce6d885578b5",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-tpl",
+    "strength": 1.0,
+    "neutralMode": "tpl",
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6516,
-     "acc": 0.5,
-     "conf": 0.499,
-     "rr": 3.465,
-     "dist": 2.89,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9857,
+     "S": 0.9864,
      "acc": 1.0,
      "conf": 0.992,
      "rr": 1.56,
-     "dist": 0.74,
+     "rrMax": 2.32,
+     "dist": 0.71,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.996,
+     "nNeu": 1
     },
-    "sha": "3c149c9e02",
-    "bytesBefore": 8876
+    "after": {
+     "S": 0.9923,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 1.125,
+     "rrMax": 1.34,
+     "dist": 0.41,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9973,
+     "m2acc": 1.0,
+     "m2neu": 0.9941,
+     "n": 3,
+     "nNeu": 1,
+     "mos": 3.67
+    },
+    "m2After": {
+     "m2": 0.9996,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 3,
+     "nNeu": 1,
+     "mos": 3.421
+    },
+    "sha": "b6ea5fda08",
+    "bytesBefore": 8876,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0237": {
@@ -8261,33 +8372,60 @@
    "checkVersion": 4,
    "variant": "bingkai-awal",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.2,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3212,
-     "acc": 0.0,
-     "conf": 0.281,
-     "rr": 5.9,
-     "dist": 2.94,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9904,
+     "S": 0.9914,
      "acc": 1.0,
      "conf": 1.0,
      "rr": 1.53,
-     "dist": 0.57,
+     "rrMax": 1.53,
+     "dist": 0.51,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "e4f32270d4",
-    "bytesBefore": 5612
+    "after": {
+     "S": 0.9889,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.02,
+     "rrMax": 1.02,
+     "dist": 0.66,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 1.87
+    },
+    "m2After": {
+     "m2": 0.9976,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 1.703
+    },
+    "sha": "9ce41f9f10",
+    "bytesBefore": 5612,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0523": {
@@ -9960,33 +10098,60 @@
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.182,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6946,
-     "acc": 0.667,
-     "conf": 0.569,
-     "rr": 2.87,
-     "dist": 2.85,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.9414,
+     "acc": 1.0,
+     "conf": 0.987,
+     "rr": 0.77,
+     "rrMax": 1.49,
+     "dist": 0.55,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9394,
+     "S": 0.9499,
      "acc": 1.0,
-     "conf": 0.985,
-     "rr": 0.77,
-     "dist": 0.66,
+     "conf": 0.992,
+     "rr": 0.88,
+     "rrMax": 1.09,
+     "dist": 1.44,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "d288e2b3bc",
-    "bytesBefore": 9452
+    "m2Before": {
+     "m2": 0.8618,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.161
+    },
+    "m2After": {
+     "m2": 0.8715,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.119
+    },
+    "sha": "41fd46f570",
+    "bytesBefore": 9452,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0417": {
@@ -10166,33 +10331,60 @@
    "hash": "f0709e1842ea938e",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.238,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6217,
-     "acc": 0.5,
-     "conf": 0.5,
-     "rr": 2.68,
-     "dist": 1.69,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.9655,
+     "acc": 1.0,
+     "conf": 0.915,
+     "rr": 1.365,
+     "rrMax": 2.1,
+     "dist": 0.79,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9663,
+     "S": 0.9592,
      "acc": 1.0,
-     "conf": 0.92,
-     "rr": 1.365,
-     "dist": 0.82,
+     "conf": 0.998,
+     "rr": 0.845,
+     "rrMax": 0.88,
+     "dist": 0.56,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "31a1c1d1d7",
-    "bytesBefore": 7340
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.625
+    },
+    "m2After": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.558
+    },
+    "sha": "35eb518a51",
+    "bytesBefore": 7340,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0420": {
@@ -11920,32 +12112,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7528,
-     "acc": 0.667,
-     "conf": 0.66,
-     "rr": 4.17,
-     "dist": 2.74,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9765,
+     "S": 0.9773,
      "acc": 1.0,
      "conf": 0.995,
      "rr": 1.8,
-     "dist": 1.33,
+     "rrMax": 1.92,
+     "dist": 1.28,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "44c0ae5ea3",
-    "bytesBefore": 10988
+    "after": {
+     "S": 0.9581,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.9,
+     "rrMax": 1.04,
+     "dist": 1.28,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 2.645
+    },
+    "m2After": {
+     "m2": 0.9993,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 2.627
+    },
+    "sha": "91174e0010",
+    "bytesBefore": 10988,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-L1-0485": {
@@ -11995,7 +12215,7 @@
    "text": "桌子",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.8,
+   "durationSec": 0.81,
    "transcript": "桌子。",
    "ok": true,
    "check": "exact",
@@ -12003,7 +12223,63 @@
    "attempts": 1,
    "hash": "7b1b896d542ae838",
    "checkVersion": 2,
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "tuning": {
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-tpl",
+    "strength": 0.75,
+    "neutralMode": "tpl",
+    "mode": "level",
+    "stretch": 1.0,
+    "source": "sekarang",
+    "why": "batas rentang (rentang berlebih dikurangi)",
+    "before": {
+     "S": 0.9378,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 1.8,
+     "rrMax": 1.8,
+     "dist": 3.67,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "after": {
+     "S": 0.9738,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.92,
+     "rrMax": 0.92,
+     "dist": 0.6,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.957,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.644
+    },
+    "m2After": {
+     "m2": 0.9635,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.472
+    },
+    "sha": "4fbcc92ffe",
+    "bytesBefore": 7148,
+    "previousMethod": null
+   }
   },
   "word-L1-0488": {
    "path": "word/L1-0488.mp3",
@@ -14185,37 +14461,65 @@
    "transcript": "房间",
    "ok": true,
    "check": "exact",
-   "via": "carrier",
+   "via": "plain",
    "attempts": 1,
    "hash": "ed54bf9da1b1fc36",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.13,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.4035,
-     "acc": 0.0,
-     "conf": 0.108,
-     "rr": 2.485,
-     "dist": 1.42,
+     "S": 0.934,
+     "acc": 1.0,
+     "conf": 0.782,
+     "rr": 1.235,
+     "rrMax": 1.82,
+     "dist": 0.68,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9335,
+     "S": 0.9463,
      "acc": 1.0,
-     "conf": 0.781,
-     "rr": 1.235,
-     "dist": 0.7,
+     "conf": 0.965,
+     "rr": 0.83,
+     "rrMax": 1.03,
+     "dist": 0.66,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "dde0e80726",
-    "bytesBefore": 9068
+    "m2Before": {
+     "m2": 0.5551,
+     "m2acc": 0.5,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.38
+    },
+    "m2After": {
+     "m2": 0.6361,
+     "m2acc": 0.5,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.374
+    },
+    "sha": "a173e71dc3",
+    "bytesBefore": 9068,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0108": {
@@ -14225,39 +14529,69 @@
    "voice": "P3",
    "speed": 0.75,
    "durationSec": 1.07,
-   "transcript": "非常,非常,非常。",
+   "transcript": "非常",
    "ok": true,
    "check": "exact",
-   "via": "x3",
+   "via": "plain",
    "attempts": 1,
    "hash": "79daa17dca5526e0",
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.9119,
-     "acc": 1.0,
-     "conf": 0.815,
-     "rr": 2.395,
-     "dist": 2.51,
-     "short": 0,
-     "flags": []
-    },
-    "after": {
-     "S": 0.9738,
+     "S": 0.9739,
      "acc": 1.0,
      "conf": 0.998,
      "rr": 1.325,
-     "dist": 1.54,
+     "rrMax": 1.86,
+     "dist": 1.53,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "ece8d94a32",
-    "bytesBefore": 9068
+    "after": {
+     "S": 0.9605,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.885,
+     "rrMax": 0.93,
+     "dist": 0.91,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9918,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.301
+    },
+    "m2After": {
+     "m2": 0.996,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.118
+    },
+    "sha": "6c4f051115",
+    "bytesBefore": 9068,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0107": {
@@ -14438,32 +14772,60 @@
    "checkVersion": 2,
    "tone": 3,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3469,
-     "acc": 0.0,
-     "conf": 0.005,
-     "rr": 4.72,
-     "dist": 3.27,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9836,
+     "S": 0.9844,
      "acc": 1.0,
      "conf": 0.998,
      "rr": 1.39,
-     "dist": 0.95,
+     "rrMax": 1.39,
+     "dist": 0.9,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "50bb547069",
-    "bytesBefore": 6956
+    "after": {
+     "S": 0.9963,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.06,
+     "rrMax": 1.06,
+     "dist": 0.21,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.998,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.465
+    },
+    "m2After": {
+     "m2": 0.999,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.17
+    },
+    "sha": "ee74eb4247",
+    "bytesBefore": 6956,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0118": {
@@ -15751,34 +16113,62 @@
    "checkVersion": 3,
    "variant": "seru",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.5876,
+     "S": 0.7004,
      "acc": 0.5,
-     "conf": 0.263,
-     "rr": 3.445,
-     "dist": 3.2,
+     "conf": 0.596,
+     "rr": 1.67,
+     "rrMax": 2.17,
+     "dist": 1.42,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.6988,
-     "acc": 0.5,
-     "conf": 0.594,
-     "rr": 1.67,
-     "dist": 1.48,
+     "S": 0.9623,
+     "acc": 1.0,
+     "conf": 0.977,
+     "rr": 0.9,
+     "rrMax": 1.03,
+     "dist": 0.72,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "0c3a513448",
-    "bytesBefore": 10220
+    "m2Before": {
+     "m2": 0.7602,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.033
+    },
+    "m2After": {
+     "m2": 0.7861,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.915
+    },
+    "sha": "f46e7baeb7",
+    "bytesBefore": 10220,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0185": {
@@ -16804,32 +17194,60 @@
    "hash": "129d3398fbe054f1",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-tpl",
+    "strength": 1.0,
+    "neutralMode": "tpl",
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.5776,
-     "acc": 0.5,
-     "conf": 0.224,
-     "rr": 3.31,
-     "dist": 3.21,
+     "S": 0.97,
+     "acc": 1.0,
+     "conf": 0.935,
+     "rr": 1.51,
+     "rrMax": 2.33,
+     "dist": 0.82,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": 0.994,
+     "neuMin": 0.994,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.9687,
+     "S": 0.9889,
      "acc": 1.0,
-     "conf": 0.93,
-     "rr": 1.51,
-     "dist": 0.83,
+     "conf": 0.995,
+     "rr": 0.995,
+     "rrMax": 1.04,
+     "dist": 0.53,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "72362966c1",
-    "bytesBefore": 11372
+    "m2Before": {
+     "m2": 0.9995,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 3,
+     "nNeu": 1,
+     "mos": 3.085
+    },
+    "m2After": {
+     "m2": 0.9943,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 3,
+     "nNeu": 1,
+     "mos": 3.156
+    },
+    "sha": "b966083b37",
+    "bytesBefore": 11372,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0237": {
@@ -18599,32 +19017,60 @@
    "hash": "71d9d0cd9b6e4dce",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3558,
-     "acc": 0.0,
-     "conf": 0.02,
-     "rr": 3.54,
-     "dist": 2.95,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9671,
+     "S": 0.9681,
      "acc": 1.0,
      "conf": 0.964,
      "rr": 1.75,
-     "dist": 1.43,
+     "rrMax": 1.75,
+     "dist": 1.37,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "e126c4c5fd",
-    "bytesBefore": 7532
+    "after": {
+     "S": 0.9516,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.82,
+     "rrMax": 0.82,
+     "dist": 0.72,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9492,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.692
+    },
+    "m2After": {
+     "m2": 0.9376,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.823
+    },
+    "sha": "5de16934ce",
+    "bytesBefore": 7532,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0288": {
@@ -19058,7 +19504,7 @@
    "text": "上班",
    "voice": "P3",
    "speed": 0.75,
-   "durationSec": 1.05,
+   "durationSec": 1.06,
    "transcript": "上班",
    "ok": true,
    "check": "exact",
@@ -19067,32 +19513,60 @@
    "hash": "697ae676204c8e7a",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.238,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7816,
+     "S": 0.9829,
      "acc": 1.0,
-     "conf": 0.706,
-     "rr": 0.72,
-     "dist": 2.33,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
+     "conf": 0.977,
+     "rr": 1.425,
+     "rrMax": 1.94,
+     "dist": 0.68,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9823,
+     "S": 0.965,
      "acc": 1.0,
-     "conf": 0.976,
-     "rr": 1.425,
-     "dist": 0.71,
+     "conf": 0.907,
+     "rr": 1.08,
+     "rrMax": 1.26,
+     "dist": 0.7,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "cf9412a395",
-    "bytesBefore": 8492
+    "m2Before": {
+     "m2": 0.981,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.746
+    },
+    "m2After": {
+     "m2": 0.9934,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.672
+    },
+    "sha": "674e22aea4",
+    "bytesBefore": 8492,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0314": {
@@ -19628,32 +20102,60 @@
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3846,
-     "acc": 0.0,
-     "conf": 0.121,
-     "rr": 2.585,
-     "dist": 2.73,
+     "S": 0.9735,
+     "acc": 1.0,
+     "conf": 0.973,
+     "rr": 1.915,
+     "rrMax": 2.99,
+     "dist": 1.18,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9734,
+     "S": 0.9659,
      "acc": 1.0,
      "conf": 0.974,
-     "rr": 1.915,
-     "dist": 1.2,
+     "rr": 1.535,
+     "rrMax": 2.3,
+     "dist": 1.66,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "1ffec17d71",
-    "bytesBefore": 9068
+    "m2Before": {
+     "m2": 0.9998,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.927
+    },
+    "m2After": {
+     "m2": 0.9997,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.868
+    },
+    "sha": "8e9d67a593",
+    "bytesBefore": 9068,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0341": {
@@ -19934,32 +20436,60 @@
    "hash": "2f02b9dea0b66602",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.4121,
-     "acc": 0.0,
-     "conf": 0.252,
-     "rr": 2.89,
-     "dist": 3.05,
+     "S": 0.9731,
+     "acc": 1.0,
+     "conf": 0.985,
+     "rr": 1.32,
+     "rrMax": 1.32,
+     "dist": 1.39,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9716,
+     "S": 0.9543,
      "acc": 1.0,
-     "conf": 0.983,
-     "rr": 1.32,
-     "dist": 1.45,
+     "conf": 0.992,
+     "rr": 0.9,
+     "rrMax": 0.9,
+     "dist": 1.42,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "ce124b02a2",
-    "bytesBefore": 7340
+    "m2Before": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 3.325
+    },
+    "m2After": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 3.153
+    },
+    "sha": "0cb5431f96",
+    "bytesBefore": 7340,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0350": {
@@ -22092,32 +22622,60 @@
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3764,
-     "acc": 0.0,
-     "conf": 0.11,
-     "rr": 4.28,
-     "dist": 3.07,
+     "S": 0.9735,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 2.06,
+     "rrMax": 2.06,
+     "dist": 1.52,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9719,
+     "S": 0.9875,
      "acc": 1.0,
-     "conf": 0.993,
-     "rr": 2.06,
-     "dist": 1.58,
+     "conf": 0.999,
+     "rr": 1.02,
+     "rrMax": 1.02,
+     "dist": 0.74,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "aa0ddf3274",
-    "bytesBefore": 6956
+    "m2Before": {
+     "m2": 0.9979,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.023
+    },
+    "m2After": {
+     "m2": 0.9961,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 2.163
+    },
+    "sha": "4d12701343",
+    "bytesBefore": 6956,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0431": {
@@ -23625,7 +24183,7 @@
    "voice": "P3",
    "speed": 0.75,
    "durationSec": 1.49,
-   "transcript": "中学生。",
+   "transcript": "中学生",
    "ok": true,
    "check": "exact",
    "via": "plain",
@@ -23634,32 +24192,60 @@
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.5758,
-     "acc": 0.333,
-     "conf": 0.437,
-     "rr": 3.92,
-     "dist": 3.01,
+     "S": 0.9737,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 1.73,
+     "rrMax": 2.01,
+     "dist": 1.41,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9727,
+     "S": 0.955,
      "acc": 1.0,
-     "conf": 0.988,
-     "rr": 1.73,
-     "dist": 1.46,
+     "conf": 0.998,
+     "rr": 0.9,
+     "rrMax": 0.96,
+     "dist": 1.47,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "57e47e862e",
-    "bytesBefore": 12524
+    "m2Before": {
+     "m2": 0.9987,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.056
+    },
+    "m2After": {
+     "m2": 0.9998,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.048
+    },
+    "sha": "e6644d0336",
+    "bytesBefore": 12524,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "word-slow-L1-0485": {
@@ -24387,33 +24973,60 @@
    "hash": "2a2293bf900939c3",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
     "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.316,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7252,
-     "acc": 0.75,
-     "conf": 0.732,
-     "rr": 0.63,
-     "dist": 1.28,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.9113,
+     "acc": 1.0,
+     "conf": 0.925,
+     "rr": 0.935,
+     "rrMax": 1.66,
+     "dist": 3.42,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9125,
+     "S": 0.9818,
      "acc": 1.0,
-     "conf": 0.928,
-     "rr": 0.935,
-     "dist": 3.4,
+     "conf": 0.994,
+     "rr": 0.955,
+     "rrMax": 1.0,
+     "dist": 0.46,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "6b1a155692",
-    "bytesBefore": 11756
+    "m2Before": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.47
+    },
+    "m2After": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.311
+    },
+    "sha": "b713e23718",
+    "bytesBefore": 11756,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-332834": {
@@ -26543,14 +27156,72 @@
    "text": "出租车到了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.53,
+   "durationSec": 1.47,
    "transcript": "出租车到了。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "fe4fc0b0082d9f47",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-tpl",
+    "strength": 0.5,
+    "neutralMode": "tpl",
+    "mode": "shape",
+    "stretch": 1.0,
+    "source": "sekarang",
+    "why": "nada ringan naik",
+    "before": {
+     "S": 0.9195,
+     "acc": 1.0,
+     "conf": 0.818,
+     "rr": 1.35,
+     "rrMax": 3.63,
+     "dist": 2.1,
+     "short": 0,
+     "flags": [
+      "ringan_janggal"
+     ],
+     "neu": 0.77,
+     "neuMin": 0.77,
+     "nNeu": 1
+    },
+    "after": {
+     "S": 0.9089,
+     "acc": 1.0,
+     "conf": 0.932,
+     "rr": 0.81,
+     "rrMax": 0.9,
+     "dist": 2.17,
+     "short": 0,
+     "flags": [],
+     "neu": 0.93,
+     "neuMin": 0.93,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.8906,
+     "m2acc": 1.0,
+     "m2neu": 0.9902,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.868
+    },
+    "m2After": {
+     "m2": 0.8944,
+     "m2acc": 1.0,
+     "m2neu": 0.9991,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.681
+    },
+    "sha": "cba0db9560",
+    "bytesBefore": 12908,
+    "previousMethod": null
+   }
   },
   "sentence-346469": {
    "path": "sentence/346469.mp3",
@@ -26610,32 +27281,60 @@
    "hash": "01625c3a31b30d1b",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.659,
-     "acc": 0.714,
-     "conf": 0.567,
-     "rr": 0.69,
-     "dist": 4.25,
+     "S": 0.8044,
+     "acc": 0.857,
+     "conf": 0.791,
+     "rr": 0.87,
+     "rrMax": 1.6,
+     "dist": 4.03,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.804,
-     "acc": 0.857,
-     "conf": 0.79,
-     "rr": 0.87,
-     "dist": 4.05,
+     "S": 0.8435,
+     "acc": 1.0,
+     "conf": 0.879,
+     "rr": 0.7,
+     "rrMax": 0.96,
+     "dist": 3.98,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "75c259b036",
-    "bytesBefore": 16556
+    "m2Before": {
+     "m2": 0.9947,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 7,
+     "nNeu": 0,
+     "mos": 2.74
+    },
+    "m2After": {
+     "m2": 0.992,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 7,
+     "nNeu": 0,
+     "mos": 2.924
+    },
+    "sha": "2105d5246c",
+    "bytesBefore": 16556,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-346883": {
@@ -26968,7 +27667,7 @@
    "text": "他是医生。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.42,
+   "durationSec": 1.41,
    "transcript": "他是医生。",
    "ok": true,
    "check": "exact",
@@ -26977,33 +27676,60 @@
    "hash": "3c14f6c6f4fe742d",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.471,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6047,
-     "acc": 0.5,
-     "conf": 0.513,
-     "rr": 2.18,
-     "dist": 2.91,
-     "short": 2,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.982,
+     "S": 0.9827,
      "acc": 1.0,
      "conf": 0.981,
      "rr": 1.035,
-     "dist": 0.8,
+     "rrMax": 2.94,
+     "dist": 0.75,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "5388b4e8cd",
-    "bytesBefore": 10796
+    "after": {
+     "S": 0.9642,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 0.915,
+     "rrMax": 2.57,
+     "dist": 0.84,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9146,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.928
+    },
+    "m2After": {
+     "m2": 0.9035,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.088
+    },
+    "sha": "0a57ac7bce",
+    "bytesBefore": 10796,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-348250": {
@@ -29733,8 +30459,8 @@
    "text": "你喜欢哪一块？这块还是那块？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 3.27,
-   "transcript": "你喜欢哪一块,这块还是那块?",
+   "durationSec": 3.22,
+   "transcript": "你喜欢哪一块,这块还是那块。",
    "ok": true,
    "check": "exact",
    "via": "plain",
@@ -29742,35 +30468,65 @@
    "hash": "3680bbae8a51b86b",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "revert-4b-r3",
+    "round": 3,
+    "choice": "kembali-4b",
+    "strength": 0.0,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.467,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "kembali-4b: M2 tidak turun, kealamian naik",
     "before": {
-     "S": 0.6748,
-     "acc": 0.727,
-     "conf": 0.594,
-     "rr": 0.58,
-     "dist": 2.16,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.789,
+     "S": 0.7888,
      "acc": 0.818,
-     "conf": 0.713,
+     "conf": 0.712,
      "rr": 0.83,
+     "rrMax": 1.5,
      "dist": 1.99,
      "short": 1,
      "flags": [
       "terlalu_pendek"
-     ]
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "29f3c3e6ec",
-    "bytesBefore": 26348
+    "after": {
+     "S": 0.6754,
+     "acc": 0.727,
+     "conf": 0.596,
+     "rr": 0.58,
+     "rrMax": 3.23,
+     "dist": 2.14,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9976,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 9,
+     "nNeu": 1,
+     "mos": 3.453
+    },
+    "m2After": {
+     "m2": 0.9977,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 9,
+     "nNeu": 1,
+     "mos": 3.953
+    },
+    "sha": "60682d1a70",
+    "bytesBefore": 26348,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-400204": {
@@ -32470,32 +33226,60 @@
    "hash": "bb25f70efd8de673",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
     "strength": 1.0,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6919,
-     "acc": 0.625,
-     "conf": 0.654,
-     "rr": 0.685,
-     "dist": 1.64,
+     "S": 0.8783,
+     "acc": 0.875,
+     "conf": 0.853,
+     "rr": 0.92,
+     "rrMax": 1.37,
+     "dist": 1.51,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.8779,
+     "S": 0.877,
      "acc": 0.875,
-     "conf": 0.852,
-     "rr": 0.92,
-     "dist": 1.52,
+     "conf": 0.862,
+     "rr": 0.9,
+     "rrMax": 1.04,
+     "dist": 1.48,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "862c8352b3",
-    "bytesBefore": 17708
+    "m2Before": {
+     "m2": 0.9332,
+     "m2acc": 0.875,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.452
+    },
+    "m2After": {
+     "m2": 0.9318,
+     "m2acc": 0.875,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.46
+    },
+    "sha": "9f7157c38b",
+    "bytesBefore": 17708,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-454259": {
@@ -36432,33 +37216,60 @@
    "hash": "db8231900944247c",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.368,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.6021,
-     "acc": 0.5,
-     "conf": 0.487,
-     "rr": 0.85,
-     "dist": 2.38,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.8816,
+     "acc": 1.0,
+     "conf": 0.862,
+     "rr": 1.145,
+     "rrMax": 1.53,
+     "dist": 5.03,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.8803,
+     "S": 0.918,
      "acc": 1.0,
-     "conf": 0.859,
-     "rr": 1.145,
-     "dist": 5.06,
+     "conf": 0.912,
+     "rr": 0.77,
+     "rrMax": 1.25,
+     "dist": 0.84,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "c27ee042ba",
-    "bytesBefore": 11948
+    "m2Before": {
+     "m2": 0.9897,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.021
+    },
+    "m2After": {
+     "m2": 0.9724,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.523
+    },
+    "sha": "b01eabfe41",
+    "bytesBefore": 11948,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-745159": {
@@ -36788,35 +37599,64 @@
    "hash": "580d8264fc17cf01",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.5,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6421,
-     "acc": 0.5,
-     "conf": 0.481,
-     "rr": 1.035,
-     "dist": 1.69,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8348,
+     "S": 0.8347,
      "acc": 0.75,
-     "conf": 0.756,
+     "conf": 0.755,
      "rr": 1.15,
-     "dist": 1.0,
+     "rrMax": 2.5,
+     "dist": 0.99,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "a974f4dec2",
-    "bytesBefore": 11756
+    "after": {
+     "S": 0.8411,
+     "acc": 0.75,
+     "conf": 0.786,
+     "rr": 1.08,
+     "rrMax": 1.33,
+     "dist": 1.08,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.6003,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.621
+    },
+    "m2After": {
+     "m2": 0.5809,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.576
+    },
+    "sha": "63dac4a88a",
+    "bytesBefore": 11756,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-755840": {
@@ -38811,7 +39651,7 @@
    "text": "他说九点了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.5,
+   "durationSec": 1.41,
    "transcript": "他说9点了。",
    "ok": true,
    "check": "exact",
@@ -38820,32 +39660,60 @@
    "hash": "8e6d261f13b001fb",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-rel",
     "strength": 0.5,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7793,
-     "acc": 0.75,
-     "conf": 0.569,
-     "rr": 1.72,
-     "dist": 1.52,
+     "S": 0.9399,
+     "acc": 1.0,
+     "conf": 0.845,
+     "rr": 1.175,
+     "rrMax": 2.24,
+     "dist": 1.29,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": 0.986,
+     "neuMin": 0.986,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.9397,
+     "S": 0.935,
      "acc": 1.0,
-     "conf": 0.846,
-     "rr": 1.175,
-     "dist": 1.31,
+     "conf": 0.902,
+     "rr": 0.905,
+     "rrMax": 1.35,
+     "dist": 1.3,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 0.988,
+     "neuMin": 0.988,
+     "nNeu": 1
     },
-    "sha": "500bf56d5e",
-    "bytesBefore": 12524
+    "m2Before": {
+     "m2": 0.9994,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.316
+    },
+    "m2After": {
+     "m2": 0.9977,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.027
+    },
+    "sha": "37e756262f",
+    "bytesBefore": 12524,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-813546": {
@@ -40761,7 +41629,7 @@
    "text": "我们可以有多相信他？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.2,
+   "durationSec": 2.14,
    "transcript": "我们可以有多相信它?",
    "ok": true,
    "check": "homophone",
@@ -40770,35 +41638,64 @@
    "hash": "975866ca7c9b3b5e",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-rel",
+    "strength": 0.75,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.091,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3828,
-     "acc": 0.125,
-     "conf": 0.209,
-     "rr": 0.99,
-     "dist": 6.99,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.6086,
+     "S": 0.6088,
      "acc": 0.625,
-     "conf": 0.447,
+     "conf": 0.448,
      "rr": 0.89,
-     "dist": 7.13,
+     "rrMax": 1.97,
+     "dist": 7.14,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 0.953,
+     "neuMin": 0.953,
+     "nNeu": 1
     },
-    "sha": "a0ce695355",
-    "bytesBefore": 18092
+    "after": {
+     "S": 0.5973,
+     "acc": 0.625,
+     "conf": 0.414,
+     "rr": 0.875,
+     "rrMax": 1.58,
+     "dist": 7.15,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 9,
+     "nNeu": 1,
+     "mos": 2.392
+    },
+    "m2After": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 9,
+     "nNeu": 1,
+     "mos": 2.555
+    },
+    "sha": "35af97b47d",
+    "bytesBefore": 18092,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-868472": {
@@ -41319,35 +42216,64 @@
    "checkVersion": 2,
    "variant": "titik+cepat",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
     "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.5,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.6816,
-     "acc": 0.75,
-     "conf": 0.73,
-     "rr": 0.64,
-     "dist": 2.48,
-     "short": 2,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9283,
+     "S": 0.9297,
      "acc": 1.0,
-     "conf": 0.894,
+     "conf": 0.899,
      "rr": 0.95,
-     "dist": 0.61,
+     "rrMax": 1.73,
+     "dist": 0.59,
      "short": 1,
      "flags": [
       "terlalu_pendek"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "3c83302f46",
-    "bytesBefore": 10028
+    "after": {
+     "S": 0.9139,
+     "acc": 1.0,
+     "conf": 0.88,
+     "rr": 0.9,
+     "rrMax": 0.98,
+     "dist": 0.66,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.6364,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 1.811
+    },
+    "m2After": {
+     "m2": 0.6426,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.133
+    },
+    "sha": "7119d2e7d7",
+    "bytesBefore": 10028,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-917855": {
@@ -41779,34 +42705,64 @@
    "hash": "c35dcaa94d761f30",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-rel",
     "strength": 0.5,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6204,
-     "acc": 0.444,
-     "conf": 0.548,
-     "rr": 0.8,
-     "dist": 1.93,
+     "S": 0.7352,
+     "acc": 0.667,
+     "conf": 0.676,
+     "rr": 0.83,
+     "rrMax": 6.54,
+     "dist": 1.99,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.7342,
+     "S": 0.7382,
      "acc": 0.667,
-     "conf": 0.673,
-     "rr": 0.83,
-     "dist": 2.01,
+     "conf": 0.69,
+     "rr": 0.82,
+     "rrMax": 5.74,
+     "dist": 1.89,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "21717feb41",
-    "bytesBefore": 21164
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 10,
+     "nNeu": 1,
+     "mos": 3.193
+    },
+    "m2After": {
+     "m2": 0.9989,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 10,
+     "nNeu": 1,
+     "mos": 3.339
+    },
+    "sha": "037f3b6311",
+    "bytesBefore": 21164,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-1021007": {
@@ -44039,34 +44995,64 @@
    "hash": "719fe8e5be788937",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.607,
-     "acc": 0.5,
-     "conf": 0.555,
-     "rr": 0.635,
-     "dist": 2.02,
+     "S": 0.7859,
+     "acc": 0.75,
+     "conf": 0.753,
+     "rr": 0.835,
+     "rrMax": 1.44,
+     "dist": 1.91,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.7833,
+     "S": 0.7922,
      "acc": 0.75,
-     "conf": 0.747,
-     "rr": 0.835,
-     "dist": 1.98,
+     "conf": 0.732,
+     "rr": 0.9,
+     "rrMax": 1.14,
+     "dist": 2.0,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "2e35721763",
-    "bytesBefore": 17900
+    "m2Before": {
+     "m2": 0.9974,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.391
+    },
+    "m2After": {
+     "m2": 0.9967,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.139
+    },
+    "sha": "deb017bb8f",
+    "bytesBefore": 17900,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-1316923": {
@@ -44159,34 +45145,64 @@
    "hash": "94ede2d231252c11",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6488,
-     "acc": 0.625,
-     "conf": 0.634,
-     "rr": 0.56,
-     "dist": 2.42,
+     "S": 0.7614,
+     "acc": 0.75,
+     "conf": 0.719,
+     "rr": 0.77,
+     "rrMax": 3.02,
+     "dist": 2.1,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.7622,
+     "S": 0.7581,
      "acc": 0.75,
      "conf": 0.724,
-     "rr": 0.77,
+     "rr": 0.75,
+     "rrMax": 2.34,
      "dist": 2.12,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "de52a41c21",
-    "bytesBefore": 17900
+    "m2Before": {
+     "m2": 0.7645,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 2.853
+    },
+    "m2After": {
+     "m2": 0.7517,
+     "m2acc": 0.75,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.025
+    },
+    "sha": "d57f0c5ff6",
+    "bytesBefore": 17900,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-1323999": {
@@ -44813,33 +45829,60 @@
    "hash": "d67f00061f654567",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.1,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.687,
-     "acc": 0.667,
-     "conf": 0.7,
-     "rr": 0.57,
-     "dist": 1.45,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.9007,
+     "acc": 0.889,
+     "conf": 0.89,
+     "rr": 0.93,
+     "rrMax": 0.99,
+     "dist": 1.14,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9018,
-     "acc": 0.889,
-     "conf": 0.894,
-     "rr": 0.93,
-     "dist": 1.12,
+     "S": 0.9263,
+     "acc": 1.0,
+     "conf": 0.933,
+     "rr": 0.81,
+     "rrMax": 1.07,
+     "dist": 1.13,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "9ade4a7154",
-    "bytesBefore": 19628
+    "m2Before": {
+     "m2": 0.9351,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 9,
+     "nNeu": 0,
+     "mos": 2.648
+    },
+    "m2After": {
+     "m2": 0.9687,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 9,
+     "nNeu": 0,
+     "mos": 2.849
+    },
+    "sha": "cca329c00a",
+    "bytesBefore": 19628,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-1424246": {
@@ -49095,7 +50138,65 @@
    "via": "plain",
    "attempts": 1,
    "hash": "c9269eb74e869f19",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-rel",
+    "strength": 1.0,
+    "neutralMode": "rel",
+    "mode": "shape",
+    "stretch": 1.0,
+    "source": "sekarang",
+    "why": "M2 naik",
+    "before": {
+     "S": 0.9464,
+     "acc": 1.0,
+     "conf": 0.93,
+     "rr": 0.94,
+     "rrMax": 1.67,
+     "dist": 1.45,
+     "short": 0,
+     "flags": [
+      "ringan_janggal"
+     ],
+     "neu": 0.823,
+     "neuMin": 0.795,
+     "nNeu": 2
+    },
+    "after": {
+     "S": 0.929,
+     "acc": 1.0,
+     "conf": 0.914,
+     "rr": 0.845,
+     "rrMax": 1.05,
+     "dist": 1.11,
+     "short": 0,
+     "flags": [],
+     "neu": 0.996,
+     "neuMin": 0.993,
+     "nNeu": 2
+    },
+    "m2Before": {
+     "m2": 0.7883,
+     "m2acc": 0.8333,
+     "m2neu": 0.5817,
+     "n": 6,
+     "nNeu": 2,
+     "mos": 3.852
+    },
+    "m2After": {
+     "m2": 0.8995,
+     "m2acc": 1.0,
+     "m2neu": 0.9533,
+     "n": 6,
+     "nNeu": 2,
+     "mos": 3.632
+    },
+    "sha": "6337d3ab2f",
+    "bytesBefore": 13676,
+    "previousMethod": null
+   }
   },
   "sentence-2113917": {
    "path": "sentence/2113917.mp3",
@@ -49424,32 +50525,60 @@
    "hash": "8358f9f47587cd73",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-rel",
     "strength": 0.5,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.7609,
-     "acc": 0.75,
-     "conf": 0.589,
-     "rr": 1.735,
-     "dist": 2.92,
+     "S": 0.9187,
+     "acc": 1.0,
+     "conf": 0.859,
+     "rr": 1.12,
+     "rrMax": 1.2,
+     "dist": 2.76,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.9172,
+     "S": 0.9068,
      "acc": 1.0,
-     "conf": 0.853,
-     "rr": 1.12,
-     "dist": 2.77,
+     "conf": 0.86,
+     "rr": 0.925,
+     "rrMax": 0.94,
+     "dist": 2.58,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "8e7a58fc7b",
-    "bytesBefore": 12908
+    "m2Before": {
+     "m2": 0.9998,
+     "m2acc": 1.0,
+     "m2neu": 0.999,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.734
+    },
+    "m2After": {
+     "m2": 0.9998,
+     "m2acc": 1.0,
+     "m2neu": 0.9988,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.977
+    },
+    "sha": "cd7c25d901",
+    "bytesBefore": 12908,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-2202342": {
@@ -49960,32 +51089,60 @@
    "hash": "c06352df5e521336",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6336,
-     "acc": 0.667,
-     "conf": 0.504,
-     "rr": 0.56,
-     "dist": 2.27,
+     "S": 0.8136,
+     "acc": 0.833,
+     "conf": 0.761,
+     "rr": 0.83,
+     "rrMax": 1.45,
+     "dist": 2.07,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.8146,
+     "S": 0.8188,
      "acc": 0.833,
-     "conf": 0.765,
+     "conf": 0.782,
      "rr": 0.83,
+     "rrMax": 0.93,
      "dist": 2.06,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "0b1f5ac578",
-    "bytesBefore": 14636
+    "m2Before": {
+     "m2": 0.8552,
+     "m2acc": 0.8333,
+     "m2neu": null,
+     "n": 6,
+     "nNeu": 0,
+     "mos": 3.113
+    },
+    "m2After": {
+     "m2": 0.8558,
+     "m2acc": 0.8333,
+     "m2neu": null,
+     "n": 6,
+     "nNeu": 0,
+     "mos": 3.066
+    },
+    "sha": "9cabfd2ae1",
+    "bytesBefore": 14636,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-2299590": {
@@ -50133,32 +51290,60 @@
    "hash": "80a0b1583136111f",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6588,
-     "acc": 0.6,
-     "conf": 0.615,
-     "rr": 0.63,
-     "dist": 1.86,
+     "S": 0.9341,
+     "acc": 1.0,
+     "conf": 0.91,
+     "rr": 0.93,
+     "rrMax": 2.6,
+     "dist": 1.76,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9327,
+     "S": 0.9182,
      "acc": 1.0,
-     "conf": 0.903,
-     "rr": 0.93,
-     "dist": 1.74,
+     "conf": 0.869,
+     "rr": 0.9,
+     "rrMax": 1.67,
+     "dist": 1.73,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "ba34a764a6",
-    "bytesBefore": 12716
+    "m2Before": {
+     "m2": 0.8876,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 2.98
+    },
+    "m2After": {
+     "m2": 0.8916,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 2.816
+    },
+    "sha": "240d770bcc",
+    "bytesBefore": 12716,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-2302763": {
@@ -54566,7 +55751,7 @@
    "text": "猫很聪明。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.45,
+   "durationSec": 1.34,
    "transcript": "猫很聪明。",
    "ok": true,
    "check": "exact",
@@ -54575,32 +55760,60 @@
    "hash": "5949ca5049ab5b21",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-tpl",
     "strength": 1.0,
+    "neutralMode": "tpl",
     "mode": "level",
     "stretch": 1.182,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.8528,
+     "S": 0.9753,
      "acc": 1.0,
-     "conf": 0.81,
-     "rr": 2.16,
-     "dist": 4.48,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
+     "conf": 0.953,
+     "rr": 1.55,
+     "rrMax": 1.71,
+     "dist": 0.77,
+     "short": 0,
+     "flags": [],
+     "neu": 0.852,
+     "neuMin": 0.852,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.9744,
+     "S": 0.983,
      "acc": 1.0,
-     "conf": 0.951,
-     "rr": 1.55,
-     "dist": 0.8,
+     "conf": 0.97,
+     "rr": 1.02,
+     "rrMax": 1.89,
+     "dist": 0.57,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "99aff7a49e",
-    "bytesBefore": 11948
+    "m2Before": {
+     "m2": 0.9605,
+     "m2acc": 1.0,
+     "m2neu": 0.8545,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.48
+    },
+    "m2After": {
+     "m2": 0.9814,
+     "m2acc": 1.0,
+     "m2neu": 0.9343,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.361
+    },
+    "sha": "1b4011be16",
+    "bytesBefore": 11948,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-4104698": {
@@ -55369,32 +56582,62 @@
    "hash": "3cd6a956a3bf16be",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-tpl",
     "strength": 0.75,
+    "neutralMode": "tpl",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.6037,
-     "acc": 0.429,
-     "conf": 0.533,
-     "rr": 0.74,
-     "dist": 1.65,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9142,
+     "S": 0.9143,
      "acc": 1.0,
      "conf": 0.882,
      "rr": 0.84,
+     "rrMax": 0.9,
      "dist": 1.46,
      "short": 0,
-     "flags": []
+     "flags": [
+      "ringan_janggal"
+     ],
+     "neu": 0.807,
+     "neuMin": 0.807,
+     "nNeu": 1
     },
-    "sha": "57d3d66b2d",
-    "bytesBefore": 19052
+    "after": {
+     "S": 0.9171,
+     "acc": 1.0,
+     "conf": 0.901,
+     "rr": 0.83,
+     "rrMax": 0.93,
+     "dist": 1.45,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9912,
+     "m2acc": 1.0,
+     "m2neu": 0.9328,
+     "n": 8,
+     "nNeu": 1,
+     "mos": 2.761
+    },
+    "m2After": {
+     "m2": 0.9996,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 8,
+     "nNeu": 1,
+     "mos": 2.623
+    },
+    "sha": "f7eaf65ca4",
+    "bytesBefore": 19052,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-4437208": {
@@ -57460,32 +58703,60 @@
    "hash": "3eab9019aed05cb5",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.389,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7853,
-     "acc": 1.0,
-     "conf": 0.73,
-     "rr": 0.71,
-     "dist": 2.35,
-     "short": 2,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.9581,
+     "S": 0.9582,
      "acc": 1.0,
      "conf": 0.995,
      "rr": 0.865,
-     "dist": 0.83,
+     "rrMax": 3.52,
+     "dist": 0.82,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "7f1a1e3844",
-    "bytesBefore": 10604
+    "after": {
+     "S": 0.9791,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.94,
+     "rrMax": 1.72,
+     "dist": 0.48,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.827
+    },
+    "m2After": {
+     "m2": 0.9971,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.778
+    },
+    "sha": "221d9f4d85",
+    "bytesBefore": 10604,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-5091361": {
@@ -59403,14 +60674,76 @@
    "text": "你有问题吗？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.39,
+   "durationSec": 1.3,
    "transcript": "你有问题吗?",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "3238a1267fb44e07",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-tpl",
+    "strength": 0.5,
+    "neutralMode": "tpl",
+    "mode": "shape",
+    "stretch": 1.0,
+    "source": "sekarang",
+    "why": "nada ringan naik",
+    "before": {
+     "S": 0.5652,
+     "acc": 0.5,
+     "conf": 0.454,
+     "rr": 0.555,
+     "rrMax": 1.36,
+     "dist": 2.06,
+     "short": 0,
+     "flags": [
+      "nada_salah",
+      "ringan_janggal"
+     ],
+     "neu": 0.451,
+     "neuMin": 0.451,
+     "nNeu": 1
+    },
+    "after": {
+     "S": 0.6371,
+     "acc": 0.5,
+     "conf": 0.533,
+     "rr": 0.755,
+     "rrMax": 0.97,
+     "dist": 1.34,
+     "short": 0,
+     "flags": [
+      "nada_salah",
+      "ringan_janggal"
+     ],
+     "neu": 0.709,
+     "neuMin": 0.709,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.959
+    },
+    "m2After": {
+     "m2": 0.9998,
+     "m2acc": 1.0,
+     "m2neu": 0.9992,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.661
+    },
+    "sha": "1dea04f101",
+    "bytesBefore": 11756,
+    "previousMethod": null
+   }
   },
   "sentence-5613685": {
    "path": "sentence/5613685.mp3",
@@ -60217,32 +61550,62 @@
    "hash": "bcd651108e919365",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-tpl",
     "strength": 1.0,
+    "neutralMode": "tpl",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.7556,
-     "acc": 0.833,
-     "conf": 0.715,
-     "rr": 0.595,
-     "dist": 2.03,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9286,
+     "S": 0.9283,
      "acc": 1.0,
-     "conf": 0.874,
+     "conf": 0.873,
      "rr": 0.95,
+     "rrMax": 1.92,
      "dist": 1.79,
      "short": 0,
-     "flags": []
+     "flags": [
+      "ringan_janggal"
+     ],
+     "neu": 0.693,
+     "neuMin": 0.693,
+     "nNeu": 1
     },
-    "sha": "3a7a37160d",
-    "bytesBefore": 15596
+    "after": {
+     "S": 0.9239,
+     "acc": 1.0,
+     "conf": 0.857,
+     "rr": 0.945,
+     "rrMax": 1.88,
+     "dist": 1.76,
+     "short": 0,
+     "flags": [],
+     "neu": 0.85,
+     "neuMin": 0.85,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9993,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 7,
+     "nNeu": 1,
+     "mos": 2.838
+    },
+    "m2After": {
+     "m2": 0.998,
+     "m2acc": 1.0,
+     "m2neu": 0.9947,
+     "n": 7,
+     "nNeu": 1,
+     "mos": 2.765
+    },
+    "sha": "38de75d94c",
+    "bytesBefore": 15596,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-5863315": {
@@ -61727,32 +63090,60 @@
    "hash": "aa7e7900c50d9c48",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6714,
-     "acc": 0.625,
-     "conf": 0.541,
-     "rr": 0.805,
-     "dist": 2.61,
+     "S": 0.848,
+     "acc": 0.875,
+     "conf": 0.827,
+     "rr": 0.875,
+     "rrMax": 2.27,
+     "dist": 2.4,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.8467,
+     "S": 0.8329,
      "acc": 0.875,
-     "conf": 0.825,
-     "rr": 0.875,
-     "dist": 2.44,
+     "conf": 0.831,
+     "rr": 0.79,
+     "rrMax": 1.5,
+     "dist": 2.34,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "b0d01cc51c",
-    "bytesBefore": 17708
+    "m2Before": {
+     "m2": 0.9738,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.25
+    },
+    "m2After": {
+     "m2": 0.9604,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.446
+    },
+    "sha": "9a6d694e97",
+    "bytesBefore": 17708,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-6452053": {
@@ -63589,34 +64980,64 @@
    "hash": "ec4eb44b93db8426",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6471,
-     "acc": 0.5,
-     "conf": 0.483,
-     "rr": 1.14,
-     "dist": 2.91,
+     "S": 0.7508,
+     "acc": 0.75,
+     "conf": 0.61,
+     "rr": 0.91,
+     "rrMax": 1.9,
+     "dist": 2.77,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.7523,
+     "S": 0.7581,
      "acc": 0.75,
-     "conf": 0.616,
-     "rr": 0.91,
-     "dist": 2.78,
+     "conf": 0.65,
+     "rr": 0.895,
+     "rrMax": 1.53,
+     "dist": 2.75,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "894193a14a",
-    "bytesBefore": 17324
+    "m2Before": {
+     "m2": 0.9989,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 2.682
+    },
+    "m2After": {
+     "m2": 0.9986,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 2.741
+    },
+    "sha": "a597a05b89",
+    "bytesBefore": 17324,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-7774362": {
@@ -64744,33 +66165,60 @@
    "hash": "522d34cd9b75a4c0",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.25,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6065,
-     "acc": 0.5,
-     "conf": 0.563,
-     "rr": 0.78,
-     "dist": 2.41,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
      "S": 0.9583,
      "acc": 1.0,
-     "conf": 0.984,
+     "conf": 0.983,
      "rr": 0.87,
-     "dist": 0.7,
+     "rrMax": 2.98,
+     "dist": 0.68,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "a6550a0144",
-    "bytesBefore": 10988
+    "after": {
+     "S": 0.9566,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.86,
+     "rrMax": 2.58,
+     "dist": 0.75,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9993,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.005
+    },
+    "m2After": {
+     "m2": 0.9997,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.078
+    },
+    "sha": "9afc79fe14",
+    "bytesBefore": 10988,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-8688060": {
@@ -65373,32 +66821,60 @@
    "hash": "d25424dbaf343b49",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-tpl",
+    "strength": 0.75,
+    "neutralMode": "tpl",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.697,
-     "acc": 0.6,
-     "conf": 0.688,
-     "rr": 0.78,
-     "dist": 2.47,
+     "S": 0.7978,
+     "acc": 0.8,
+     "conf": 0.743,
+     "rr": 0.87,
+     "rrMax": 1.18,
+     "dist": 2.51,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": 0.95,
+     "neuMin": 0.95,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.797,
+     "S": 0.8068,
      "acc": 0.8,
-     "conf": 0.74,
-     "rr": 0.87,
-     "dist": 2.52,
+     "conf": 0.769,
+     "rr": 0.88,
+     "rrMax": 1.13,
+     "dist": 2.48,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "16647f9108",
-    "bytesBefore": 13868
+    "m2Before": {
+     "m2": 0.8626,
+     "m2acc": 0.8333,
+     "m2neu": 0.9912,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 3.294
+    },
+    "m2After": {
+     "m2": 0.8555,
+     "m2acc": 0.8333,
+     "m2neu": 0.9849,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 3.167
+    },
+    "sha": "f2790ec22e",
+    "bytesBefore": 13868,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-8851376": {
@@ -66844,36 +68320,66 @@
    "hash": "a5bbde609c7b9045",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.5,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.4416,
-     "acc": 0.25,
-     "conf": 0.234,
-     "rr": 1.15,
-     "dist": 3.26,
-     "short": 2,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.6538,
+     "S": 0.6557,
      "acc": 0.5,
-     "conf": 0.531,
+     "conf": 0.537,
      "rr": 1.44,
-     "dist": 1.74,
+     "rrMax": 7.3,
+     "dist": 1.72,
      "short": 1,
      "flags": [
       "terlalu_pendek",
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "5c21bc087a",
-    "bytesBefore": 10988
+    "after": {
+     "S": 0.7455,
+     "acc": 0.75,
+     "conf": 0.753,
+     "rr": 0.735,
+     "rrMax": 2.99,
+     "dist": 1.63,
+     "short": 1,
+     "flags": [
+      "terlalu_pendek",
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.45
+    },
+    "m2After": {
+     "m2": 0.9913,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.425
+    },
+    "sha": "41f710423b",
+    "bytesBefore": 10988,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-9409428": {
@@ -67138,7 +68644,7 @@
    "voice": "P3",
    "speed": 1.0,
    "durationSec": 1.78,
-   "transcript": "大家都喜欢它。",
+   "transcript": "大家都喜欢他。",
    "ok": true,
    "check": "homophone",
    "via": "plain",
@@ -67146,32 +68652,60 @@
    "hash": "63fedbe9548fc2c0",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5-rel",
     "strength": 0.5,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6725,
-     "acc": 0.6,
-     "conf": 0.627,
-     "rr": 0.72,
-     "dist": 2.29,
+     "S": 0.8048,
+     "acc": 0.8,
+     "conf": 0.761,
+     "rr": 0.87,
+     "rrMax": 6.95,
+     "dist": 2.36,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": 0.977,
+     "neuMin": 0.977,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.8051,
+     "S": 0.8139,
      "acc": 0.8,
-     "conf": 0.765,
-     "rr": 0.87,
-     "dist": 2.4,
+     "conf": 0.808,
+     "rr": 0.85,
+     "rrMax": 1.07,
+     "dist": 2.29,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 0.977,
+     "neuMin": 0.977,
+     "nNeu": 1
     },
-    "sha": "092e37e27a",
-    "bytesBefore": 14828
+    "m2Before": {
+     "m2": 0.9995,
+     "m2acc": 1.0,
+     "m2neu": 0.9998,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 3.275
+    },
+    "m2After": {
+     "m2": 0.9993,
+     "m2acc": 1.0,
+     "m2neu": 0.9998,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 3.246
+    },
+    "sha": "babd6f3387",
+    "bytesBefore": 14828,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-9419140": {
@@ -68284,32 +69818,60 @@
    "hash": "ff55c8351f11900a",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6932,
-     "acc": 0.7,
-     "conf": 0.663,
-     "rr": 0.585,
-     "dist": 2.07,
+     "S": 0.8588,
+     "acc": 0.9,
+     "conf": 0.822,
+     "rr": 0.83,
+     "rrMax": 2.0,
+     "dist": 1.67,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.857,
+     "S": 0.8866,
      "acc": 0.9,
-     "conf": 0.817,
-     "rr": 0.83,
-     "dist": 1.69,
+     "conf": 0.863,
+     "rr": 0.915,
+     "rrMax": 1.6,
+     "dist": 1.63,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "025868f97e",
-    "bytesBefore": 21164
+    "m2Before": {
+     "m2": 0.9542,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 10,
+     "nNeu": 0,
+     "mos": 2.824
+    },
+    "m2After": {
+     "m2": 0.9412,
+     "m2acc": 0.9,
+     "m2neu": null,
+     "n": 10,
+     "nNeu": 0,
+     "mos": 2.631
+    },
+    "sha": "04a90030af",
+    "bytesBefore": 21164,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-9959842": {
@@ -68886,36 +70448,65 @@
    "hash": "2f87b8fc5e5f6d9f",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.2,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.6306,
-     "acc": 0.571,
-     "conf": 0.523,
-     "rr": 0.73,
-     "dist": 1.92,
+     "S": 0.755,
+     "acc": 0.714,
+     "conf": 0.716,
+     "rr": 0.85,
+     "rrMax": 1.93,
+     "dist": 1.78,
      "short": 1,
      "flags": [
       "terlalu_pendek",
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.7549,
-     "acc": 0.714,
-     "conf": 0.714,
-     "rr": 0.85,
-     "dist": 1.76,
+     "S": 0.8011,
+     "acc": 0.857,
+     "conf": 0.789,
+     "rr": 0.73,
+     "rrMax": 1.03,
+     "dist": 1.67,
      "short": 1,
      "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+      "terlalu_pendek"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "1bb4c6180d",
-    "bytesBefore": 16556
+    "m2Before": {
+     "m2": 0.9988,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 6,
+     "nNeu": 0,
+     "mos": 2.479
+    },
+    "m2After": {
+     "m2": 0.9888,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 6,
+     "nNeu": 0,
+     "mos": 2.865
+    },
+    "sha": "d84bb2fc1f",
+    "bytesBefore": 16556,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-10048847": {
@@ -69285,32 +70876,60 @@
    "hash": "62d2e788ba4adf73",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.2,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.8086,
-     "acc": 0.75,
-     "conf": 0.712,
-     "rr": 1.005,
-     "dist": 1.91,
+     "S": 0.9702,
+     "acc": 1.0,
+     "conf": 0.962,
+     "rr": 0.99,
+     "rrMax": 1.67,
+     "dist": 1.09,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9729,
+     "S": 0.9691,
      "acc": 1.0,
-     "conf": 0.973,
-     "rr": 0.99,
-     "dist": 1.1,
+     "conf": 0.946,
+     "rr": 0.97,
+     "rrMax": 1.08,
+     "dist": 0.69,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "5f069a972f",
-    "bytesBefore": 11756
+    "m2Before": {
+     "m2": 0.9991,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.803
+    },
+    "m2After": {
+     "m2": 0.9977,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.765
+    },
+    "sha": "89302ff5c7",
+    "bytesBefore": 11756,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-10182738": {
@@ -69349,8 +70968,8 @@
    "text": "谁喝了水？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.48,
-   "transcript": "谁喝了水。",
+   "durationSec": 1.47,
+   "transcript": "谁喝了水?",
    "ok": true,
    "check": "exact",
    "via": "plain",
@@ -69358,35 +70977,64 @@
    "hash": "cee678a1bae42b06",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0-tpl",
+    "strength": 1.0,
+    "neutralMode": "tpl",
     "mode": "level",
     "stretch": 1.444,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.521,
-     "acc": 0.333,
-     "conf": 0.226,
-     "rr": 1.39,
-     "dist": 1.63,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.766,
+     "S": 0.7662,
      "acc": 0.667,
-     "conf": 0.655,
+     "conf": 0.656,
      "rr": 0.91,
+     "rrMax": 1.32,
      "dist": 0.78,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 0.973,
+     "neuMin": 0.973,
+     "nNeu": 1
     },
-    "sha": "bf6b339e21",
-    "bytesBefore": 11564
+    "after": {
+     "S": 0.7888,
+     "acc": 0.667,
+     "conf": 0.674,
+     "rr": 0.96,
+     "rrMax": 1.4,
+     "dist": 0.3,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 0.973,
+     "neuMin": 0.973,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.7995,
+     "m2acc": 0.75,
+     "m2neu": 0.9999,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.459
+    },
+    "m2After": {
+     "m2": 0.9162,
+     "m2acc": 1.0,
+     "m2neu": 0.9998,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.178
+    },
+    "sha": "6103caeb51",
+    "bytesBefore": 11564,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-10192331": {
@@ -73910,32 +75558,62 @@
    "hash": "593b776fbf8bb9ad",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-rel",
     "strength": 0.75,
+    "neutralMode": "rel",
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.7658,
-     "acc": 0.667,
-     "conf": 0.728,
-     "rr": 1.66,
-     "dist": 2.96,
+     "S": 0.9765,
+     "acc": 1.0,
+     "conf": 0.978,
+     "rr": 3.17,
+     "rrMax": 4.34,
+     "dist": 1.08,
      "short": 0,
      "flags": [
-      "nada_salah"
-     ]
+      "ringan_janggal"
+     ],
+     "neu": 0.801,
+     "neuMin": 0.801,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.9759,
+     "S": 0.9763,
      "acc": 1.0,
-     "conf": 0.979,
-     "rr": 3.17,
-     "dist": 1.13,
+     "conf": 0.978,
+     "rr": 3.2,
+     "rrMax": 3.89,
+     "dist": 1.09,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "099a7adb6f",
-    "bytesBefore": 11948
+    "m2Before": {
+     "m2": 0.9939,
+     "m2acc": 1.0,
+     "m2neu": 0.978,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.48
+    },
+    "m2After": {
+     "m2": 0.9974,
+     "m2acc": 1.0,
+     "m2neu": 0.9919,
+     "n": 4,
+     "nNeu": 1,
+     "mos": 3.479
+    },
+    "sha": "0953061afd",
+    "bytesBefore": 11948,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "sentence-13210530": {
@@ -75541,8 +77219,8 @@
    "text": "好多",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.92,
-   "transcript": "好多。",
+   "durationSec": 0.93,
+   "transcript": "好多",
    "ok": true,
    "check": "exact",
    "via": "plain",
@@ -75550,33 +77228,60 @@
    "hash": "b8afc7cab945f678",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.182,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.359,
-     "acc": 0.0,
-     "conf": 0.149,
-     "rr": 1.855,
-     "dist": 1.69,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
+     "S": 0.9816,
+     "acc": 1.0,
+     "conf": 0.98,
+     "rr": 2.08,
+     "rrMax": 3.34,
+     "dist": 0.81,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9817,
+     "S": 0.974,
      "acc": 1.0,
-     "conf": 0.982,
-     "rr": 2.08,
-     "dist": 0.82,
+     "conf": 0.971,
+     "rr": 1.735,
+     "rrMax": 2.58,
+     "dist": 1.12,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "8d5962c7db",
-    "bytesBefore": 7532
+    "m2Before": {
+     "m2": 0.6508,
+     "m2acc": 0.5,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.121
+    },
+    "m2After": {
+     "m2": 0.7512,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.162
+    },
+    "sha": "cddf66c598",
+    "bytesBefore": 7532,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-c-u02-04": {
@@ -76912,14 +78617,72 @@
    "text": "师傅",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.89,
-   "transcript": "师傅",
+   "durationSec": 0.92,
+   "transcript": "师父。",
    "ok": true,
-   "check": "exact",
-   "via": "carrier",
+   "check": "homophone",
+   "via": "plain",
    "attempts": 2,
    "hash": "a1fb2e95b5cbe7b7",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "tuning": {
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-tpl",
+    "strength": 0.75,
+    "neutralMode": "tpl",
+    "mode": "level",
+    "stretch": 1.0,
+    "source": "sekarang",
+    "why": "batas rentang (rentang berlebih dikurangi)",
+    "before": {
+     "S": 0.3293,
+     "acc": 0.0,
+     "conf": 0.039,
+     "rr": 7.81,
+     "rrMax": 7.81,
+     "dist": 4.82,
+     "short": 0,
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "after": {
+     "S": 0.9785,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 2.2,
+     "rrMax": 2.2,
+     "dist": 1.22,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.0057,
+     "m2acc": 0.0,
+     "m2neu": 0.0106,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.402
+    },
+    "m2After": {
+     "m2": 0.0326,
+     "m2acc": 0.0,
+     "m2neu": 0.0604,
+     "n": 2,
+     "nNeu": 1,
+     "mos": 3.131
+    },
+    "sha": "6722085af7",
+    "bytesBefore": 7916,
+    "previousMethod": null
+   }
   },
   "casual-c-u12-04": {
    "path": "casual/c-u12-04.mp3",
@@ -77309,32 +79072,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.584,
-     "acc": 0.5,
-     "conf": 0.278,
-     "rr": 3.88,
-     "dist": 3.63,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9961,
+     "S": 0.9962,
      "acc": 1.0,
      "conf": 0.999,
      "rr": 1.71,
-     "dist": 0.22,
+     "rrMax": 2.96,
+     "dist": 0.21,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "20d9510a6c",
-    "bytesBefore": 9068
+    "after": {
+     "S": 0.9828,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.58,
+     "rrMax": 2.25,
+     "dist": 0.96,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9978,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.163
+    },
+    "m2After": {
+     "m2": 0.9991,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.271
+    },
+    "sha": "f7407052f9",
+    "bytesBefore": 9068,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-c-u14-01": {
@@ -77502,32 +79293,60 @@
    "hash": "4a3a3e5328b210c7",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.04,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.672,
-     "acc": 0.5,
-     "conf": 0.493,
-     "rr": 2.615,
-     "dist": 1.58,
+     "S": 0.9487,
+     "acc": 1.0,
+     "conf": 0.836,
+     "rr": 1.295,
+     "rrMax": 1.93,
+     "dist": 0.62,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9467,
+     "S": 0.9694,
      "acc": 1.0,
-     "conf": 0.83,
-     "rr": 1.295,
-     "dist": 0.65,
+     "conf": 0.984,
+     "rr": 0.905,
+     "rrMax": 0.98,
+     "dist": 0.45,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "23d9b578cb",
-    "bytesBefore": 7724
+    "m2Before": {
+     "m2": 0.9968,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.43
+    },
+    "m2After": {
+     "m2": 0.999,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.174
+    },
+    "sha": "ef581ea7ef",
+    "bytesBefore": 7724,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-c-u15-05": {
@@ -79209,32 +81028,60 @@
    "checkVersion": 3,
    "variant": "bingkai-awal",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.348,
-     "acc": 0.0,
-     "conf": 0.017,
-     "rr": 3.995,
-     "dist": 3.38,
+     "S": 0.9494,
+     "acc": 1.0,
+     "conf": 0.84,
+     "rr": 1.295,
+     "rrMax": 1.75,
+     "dist": 0.64,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9485,
+     "S": 0.957,
      "acc": 1.0,
-     "conf": 0.843,
-     "rr": 1.295,
-     "dist": 0.73,
+     "conf": 0.854,
+     "rr": 1.02,
+     "rrMax": 1.12,
+     "dist": 0.39,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "d62b943128",
-    "bytesBefore": 11948
+    "m2Before": {
+     "m2": 0.99,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.259
+    },
+    "m2After": {
+     "m2": 0.9888,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.141
+    },
+    "sha": "7582e7a60b",
+    "bytesBefore": 11948,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-slow-c-u06-06": {
@@ -79296,34 +81143,64 @@
    "hash": "39b278d5c4ce22de",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.04,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.5339,
-     "acc": 0.333,
-     "conf": 0.355,
-     "rr": 0.83,
-     "dist": 2.25,
+     "S": 0.7829,
+     "acc": 0.667,
+     "conf": 0.711,
+     "rr": 0.91,
+     "rrMax": 1.49,
+     "dist": 0.6,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.7843,
+     "S": 0.786,
      "acc": 0.667,
-     "conf": 0.717,
+     "conf": 0.727,
      "rr": 0.91,
-     "dist": 0.62,
+     "rrMax": 1.45,
+     "dist": 0.67,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "7a6552625f",
-    "bytesBefore": 11180
+    "m2Before": {
+     "m2": 0.9843,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.02
+    },
+    "m2After": {
+     "m2": 0.9832,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 3,
+     "nNeu": 0,
+     "mos": 3.244
+    },
+    "sha": "6611d78e94",
+    "bytesBefore": 11180,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-slow-c-u07-02": {
@@ -80223,32 +82100,60 @@
    "hash": "05408872129bcbe7",
    "checkVersion": 2,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.083,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3529,
-     "acc": 0.0,
-     "conf": 0.004,
-     "rr": 4.92,
-     "dist": 2.89,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9791,
+     "S": 0.98,
      "acc": 1.0,
      "conf": 0.964,
      "rr": 1.205,
-     "dist": 0.72,
+     "rrMax": 1.46,
+     "dist": 0.66,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "d0a6f7227c",
-    "bytesBefore": 9452
+    "after": {
+     "S": 0.974,
+     "acc": 1.0,
+     "conf": 0.957,
+     "rr": 0.99,
+     "rrMax": 1.02,
+     "dist": 0.8,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9684,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 2.997
+    },
+    "m2After": {
+     "m2": 0.9908,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 2,
+     "nNeu": 0,
+     "mos": 3.1
+    },
+    "sha": "9bcfcd69e6",
+    "bytesBefore": 9452,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "casual-slow-c-u14-01": {
@@ -82233,7 +84138,7 @@
    "text": "它？",
    "voice": "L3",
    "speed": 1.0,
-   "durationSec": 0.74,
+   "durationSec": 0.75,
    "transcript": "它",
    "ok": true,
    "check": "exact",
@@ -82243,32 +84148,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
     "strength": 0.75,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.3819,
-     "acc": 0.0,
-     "conf": 0.137,
-     "rr": 9.87,
-     "dist": 3.14,
+     "S": 0.9607,
+     "acc": 1.0,
+     "conf": 0.929,
+     "rr": 4.0,
+     "rrMax": 4.0,
+     "dist": 1.29,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.9691,
+     "S": 0.9893,
      "acc": 1.0,
-     "conf": 0.943,
-     "rr": 4.0,
-     "dist": 0.99,
+     "conf": 0.999,
+     "rr": 1.76,
+     "rrMax": 1.76,
+     "dist": 0.63,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "445b455001",
-    "bytesBefore": 6380
+    "m2Before": {
+     "m2": 0.9997,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 1.561
+    },
+    "m2After": {
+     "m2": 0.9986,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 1,
+     "nNeu": 0,
+     "mos": 1.466
+    },
+    "sha": "e90ecadf85",
+    "bytesBefore": 6380,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "dialog-n-u05-06": {
@@ -86036,32 +87969,60 @@
    "checkVersion": 2,
    "variant": "titik+pelan",
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75",
+    "strength": 0.75,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 571a77b2c7)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6431,
-     "acc": 0.667,
-     "conf": 0.583,
-     "rr": 0.535,
-     "dist": 2.58,
+     "S": 0.8376,
+     "acc": 0.833,
+     "conf": 0.808,
+     "rr": 0.91,
+     "rrMax": 1.88,
+     "dist": 2.28,
      "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.837,
+     "S": 0.8318,
      "acc": 0.833,
-     "conf": 0.807,
-     "rr": 0.91,
-     "dist": 2.31,
+     "conf": 0.82,
+     "rr": 0.87,
+     "rrMax": 1.38,
+     "dist": 2.33,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "fd3aee4778",
-    "bytesBefore": 16172
+    "m2Before": {
+     "m2": 0.996,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 3.129
+    },
+    "m2After": {
+     "m2": 0.9964,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 3.115
+    },
+    "sha": "7882b359ce",
+    "bytesBefore": 16172,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "dialog-n-u21-03": {
@@ -86829,34 +88790,64 @@
    "hash": "ad47bdea00c5dd91",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-rel",
     "strength": 0.75,
+    "neutralMode": "rel",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.5299,
-     "acc": 0.25,
-     "conf": 0.321,
-     "rr": 1.025,
-     "dist": 2.27,
+     "S": 0.7627,
+     "acc": 0.75,
+     "conf": 0.631,
+     "rr": 0.905,
+     "rrMax": 1.43,
+     "dist": 2.31,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
     "after": {
-     "S": 0.7624,
+     "S": 0.7588,
      "acc": 0.75,
-     "conf": 0.63,
-     "rr": 0.905,
-     "dist": 2.32,
+     "conf": 0.622,
+     "rr": 0.9,
+     "rrMax": 1.1,
+     "dist": 2.35,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
     },
-    "sha": "ac892a8d55",
-    "bytesBefore": 12524
+    "m2Before": {
+     "m2": 0.7829,
+     "m2acc": 0.8,
+     "m2neu": 0.9999,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.218
+    },
+    "m2After": {
+     "m2": 0.7853,
+     "m2acc": 0.8,
+     "m2neu": 1.0,
+     "n": 5,
+     "nNeu": 1,
+     "mos": 3.206
+    },
+    "sha": "a03d676b03",
+    "bytesBefore": 12524,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0269-d02": {
@@ -88828,33 +90819,60 @@
    "hash": "c57dd3919f19877d",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-1.0",
+    "strength": 1.0,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.182,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7224,
-     "acc": 0.75,
-     "conf": 0.586,
-     "rr": 2.045,
-     "dist": 3.7,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9602,
+     "S": 0.9606,
      "acc": 1.0,
      "conf": 0.984,
      "rr": 0.895,
-     "dist": 0.89,
+     "rrMax": 1.53,
+     "dist": 0.86,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "6fef807e8f",
-    "bytesBefore": 11180
+    "after": {
+     "S": 0.9669,
+     "acc": 1.0,
+     "conf": 0.982,
+     "rr": 0.89,
+     "rrMax": 1.15,
+     "dist": 0.4,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9995,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 3.163
+    },
+    "m2After": {
+     "m2": 1.0,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 4,
+     "nNeu": 0,
+     "mos": 2.946
+    },
+    "sha": "a9046e1d5f",
+    "bytesBefore": 11180,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0252-s": {
@@ -89539,32 +91557,60 @@
    "hash": "273ed818b7091d35",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.5513,
-     "acc": 0.286,
-     "conf": 0.355,
-     "rr": 1.48,
-     "dist": 2.25,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8303,
+     "S": 0.8301,
      "acc": 0.857,
-     "conf": 0.686,
+     "conf": 0.685,
      "rr": 0.96,
+     "rrMax": 1.75,
      "dist": 1.99,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "ea0ad74d45",
-    "bytesBefore": 16556
+    "after": {
+     "S": 0.8426,
+     "acc": 0.857,
+     "conf": 0.728,
+     "rr": 0.96,
+     "rrMax": 1.43,
+     "dist": 1.89,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9933,
+     "m2acc": 1.0,
+     "m2neu": 0.9964,
+     "n": 8,
+     "nNeu": 1,
+     "mos": 3.482
+    },
+    "m2After": {
+     "m2": 0.9962,
+     "m2acc": 1.0,
+     "m2neu": 0.9986,
+     "n": 8,
+     "nNeu": 1,
+     "mos": 3.301
+    },
+    "sha": "b263a2d354",
+    "bytesBefore": 16556,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0530-s": {
@@ -89714,32 +91760,60 @@
    "hash": "96162dc17d4a00c9",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
+    "strength": 0.5,
+    "neutralMode": null,
     "mode": "level",
     "stretch": 1.19,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "M2 naik",
     "before": {
-     "S": 0.8292,
-     "acc": 0.75,
-     "conf": 0.826,
-     "rr": 1.715,
-     "dist": 2.39,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
      "S": 0.9852,
      "acc": 1.0,
      "conf": 0.985,
      "rr": 1.04,
-     "dist": 0.67,
+     "rrMax": 1.36,
+     "dist": 0.66,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "eba0fa5f94",
-    "bytesBefore": 11372
+    "after": {
+     "S": 0.9735,
+     "acc": 1.0,
+     "conf": 0.985,
+     "rr": 0.975,
+     "rrMax": 1.21,
+     "dist": 1.07,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.8214,
+     "m2acc": 0.8,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 2.822
+    },
+    "m2After": {
+     "m2": 0.854,
+     "m2acc": 0.8,
+     "m2neu": null,
+     "n": 5,
+     "nNeu": 0,
+     "mos": 2.673
+    },
+    "sha": "425d395ca8",
+    "bytesBefore": 11372,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0284-s": {
@@ -91373,32 +93447,60 @@
    "hash": "609919fc2b4ecd8a",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.6868,
-     "acc": 0.667,
-     "conf": 0.624,
-     "rr": 0.7,
-     "dist": 2.55,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.83,
+     "S": 0.8299,
      "acc": 0.889,
      "conf": 0.82,
      "rr": 0.76,
+     "rrMax": 2.43,
      "dist": 2.29,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "06aae978c2",
-    "bytesBefore": 19052
+    "after": {
+     "S": 0.8737,
+     "acc": 1.0,
+     "conf": 0.85,
+     "rr": 0.76,
+     "rrMax": 0.91,
+     "dist": 2.45,
+     "short": 0,
+     "flags": [],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
+    },
+    "m2Before": {
+     "m2": 0.9253,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 9,
+     "nNeu": 0,
+     "mos": 3.096
+    },
+    "m2After": {
+     "m2": 0.943,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 9,
+     "nNeu": 0,
+     "mos": 3.205
+    },
+    "sha": "d62c6d5274",
+    "bytesBefore": 19052,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0334-s": {
@@ -93013,32 +95115,60 @@
    "hash": "f2d30c0916f0aa1d",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.75-tpl",
+    "strength": 0.75,
+    "neutralMode": "tpl",
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "nada ringan naik",
     "before": {
-     "S": 0.5451,
-     "acc": 0.4,
-     "conf": 0.437,
-     "rr": 0.62,
-     "dist": 1.69,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
      "S": 0.961,
      "acc": 1.0,
      "conf": 0.959,
      "rr": 0.95,
+     "rrMax": 1.48,
      "dist": 1.13,
      "short": 0,
-     "flags": []
+     "flags": [],
+     "neu": 0.911,
+     "neuMin": 0.911,
+     "nNeu": 1
     },
-    "sha": "04118bcbea",
-    "bytesBefore": 14444
+    "after": {
+     "S": 0.948,
+     "acc": 1.0,
+     "conf": 0.956,
+     "rr": 0.89,
+     "rrMax": 0.91,
+     "dist": 1.14,
+     "short": 0,
+     "flags": [],
+     "neu": 1.0,
+     "neuMin": 1.0,
+     "nNeu": 1
+    },
+    "m2Before": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 0.9999,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 2.846
+    },
+    "m2After": {
+     "m2": 0.9999,
+     "m2acc": 1.0,
+     "m2neu": 1.0,
+     "n": 6,
+     "nNeu": 1,
+     "mos": 2.952
+    },
+    "sha": "de813c4cf2",
+    "bytesBefore": 14444,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0001-s": {
@@ -93925,32 +96055,64 @@
    "hash": "f3fa00ed1ee794ae",
    "checkVersion": 5,
    "tuning": {
-    "method": "psola-tone-4c",
+    "method": "psola-tone-4c-r3",
+    "round": 3,
+    "choice": "psola-0.5",
     "strength": 0.5,
+    "neutralMode": null,
     "mode": "shape",
     "stretch": 1.0,
+    "source": "sebelum penyetelan 4c (git 81ee35f56b)",
+    "why": "batas rentang (rentang berlebih dikurangi)",
     "before": {
-     "S": 0.7162,
-     "acc": 0.667,
-     "conf": 0.681,
-     "rr": 0.775,
-     "dist": 2.55,
+     "S": 0.7784,
+     "acc": 0.75,
+     "conf": 0.639,
+     "rr": 1.14,
+     "rrMax": 4.67,
+     "dist": 2.62,
      "short": 0,
      "flags": [
       "nada_salah"
-     ]
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
     "after": {
-     "S": 0.8673,
-     "acc": 1.0,
-     "conf": 0.787,
-     "rr": 0.8,
-     "dist": 2.37,
+     "S": 0.7606,
+     "acc": 0.75,
+     "conf": 0.735,
+     "rr": 0.795,
+     "rrMax": 1.25,
+     "dist": 2.67,
      "short": 0,
-     "flags": []
+     "flags": [
+      "nada_salah"
+     ],
+     "neu": null,
+     "neuMin": null,
+     "nNeu": 0
     },
-    "sha": "24a23b8f56",
-    "bytesBefore": 18284
+    "m2Before": {
+     "m2": 0.9878,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.368
+    },
+    "m2After": {
+     "m2": 0.9996,
+     "m2acc": 1.0,
+     "m2neu": null,
+     "n": 8,
+     "nNeu": 0,
+     "mos": 3.305
+    },
+    "sha": "74f4507134",
+    "bytesBefore": 18284,
+    "previousMethod": "psola-tone-4c"
    }
   },
   "scene-L1-0409-s": {
@@ -95726,7 +97888,7 @@
  },
  "tuning": {
   "task": "4c",
-  "replaced": 1528,
+  "replaced": 1533,
   "note": "file ber-`tuning` disetel nadanya (PSOLA) oleh tone-fix.yml; build-audio.yml dengan retry_failed/recheck dapat menimpa hanya file yang gagal Whisper."
  }
 }

@@ -42,6 +42,7 @@ export function SceneButton({
   title,
   className,
   short,
+  word,
 }: {
   link: PhraseLink | null
   label: string
@@ -49,6 +50,8 @@ export function SceneButton({
   className?: string
   /** Teks tombol pendek ("Kalimat") untuk petak sempit (angka). */
   short?: boolean
+  /** Kata HSK 1 yang ditampilkan di tombol (radikal: kata yang memuat huruf contoh). */
+  word?: string
 }) {
   const t = useT()
   const [open, setOpen] = useState(false)
@@ -59,6 +62,11 @@ export function SceneButton({
       <button ref={btn} type="button" className={`btn btn-white btn-scene ${className ?? ''}`} aria-haspopup="dialog" onClick={() => setOpen(true)}>
         <SceneIcon />
         <span>{t(short ? 'basics.scene.openShort' : 'basics.scene.open')}</span>
+        {word ? (
+          <span className="btn-scene-word" lang="zh-CN">
+            {word}
+          </span>
+        ) : null}
         <span className="sr-only">
           : {short ? `${t('basics.scene.open')}, ` : ''}
           {label}

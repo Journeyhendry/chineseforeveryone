@@ -101,6 +101,7 @@ function RadicalCard({ r }: { r: Radical }) {
           link={link}
           label={t('basics.scene.charInWord', { char: link.hanzi, word: link.word })}
           className="radical-scene"
+          word={link.word}
           title={
             <>
               <span lang="zh-CN">

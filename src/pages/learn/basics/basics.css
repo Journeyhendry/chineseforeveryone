@@ -964,7 +964,8 @@
 
 .btn-scene {
   flex: none;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 0 6px;
   min-height: var(--touch);
   padding: 4px 12px;
   border-width: 2px;
@@ -978,12 +979,20 @@
   flex: none;
 }
 
+.btn-scene-word {
+  white-space: nowrap;
+  font-family: var(--font-hanzi);
+  font-size: 19px;
+  font-weight: 700;
+}
+
 .greet-scene {
   flex: 1 1 100%;
 }
 
 .radical-scene {
-  align-self: flex-start;
+  align-self: stretch;
+  margin-top: auto;
 }
 
 .scene-dialog {

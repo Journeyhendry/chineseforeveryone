@@ -10,6 +10,9 @@ import { buildOutputs, checkPinyin, reviewGate, segmentText, type ReviewFile } f
 import { buildSceneLines, MAX_OUTSIDE_PER_BASICS_LINE, type BasicsDialogsFile, type SceneLinksFile } from '../src/lib/basics-scenes.ts'
 import type { Speaker, UnitData } from '../src/lib/lesson-types.ts'
 import { buildMiniLessons, checkMiniLessons, formatMiniLessons, type MiniLessonsFile, type MiniLessonsInput } from '../src/lib/mini-lessons.ts'
+import { buildBasicsBank, checkBasicsBank, type BasicsBankFile } from '../src/lib/basics-bank.ts'
+import { bankStats, buildQuestionBank, checkQuestionBank, formatQuestionBank, type QuestionBankFile } from '../src/lib/question-bank.ts'
+import { BASICS_BANK, bankUrl, HSK1_BANK, loadBankInput, loadBasicsBankInput } from './question-bank-input.ts'
 import { fileUrl, loadWordSentencesInput, WORD_SENTENCES, WORD_SENTENCES_REPORT, WORD_SENTENCES_REVIEW } from './word-sentences-input.ts'
 
 const root = new URL('..', import.meta.url)
@@ -156,6 +159,25 @@ if (existsSync(fileUrl(WORD_SENTENCES))) {
     errors.push('data/hsk1/mini-lessons.json is out of date: run `npm run build:mini-lessons`')
   }
   console.log(`mini lessons: ${file.lessons.length} lessons checked`)
+}
+// Bank soal ujian (task 11 stage C): >= 40 soal per unit, jawaban unik, tanpa pilihan kembar, tanpa kebocoran, id unik,
+// dan file sama dengan hasil build ulang (id & pengecoh stabil). Sama untuk bank Tahap 0.
+{
+  const stale = (path: string) => `${path} is missing or out of date: run \`npm run build:question-bank\` (after \`npm run build:lessons\`)`
+  const input = loadBankInput()
+  const bank = buildQuestionBank(input)
+  const text = existsSync(bankUrl(HSK1_BANK)) ? readFileSync(bankUrl(HSK1_BANK), 'utf8') : ''
+  if (text !== formatQuestionBank(bank)) errors.push(stale(HSK1_BANK))
+  if (text) errors.push(...checkQuestionBank(JSON.parse(text) as QuestionBankFile, input))
+  const counts = Object.values(bankStats(bank).perUnit)
+  console.log(`question bank: ${bank.questions.length} questions, ${Math.min(...counts)}-${Math.max(...counts)} per unit`)
+
+  const b = loadBasicsBankInput()
+  const basics = buildBasicsBank(b.data, b.hasAudio)
+  const btext = existsSync(bankUrl(BASICS_BANK)) ? readFileSync(bankUrl(BASICS_BANK), 'utf8') : ''
+  if (btext !== formatQuestionBank(basics)) errors.push(stale(BASICS_BANK))
+  if (btext) errors.push(...checkBasicsBank(JSON.parse(btext) as BasicsBankFile, b.hasAudio))
+  console.log(`Tahap 0 question bank: ${basics.questions.length} questions`)
 }
 console.log(
   `words ${data.words.length}, units ${data.units.length}, sentences ${data.sentences.length}, casual ${data.casual.length}, dialogs ${data.dialogs.length}, visuals ${data.visuals.length}, scenes ${data.scenes.length}, HSK 2 preview words ${data.preview.words.length}`,

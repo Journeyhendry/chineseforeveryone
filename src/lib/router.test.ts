@@ -57,6 +57,12 @@ describe('parseLearnRoute', () => {
     expect(learn('#/belajar/loncat/u05')).toEqual({ screen: 'skip', unitId: 'u05' })
   })
 
+  it('pelajaran kecil', () => {
+    expect(learn('#/belajar/unit/u01/pelajaran/1')).toEqual({ screen: 'lesson', unitId: 'u01', n: 1 })
+    expect(learn('#/Belajar/Unit/U21/Pelajaran/5/')).toEqual({ screen: 'lesson', unitId: 'u21', n: 5 })
+    expect(learnHref({ screen: 'lesson', unitId: 'u01', n: 3 })).toBe('#/belajar/unit/u01/pelajaran/3')
+  })
+
   it('garis miring berlebih dan huruf besar', () => {
     expect(learn('#//belajar//unit//u03//kata//2//')).toEqual({ screen: 'word', unitId: 'u03', index: 2 })
     expect(learn('#/Belajar/UNIT/U03/Latihan')).toEqual({ screen: 'practice', unitId: 'u03' })
@@ -69,6 +75,11 @@ describe('parseLearnRoute', () => {
     '#/belajar/unit/u03/kata/abc',
     '#/belajar/unit/u03/kata/1/x',
     '#/belajar/unit/u03/lain',
+    '#/belajar/unit/u03/pelajaran',
+    '#/belajar/unit/u03/pelajaran/0',
+    '#/belajar/unit/u03/pelajaran/10',
+    '#/belajar/unit/u03/pelajaran/x',
+    '#/belajar/unit/u03/pelajaran/1/x',
     '#/belajar/loncat',
     '#/belajar/loncat/u03/x',
     '#/belajar/xyz',
@@ -83,6 +94,7 @@ describe('parseLearnRoute', () => {
       { screen: 'unit', unitId: 'u01' },
       { screen: 'word', unitId: 'u01', index: 3 },
       { screen: 'practice', unitId: 'u01' },
+      { screen: 'lesson', unitId: 'u09', n: 2 },
       { screen: 'skip', unitId: 'u04' },
     ] as const
     for (const r of routes) expect(learn(learnHref(r))).toEqual(r)

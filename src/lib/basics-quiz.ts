@@ -69,7 +69,7 @@ type Rng = () => number
 const pick = <T>(items: readonly T[], n: number, rng: Rng): T[] => shuffle(items, rng).slice(0, n)
 
 /** Gabung jawaban + pengecoh (urutan diacak, kunci unik). */
-function withAnswer(answer: BChoice, others: BChoice[], rng: Rng): { choices: BChoice[]; answer: number } {
+export function withAnswer(answer: BChoice, others: BChoice[], rng: Rng): { choices: BChoice[]; answer: number } {
   const seen = new Set([answer.key])
   const rest: BChoice[] = []
   for (const c of others) {
@@ -83,10 +83,10 @@ function withAnswer(answer: BChoice, others: BChoice[], rng: Rng): { choices: BC
   return { choices, answer: choices.indexOf(answer) }
 }
 
-const pinyinChoice = (text: string): BChoice => ({ type: 'pinyin', key: text, text })
-const meaningChoice = (meaning: Bilingual): BChoice => ({ type: 'meaning', key: meaning.en.toLowerCase(), meaning })
-const strokeChoice = (s: BasicStroke): BChoice => ({ type: 'stroke', key: s.id, id: s.id, hanzi: s.hanzi, pinyin: s.pinyin, meaning: s.meaning })
-const radicalChoice = (r: Radical): BChoice => ({ type: 'radical', key: r.radical, radical: r.radical, meaning: r.meaning })
+export const pinyinChoice = (text: string): BChoice => ({ type: 'pinyin', key: text, text })
+export const meaningChoice = (meaning: Bilingual): BChoice => ({ type: 'meaning', key: meaning.en.toLowerCase(), meaning })
+export const strokeChoice = (s: BasicStroke): BChoice => ({ type: 'stroke', key: s.id, id: s.id, hanzi: s.hanzi, pinyin: s.pinyin, meaning: s.meaning })
+export const radicalChoice = (r: Radical): BChoice => ({ type: 'radical', key: r.radical, radical: r.radical, meaning: r.meaning })
 
 /** Empat pilihan nada (urut 1-4, supaya tombol 1-4 = nada 1-4). */
 export function toneChoices(syllable: string): BChoice[] {
@@ -157,7 +157,7 @@ function sandhiQuiz(d: BasicsData, n: number, o: BasicsQuizOptions, rng: Rng): B
   }))
 }
 
-const FIRST_POOL: StrokeId[] = ['heng', 'shu', 'pie', 'na', 'dian', 'gou', 'zhe']
+export const FIRST_POOL: StrokeId[] = ['heng', 'shu', 'pie', 'na', 'dian', 'gou', 'zhe']
 
 function strokeQuiz(d: BasicsData, n: number, _o: BasicsQuizOptions, rng: Rng): BQuestion[] {
   const byId = new Map(d.strokes.basic.map((s) => [s.id, s]))

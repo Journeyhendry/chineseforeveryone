@@ -63,7 +63,8 @@ interface Drag {
   active: boolean
 }
 
-function SentenceQuestionView({ q, last, onDone }: { q: SentenceQuestion; last: boolean; onDone: (right: boolean) => void }) {
+/** Satu soal susun kalimat; juga dipakai pelajaran kecil. */
+export function SentenceQuestionView({ q, last, onDone }: { q: SentenceQuestion; last: boolean; onDone: (right: boolean) => void }) {
   const t = useT()
   const { settings } = useSettings()
   const lang = settings.lang

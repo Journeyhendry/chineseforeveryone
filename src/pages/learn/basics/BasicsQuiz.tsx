@@ -9,7 +9,6 @@ import { LessonBar, TonePinyin } from '../parts'
 import { SyllableRow } from './SandhiPart'
 import { useBasicsAudio } from './audio'
 import { StrokeShape } from './common'
-import '../quiz.css'
 
 export interface BasicsQuizResult {
   correct: number

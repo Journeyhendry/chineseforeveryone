@@ -112,7 +112,8 @@ const joined = (pieces: readonly Piece[]) => pieces.map((p) => p.text).join('')
 /** Bisa diacak menjadi urutan yang berbeda (bukan semua potongan sama)? */
 const scramblable = (pieces: readonly Piece[]) => new Set(pieces.map((p) => p.text)).size > 1
 
-const usable = (pieces: Piece[]) => pieces.length >= MIN_PIECES && pieces.length <= MAX_PIECES && scramblable(pieces) && pieces.every((p) => p.pinyin !== null)
+/** 3-7 potongan, bisa diacak, semua potongan kata HSK 1. */
+export const usablePieces = (pieces: Piece[]) => pieces.length >= MIN_PIECES && pieces.length <= MAX_PIECES && scramblable(pieces) && pieces.every((p) => p.pinyin !== null)
 
 /**
  * Kalimat unit: contoh Tatoeba milik kata-kata unit (hanya `outside === null`, semua potongan kata
@@ -127,7 +128,7 @@ export function collectSentences(unit: { words: readonly { examples: readonly Ex
       const text = stripEnd(ex.cmn)
       if (seen.has(text)) continue
       const { pieces, unknown } = tokenize(ex.cmn, lex)
-      if (unknown > 0 || !usable(pieces)) continue
+      if (unknown > 0 || !usablePieces(pieces)) continue
       seen.add(text)
       const ref = (r: { tatoebaId: number; author: string; license: string } | null) => (r ? { tatoebaId: r.tatoebaId, author: r.author, license: r.license } : null)
       out.push({
@@ -144,7 +145,7 @@ export function collectSentences(unit: { words: readonly { examples: readonly Ex
   unit.dialog?.lines.forEach((line, i) => {
     const pieces = piecesFromTokens(line.tokens)
     const text = joined(pieces)
-    if (seen.has(text) || !usable(pieces) || stripEnd(line.cmn) !== text) return
+    if (seen.has(text) || !usablePieces(pieces) || stripEnd(line.cmn) !== text) return
     seen.add(text)
     out.push({
       key: `d:${unit.dialog!.id}:${i}`,

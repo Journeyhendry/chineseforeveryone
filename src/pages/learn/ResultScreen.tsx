@@ -26,7 +26,7 @@ export function ResultScreen({
   message: string
   children: ReactNode
   /** Pengganti daftar kata salah (mis. Tahap 0, yang tidak memakai kata unit). */
-  wrongItems?: { key: string; hanzi: string; pinyin: string; meaning: string }[]
+  wrongItems?: { key: string; hanzi: string; pinyin: string; meaning: string; link?: { href: string; label: string } }[]
   wrongTitle?: string
   /** Task 7: "satu game singkat" setelah latihan. */
   extra?: ReactNode
@@ -40,7 +40,7 @@ export function ResultScreen({
     result.wrong
       .map((id) => words.get(id))
       .filter((w) => w !== undefined)
-      .map((w) => ({ key: w.id, hanzi: w.hanzi, pinyin: w.pinyin, meaning: meaningShort(w, settings.lang) }))
+      .map((w) => ({ key: w.id, hanzi: w.hanzi, pinyin: w.pinyin, meaning: meaningShort(w, settings.lang), link: undefined }))
   return (
     <section className="card result-card" aria-labelledby="result-title">
       <h1 id="result-title" ref={h1} tabIndex={-1} className="result-title">
@@ -75,6 +75,12 @@ export function ResultScreen({
                   {w.pinyin}
                 </span>
                 <span className="wrong-meaning">{w.meaning}</span>
+                {w.link ? (
+                  <a className="wrong-link" href={w.link.href}>
+                    {w.link.label}
+                    <span className="sr-only">: {w.hanzi}</span>
+                  </a>
+                ) : null}
               </li>
             ))}
           </ul>

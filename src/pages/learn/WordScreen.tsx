@@ -7,17 +7,17 @@ import { learnHref } from '../../lib/router'
 import { useSettings } from '../../lib/settings-context'
 import { CasualBox } from './CasualCard'
 import { go, isInteractiveTarget, useAudio, useDocumentTitle, useFocusOnChange, useHotkeys } from './hooks'
-import { AudioButtons, Badge, LessonBar, MachineTag, NativeButtons, SpeakButton, ToneHanzi, TonePinyin, ToneLabels } from './parts'
+import { Badge, LessonBar, SpeakButton } from './parts'
+import { WordCard } from './WordCard'
 import { StrokePanel } from './StrokePanel'
 import { WordScene } from './WordScene'
-import { meaningFull, otherExamples, tatoebaUrl } from './text'
+import { otherExamples, tatoebaUrl } from './text'
 import './word.css'
 
 export function WordScreen({ info, data, n }: { info: LessonUnitInfo; data: UnitData; n: number }) {
   const t = useT()
   const { settings } = useSettings()
   const lang = settings.lang
-  const other = lang === 'id' ? 'en' : 'id'
   const { available, play } = useAudio()
   const word = data.words[n - 1]
   const total = data.words.length
@@ -65,26 +65,7 @@ export function WordScreen({ info, data, n }: { info: LessonUnitInfo; data: Unit
         <StrokePanel key={word.id} chars={word.chars} />
 
         <div className="word-info">
-          <section className="card word-main" aria-labelledby="word-hanzi">
-            <div className="word-glyph tone-box">
-              <h1 id="word-hanzi" ref={h1} tabIndex={-1} className="word-hanzi">
-                <ToneHanzi hanzi={word.hanzi} syllables={word.syllables} />
-              </h1>
-              {settings.showPinyin ? <TonePinyin pinyin={word.pinyin} className="word-pinyin" /> : null}
-              <ToneLabels syllables={word.syllables} showPinyin={settings.showPinyin} />
-            </div>
-            <div className="word-meaning">
-              <p className="word-meaning-main">
-                <span>{meaningFull(word, lang)}</span> {lang === 'id' && word.idMachine ? <MachineTag /> : null}
-              </p>
-              <p className="word-meaning-other">
-                <span className="lang-tag">{t(`lang.short.${other}`)}:</span> <span lang={other}>{meaningFull(word, other)}</span>{' '}
-                {other === 'id' && word.idMachine ? <MachineTag /> : null}
-              </p>
-              <AudioButtons text={word.hanzi} label={word.hanzi} />
-              <NativeButtons id={word.id} label={word.hanzi} />
-            </div>
-          </section>
+          <WordCard word={word} headingRef={h1} />
 
           <WordScene key={word.id} wordId={word.id} hanzi={word.hanzi} sentence={word.sentence} dialog={word.dialog} speakers={data.speakers} />
 

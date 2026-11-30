@@ -1,13 +1,16 @@
 import { useRef } from 'react'
 import { useT } from '../../i18n/context'
+import { CheckIcon } from '../../components/icons'
+import { lessonsOfUnit } from '../../lib/lesson-list'
 import type { LessonUnitInfo, UnitData } from '../../lib/lessons'
+import { isLessonDone, isUnitGold } from '../../lib/progress'
 import { learnHref } from '../../lib/router'
 import { useSettings } from '../../lib/settings-context'
 import { CasualBox } from './CasualCard'
 import { DialogCard } from './DialogCard'
 import { GameCards } from './games/GameCards'
 import { useDocumentTitle, useFocusOnChange, useProgress } from './hooks'
-import { BackLink, Stars, ToneHanzi, TonePinyin } from './parts'
+import { BackLink, GoldBadge, Stars, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
 import './unit.css'
 
@@ -35,6 +38,7 @@ export function UnitScreen({ info, data }: { info: LessonUnitInfo; data: UnitDat
         {best ? (
           <p className="unit-best">
             {t('learn.unit.best')} <Stars stars={best.stars} />
+            {isUnitGold(progress, info.id) ? <GoldBadge /> : null}
           </p>
         ) : null}
         <div className="unit-actions">
@@ -46,6 +50,53 @@ export function UnitScreen({ info, data }: { info: LessonUnitInfo; data: UnitDat
           </a>
         </div>
       </header>
+
+      <section className="card" aria-labelledby="lessons-title">
+        <h2 id="lessons-title" className="card-title">
+          {t('lesson.section.title')}
+        </h2>
+        <p className="muted">{t('lesson.section.intro')}</p>
+        <ol className="lesson-list">
+          {lessonsOfUnit(info.id).map((l) => {
+            const done = isLessonDone(progress, l.id)
+            const hanzi = l.words.map((id) => data.words.find((w) => w.id === id)?.hanzi ?? '').filter(Boolean)
+            return (
+              <li key={l.id}>
+                <a className={`lesson-tile${done ? ' is-done' : ''}`} href={learnHref({ screen: 'lesson', unitId: info.id, n: l.order })}>
+                  <span className="lesson-tile-no" aria-hidden="true">
+                    {l.order}
+                  </span>
+                  <span className="lesson-tile-main">
+                    <span className="lesson-tile-head">
+                      <span className="lesson-tile-title">{t('lesson.title', { n: l.order })}</span>
+                      {done ? (
+                        <span className="lesson-tile-status">
+                          <Stars stars={progress.lessons?.[l.id]?.stars ?? 0} />
+                          <span className="lesson-tile-done">
+                            <CheckIcon />
+                            <span>{t('lesson.section.done')}</span>
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="lesson-tile-status muted">{t('lesson.section.new')}</span>
+                      )}
+                    </span>
+                    <span className="lesson-tile-words">
+                      <span className="sr-only">{t('lesson.section.words')} </span>
+                      {hanzi.map((h, i) => (
+                        <span key={i} className="lesson-tile-word" lang="zh-CN">
+                          {h}
+                          {i < hanzi.length - 1 ? <span className="sr-only">, </span> : null}
+                        </span>
+                      ))}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            )
+          })}
+        </ol>
+      </section>
 
       <section className="card" aria-labelledby="words-title">
         <h2 id="words-title" className="card-title">

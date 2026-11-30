@@ -1,6 +1,6 @@
 // Pembuat soal latihan (fungsi murni, deterministik dengan seed).
 import { stripTones, syllableTone, type Tone } from './pinyin.ts'
-import type { Lang } from './settings.ts'
+import type { Lang } from './lang.ts'
 
 export type QuestionKind = 'hanzi-meaning' | 'meaning-hanzi' | 'audio-hanzi' | 'tone'
 export const QUESTION_KINDS: QuestionKind[] = ['hanzi-meaning', 'meaning-hanzi', 'audio-hanzi', 'tone']
@@ -119,7 +119,8 @@ const soundKey = (w: QuizWord) => norm(w.pinyin).replace(/[\s'-]/g, '')
 
 // ---------- pembuat soal ----------
 
-function wordQuestion(kind: QuestionKind, answer: QuizWord, group: QuizWord[], rng: () => number): Question {
+/** Satu soal pilihan kata; pengecoh dari `group` (tanpa hanzi/arti kembar, homofon di soal suara). */
+export function wordQuestion(kind: QuestionKind, answer: QuizWord, group: QuizWord[], rng: () => number): Question {
   const picked: QuizWord[] = [answer]
   const clash = (w: QuizWord) =>
     picked.some(

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowRightIcon, CheckIcon, CloseIcon, SpeakerIcon } from '../../components/icons'
 import { useT } from '../../i18n/context'
 import type { LessonWord } from '../../lib/lessons'
@@ -8,7 +8,6 @@ import { useSettings } from '../../lib/settings-context'
 import { isInteractiveTarget, useAudio, useFocusOnChange, useHotkeys } from './hooks'
 import { LessonBar, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
-import './quiz.css'
 
 export interface QuizResult {
   correct: number
@@ -84,7 +83,8 @@ export function QuizRunner(props: Props) {
   )
 }
 
-function QuestionView(props: {
+/** Satu soal pilihan; juga dipakai pelajaran kecil (dengan lencana, judul & isi soal pengganti). */
+export function QuestionView(props: {
   q: Question
   words: Map<string, LessonWord>
   picked: number | null
@@ -93,6 +93,12 @@ function QuestionView(props: {
   last: boolean
   onChoose: (i: number) => void
   onNext: () => void
+  /** Pengganti lencana jenis soal. */
+  badge?: ReactNode
+  /** Pengganti judul soal. */
+  title?: string
+  /** Pengganti isi kotak soal (mis. gambar adegan). */
+  prompt?: ReactNode
 }) {
   const { q, words, picked } = props
   const t = useT()
@@ -105,6 +111,7 @@ function QuestionView(props: {
   const answered = picked !== null
   const right = answered && picked === q.answer
   const listen = q.kind === 'audio-hanzi' || q.kind === 'tone'
+  const canReplay = !props.prompt && (listen || q.kind === 'hanzi-meaning')
   useFocusOnChange(h1, props.focusKey, props.forceFocus)
 
   // Soal dengar: putar sekali saat soal tampil.
@@ -133,7 +140,8 @@ function QuestionView(props: {
     } else if (e.key === ' ' || e.code === 'Space') {
       if (isInteractiveTarget(e.target)) return
       e.preventDefault()
-      if (available) play(word.hanzi)
+      // Sebelum menjawab, Spasi hanya memutar suara yang memang bagian soal (bukan jawaban soal arti -> huruf / isi sendiri).
+      if (available && (answered || canReplay)) play(word.hanzi)
     }
   })
 
@@ -149,14 +157,14 @@ function QuestionView(props: {
   return (
     <div className="question">
       <div className="question-head">
-        <span className="badge badge-purple">{t(`learn.q.kind.${q.kind}`)}</span>
+        {props.badge ?? <span className="badge badge-purple">{t(`learn.q.kind.${q.kind}`)}</span>}
         <h1 ref={h1} tabIndex={-1} className="question-title">
-          {t(titleKey[q.kind])}
+          {props.title ?? t(titleKey[q.kind])}
         </h1>
       </div>
 
-      <div className="prompt card tone-box">
-        {listen || q.kind === 'hanzi-meaning' ? (
+      <div className={`prompt card tone-box${props.prompt ? ' prompt-custom' : ''}`}>
+        {canReplay ? (
           <button
             type="button"
             className="prompt-audio"
@@ -168,15 +176,16 @@ function QuestionView(props: {
           </button>
         ) : null}
         <div className="prompt-body">
-          {q.kind === 'hanzi-meaning' ? (
+          {props.prompt}
+          {props.prompt ? null : q.kind === 'hanzi-meaning' ? (
             <>
               <ToneHanzi hanzi={word.hanzi} syllables={word.syllables} className="prompt-hanzi" />
               {settings.showPinyin ? <TonePinyin pinyin={word.pinyin} className="prompt-pinyin" /> : null}
             </>
           ) : null}
-          {q.kind === 'meaning-hanzi' ? <span className="prompt-meaning">{meaningShort(word, lang)}</span> : null}
-          {q.kind === 'audio-hanzi' ? <span className="prompt-hint">{available ? t('learn.q.listenHint') : t('learn.audio.none')}</span> : null}
-          {q.kind === 'tone' ? <TonePrompt q={q} word={word} lang={lang} /> : null}
+          {props.prompt ? null : q.kind === 'meaning-hanzi' ? <span className="prompt-meaning">{meaningShort(word, lang)}</span> : null}
+          {props.prompt ? null : q.kind === 'audio-hanzi' ? <span className="prompt-hint">{available ? t('learn.q.listenHint') : t('learn.audio.none')}</span> : null}
+          {!props.prompt && q.kind === 'tone' ? <TonePrompt q={q} word={word} lang={lang} /> : null}
         </div>
         {right ? (
           <span className="stamp" aria-hidden="true" lang="zh-CN">

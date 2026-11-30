@@ -148,7 +148,7 @@ jobs:
           set -euo pipefail
           mkdir -p m2
           if [ "${{ matrix.shard }}" = "0" ]; then
-            python scripts/tts-hsk1/tone_m2.py run --set pairs --out m2/pairs.json
+            python scripts/tts-hsk1/tone_m2.py run --set pairs --out m2/pairs.json --dump m2/pairs-dump.json
             python scripts/tts-hsk1/tone_score.py pairs --out m2/pairs-old.json
           fi
           if [ "$ONLY_PAIRS" != "true" ]; then

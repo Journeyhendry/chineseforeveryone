@@ -70,20 +70,57 @@ def load_json(p: Path):
 # Kontur target dan faktor durasi (murni)
 # --------------------------------------------------------------------------
 
-def target_track(st, times, syl, tpl, med, strength, mode, cls="word"):
-    """Jalur F0 baru (semitone absolut) untuk bingkai bersuara tiap suku kata bernada 1-4. Bingkai lain tetap."""
+RANGE_CAP = 1.3          # ronde 3: rentang nada hasil koreksi <= 1,3 x median rentang rujukan asli (kelas+nada)
+RANGE_CAP_TARGET = 1.1   # batas yang dipakai saat MENYETEL (cadangan untuk galat PSOLA/pelacak F0); gerbang memakai RANGE_CAP
+
+
+def cap_range(out: np.ndarray, ref_range: float | None, cap: float = RANGE_CAP) -> np.ndarray:
+    """Ronde 3: rentang (maks - min) kontur hasil koreksi tidak boleh melebihi cap x median rentang rujukan; bila lebih,
+    simpangan terhadap rata-rata dipersempit (bentuk tetap)."""
+    if not ref_range or len(out) < 2:
+        return out
+    got = float(out.max() - out.min())
+    lim = cap * float(ref_range)
+    if got <= lim or got < 1e-6:
+        return out
+    m = float(out.mean())
+    return m + (lim / got) * (out - m)
+
+
+def target_track(st, times, syl, tpl, med, strength, mode, cls="word", neutral_mode=None, cap=True):
+    """Jalur F0 baru (semitone absolut). Nada 1-4: bingkai bersuara digeser ke templat nada; rentang dilebarkan <= WIDEN_MAX
+    tetapi (ronde 3, cap=True) tidak melebihi RANGE_CAP x median rentang rujukan.
+    Nada ringan (0) TIDAK PERNAH memakai templat nada 1-4:
+      neutral_mode=None  : tidak disentuh (perilaku ronde 1-2)
+      neutral_mode="rel" : digeser sebesar geseran titik akhir suku kata sebelumnya (hubungan asli dengan suku kata
+                           sebelumnya dipertahankan)
+      neutral_mode="tpl" : seperti "rel", lalu didekatkan ke templat NADA RINGAN per nada sebelumnya (tone_neutral) relatif
+                           titik akhir baru suku kata sebelumnya, sebesar strength."""
+    import tone_neutral as tn5
+
     new = np.array(st, dtype=float)
     tones = [s["tone"] for s in syl]
     nx = ta.next_tones(tones)
+    last_shift, last_end = None, None  # geseran dan nilai baru titik bersuara terakhir suku kata sebelumnya
     for i, s in enumerate(syl):
         t = s["tone"]
-        if t not in (1, 2, 3, 4) or s["c"] is None:
+        idx = np.where((times >= s["t0"] - 1e-9) & (times < s["t1"] - 1e-9) & ~np.isnan(st))[0]
+        if t == 0:
+            if neutral_mode and len(idx) >= ta.MIN_VOICED_FRAMES and last_shift is not None and i > 0 and tones[i - 1] in (1, 2, 3, 4):
+                cur = st[idx] + last_shift
+                if neutral_mode == "tpl":
+                    tg = tn5.neutral_target(last_end, cur, tones[i - 1], tpl.get("neutral") or {}, strength)
+                    if tg is not None:
+                        cur = tg
+                new[idx] = st[idx] + np.clip(cur - st[idx], -SHIFT_CAP, SHIFT_CAP)
+            last_shift, last_end = None, None
+            continue
+        if t not in (1, 2, 3, 4) or s["c"] is None or len(idx) < ta.MIN_VOICED_FRAMES:
+            last_shift, last_end = (0.0, float(st[idx[-1]])) if len(idx) else (None, None)
             continue
         tm = ts.get_template(tpl, t, nx[i])
         if not tm:
-            continue
-        idx = np.where((times >= s["t0"] - 1e-9) & (times < s["t1"] - 1e-9) & ~np.isnan(st))[0]
-        if len(idx) < ta.MIN_VOICED_FRAMES:
+            last_shift, last_end = 0.0, float(st[idx[-1]])
             continue
         v0, v1 = times[idx[0]], times[idx[-1]]
         u = (times[idx] - v0) / max(v1 - v0, 1e-6)
@@ -98,21 +135,35 @@ def target_track(st, times, syl, tpl, med, strength, mode, cls="word"):
         m = out.mean()
         # pelebaran rentang ke median rentang rujukan (kelas+nada); sudah >= 95 % -> tidak diperlebar
         stat = ts.get_stat(tpl, cls, t)
-        tpl_rng = float(stat["range"]["p50"]) if stat and stat["range"].get("p50") else float(tm.max() - tm.min())
+        ref_rng = float(stat["range"]["p50"]) if stat and stat["range"].get("p50") else None
+        tpl_rng = ref_rng if ref_rng else float(tm.max() - tm.min())
         got = float(out.max() - out.min())
         if got > 1e-6 and got < 0.95 * tpl_rng:
             g = min(WIDEN_MAX, 1 + strength * (tpl_rng / got - 1))
             out = m + g * (out - m)
+        if cap:
+            out = cap_range(out, ref_rng, RANGE_CAP_TARGET)
         out = cur + np.clip(out - cur, -SHIFT_CAP, SHIFT_CAP)
         new[idx] = out
+        last_shift, last_end = float(out[-1] - cur[-1]), float(out[-1])
     return new
 
 
 def stretch_factors(syl, tpl, cls):
-    """Faktor pemanjangan per suku kata (1.0 = tetap): target = p10 rujukan (p5 x faktor untuk kalimat)."""
+    """Faktor durasi per suku kata (1.0 = tetap). Nada 1-4: dipanjangkan ke p10 rujukan (p5 x faktor untuk kalimat).
+    Nada ringan (ronde 3): TIDAK PERNAH dipanjangkan; hanya dipendekkan bila rasio durasinya terhadap suku kata sebelumnya
+    di atas p90 rujukan (tone_neutral.neutral_duration_factor)."""
+    import tone_neutral as tn5
+
     out = []
-    for s in syl:
+    for i, s in enumerate(syl):
         t = s["tone"]
+        if t == 0:
+            f = 1.0
+            if i > 0 and syl[i - 1]["tone"] in (1, 2, 3, 4) and tpl.get("neutral"):
+                f = tn5.neutral_duration_factor(syl[i - 1]["d"], s["d"], syl[i - 1]["tone"], tpl["neutral"])
+            out.append(round(f, 3))
+            continue
         st = ts.get_stat(tpl, cls, t)
         f = 1.0
         if st and "p10" in st["dur"] and s["d"] > 0:
@@ -121,6 +172,32 @@ def stretch_factors(syl, tpl, cls):
                 f = min(STRETCH_MAX, tgt / s["d"])
         out.append(round(f, 3))
     return out
+
+
+def neutral_gains(syl, tpl) -> list[tuple[float, float, float]]:
+    """[(t0, t1, dB)] pelemahan suku kata ringan yang lebih keras dari p90 rujukan (relatif suku kata sebelumnya)."""
+    import tone_neutral as tn5
+
+    out = []
+    for i, f in tn5.pairs(syl):
+        db = tn5.neutral_gain_db(f["de"], f["prevTone"], tpl.get("neutral") or {})
+        if db < 0:
+            out.append((syl[i]["t0"], syl[i]["t1"], db))
+    return out
+
+
+def apply_gains(src: Path, dst: Path, gains: list[tuple[float, float, float]], ramp: float = 0.015) -> None:
+    """Kalikan sampel pada rentang waktu dengan penguatan (dB), tepi dilandaikan `ramp` detik (tanpa klik)."""
+    import soundfile as sf
+
+    x, sr = sf.read(str(src), dtype="float32")
+    g = np.ones(len(x), dtype=np.float32)
+    t = np.arange(len(x)) / sr
+    for a, b, db in gains:
+        k = 10 ** (db / 20)
+        w = np.clip(np.minimum((t - a) / ramp + 1, (b - t) / ramp + 1), 0, 1)  # 0 di luar, 1 di dalam, landai di tepi
+        g = g * (1 - w * (1 - k))
+    sf.write(str(dst), (x * g).astype(np.float32), sr)
 
 
 def smooth(x: np.ndarray, k: int = 2) -> np.ndarray:
@@ -150,7 +227,7 @@ def resynth(src_wav: Path, dst_wav: Path, times, new_st, orig_st, syl, factors, 
         v = sm[j] if changed[max(0, j - 1): j + 2].any() else vals[j]
         call(tier, "Add point", float(times[i]), float(100.0 * 2 ** (v / 12)))
     call([tier, manip], "Replace pitch tier")
-    if any(f > 1.0 + 1e-6 for f in factors):
+    if any(abs(f - 1.0) > 1e-6 for f in factors):
         dtier = call(manip, "Extract duration tier")
         call(dtier, "Remove points between", snd.xmin, snd.xmax)
         F = np.ones(len(times))
@@ -172,21 +249,39 @@ BASICS_AUDIO = ROOT / "public" / "audio" / "basics"
 BASICS_DATA = ROOT / "data" / "basics"
 
 
+R3 = DATA / "4c-r3"
+
+
+def fix_round() -> int:
+    return int(os.environ.get("FIX_ROUND", "2"))
+
+
+def report_path(collection: str, round_: int) -> Path:
+    """Laporan "sebelum" yang dipakai rencana/penyetel: ronde 3 memakai data/hsk1/4c-r3/ (dengan modul nada ringan)."""
+    if round_ >= 3:
+        p = R3 / ("basics-report-before.json" if collection == "basics" else "report-before.json")
+        if p.exists():
+            return p
+    return (BASICS_DATA if collection == "basics" else DATA) / "audio-tone-report.json"
+
+
 class Env:
     """collection = "hsk1" (public/audio/hsk1) atau "basics" (Tahap 0, public/audio/basics). Pengukur = pengukur ronde 2
     (tone_score.Judge: GBM konteks + verifikasi, batas suku kata dari penyelarasan paksa bila TONE_ALIGN=1), sama dengan
     laporan "sebelum"/"sesudah" (tone-score.yml)."""
 
-    def __init__(self, work: Path, collection: str = "hsk1", judge: bool = True):
+    def __init__(self, work: Path, collection: str = "hsk1", judge: bool = True, round_: int | None = None):
         self.collection = collection
+        self.round = round_ if round_ is not None else fix_round()
         self.tpl = load_json(DATA / "tone-templates.json")
+        ts.set_neutral_threshold(self.tpl)
         if collection == "basics":
-            self.report = load_json(BASICS_DATA / "audio-tone-report.json")
+            self.report = load_json(report_path("basics", self.round))
             self.manifest = load_json(BASICS_AUDIO / "manifest.json")
             self.audio = BASICS_AUDIO
             self.items = {}
         else:
-            self.report = load_json(DATA / "audio-tone-report.json")
+            self.report = load_json(report_path("hsk1", self.round))
             self.manifest = load_json(AUDIO / "manifest.json")
             self.audio = AUDIO
             self.items = {i["key"]: i for i in load_json(DATA / "audio-items.json")["items"]}
@@ -351,6 +446,11 @@ def make_plan_basics(report: dict, manifest: dict, control: int) -> list[str]:
 
 
 def plan_for(a, env_like: dict | None = None) -> list[str]:
+    if fix_round() >= 3:
+        man = load_json((BASICS_AUDIO if a.collection == "basics" else AUDIO) / "manifest.json")
+        plan = make_plan_r3(load_json(report_path(a.collection, 3)), man, a.sentences, a.collection)
+        limit = int(os.environ.get("FIX_LIMIT", "0"))
+        return plan[:: max(1, len(plan) // limit)][:limit] if limit else plan
     if a.collection == "basics":
         report, manifest = load_json(BASICS_DATA / "audio-tone-report.json"), load_json(BASICS_AUDIO / "manifest.json")
         plan = make_plan_basics(report, manifest, a.control)
@@ -460,6 +560,22 @@ def process(env: Env, key: str, out_dir: Path, ctx=None, second=None) -> dict:
     return res
 
 
+def load_natives(env: Env, ctx) -> tuple | None:
+    """Kontur rekaman asli audio-cmn (hanya contoh bentuk nada; tidak dipakai sebagai suara) + rentang F0 P3 dari Checker."""
+    sys.path.insert(0, str(ROOT / "scripts" / "tts-basics"))
+    import pitch as pm
+
+    try:
+        cmn = pm.AudioCmn(pm.cache_dir(), log=log)
+        natives, ref = pm.native_contours(cmn, sorted(set(STUBBORN.values())), env.work / "audio-cmn", log=log)
+    except Exception as e:  # noqa: BLE001
+        log(f"[transplant] audio-cmn tidak bisa dipakai: {type(e).__name__}: {e}")
+        return None
+    p3 = getattr(ctx, "ref", None)
+    log(f"[transplant] {sorted(natives)}; rentang asli {ref}; rentang P3 {p3}")
+    return (natives, ref, p3)
+
+
 def cmd_shard(a):
     env = Env(Path(a.work) / "tmp", a.collection)
     plan = plan_for(a)[a.shard::a.shards]
@@ -481,7 +597,17 @@ def cmd_shard(a):
         import build_audio as ba
 
         ctx = ba.Ctx(Path(a.work))
-    second = load_second() if (ctx is not None and a.collection == "hsk1" and os.environ.get("SECOND_RECOGNIZER", "1") == "1") else None
+    r3 = env.round >= 3
+    second = None
+    if not r3 and ctx is not None and a.collection == "hsk1" and os.environ.get("SECOND_RECOGNIZER", "1") == "1":
+        second = load_second()
+    m2, natives = None, None
+    if r3:
+        import tone_m2
+
+        m2 = tone_m2.M2()
+        if a.collection == "basics" and any(k in STUBBORN for k in plan):
+            natives = load_natives(env, ctx)
     results, t0 = [], time.time()
     budget = float(os.environ.get("SHARD_BUDGET_MIN", "100")) * 60
     for n, key in enumerate(plan, 1):
@@ -489,7 +615,11 @@ def cmd_shard(a):
             log(f"[shard] batas waktu; sisa {len(plan) - n + 1} file")
             break
         try:
-            r = process(env, key, out / "mp3", ctx, second)
+            if r3:
+                tp = transplant_contours(env, key, *natives) if natives and key in STUBBORN else None
+                r = process_r3(env, key, out / "mp3", ctx, m2, tp)
+            else:
+                r = process(env, key, out / "mp3", ctx, second)
         except Exception as e:  # noqa: BLE001
             traceback.print_exc()
             r = {"key": key, "decision": f"tetap (galat: {type(e).__name__}: {str(e)[:120]})"}
@@ -501,6 +631,282 @@ def cmd_shard(a):
         (out / "results.json").write_text(json.dumps(results, ensure_ascii=False, indent=1), encoding="utf-8")
     meta = {"whisperRevision": getattr(ctx, "whisper_rev", None)} if ctx else {}
     (out / "meta.json").write_text(json.dumps(meta), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------
+# Ronde 3 (docs/tasks/task-4c.md): nada ringan, batas rentang, gerbang dua pengukur, suku kata bandel
+# --------------------------------------------------------------------------
+
+OLD_TOL = 0.02       # pengukur lama "tidak lebih buruk": skor S turun <= 0,02 (derau enkode) dan nada benar tidak turun
+NEU_GAIN = 0.05      # modul nada ringan "membaik": skor ringan rata-rata naik >= 0,05
+R3_TOP = 4           # kandidat (lolos saringan pengukur lama) yang dienkode + diukur M2
+STUBBORN = {"ph-n5": "wu3", "py-f-u": "wu3", "tn-yi3": "yi3", "rd-yi3-6905": "yi3", "rd-ji1-673a": "ji1", "py-i-j": "ji1"}
+
+
+def git_out(*args) -> bytes | None:
+    import subprocess
+
+    r = subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def pretune_bytes(rel: str, bytes_before: int | None, current: bytes) -> tuple[bytes, str] | None:
+    """Versi file SEBELUM penyetelan 4c dari riwayat git (semua cabang): versi terbaru dengan ukuran = tuning.bytesBefore
+    yang isinya berbeda dari file sekarang. None bila tidak ditemukan (mis. riwayat dangkal)."""
+    if not bytes_before:
+        return None
+    log_ = git_out("log", "--all", "--format=%H", "--", rel)
+    for c in (log_ or b"").decode().split():
+        sz = git_out("cat-file", "-s", f"{c}:{rel}")
+        if sz is None or int(sz.strip() or 0) != int(bytes_before):
+            continue
+        data = git_out("show", f"{c}:{rel}")
+        if data and data != current:
+            return data, c[:10]
+    return None
+
+
+def has_neutral(rep_file: dict) -> bool:
+    return any(x[0] == 0 for x in rep_file.get("syl", []))
+
+
+def make_plan_r3(report: dict, manifest: dict, sentences: int, collection: str = "hsk1") -> list[str]:
+    """Ronde 3. (a) file bernada ringan: kata/ungkapan semuanya; kalimat/dialog/adegan bila sudah disetel ronde 1-2 atau
+    berbendera `ringan_janggal`; (b) file yang disetel dengan rentang suku kata > RANGE_CAP x rujukan; (c) Tahap 0: suku kata
+    bandel (STUBBORN). File yang sudah diproses ronde 3 (tuning.round == 3) dilewati. Kalimat dibatasi `sentences`."""
+    mf = manifest["files"]
+    files = {k: v for k, v in report["files"].items() if k in mf and (mf[k].get("tuning") or {}).get("round") != 3}
+    pick = []
+    for k, v in files.items():
+        tuned = bool(mf[k].get("tuning"))
+        kind = mf[k].get("kind", "basics")
+        neu = has_neutral(v)
+        sentence_like = kind in SENTENCE_KINDS or kind == "dialog"
+        if neu and (not sentence_like or tuned or "ringan_janggal" in v["flags"]):
+            pick.append(k)
+        elif tuned and (v.get("rrMax") or 0) > RANGE_CAP:
+            pick.append(k)
+        elif collection == "basics" and k in STUBBORN:
+            pick.append(k)
+
+    def rank(k):
+        kind = mf[k].get("kind", "basics")
+        return (0 if k in STUBBORN else 1, PRIORITY.get(kind, 7), 0 if has_neutral(files[k]) else 1, files[k]["S"], k)
+
+    pick.sort(key=rank)
+    sent = [k for k in pick if mf[k].get("kind") in SENTENCE_KINDS][:sentences]
+    return [k for k in pick if mf[k].get("kind") not in SENTENCE_KINDS] + sent
+
+
+def readings_for(env: Env, key: str):
+    import tone_m2
+
+    if env.collection == "basics":
+        return tone_m2.readings_basics(env.manifest["files"][key])
+    return tone_m2.readings_hsk1(key, env.items, env.words, env.casual)
+
+
+def r3_summary(sm: dict | None) -> dict | None:
+    if not sm:
+        return None
+    return {k: sm.get(k) for k in ("S", "acc", "conf", "rr", "rrMax", "dist", "short", "flags", "neu", "neuMin", "nNeu")}
+
+
+def old_not_worse(after: dict, before: dict) -> bool:
+    return (after["S"] >= before["S"] - OLD_TOL and after["acc"] >= before["acc"] - 1e-9 and after["short"] <= before["short"])
+
+
+def neu_gain(after: dict, before: dict) -> float:
+    if after.get("neu") is None or before.get("neu") is None:
+        return 0.0
+    return float(after["neu"]) - float(before["neu"])
+
+
+def gate_r3(old_a: dict, old_b: dict, m2_a: dict | None, m2_b: dict | None) -> tuple[bool, str]:
+    """Aturan ronde 3: ganti hanya bila pengukur lama TIDAK lebih buruk, M2 TIDAK lebih buruk, dan (M2 membaik ATAU nada
+    ringan membaik). Hasil (lolos?, alasan)."""
+    import tone_m2
+
+    if not old_not_worse(old_a, old_b):
+        return False, "pengukur lama turun"
+    if not tone_m2.not_worse(m2_a, m2_b):
+        return False, "M2 turun / tak terukur"
+    if tone_m2.improves(m2_a, m2_b):
+        return True, "M2 naik"
+    if neu_gain(old_a, old_b) >= NEU_GAIN:
+        return True, "nada ringan naik"
+    return False, "tidak ada yang membaik (M2 / nada ringan)"
+
+
+def transplant_contours(env: Env, key: str, natives: dict, native_ref, p3_ref) -> list[tuple[str, np.ndarray]]:
+    """Suku kata bandel: kontur rekaman asli (audio-cmn) dipetakan ke rentang P3 (pitch.map_shape), rentang dibatasi
+    RANGE_CAP x median rentang rujukan suku kata nada itu. Hanya bentuk nada yang dipindah; suara tetap P3."""
+    sys.path.insert(0, str(ROOT / "scripts" / "tts-basics"))
+    import pitch as pm
+
+    syl = STUBBORN.get(key)
+    if not syl or syl not in natives or p3_ref is None:
+        return []
+    c = pm.map_shape(natives[syl], native_ref, p3_ref)
+    stat = ts.get_stat(env.tpl, "syl", int(syl[-1])) or ts.get_stat(env.tpl, "single", int(syl[-1]))
+    ref_rng = float(stat["range"]["p50"]) if stat and stat["range"].get("p50") else None
+    return [("transplant", cap_range(np.asarray(c, dtype=float), ref_rng))]
+
+
+def candidates_r3(env: Env, key: str, transplant=None) -> tuple[dict, list[dict], dict]:
+    """Kandidat ronde 3 dari SUMBER = file sebelum penyetelan 4c (bila file pernah disetel; diambil dari git) atau file sekarang.
+    Hasil (ukuran file sekarang, [kandidat {name, path, strength, nmode, sm}], info)."""
+    tg = env.target(key)
+    tones, letters, voice = tg["tones"], tg["letters"], tg["voice"]
+    if not tones:
+        raise RuntimeError("tanpa nada")
+    e = env.manifest["files"][key]
+    cur_meas = measure_path(env, tg["src"], tones, letters)
+    if cur_meas is None:
+        raise RuntimeError("tidak terukur")
+    before = summarize_meas(env, cur_meas, voice)
+    info = {"source": "sekarang", "al": cur_meas.get("al", 0), "srcRrMax": before.get("rrMax")}
+    src = tg["src"]
+    cands: list[dict] = []
+    if e.get("tuning"):
+        rel = str(src.relative_to(ROOT))
+        pt = pretune_bytes(rel, e["tuning"].get("bytesBefore"), src.read_bytes())
+        if pt:
+            src = env.work / "pretune.mp3"
+            src.write_bytes(pt[0])
+            info["source"] = f"sebelum penyetelan 4c (git {pt[1]})"
+            sm = score_wav(env, src, tones, voice, letters)
+            if sm:
+                cands.append({"name": "kembali-4b", "path": src, "strength": 0.0, "nmode": None, "sm": sm, "mp3": True})
+                info["srcRrMax"] = sm.get("rrMax")
+        else:
+            info["source"] = "sekarang (versi sebelum penyetelan tidak ditemukan di git)"
+    meas = measure_path(env, src, tones, letters) if src != tg["src"] else cur_meas
+    if meas is None:
+        return before, cands, info
+    med = env.med[voice]
+    w = env.work / "src24.wav"
+    snd24 = ta.load_sound(src, w, sr=24000)
+    times, st, _inten = ta.track(snd24)
+    cls = ta.length_class(len(tones))
+    mode = "shape" if cls == "sent" else "level"
+    factors = stretch_factors(meas["syl"], env.tpl, cls)
+    gains = neutral_gains(meas["syl"], env.tpl)
+    base = w
+    if gains:
+        base = env.work / "src24g.wav"
+        apply_gains(w, base, gains)
+    info.update(mode=mode, stretch=max(factors) if factors else 1.0, neutralGainDb=[g[2] for g in gains],
+                neutralDur=[f for f, sy in zip(factors, meas["syl"]) if sy["tone"] == 0])
+    med_hz = 100 * 2 ** (med / 12)
+    nmodes = ["rel", "tpl"] if 0 in tones else [None]
+    for s_ in STRENGTHS:
+        for nm in nmodes:
+            new_st = target_track(st, times, meas["syl"], env.tpl, med, s_, mode, cls, neutral_mode=nm, cap=True)
+            dst = env.work / f"cand-{s_}-{nm}.wav"
+            resynth(base, dst, times, new_st, st, meas["syl"], factors, med_hz)
+            sm = score_wav(env, dst, tones, voice, letters)
+            if sm:
+                cands.append({"name": f"psola-{s_}" + (f"-{nm}" if nm else ""), "path": dst, "strength": s_, "nmode": nm, "sm": sm})
+    if transplant:
+        sys.path.insert(0, str(ROOT / "scripts" / "tts-basics"))
+        import pitch as pm
+
+        for b_name, b_path in (("sekarang", tg["src"]), ("sumber", src)):
+            for name, contour in transplant:
+                dst = env.work / f"tp-{b_name}.wav"
+                try:
+                    pm.apply_contour(b_path, dst, contour, env.work / "tp-t.wav")
+                except Exception as ex:  # noqa: BLE001
+                    log(f"[transplant] {key} {b_name}: {ex}")
+                    continue
+                sm = score_wav(env, dst, tones, voice, letters)
+                if sm:
+                    cands.append({"name": f"{name}-{b_name}", "path": dst, "strength": 1.0, "nmode": None, "sm": sm})
+            if src == tg["src"]:
+                break
+    return before, cands, info
+
+
+def process_r3(env: Env, key: str, out_dir: Path, ctx=None, m2=None, transplant=None) -> dict:
+    """Satu file ronde 3: kandidat -> saringan pengukur lama -> enkode -> ukur ulang (lama + nada ringan) + M2 -> gerbang
+    gate_r3 -> volume/puncak -> Whisper. Pembanding = file SEKARANG."""
+    before, cands, info = candidates_r3(env, key, transplant)
+    tg = env.target(key)
+    res = {"key": key, "collection": env.collection, "kind": tg["kind"], "round": 3, **info,
+           "before": r3_summary(before), "candidates": {c["name"]: r3_summary(c["sm"]) for c in cands}}
+    rd = readings_for(env, key)
+    m2_b = m2.score(tg["src"], rd) if m2 is not None else None
+    res["m2Before"] = {k: v for k, v in (m2_b or {}).items() if k != "syl"} or None
+    ok = [c for c in cands if old_not_worse(c["sm"], before)]
+    if not ok:
+        res["decision"] = "tetap (semua kandidat menurunkan pengukur lama)"
+        return res
+    ok.sort(key=lambda c: (-(neu_gain(c["sm"], before) + c["sm"]["S"]), c["strength"]))
+    src_tech = ts.technical(tg["src"])
+    passed, notes = [], []
+    for c in ok[:R3_TOP]:
+        mp3 = env.work / f"enc-{c['name']}.mp3"
+        if c.get("mp3"):
+            shutil.copy(c["path"], mp3)
+        else:
+            encode(c["path"], mp3, env.work)
+        after = score_wav(env, mp3, tg["tones"], tg["voice"], tg["letters"])
+        if not after:
+            notes.append(f"{c['name']}: mp3 tak terukur")
+            continue
+        lim = max(RANGE_CAP, info.get("srcRrMax") or 0.0)
+        if (after.get("rrMax") or 0.0) > lim + 1e-9:
+            notes.append(f"{c['name']}: rentang {after.get('rrMax')} > {lim:.2f} x rujukan")
+            continue
+        m2_a = m2.score(mp3, rd) if m2 is not None else None
+        good, why = gate_r3(after, before, m2_a, m2_b) if m2 is not None else (old_not_worse(after, before) and neu_gain(after, before) >= NEU_GAIN, "tanpa M2 (uji lokal)")
+        c.update(after=after, m2=m2_a, mp3p=mp3, why=why)
+        if not good:
+            notes.append(f"{c['name']}: {why}")
+            continue
+        tech = ts.technical(mp3)
+        if not tech_not_worse(tech, src_tech):
+            notes.append(f"{c['name']}: volume/puncak/klik tidak lolos ({tech})")
+            continue
+        c["tech"] = tech
+        passed.append(c)
+
+    def gain(c):
+        g = neu_gain(c["after"], before)
+        if c.get("m2") and m2_b and c["m2"].get("m2") is not None and m2_b.get("m2") is not None:
+            g += c["m2"]["m2"] - m2_b["m2"]
+        return g
+
+    passed.sort(key=lambda c: (-gain(c), c["strength"]))
+    for c in passed[:2]:
+        if ctx is not None:
+            w = whisper_check(env, ctx, key, c["mp3p"])
+            if not w["ok"]:
+                notes.append(f"{c['name']}: Whisper tidak lolos ('{w['transcript']}')")
+                continue
+            res["whisper"] = {k: v for k, v in w.items() if k != "dur"}
+            res["durationSec"] = w.get("dur")
+        elif not env.manifest["files"][key].get("ok", True):
+            notes.append(f"{c['name']}: file lama gagal Whisper; tanpa Whisper tidak bisa dipastikan")
+            continue
+        out_dir.mkdir(parents=True, exist_ok=True)
+        dst = out_dir / (key + ".mp3")
+        shutil.copy(c["mp3p"], dst)
+        res.update(decision="ganti", choice=c["name"], strength=c["strength"], nmode=c["nmode"], why=c["why"],
+                   after=r3_summary(c["after"]), m2After={k: v for k, v in (c["m2"] or {}).items() if k != "syl"} or None,
+                   tech=c["tech"], durationSec=res.get("durationSec") or encode_duration(dst))
+        if notes:
+            res["triedBefore"] = notes
+        return res
+    res["decision"] = "tetap (" + "; ".join(notes[:6]) + ")"
+    return res
+
+
+def encode_duration(p: Path) -> float:
+    import make_samples as ms
+
+    return ms.duration(p)
 
 
 # --------------------------------------------------------------------------
@@ -535,9 +941,7 @@ def merge_basics(inputs: list[str]) -> None:
             for f in ("ok", "transcript", "check", "sound", "toneTarget", "toneDetected", "f0", "reason"):
                 if f in full:
                     e[f] = full[f]
-            e["tuning"] = {"method": "psola-tone-4c", "strength": r["strength"], "mode": r["mode"], "stretch": r["stretch"],
-                           "before": r["before"], "after": r["after"], "sha": hashlib.sha1(dst.read_bytes()).hexdigest()[:10],
-                           "bytesBefore": before_size}
+            e["tuning"] = tuning_entry(r, dst, before_size, e.get("tuning"))
             replaced += 1
     passed = sum(1 for e in files.values() if e.get("ok"))
     manifest["whisper"]["passed"] = passed
@@ -552,14 +956,38 @@ def merge_basics(inputs: list[str]) -> None:
     iss["items"] = [i for i in iss["items"] if not files.get(i["audioId"], {}).get("ok")]
     iss["whisper"] = manifest["whisper"]
     iss_p.write_text(json.dumps(iss, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (BASICS_DATA / "tone-fix-log.json").write_text(json.dumps(
+    (fix_log_path("basics")).write_text(json.dumps(
         {"version": 1, "replaced": manifest["tuning"]["replaced"],
          "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"[merge basics] diganti {replaced}; Whisper {passed}/{len(files)}; manifest versi {manifest.get('version')}")
 
 
 LOG_KEYS = ("key", "kind", "control", "decision", "strength", "mode", "stretch", "al", "before", "after", "whisper", "whisper2",
-            "candidates", "tech")
+            "candidates", "tech", "round", "choice", "nmode", "why", "source", "m2Before", "m2After", "neutralGainDb", "neutralDur",
+            "triedBefore")
+
+
+def fix_log_path(collection: str) -> Path:
+    """Ronde 3 menulis lognya sendiri (data/hsk1/4c-r3/) supaya log ronde 1-2 (dipakai samples-tone.html bagian lama) utuh."""
+    if fix_round() >= 3:
+        R3.mkdir(parents=True, exist_ok=True)
+        return R3 / f"tone-fix-log-{collection}.json"
+    return (BASICS_DATA if collection == "basics" else DATA) / "tone-fix-log.json"
+
+
+def tuning_entry(r: dict, dst: Path, before_size: int, prev: dict | None) -> dict:
+    """Blok `tuning` manifest. Ronde 3: metode menurut kandidat (PSOLA / kembali ke 4b / pindah kontur), angka kedua
+    pengukur, dan bytesBefore = ukuran file SEBELUM penyetelan 4c pertama (supaya versi asli tetap bisa ditemukan di git)."""
+    sha = hashlib.sha1(dst.read_bytes()).hexdigest()[:10]
+    if r.get("round") != 3:
+        return {"method": "psola-tone-4c", "strength": r["strength"], "mode": r["mode"], "stretch": r["stretch"],
+                "before": r["before"], "after": r["after"], "sha": sha, "bytesBefore": before_size}
+    ch = r.get("choice", "")
+    method = "revert-4b-r3" if ch == "kembali-4b" else ("transplant-4c-r3" if ch.startswith("transplant") else "psola-tone-4c-r3")
+    return {"method": method, "round": 3, "choice": ch, "strength": r.get("strength"), "neutralMode": r.get("nmode"),
+            "mode": r.get("mode"), "stretch": r.get("stretch"), "source": r.get("source"), "why": r.get("why"),
+            "before": r["before"], "after": r["after"], "m2Before": r.get("m2Before"), "m2After": r.get("m2After"), "sha": sha,
+            "bytesBefore": (prev or {}).get("bytesBefore", before_size), "previousMethod": (prev or {}).get("method")}
 
 
 def sync_issues(files: dict, issues: list[dict]) -> list[dict]:
@@ -621,9 +1049,7 @@ def cmd_merge(a):
                 e["transcript"], e["ok"], e["check"], e["via"] = w["transcript"], w["ok"], w["check"], w["via"]
                 e.pop("carrierTranscript", None)
                 e.pop("x3Transcript", None)
-            e["tuning"] = {"method": "psola-tone-4c", "strength": r["strength"], "mode": r["mode"], "stretch": r["stretch"],
-                           "before": r["before"], "after": r["after"], "sha": hashlib.sha1(dst.read_bytes()).hexdigest()[:10],
-                           "bytesBefore": before_size}
+            e["tuning"] = tuning_entry(r, dst, before_size, e.get("tuning"))
             replaced += 1
             log_rows.append(r)
     wh = manifest["whisper"]
@@ -646,7 +1072,7 @@ def cmd_merge(a):
     idx["v"] = manifest["version"]
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     n_issues = write_issues(files)
-    (DATA / "tone-fix-log.json").write_text(json.dumps(
+    fix_log_path("hsk1").write_text(json.dumps(
         {"version": 1, "replaced": sum(1 for e in files.values() if e.get("tuning")),
          "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in log_rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     log(f"[merge] diganti {replaced}, tetap {kept}; manifest versi {manifest['version']}; Whisper {wh['passed']}/{wh['total']}; masalah {n_issues}")
@@ -655,7 +1081,7 @@ def cmd_merge(a):
 def cmd_local(a):
     env = Env(Path(a.work), a.collection, judge=not a.no_judge)
     for key in a.keys:
-        r = process(env, key, Path(a.work) / "out", None)
+        r = process_r3(env, key, Path(a.work) / "out", None, None) if env.round >= 3 else process(env, key, Path(a.work) / "out", None)
         log(json.dumps({k: v for k, v in r.items() if k != "candidates"}, ensure_ascii=False))
         log("   kandidat:", json.dumps(r.get("candidates", {})))
 

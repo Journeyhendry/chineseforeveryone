@@ -50,6 +50,7 @@ EPS = 1e-6
 # Gerbang penggantian (rebuild_tone): M2 "tidak lebih buruk" = turun <= M2_TOL; "membaik" = naik >= M2_GAIN.
 M2_TOL = 0.02
 M2_GAIN = 0.03
+MOS_REV = "v1.2.0"
 
 
 def log(*a):
@@ -187,6 +188,20 @@ class M2:
         self.groups = Groups(vocab)
         self.vocab = vocab
         log(f"[m2] {self.rev}; kosakata {len(vocab)}, kelompok bacaan {len(self.groups.by)}")
+        self.dump: dict | None = None
+        self.mos = None
+        if os.environ.get("M2_MOS", "1") == "1":
+            try:  # UTMOS22 (SpeechMOS, MIT): penduga kealamian suara terlatih, juga bukan templat penyetel
+                self.mos = torch.hub.load(f"tarepan/SpeechMOS:{MOS_REV}", "utmos22_strong", trust_repo=True).eval()
+                log(f"[m2] UTMOS tarepan/SpeechMOS:{MOS_REV} dimuat")
+            except Exception as e:  # noqa: BLE001
+                log(f"[m2] UTMOS tidak dimuat: {type(e).__name__}: {e}")
+
+    def naturalness(self, x: np.ndarray) -> float | None:
+        if self.mos is None:
+            return None
+        with self.torch.inference_mode():
+            return round(float(self.mos(self.torch.from_numpy(x)[None], 16000).item()), 3)
 
     def load(self, path: Path) -> np.ndarray:
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
@@ -214,6 +229,11 @@ class M2:
         if len(spans) != len(ids):
             return {"m2": None, "err": "jumlah token tidak cocok"}
         probs = logp.exp().numpy()
+        if self.dump is not None:  # untuk analisis varian (kalibrasi): 32 peluang teratas per bingkai + batas token
+            top = np.argsort(-probs, axis=1)[:, :32]
+            self.dump[str(path)] = {"ids": [[int(v) for v in r] for r in top], "p": [[round(float(probs[i, j]), 5) for j in r] for i, r in enumerate(top)],
+                                    "spans": [[int(sp.start), int(sp.end)] for sp in spans], "target": ids,
+                                    "readings": [[c, b, t] for c, b, t in readings]}
         syl = []
         for (c, b, t), sp, cid in zip(readings, spans, ids):
             rec = {"ch": c, "tone": t, "post": None, "best": None}
@@ -222,7 +242,7 @@ class M2:
                 post, best = tone_posterior(probs[sp.start:sp.end], sets, t)
                 rec["post"], rec["best"] = round(post, 4), best
             syl.append(rec)
-        return {**summarize_file(syl), "syl": [[s["tone"], s["post"], s["best"]] for s in syl]}
+        return {**summarize_file(syl), "mos": self.naturalness(x), "syl": [[s["tone"], s["post"], s["best"]] for s in syl]}
 
 
 # --------------------------------------------------------------------------
@@ -287,6 +307,8 @@ def shard_of(key: str, shards: int) -> int:
 def cmd_run(a):
     jobs = [j for j in jobs_for(a.set) if (a.shards <= 1 or shard_of(j[0], a.shards) == a.shard) and (not a.keys or j[0] in a.keys)]
     m = M2()
+    if a.dump:
+        m.dump = {}
     log(f"[m2] {a.set}: {len(jobs)} file")
     res = {}
     for n, (k, path, rd) in enumerate(jobs, 1):
@@ -298,6 +320,8 @@ def cmd_run(a):
             log(f"[m2] {n}/{len(jobs)}")
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     Path(a.out).write_text(json.dumps({"set": a.set, "model": m.rev, "files": res}, ensure_ascii=False), encoding="utf-8")
+    if a.dump:
+        Path(a.dump).write_text(json.dumps({"vocab": m.vocab, "blank": m.blank, "files": m.dump}, ensure_ascii=False), encoding="utf-8")
 
 
 def group_summary(files: dict) -> dict:
@@ -360,10 +384,12 @@ def cmd_calib(a):
         d = lambda x, y, f: (round(y[f] - x[f], 4) if x.get(f) is not None and y.get(f) is not None else None)  # noqa: E731
         rows.append({"id": k, "owner": p["owner"], "neutral": p["neutral"], "coll": p["coll"],
                      "m2Before": b.get("m2"), "m2After": af.get("m2"), "dM2": d(b, af, "m2"), "dM2neu": d(b, af, "m2neu"),
+                     "mosBefore": b.get("mos"), "mosAfter": af.get("mos"), "dMos": d(b, af, "mos"),
                      "dS": d(ob, oa, "S"), "dAcc": d(ob, oa, "acc"), "dNeu": d(ob, oa, "neu"),
                      "sBefore": ob.get("S"), "sAfter": oa.get("S"), "neuBefore": ob.get("neu"), "neuAfter": oa.get("neu")})
     out = {"version": 1, "owner": "docs/tasks/task-4c-ab-pemilik.md (25 pasangan, 2026-11-30)", "rows": rows,
            "agreement": {"m2": agreement(rows, "dM2", M2_TOL), "m2_band0": agreement(rows, "dM2", 0.0),
+                         "mos": agreement(rows, "dMos", 0.05), "mos_band0": agreement(rows, "dMos", 0.0),
                          "old": agreement(rows, "dS", 0.02), "old_band0": agreement(rows, "dS", 0.0),
                          "neutral": agreement([r for r in rows if r["neutral"]], "dNeu", 0.02)},
            "note": "agree3 = vonis 3 arah sama dengan pemilik (pita 'sama' = |delta| <= band); agreeSign = arah benar pada butir "
@@ -398,6 +424,7 @@ def main():
     r.add_argument("--shards", type=int, default=1)
     r.add_argument("--keys", nargs="*", default=[])
     r.add_argument("--out", required=True)
+    r.add_argument("--dump", default=None, help="simpan emisi ringkas (analisis kalibrasi)")
     r.set_defaults(fn=cmd_run)
     m = sub.add_parser("merge")
     m.add_argument("--inputs", nargs="+")

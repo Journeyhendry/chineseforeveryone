@@ -515,16 +515,17 @@ def r3_candidates() -> list[dict]:
 
 
 def r3_select(cands: list[dict]) -> list[dict]:
-    """Kuota per kelompok; dalam kelompok berselang-seling per jenis (kata, pelan, ungkapan, kalimat, dialog, adegan, Tahap 0),
-    butir ronde 3 dulu, urutan tetap (sha1 kunci)."""
+    """Kuota per kelompok; butir yang pemilik nilai di ronde 2 dan diubah ronde 3 dulu, lalu berselang-seling per jenis (kata, pelan,
+    ungkapan, kalimat, dialog, adegan, Tahap 0), butir ronde 3 dulu, urutan tetap (sha1 kunci)."""
     out = []
     for g, n in R3_QUOTA:
         pool = sorted([c for c in cands if c["g"] == g], key=lambda c: (not c["r3"], stable(c["id"])))
+        took = [c for c in pool if c["ownerR2"] and c["r3"]][:n]  # butir yang pemilik nilai di ronde 2 dan diubah ronde 3: dulu
+        pool = [c for c in pool if c not in took]
         by_kind: dict = {}
         for c in pool:
             by_kind.setdefault(c["kind"], []).append(c)
         kinds = sorted(by_kind, key=lambda k: (not by_kind[k][0]["r3"], k))
-        took = []
         while len(took) < n and any(by_kind.values()):
             for k in kinds:
                 if by_kind[k] and len(took) < n:
@@ -610,7 +611,8 @@ def build_round3(args):
     block = f"""{M_START}
 <h2 id="ronde3">4. Ronde 3: uji ulang terarah ({len(rows)} pasangan)</h2>
 <div class="box howto"><p><strong>Ini bagian baru.</strong> Setelah uji A/B Anda (60 %), suku kata nada ringan (了 吗 呢 们 子 ...) diukur terpisah dan disetel dengan cara lain, rentang nada dibatasi, dan ada pengukur kedua. Tiap pasangan: versi ASLI (sebelum penyetelan) dan versi SEKARANG, diacak tanpa label.</p>
-<p>Kelompok: {", ".join(f"{R3_GROUP_NAME[g]} {n}" for g, n in counts.items() if n)}. Syarat lolos: versi baru dipilih minimal 70 % DAN kelompok nada ringan minimal 60 %.</p></div>
+<p>Kelompok: {", ".join(f"{R3_GROUP_NAME[g]} {n}" for g, n in counts.items() if n)}. Syarat lolos: versi baru dipilih minimal 70 % DAN kelompok nada ringan minimal 60 %.</p>
+<p class="small">Catatan: bagian 1-3 di atas tetap bisa dipakai, tetapi tombol "sesudah" di sana kini memutar file terbaru (sesudah ronde 3) untuk butir yang diubah lagi.</p></div>
 <div class="box test" id="r3ab"><p>Dengarkan A dan B, pilih yang nadanya lebih jelas dan wajar. Di akhir, salin hasilnya dan kirim ke Claude.</p>
 <div class="btns"><button type="button" class="primary" id="r3-start"{' disabled' if not rows else ''}>Mulai uji ronde 3</button></div></div>
 <details><summary>Lihat daftar pasangan ronde 3 (dengarkan bebas)</summary><div class="grid2">{''.join(cards)}</div></details>

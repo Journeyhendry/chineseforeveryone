@@ -2,7 +2,7 @@
   "version": 1,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-11-25T18:21:36Z",
+  "generatedAt": "2026-11-30T01:46:25Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,17 +21,17 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 154,
+    "passed": 158,
     "total": 162
   },
   "toneCheck": {
     "method": "praat-parselmouth F0, aturan di scripts/tts-basics/tonecheck.py",
     "refSemitones": [
-      93.8,
+      93.83,
       99.13
     ],
     "refHz": [
-      225,
+      226,
       307
     ]
   },
@@ -46,14 +46,14 @@
       "commit": "f759a0f18f27690742957619e1248ed91e9b3f2c",
       "nativeRefHz": [
         153,
-        320
+        317
       ]
     },
     "counts": {
       "audio-cmn": 19,
       "standard": 2
     },
-    "notFixed": 6
+    "notFixed": 4
   },
   "complete": true,
   "pending": [],
@@ -645,33 +645,30 @@
       "pitchTried": 1
     },
     "py-i-w": {
-      "pitchSource": null,
       "path": "py-i-w.mp3",
-      "durationSec": 0.7,
-      "transcript": "Woof! | x3: 卧。卧。卧。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> first, speed 0.9",
-      "hanzi": "乌",
-      "pinyin": "wū",
+      "durationSec": 0.75,
+      "transcript": "问。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "plain, speed 1.0",
+      "hanzi": "问",
+      "pinyin": "wèn",
       "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 1,
-      "toneDetected": 1,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
       "f0": {
-        "s": 4.01,
-        "e": 4.31,
-        "mn": 3.75,
-        "mx": 4.68,
-        "pmn": 0.0,
-        "mean": 4.4,
-        "frames": 33
+        "s": 4.25,
+        "e": 1.67,
+        "mn": 0.58,
+        "mx": 4.54,
+        "pmn": 0.64,
+        "mean": 2.38,
+        "frames": 37
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'wu'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'"
+      "reason": null,
+      "pitchSource": null
     },
     "py-f-a": {
       "pitchSource": "audio-cmn",
@@ -835,33 +832,30 @@
       "reason": null
     },
     "py-f-ai": {
-      "pitchSource": null,
       "path": "py-f-ai.mp3",
-      "durationSec": 0.77,
-      "transcript": "喂。 | x3: 喂。喂。喂。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "text + 。, speed 0.85",
-      "hanzi": "爱",
-      "pinyin": "ài",
+      "durationSec": 0.69,
+      "transcript": "塞。 | x3: 彩。彩。彩。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound(x3)+f0",
+      "variant": "plain, speed 1.0",
+      "hanzi": "菜",
+      "pinyin": "cài",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 3.66,
-        "e": -0.19,
-        "mn": -0.36,
-        "mx": 5.8,
-        "pmn": 0.89,
-        "mean": 3.21,
-        "frames": 41
+        "s": 4.79,
+        "e": 0.53,
+        "mn": -0.09,
+        "mx": 4.97,
+        "pmn": 0.71,
+        "mean": 1.99,
+        "frames": 26
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ai'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/1: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/4: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4; audio-cmn/5: bunyi: transkrip tidak berbunyi 'ai'; nada: F0 terdeteksi tidak jelas, target nada 4"
+      "reason": null,
+      "pitchSource": null
     },
     "py-f-ei": {
       "pitchSource": null,
@@ -1678,6 +1672,7 @@
       "reason": null
     },
     "tn-yi3": {
+      "pitchSource": null,
       "path": "tn-yi3.mp3",
       "durationSec": 0.74,
       "transcript": "唯一。 | x3: 录音室。",
@@ -1701,7 +1696,9 @@
         "frames": 39
       },
       "reason": "nada: F0 terdeteksi tidak jelas, target nada 3",
-      "pitchSource": null
+      "pitchVersion": 1,
+      "pitchTried": 14,
+      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'yi'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'yi'"
     },
     "tn-yi4": {
       "pitchSource": null,
@@ -1835,23 +1832,23 @@
       },
       "reason": null
     },
-    "tn-n-mama": {
-      "pitchSource": null,
-      "path": "tn-n-mama.mp3",
-      "durationSec": 0.81,
-      "transcript": "那么。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
+    "tn-n-gege": {
+      "path": "tn-n-gege.mp3",
+      "durationSec": 0.75,
+      "transcript": "哥哥。",
+      "ok": true,
+      "attempts": 1,
+      "check": "text",
       "variant": "plain, speed 1.0",
-      "hanzi": "妈妈",
-      "pinyin": "māma",
+      "hanzi": "哥哥",
+      "pinyin": "gēge",
       "checkVersion": 4,
       "sound": null,
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": "transkrip '那么' != '妈妈'"
+      "reason": null,
+      "pitchSource": null
     },
     "tn-n-baba": {
       "pitchSource": null,
@@ -2952,34 +2949,31 @@
       },
       "reason": null
     },
-    "rd-shei2-8c01": {
-      "pitchSource": null,
-      "path": "rd-shei2-8c01.mp3",
-      "durationSec": 0.6,
-      "transcript": "水。 | x3: 水。水。水。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "frame X，X，X。 -> middle syllable",
-      "hanzi": "谁",
-      "pinyin": "shéi",
+    "rd-xie4-8c22": {
+      "path": "rd-xie4-8c22.mp3",
+      "durationSec": 0.7,
+      "transcript": "接。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "plain, speed 1.0",
+      "hanzi": "谢",
+      "pinyin": "xiè",
       "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 2,
-      "toneDetected": 2,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
       "f0": {
-        "s": 1.24,
-        "e": 3.89,
-        "mn": 1.24,
-        "mx": 3.89,
-        "pmn": 0.08,
-        "mean": 2.5,
-        "frames": 20
+        "s": 4.7,
+        "e": -0.06,
+        "mn": -0.06,
+        "mx": 4.91,
+        "pmn": 0.79,
+        "mean": 2.18,
+        "frames": 22
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'shei'",
-      "pitchVersion": 1,
-      "pitchTried": 14,
-      "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'shei'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'shei'"
+      "reason": null,
+      "pitchSource": null
     },
     "rd-mang2-5fd9": {
       "pitchSource": null,

@@ -169,6 +169,24 @@ export const BACKGROUNDS: Record<string, (b: Box) => string> = {
       shape(d('M', px - 6, py - 16, 'L', px + 6, py - 16, 'L', px + 6, py - 6, 'L', px + 16, py - 6, 'L', px + 16, py + 6, 'L', px + 6, py + 6, 'L', px + 6, py + 16, 'L', px - 6, py + 16, 'L', px - 6, py + 6, 'L', px - 16, py + 6, 'L', px - 16, py - 6, 'L', px - 6, py - 6, 'Z'), '#E03131', { sw: 2.5 }),
     ].join('')
   },
+  /** Outside on a grey day before rain (task 6c stage 4): grey-blue sky, pale buildings, grey pavement. */
+  rainy: (b) => {
+    const hy = horizon(b)
+    return [rect(b.x, b.y, b.w, b.h, '#D3DAE4'), buildings(b, '#C2C9D6'), rect(b.x, hy, b.w, b.y + b.h - hy, '#B9BFC9'), line(d('M', b.x, hy, 'L', b.x + b.w, hy), 3, 0.2)].join('')
+  },
+  /** Outside in winter (task 6c stage 4): pale cold sky, a bare tree, frosty ground. */
+  winter: (b) => {
+    const hy = horizon(b)
+    const tx = b.x + b.w - 70
+    return [
+      rect(b.x, b.y, b.w, b.h, '#E3EDF7'),
+      buildings(b, '#D5DEEA'),
+      rect(b.x, hy, b.w, b.y + b.h - hy, '#EEF2F6'),
+      line(d('M', b.x, hy, 'L', b.x + b.w, hy), 3, 0.2),
+      shape(d('M', tx - 7, hy, 'L', tx - 5, hy - 120, 'L', tx + 5, hy - 120, 'L', tx + 7, hy, 'Z'), '#8A5A3B', { sw: 3 }),
+      line(d('M', tx, hy - 80, 'L', tx - 30, hy - 120, 'M', tx, hy - 100, 'L', tx + 28, hy - 138, 'M', tx - 18, hy - 104, 'L', tx - 34, hy - 108, 'M', tx + 2, hy - 118, 'L', tx - 6, hy - 150), 4),
+    ].join('')
+  },
   sky: (b) => rect(b.x, b.y, b.w, b.h, '#DDF0FA') + rect(b.x, horizon(b) + 20, b.w, b.y + b.h - horizon(b) - 20, '#BFE3A8'),
   night: (b) => rect(b.x, b.y, b.w, b.h, '#3B3363') + circle(b.x + b.w - 60, b.y + 60, 22, '#FFE8A3', { stroke: false }),
 }

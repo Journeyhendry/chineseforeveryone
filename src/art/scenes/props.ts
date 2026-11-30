@@ -1768,6 +1768,263 @@ export const PROPS: Record<string, Draw> = {
       rect(-30, -40, 60, 40, 6, WHITE),
       shape(d('M', -5, -32, 'L', 5, -32, 'L', 5, -25, 'L', 12, -25, 'L', 12, -15, 'L', 5, -15, 'L', 5, -8, 'L', -5, -8, 'L', -5, -15, 'L', -12, -15, 'L', -12, -25, 'L', -5, -25, 'Z'), '#E03131', { sw: 2.5 }),
     ].join(''),
+
+  // ---------- task 6c stage 4 part B (u20 fun & technology, u21 describing & weather) ----------
+  /** Television on a low wooden cabinet; the screen shows a cartoon landscape (no writing). */
+  tv: () =>
+    [
+      rect(-92, -52, 184, 52, 6, WOOD),
+      line(d('M', 0, -52, 'L', 0, 0), 3, 0.4),
+      circle(-12, -26, 3.5, WOOD_D, { sw: 2 }),
+      circle(12, -26, 3.5, WOOD_D, { sw: 2 }),
+      rect(-14, -66, 28, 16, 3, '#4A4458', 2.5),
+      rect(-84, -170, 168, 108, 10, '#4A4458'),
+      rect(-74, -160, 148, 88, 4, '#BFE6FA', 3),
+      shape(d('M', -74, -100, 'Q', -40, -132, -6, -104, 'Q', 26, -128, 74, -98, 'L', 74, -72, 'L', -74, -72, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(44, -136, 12, YELLOW, { sw: 2.5 }),
+      // a cartoon panda on the screen
+      circle(-28, -114, 5, '#231942', { stroke: false }),
+      circle(-12, -114, 5, '#231942', { stroke: false }),
+      circle(-20, -104, 11, WHITE, { sw: 2.5 }),
+      circle(-24, -105, 2.6, '#231942', { stroke: false }),
+      circle(-16, -105, 2.6, '#231942', { stroke: false }),
+      ellipse(-20, -86, 12, 11, WHITE, { sw: 2.5 }),
+    ].join(''),
+  /** TV remote control. */
+  remote: () =>
+    [rect(-8, -40, 16, 40, 6, '#4A4458', 2.5), circle(0, -31, 3.5, '#FA5252', { stroke: false }), ...[-20, -12].flatMap((y) => [circle(-3.5, y, 2, '#BDB6C9', { stroke: false }), circle(3.5, y, 2, '#BDB6C9', { stroke: false })])].join(''),
+  /** Toy microphone: pink handle, grey grille ball. */
+  microphone: () =>
+    [
+      shape(d('M', -5, 0, 'L', -7, -34, 'L', 7, -34, 'L', 5, 0, 'Z'), '#F06595', { sw: 3 }),
+      rect(-9, -40, 18, 8, 3, '#FFD43B', 2.5),
+      circle(0, -52, 13, '#CED4DA', { sw: 3 }),
+      line(d('M', -9, -58, 'L', 9, -58, 'M', -12, -51, 'L', 12, -51, 'M', -9, -44, 'L', 9, -44, 'M', -4, -64, 'L', -4, -40, 'M', 4, -64, 'L', 4, -40), 1.8, 0.45),
+    ].join(''),
+  /** Two floating music notes (a single note and a beamed pair). */
+  'music-notes': (o) => {
+    const c1 = o.color ?? '#7C5CDB'
+    const c2 = '#F06595'
+    const head = (x: number, y: number, c: string) => el('ellipse', { cx: x, cy: y, rx: 8, ry: 6, fill: c, 'stroke-width': 2.5, transform: `rotate(-20 ${x} ${y})` })
+    return [
+      line(d('M', -22, -12, 'L', -22, -48, 'Q', -12, -42, -10, -32), 3),
+      head(-29, -12, c1),
+      line(d('M', 14, -24, 'L', 14, -62, 'L', 40, -68, 'L', 40, -30), 3),
+      band([[14, -60], [40, -66]], 3, '#231942', false),
+      head(7, -24, c2),
+      head(33, -30, c2),
+    ].join('')
+  },
+  /** Two cinema tickets fanned out (a star, a perforated edge, no writing). */
+  tickets: () => {
+    const t = (rot: number, c: string) =>
+      el('g', { transform: `rotate(${rot} 0 -20)` }, [
+        shape(d('M', -34, -40, 'L', 34, -40, 'L', 34, -26, 'A', 6, 6, 0, 0, 0, 34, -14, 'L', 34, 0, 'L', -34, 0, 'L', -34, -14, 'A', 6, 6, 0, 0, 0, -34, -26, 'Z'), c, { sw: 3 }),
+        el('path', { d: 'M14 -36V-4', fill: 'none', 'stroke-width': 2.5, 'stroke-dasharray': '4 4', opacity: 0.5 }),
+        shape(star5(-8, -20, 11, 5), WHITE, { sw: 2.5 }),
+      ].join(''))
+    return [t(-14, '#FFD43B'), t(10, '#FF8787')].join('')
+  },
+  /** Tablet held landscape, playing a cartoon film (hills, sun, a rocket). */
+  tablet: () =>
+    [
+      rect(-46, -64, 92, 64, 7, '#4A4458'),
+      rect(-39, -57, 78, 50, 3, '#BFE6FA', 2.5),
+      shape(d('M', -39, -20, 'Q', -14, -40, 8, -22, 'Q', 24, -34, 39, -24, 'L', 39, -7, 'L', -39, -7, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(24, -45, 7, YELLOW, { sw: 2.5 }),
+      shape(d('M', -18, -26, 'Q', -20, -44, -12, -52, 'Q', -4, -44, -6, -26, 'Z'), '#FF6B6B', { sw: 2.5 }),
+      circle(-12, -40, 3, WHITE, { sw: 2 }),
+    ].join(''),
+  /** Old-style radio with a speaker grille, a dial, a handle and an antenna. */
+  radio: () =>
+    [
+      line(d('M', 30, -66, 'L', 56, -118), 3.5),
+      circle(56, -118, 3.5, '#4A4458', { sw: 2 }),
+      shape(d('M', -26, -66, 'Q', -26, -84, 0, -84, 'Q', 26, -84, 26, -66), 'none', { sw: 5 }),
+      rect(-58, -68, 116, 68, 12, '#E8590C'),
+      circle(-22, -34, 22, '#FFE8CC', { sw: 3 }),
+      line(d('M', -38, -40, 'L', -6, -40, 'M', -42, -32, 'L', -2, -32, 'M', -40, -24, 'L', -4, -24), 2.5, 0.5),
+      rect(10, -54, 38, 18, 4, '#FFF3BF', 2.5),
+      line(d('M', 18, -54, 'L', 18, -46, 'M', 26, -54, 'L', 26, -46, 'M', 34, -54, 'L', 34, -46, 'M', 42, -54, 'L', 42, -46), 2, 0.5),
+      circle(18, -18, 7, '#4A4458', { sw: 2.5 }),
+      circle(40, -18, 7, '#4A4458', { sw: 2.5 }),
+    ].join(''),
+  /** Board game on the floor (seen slightly from above): a path of coloured squares, two pawns and a die. */
+  'board-game': () => {
+    const cells: string[] = []
+    const cols = ['#FF8787', '#FFD43B', '#69DB7C', '#74C0FC']
+    for (let i = 0; i < 8; i++) {
+      const x = -70 + i * 17.5
+      cells.push(shape(d('M', x, -10, 'L', x + 15, -10, 'L', x + 14, -18, 'L', x + 1, -18, 'Z'), cols[i % 4], { sw: 1.8 }))
+      cells.push(shape(d('M', x + 3, -40, 'L', x + 16, -40, 'L', x + 15, -46, 'L', x + 4, -46, 'Z'), cols[(i + 2) % 4], { sw: 1.8 }))
+    }
+    const pawn = (x: number, y: number, c: string) => [shape(d('M', x - 7, y, 'L', x - 3, y - 14, 'L', x + 3, y - 14, 'L', x + 7, y, 'Z'), c, { sw: 2.5 }), circle(x, y - 17, 5.5, c, { sw: 2.5 })].join('')
+    return [
+      shape(d('M', -88, 0, 'L', 88, 0, 'L', 72, -56, 'L', -72, -56, 'Z'), '#FFF3BF'),
+      ...cells,
+      pawn(-30, -22, '#E5484D'),
+      pawn(22, -24, '#4C6EF5'),
+      // die
+      shape(d('M', 96, -2, 'L', 120, -2, 'L', 120, -24, 'L', 96, -24, 'Z'), WHITE, { sw: 3 }),
+      shape(d('M', 96, -24, 'L', 102, -32, 'L', 126, -32, 'L', 120, -24, 'Z'), '#F1F3F5', { sw: 3 }),
+      shape(d('M', 120, -2, 'L', 126, -10, 'L', 126, -32, 'L', 120, -24, 'Z'), '#DEE2E6', { sw: 3 }),
+      circle(102, -18, 2.5, '#231942', { stroke: false }),
+      circle(108, -13, 2.5, '#231942', { stroke: false }),
+      circle(114, -8, 2.5, '#231942', { stroke: false }),
+    ].join('')
+  },
+  /** Rain: slanted blue streaks over a 220x240 area (origin: bottom centre); variant 'heavy' is denser. */
+  rain: (o) => {
+    const heavy = o.variant === 'heavy'
+    const n = heavy ? 46 : 24
+    const out: string[] = []
+    for (let i = 0; i < n; i++) {
+      const x = -110 + ((i * 53) % 220)
+      const y = -240 + ((i * 89) % 220)
+      const len = heavy ? 22 : 16
+      out.push(`M${x} ${y}l${-len * 0.3} ${len}`)
+    }
+    return el('path', { d: out.join(''), fill: 'none', stroke: o.color ?? '#4C9BE8', 'stroke-width': heavy ? 4 : 3.5 })
+  },
+  /** Falling snow: white flakes with a thin outline over a 220x240 area (origin: bottom centre). */
+  snow: () => {
+    const out: string[] = []
+    for (let i = 0; i < 26; i++) {
+      const x = -104 + ((i * 47) % 208)
+      const y = -232 + ((i * 71) % 224)
+      out.push(circle(x, y, 4 + (i % 3) * 1.6, WHITE, { sw: 2 }))
+    }
+    return out.join('')
+  },
+  /** Gusts of cold wind (curly lines). */
+  wind: () =>
+    [
+      line(d('M', -60, -40, 'L', 20, -40, 'Q', 40, -40, 40, -54, 'Q', 40, -66, 28, -66, 'Q', 18, -66, 20, -56), 3.5, 0.55),
+      line(d('M', -40, -20, 'L', 44, -20, 'Q', 60, -20, 60, -8, 'Q', 60, 2, 50, 2), 3.5, 0.55),
+      line(d('M', -70, -2, 'L', 0, -2), 3.5, 0.55),
+    ].join(''),
+  /** A thick knitted scarf wrapped around a neck (origin: under the chin), one end hanging down. */
+  scarf: (o) => {
+    const c = o.color ?? '#E5484D'
+    return [
+      rect(8, -6, 18, 50, 6, c),
+      line(d('M', 8, 34, 'L', 26, 34, 'M', 8, 22, 'L', 26, 22), 2.5, 0.4),
+      line(d('M', 11, 44, 'L', 11, 50, 'M', 17, 44, 'L', 17, 50, 'M', 23, 44, 'L', 23, 50), 2.5),
+      rect(-32, -16, 64, 22, 11, c),
+      line(d('M', -14, -16, 'L', -14, 6, 'M', 4, -16, 'L', 4, 6, 'M', 20, -16, 'L', 20, 6), 2.5, 0.35),
+    ].join('')
+  },
+  /** Folding hand fan (origin: the end of the handle). */
+  'hand-fan': () => {
+    const ribs: (string | number)[] = []
+    for (let i = 0; i <= 6; i++) {
+      const a = ((-150 + i * 20) * Math.PI) / 180
+      ribs.push('M', 0, -6, 'L', 44 * Math.cos(a), -6 + 44 * Math.sin(a))
+    }
+    const a0 = (-150 * Math.PI) / 180
+    const a1 = (-30 * Math.PI) / 180
+    return [
+      rect(-3, -8, 6, 14, 3, WOOD_D, 2.5),
+      shape(d('M', 0, -6, 'L', 46 * Math.cos(a0), -6 + 46 * Math.sin(a0), 'A', 46, 46, 0, 0, 1, 46 * Math.cos(a1), -6 + 46 * Math.sin(a1), 'Z'), '#74C0FC'),
+      line(d(...ribs), 2, 0.45),
+    ].join('')
+  },
+  /**
+   * Big window with the weather outside and pink curtains; variant 'rain' (grey sky, dark cloud,
+   * heavy rain), 'snow' (snow falling on white roofs) or 'sun' (blue sky, sun, a white cloud).
+   */
+  'window-weather': (o) => {
+    const v = o.variant ?? 'sun'
+    const sky = v === 'rain' ? '#AEB8C8' : v === 'snow' ? '#C9D6EA' : '#BFE6FA'
+    const inside: string[] = [rect(-80, -170, 160, 160, 6, sky, 0)]
+    if (v === 'sun') {
+      inside.push(`<g transform="translate(36 -100)">${PROPS.sun({})}</g>`)
+      inside.push(`<g transform="translate(-34 -56) scale(0.7)">${PROPS.cloud({})}</g>`)
+      inside.push(shape(d('M', -80, -28, 'Q', -40, -50, 0, -34, 'Q', 40, -50, 80, -30, 'L', 80, -10, 'L', -80, -10, 'Z'), '#8CC97E', { sw: 3 }))
+    } else if (v === 'rain') {
+      inside.push(`<g transform="translate(-8 -118) scale(1.25)">${PROPS.cloud({ color: '#868E96' })}</g>`)
+      const streaks: string[] = []
+      for (let i = 0; i < 24; i++) streaks.push(`M${-72 + ((i * 37) % 146)} ${-108 + ((i * 53) % 88)}l-6 20`)
+      inside.push(el('path', { d: streaks.join(''), fill: 'none', stroke: '#1C7ED6', 'stroke-width': 4 }))
+      inside.push(flat(-80, -24, 160, 14, '#8E9AAF'))
+    } else {
+      inside.push(shape(d('M', -80, -44, 'L', -40, -70, 'L', 0, -44, 'L', 0, -10, 'L', -80, -10, 'Z'), '#E9ECEF', { sw: 3 }))
+      inside.push(shape(d('M', 10, -36, 'L', 44, -58, 'L', 80, -36, 'L', 80, -10, 'L', 10, -10, 'Z'), '#E9ECEF', { sw: 3 }))
+      for (let i = 0; i < 22; i++) inside.push(circle(-70 + ((i * 41) % 142), -160 + ((i * 59) % 110), 4 + (i % 3) * 1.4, WHITE, { sw: 2 }))
+    }
+    return [
+      rect(-92, -182, 184, 184, 8, WHITE),
+      ...inside,
+      line(d('M', 0, -170, 'L', 0, -10, 'M', -80, -90, 'L', 80, -90), 5),
+      rect(-80, -170, 160, 160, 6, 'none', 3.5),
+      rect(-100, -6, 200, 12, 4, WHITE, 3),
+      shape(d('M', -112, -196, 'Q', -84, -150, -96, -100, 'Q', -104, -60, -112, -40, 'Z'), '#FFC9C9', { sw: 3 }),
+      shape(d('M', 112, -196, 'Q', 84, -150, 96, -100, 'Q', 104, -60, 112, -40, 'Z'), '#FFC9C9', { sw: 3 }),
+      rect(-124, -204, 248, 10, 5, WOOD, 3),
+    ].join('')
+  },
+  /**
+   * The side of a house seen from the yard, with an open window: draw it in front of a character
+   * standing behind it, who then looks out of the window (hole at about y -260..-150).
+   */
+  'house-wall': (o) => {
+    const c = o.color ?? '#FFE8CC'
+    const wall = 'M-80 -300L80 -300L80 0L-80 0Z M-46 -262L46 -262L46 -150L-46 -150Z'
+    return [
+      el('path', { d: wall, fill: c, 'fill-rule': 'evenodd' }),
+      line(d('M', -80, -100, 'L', 80, -100, 'M', -80, -50, 'L', 80, -50), 2.5, 0.12),
+      rect(-52, -268, 104, 124, 6, 'none', 6),
+      line(d('M', -46, -262, 'L', -46, -150, 'M', 46, -262, 'L', 46, -150), 3),
+      rect(-58, -150, 116, 12, 4, WHITE, 3),
+      shape(d('M', -92, -296, 'L', 92, -296, 'L', 92, -320, 'L', -92, -320, 'Z'), '#D9480F'),
+      rect(-30, -100, 60, 100, 4, '#8A5A3B'),
+      circle(20, -50, 4, YELLOW, { sw: 2 }),
+      ...[-24, 24].map((x) => circle(x, -128, 14, '#8CC97E', { sw: 3 })),
+      rect(-44, -128, 88, 18, 4, '#E8590C', 3),
+    ].join('')
+  },
+  /** Cinema front: a dark entrance, a marquee with light bulbs and two film posters (pictures only, no writing). */
+  'cinema-front': () =>
+    [
+      rect(-170, -250, 340, 250, 6, '#7048E8'),
+      rect(-178, -262, 356, 20, 6, '#5F3DC4', 3),
+      rect(-120, -236, 240, 50, 8, '#FFF3BF'),
+      ...Array.from({ length: 11 }, (_, i) => circle(-110 + i * 22, -244, 5, YELLOW, { sw: 2 })),
+      ...Array.from({ length: 11 }, (_, i) => circle(-110 + i * 22, -178, 5, YELLOW, { sw: 2 })),
+      shape(star5(-60, -211, 15, 7), '#FFD43B', { sw: 2.5 }),
+      shape(star5(0, -211, 15, 7), '#FF8787', { sw: 2.5 }),
+      shape(star5(60, -211, 15, 7), '#74C0FC', { sw: 2.5 }),
+      // posters
+      rect(-156, -150, 66, 96, 4, '#FFF9DB'),
+      shape(d('M', -156, -84, 'Q', -134, -104, -116, -88, 'Q', -100, -100, -90, -90, 'L', -90, -54, 'L', -156, -54, 'Z'), '#8CC97E', { sw: 2.5 }),
+      circle(-110, -126, 9, YELLOW, { sw: 2.5 }),
+      rect(90, -150, 66, 96, 4, '#FFE3E3'),
+      circle(123, -112, 18, '#F6D3B3', { sw: 2.5 }),
+      circle(116, -114, 2.5, '#231942', { stroke: false }),
+      circle(130, -114, 2.5, '#231942', { stroke: false }),
+      shape(d('M', 116, -104, 'Q', 123, -97, 130, -104, 'Z'), '#E5484D', { sw: 2 }),
+      shape(d('M', 105, -112, 'Q', 104, -136, 123, -134, 'Q', 142, -136, 141, -112, 'Q', 130, -124, 105, -112, 'Z'), '#2B2233', { sw: 2.5 }),
+      // entrance
+      rect(-60, -150, 120, 150, 6, '#2B2540'),
+      line(d('M', 0, -150, 'L', 0, 0), 3, 0.5),
+      rect(-70, -160, 140, 14, 4, '#5F3DC4', 3),
+    ].join(''),
+  /** Round "on the phone" inset showing Dad's face, with puffs trailing down-left (flip for down-right). */
+  'call-face': () =>
+    [
+      circle(-56, -8, 5, WHITE, { sw: 3 }),
+      circle(-44, -22, 8, WHITE, { sw: 3 }),
+      circle(0, -66, 44, WHITE, { sw: 3.5 }),
+      shape(d('M', -26, -26, 'Q', -26, -46, 0, -46, 'Q', 26, -46, 26, -26, 'Z'), '#9FD3F5', { sw: 3 }),
+      shape(d('M', -8, -45, 'L', 0, -36, 'L', 8, -45), WHITE, { sw: 2.5 }),
+      ellipse(0, -72, 20, 22, '#F0C29A', { sw: 3 }),
+      shape(d('M', -21, -74, 'Q', -24, -100, 2, -98, 'Q', 22, -98, 21, -78, 'Q', 8, -88, -6, -84, 'Q', -14, -82, -21, -74, 'Z'), '#2B2233', { sw: 2.5 }),
+      circle(-7, -70, 2.6, '#231942', { stroke: false }),
+      circle(7, -70, 2.6, '#231942', { stroke: false }),
+      shape(d('M', -7, -60, 'Q', 0, -52, 7, -60, 'Z'), '#E5484D', { sw: 2 }),
+      // a little phone at his ear
+      rect(18, -90, 12, 22, 3, '#4A4458', 2.5),
+    ].join(''),
 }
 
 export const PROP_IDS = Object.keys(PROPS)

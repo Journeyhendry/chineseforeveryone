@@ -558,6 +558,28 @@ LOG_KEYS = ("key", "kind", "control", "decision", "strength", "mode", "stretch",
             "candidates", "tech")
 
 
+def sync_issues(files: dict, issues: list[dict]) -> list[dict]:
+    """HSK 1: daftar masalah = tepat file manifest yang gagal Whisper. Catatan lama dipertahankan (urutannya tetap),
+    yang kini lolos dibuang, yang gagal tapi belum tercatat ditambah lewat build_audio.issue_entry."""
+    import build_audio
+
+    kept = [i for i in issues if i["key"] in files and not files[i["key"]]["ok"]]
+    have = {i["key"] for i in kept}
+    return kept + [build_audio.issue_entry(k, e) for k, e in files.items() if not e["ok"] and k not in have]
+
+
+def write_issues(files: dict) -> int:
+    p = DATA / "audio-issues.json"
+    out = sync_issues(files, load_json(p)["issues"] if p.exists() else [])
+    p.write_text(json.dumps({"version": 1, "issues": out}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    return len(out)
+
+
+def cmd_issues(a):
+    """Tulis ulang data/hsk1/audio-issues.json dari manifest yang ada (tanpa mengubah audio)."""
+    log(f"[issues] {write_issues(load_json(AUDIO / 'manifest.json')['files'])} masalah")
+
+
 def cmd_merge(a):
     if a.collection == "basics":
         merge_basics(a.inputs)
@@ -619,10 +641,11 @@ def cmd_merge(a):
     idx = load_json(idx_p)
     idx["v"] = manifest["version"]
     idx_p.write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    n_issues = write_issues(files)
     (DATA / "tone-fix-log.json").write_text(json.dumps(
         {"version": 1, "replaced": sum(1 for e in files.values() if e.get("tuning")),
          "results": [{k: v for k, v in r.items() if k in LOG_KEYS} for r in log_rows]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    log(f"[merge] diganti {replaced}, tetap {kept}; manifest versi {manifest['version']}; Whisper {wh['passed']}/{wh['total']}")
+    log(f"[merge] diganti {replaced}, tetap {kept}; manifest versi {manifest['version']}; Whisper {wh['passed']}/{wh['total']}; masalah {n_issues}")
 
 
 def cmd_local(a):
@@ -636,7 +659,7 @@ def cmd_local(a):
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, fn in (("plan", cmd_plan), ("shard", cmd_shard), ("merge", cmd_merge), ("local", cmd_local)):
+    for name, fn in (("plan", cmd_plan), ("shard", cmd_shard), ("merge", cmd_merge), ("local", cmd_local), ("issues", cmd_issues)):
         s = sub.add_parser(name)
         s.add_argument("--sentences", type=int, default=int(os.environ.get("FIX_SENTENCES", "0")))
         s.add_argument("--control", type=int, default=int(os.environ.get("FIX_CONTROL", "80")))

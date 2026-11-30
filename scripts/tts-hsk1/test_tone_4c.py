@@ -471,3 +471,18 @@ def test_merge_caches(tmp_path):
     b.write_text('{"y": {"sig": 2}}')
     dst = tmp_path / "out" / "m.json"
     assert ts.merge_caches([a, b], dst) == 2
+
+
+def test_sync_issues_drops_passed_keeps_failed_adds_missing():
+    import rebuild_tone as rb
+
+    def fe(ok, text):
+        return {"kind": "word", "text": text, "ok": ok, "transcript": "x", "check": "beda", "attempts": 3}
+
+    files = {"a": fe(True, "一"), "b": fe(False, "二"), "c": fe(False, "三"), "d": fe(True, "四")}
+    old = [{"key": "a", "text": "一"}, {"key": "b", "text": "二", "marker": 1}, {"key": "gone", "text": "x"}]
+    out = rb.sync_issues(files, old)
+    assert [i["key"] for i in out] == ["b", "c"]          # a lolos dibuang, gone tak ada di manifest, c ditambah
+    assert out[0]["marker"] == 1                           # catatan lama dipertahankan apa adanya
+    assert out[1] == {"key": "c", "kind": "word", "text": "三", "transcript": "x", "check": "beda", "attempts": 3}
+    assert rb.sync_issues(files, out) == out               # idempoten

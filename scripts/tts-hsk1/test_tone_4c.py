@@ -319,6 +319,16 @@ def test_rebuild_make_plan_scene_lines_are_sentence_class_and_go_first():
     assert "scene" in rb.SENTENCE_KINDS
 
 
+def test_rebuild_make_plan_skips_report_entries_missing_from_manifest():
+    import rebuild_tone as rb
+
+    manifest = {"files": {"a": {"kind": "word"}, "s": {"kind": "sentence"}, "c": {"kind": "word"}}}
+    report = {"files": {"a": {"S": 0.5, "flags": ["nada_salah"]}, "s": {"S": 0.4, "flags": ["nada_salah"]},
+                        "c": {"S": 0.9, "flags": []}, "sentence-444717": {"S": 0.1, "flags": ["nada_salah"]},
+                        "gone": {"S": 0.9, "flags": []}}}
+    assert rb.make_plan(report, manifest, sentences=5, control=5) == ["a", "s", "c"]
+
+
 def test_scene_items_voice_dedupe_and_index_order():
     """Kalimat/dialog adegan (word-sentences.json + basics scene-dialogs.json): suara dari gender tokoh, teks+suara yang
     sudah ada dilewati, dan setiap baris layar punya item (jenis apa pun) dengan teks dan suara yang sama."""

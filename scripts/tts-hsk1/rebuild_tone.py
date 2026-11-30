@@ -318,7 +318,8 @@ def encode(wav: Path, dst: Path, tmp: Path):
 # --------------------------------------------------------------------------
 
 def make_plan(report: dict, manifest: dict, sentences: int, control: int, limit: int | None = None) -> list[str]:
-    files = report["files"]
+    # Laporan nada bisa lebih tua dari manifest (mis. kalimat Tatoeba yang sudah dibuang): entri tanpa file dilewati.
+    files = {k: v for k, v in report["files"].items() if k in manifest["files"]}
     flagged = [k for k, v in files.items() if v["flags"] and not manifest["files"][k].get("tuning")]
 
     def rank(k):

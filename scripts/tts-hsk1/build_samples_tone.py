@@ -573,13 +573,8 @@ el.querySelectorAll('button[data-c]').forEach(function(btn){btn.addEventListener
 function cnt(rs){var s=0,b=0,q=0;rs.forEach(function(r){if(r.pick==='sesudah')s++;else if(r.pick==='sebelum')b++;else q++;});return {n:rs.length,s:s,b:b,q:q,p:rs.length?Math.round(100*s/rs.length):0};}
 function done(){var all=cnt(st.res);var groups=Object.keys(NAMES).map(function(g){var c=cnt(st.res.filter(function(r){return r.g===g;}));return {g:g,c:c};}).filter(function(x){return x.c.n>0;});
 var neu=groups.filter(function(x){return x.g==='ringan';})[0];var neuP=neu?neu.c.p:0;var pass=all.p>=70&&neuP>=60;
-var per=groups.map(function(x){return NAMES[x.g]+': sesudah '+x.c.s+'/'+x.c.n+' ('+x.c.p+'%), sebelum '+x.c.b+', sama '+x.c.q;}).join('
-');
-var txt='Uji A/B ronde 3 (samples-tone.html), '+new Date().toISOString().slice(0,10)+'
-'+all.n+' pasangan: sesudah '+all.s+' ('+all.p+'%), sebelum '+all.b+', sama '+all.q+'
-'+per+'
-Lolos (sesudah >= 70% DAN nada ringan >= 60%): '+(pass?'YA':'TIDAK')+'
-Rinci: '+st.res.map(function(r){return r.id+'='+r.pick;}).join(', ');
+var per=groups.map(function(x){return NAMES[x.g]+': sesudah '+x.c.s+'/'+x.c.n+' ('+x.c.p+'%), sebelum '+x.c.b+', sama '+x.c.q;}).join('\n');
+var txt='Uji A/B ronde 3 (samples-tone.html), '+new Date().toISOString().slice(0,10)+'\n'+all.n+' pasangan: sesudah '+all.s+' ('+all.p+'%), sebelum '+all.b+', sama '+all.q+'\n'+per+'\nLolos (sesudah >= 70% DAN nada ringan >= 60%): '+(pass?'YA':'TIDAK')+'\nRinci: '+st.res.map(function(r){return r.id+'='+r.pick;}).join(', ');
 el.innerHTML='<p class="res">Selesai. Versi baru dipilih '+all.s+' dari '+all.n+' kali ('+all.p+'%). Kelompok nada ringan: '+neuP+'%.</p><p>Salin teks ini dan kirim ke Claude:</p><textarea readonly>'+txt+'</textarea><div class="btns"><button type="button" class="primary" id="r3-copy">Salin</button><button type="button" id="r3-again">Ulangi uji</button></div>';
 var ta=el.querySelector('textarea');document.getElementById('r3-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
 document.getElementById('r3-again').addEventListener('click',start);}

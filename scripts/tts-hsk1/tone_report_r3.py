@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -42,6 +43,18 @@ def table(head, rows):
     out = ["| " + " | ".join(head) + " |", "|" + "|".join("---" for _ in head) + "|"]
     out += ["| " + " | ".join("-" if c is None else str(c) for c in r) + " |" for r in rows]
     return "\n".join(out)
+
+
+def reason(decision: str) -> str:
+    """Alasan tidak diganti: alasan kandidat pertama ('tetap (psola-1.0: ALASAN ({rinci}); ...)' -> 'ALASAN')."""
+    m = re.search(r"^tetap \((?:[\w.\-]+: )?(.*)", decision or "")
+    if not m:
+        return (decision or "-")[:70]
+    body = re.sub(r"^(?:[\w.\-]+: )+", "", re.sub(r"\s*\(\{[^}]*\}\)", "", m.group(1))).split("; ")[0]  # buang rincian ({'lufs': ...})
+    body = body.strip()
+    while body.endswith(")") and body.count(")") > body.count("("):
+        body = body[:-1].rstrip()
+    return body[:70]
 
 
 def neutral_metrics(files: dict, keys=None) -> dict:
@@ -189,7 +202,7 @@ def build(notes: str | None) -> str:
         by_kind = Counter(r.get("kind") for r in res)
         rk = Counter(r.get("kind") for r in rep)
         ch = Counter((r.get("choice") or "").split("-")[0] + ("" if not r.get("nmode") else f"/{r['nmode']}") for r in rep)
-        why = Counter(r["decision"].split(":")[-1].split("(")[-1].strip(" )")[:70] for r in res if r.get("decision") != "ganti")
+        why = Counter(reason(r["decision"]) for r in res if r.get("decision") != "ganti")
         return res, rep, by_kind, rk, ch, why
 
     L += ["### R3.4 Penyetelan ronde 3 (`tone-fix.yml`, `round=3`)", "",

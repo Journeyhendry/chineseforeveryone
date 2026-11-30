@@ -57,7 +57,7 @@ export function BasicsMapCard() {
       </ol>
       {first ? (
         <a className="btn btn-white basics-map-go" href={learnHref({ screen: 'basics-part', part: first })}>
-          {t(done > 0 ? 'learn.map.continue' : 'basics.map.start')}
+          {t(done > 0 ? 'basics.map.continue' : 'basics.map.start')}
           <span className="sr-only">: {t(`basics.part.${first}.title`)}</span>
         </a>
       ) : null}

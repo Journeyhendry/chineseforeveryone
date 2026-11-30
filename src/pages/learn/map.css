@@ -27,10 +27,6 @@
   min-width: 0;
 }
 
-.unit-path-card {
-  min-width: 0;
-}
-
 .map-aside {
   flex: 1 1 260px;
   min-width: 0;
@@ -40,25 +36,12 @@
   background: var(--surface-2);
 }
 
-.unit-path {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-}
-
-.unit-node {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-}
+/* ---------- kepala unit (juga dipakai kartu Tahap 0) ---------- */
 
 .unit-badge {
   flex: none;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -68,26 +51,23 @@
   color: var(--text);
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 30px;
+  font-size: 28px;
   box-shadow: var(--shadow-btn);
 }
 
 .unit-badge svg {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
 }
 
-.is-done .unit-badge {
+.is-cleared .unit-badge {
   background: var(--yellow);
   color: var(--ink);
 }
 
-.is-next .unit-badge {
+.is-active .unit-badge {
   background: var(--btn-purple);
   color: var(--on-btn);
-  box-shadow:
-    var(--shadow-btn),
-    0 0 0 8px var(--surface-3);
 }
 
 .is-locked .unit-badge {
@@ -118,7 +98,7 @@
 }
 
 .unit-title {
-  font-size: 24px;
+  font-size: 22px;
 }
 
 .unit-title a {
@@ -154,13 +134,15 @@
   color: var(--text-soft);
 }
 
-.status-done {
+.status-done,
+.status-cleared {
   border-color: var(--line);
   color: var(--text);
 }
 
-.unit-body .btn {
-  margin-top: var(--space-2);
+.status-open {
+  border-color: var(--link);
+  color: var(--link);
 }
 
 .btn-skip {
@@ -168,7 +150,7 @@
   align-items: center;
   gap: 6px;
   min-height: var(--touch);
-  margin-top: var(--space-2);
+  margin-top: var(--space-1);
   padding: 0 14px;
   border-radius: 12px;
   border: 2px dashed var(--link);
@@ -178,12 +160,460 @@
   text-decoration: none;
 }
 
-@media (min-width: 1100px) {
-  .unit-node:nth-child(4n + 2),
-  .unit-node:nth-child(4n) {
-    margin-left: 40px;
+/* ---------- tombol lanjut (selalu terlihat: menempel di atas saat peta digulir) ---------- */
+
+.continue-bar {
+  position: sticky;
+  top: var(--space-2);
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: var(--border-w) solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.continue-text {
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.continue-label {
+  font-size: 14px;
+  font-family: var(--font-body);
+  font-weight: 800;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin: 0;
+}
+
+.continue-what {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-2);
+  align-items: baseline;
+}
+
+.continue-step {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.continue-unit {
+  color: var(--text-soft);
+  font-weight: 700;
+}
+
+.btn-continue {
+  flex: 0 1 auto;
+  gap: var(--space-2);
+}
+
+.btn-continue svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- jalur ---------- */
+
+.unit-path-card {
+  min-width: 0;
+  padding: var(--space-3);
+  container: path / inline-size;
+}
+
+.path {
+  --dot: 44px;
+  --dot-big: 56px;
+  --flag-room: 24px;
+  --wave: 12px;
+  --path-line: #ddd0b8;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+[data-theme='dark'] .path {
+  --path-line: #4a3d80;
+}
+
+.path-unit {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-2);
+  border-radius: var(--radius-md);
+}
+
+.path-unit.is-active {
+  box-shadow: inset 0 0 0 3px var(--btn-purple);
+}
+
+.path-unit-head {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.path-steps {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: var(--flag-room) 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-2) 2px;
+}
+
+/* Garis jalan di belakang titik. */
+.path-steps::before {
+  content: '';
+  position: absolute;
+  left: calc(var(--dot) / 2);
+  right: calc(var(--dot) / 2);
+  top: calc(var(--flag-room) + var(--dot) / 2 - 3px);
+  border-top: 6px dashed var(--path-line);
+}
+
+.path-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: var(--dot);
+}
+
+/* Jalan berkelok: titik genap sedikit turun. */
+.path-steps > .path-step:nth-child(even) {
+  margin-top: var(--wave);
+}
+
+.dot {
+  position: relative;
+  width: var(--dot);
+  height: var(--dot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: var(--border-w) solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow: var(--shadow-btn);
+}
+
+.dot svg {
+  width: 22px;
+  height: 22px;
+}
+
+a.dot:hover {
+  transform: translateY(-2px);
+}
+
+.is-done .dot {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.is-locked .dot {
+  border-style: dashed;
+  border-color: var(--text-soft);
+  background: var(--surface-3);
+  color: var(--text-soft);
+  box-shadow: none;
+}
+
+.is-locked .dot svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Titik ujian: kotak membulat (bentuk beda, tidak hanya warna). */
+.step-exam .dot {
+  border-radius: 16px;
+}
+
+.step-exam.is-open .dot {
+  background: var(--btn-orange);
+  color: var(--on-btn);
+}
+
+.step-exam.is-passed .dot {
+  background: var(--btn-green);
+  color: var(--on-btn);
+}
+
+.step-exam.is-gold .dot {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.step-exam.is-gold .dot .star path {
+  fill: var(--orange);
+  stroke: var(--ink);
+}
+
+.step-exam.is-skipped .dot {
+  border-style: dashed;
+  background: var(--surface);
+}
+
+.step-exam .dot .star path {
+  stroke: currentColor;
+}
+
+/* Titik aktif: lebih besar, ungu, dengan cincin (berdenyut bila gerak diizinkan). */
+.path-step.is-current .dot {
+  width: var(--dot-big);
+  height: var(--dot-big);
+  margin-top: calc((var(--dot) - var(--dot-big)) / 2);
+  background: var(--btn-purple);
+  color: var(--on-btn);
+  font-size: 24px;
+  box-shadow:
+    var(--shadow-btn),
+    0 0 0 6px var(--surface-3);
+}
+
+.path-steps > .path-step.is-current {
+  min-width: var(--dot-big);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .path .is-current .dot::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    border: 4px solid var(--btn-purple);
+    animation: dot-pulse 1.8s ease-out infinite;
+    pointer-events: none;
   }
-  .unit-node:nth-child(4n + 3) {
-    margin-left: 80px;
+
+  a.dot {
+    transition: transform 120ms ease-out;
+  }
+}
+
+@keyframes dot-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+.dot-flag {
+  position: absolute;
+  top: calc(-1 * var(--flag-room) + (var(--dot) - var(--dot-big)) / 2);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.dot-caption {
+  min-height: 18px;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 18px;
+  color: var(--text-soft);
+  white-space: nowrap;
+}
+
+.dot-stars svg {
+  width: 13px;
+  height: 13px;
+}
+
+.dot-stars {
+  gap: 0;
+}
+
+/* ---------- keterangan ---------- */
+
+.legend-list {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  --dot: 36px;
+  --dot-big: 36px;
+}
+
+.legend-list .path-step {
+  flex-direction: row;
+  gap: var(--space-3);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.legend-list .dot {
+  flex: none;
+  font-size: 16px;
+  box-shadow: none;
+}
+
+.legend-list .dot svg {
+  width: 16px;
+  height: 16px;
+}
+
+.legend-list .is-current .dot {
+  margin-top: 0;
+  box-shadow: 0 0 0 4px var(--surface-3);
+}
+
+.legend-rules {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-soft);
+}
+
+/* ---------- layar lebar: kepala unit di kiri, jalan berkelok (ular) di kanan ---------- */
+
+@container path (min-width: 640px) {
+  .path {
+    --dot: 56px;
+    --dot-big: 72px;
+    --flag-room: 28px;
+    --wave: 16px;
+    --head-w: 230px;
+    --col-gap: var(--space-5);
+    --row-pad: var(--space-4);
+    --row-gap: var(--space-5);
+    --turn: 44px;
+    gap: var(--row-gap);
+    padding: var(--space-2);
+  }
+
+  .path-unit {
+    display: grid;
+    grid-template-columns: var(--head-w) minmax(0, 1fr);
+    column-gap: var(--col-gap);
+    align-items: start;
+    padding: var(--row-pad);
+  }
+
+  .path-steps {
+    flex-wrap: nowrap;
+    padding-inline: var(--turn);
+  }
+
+  .path-unit:nth-child(even) .path-steps {
+    flex-direction: row-reverse;
+  }
+
+  .path-steps::before {
+    left: var(--turn);
+    right: var(--turn);
+  }
+
+  /* Belokan ke unit berikut: dari garis baris ini ke garis baris berikut (tinggi baris + jarak antarbaris). */
+  .path-unit:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--row-pad) + var(--flag-room) + var(--dot) / 2 - 3px);
+    bottom: calc(-1 * (var(--row-gap) + var(--row-pad) + var(--flag-room) + var(--dot) / 2 + 3px));
+    width: calc(var(--turn) + 6px);
+    border: 6px dashed var(--path-line);
+    pointer-events: none;
+  }
+
+  .path-unit:nth-child(odd):not(:last-child)::after {
+    right: var(--row-pad);
+    border-left: 0;
+    border-radius: 0 48px 48px 0;
+  }
+
+  .path-unit:nth-child(even):not(:last-child)::after {
+    left: calc(var(--row-pad) + var(--head-w) + var(--col-gap));
+    border-right: 0;
+    border-radius: 48px 0 0 48px;
+  }
+
+  .unit-badge {
+    width: 56px;
+    height: 56px;
+    font-size: 26px;
+  }
+}
+
+@container path (min-width: 980px) {
+  .path {
+    --head-w: 300px;
+    --turn: 64px;
+  }
+
+  .unit-title {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 599px) {
+  .continue-bar {
+    top: var(--space-1);
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+
+  .continue-unit {
+    display: none;
+  }
+
+  .continue-step {
+    font-size: 19px;
+  }
+
+  .btn-continue {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 768px) {
+  .continue-bar {
+    top: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .unit-path-card {
+    padding: var(--space-4);
   }
 }

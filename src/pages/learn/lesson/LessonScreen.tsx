@@ -9,11 +9,12 @@ import { recordAnswers } from '../../../lib/leitner'
 import { advance, flowAnswers, flowDone, flowScore, flowWrongWords, planLesson, practiceTarget, startFlow, type FlowState, type PracticeStep, type StepOutcome } from '../../../lib/lesson-flow'
 import type { LessonUnitInfo, LessonWord, UnitData } from '../../../lib/lessons'
 import type { MiniLesson } from '../../../lib/mini-lessons'
-import { lessonStarsFor, recordLessonResult } from '../../../lib/progress'
+import { isExamPassed, lessonStarsFor, recordLessonResult } from '../../../lib/progress'
 import { learnHref } from '../../../lib/router'
 import { useSettings } from '../../../lib/settings-context'
+import { closingGame } from '../../../games/kinds'
 import { buildLexicon } from '../../../games/sentence'
-import { go, isInteractiveTarget, updateProgress, useAudio, useDocumentTitle, useFocusOnChange, useHotkeys, useWordBank } from '../hooks'
+import { go, isInteractiveTarget, updateProgress, useAudio, useDocumentTitle, useFocusOnChange, useHotkeys, useProgress, useWordBank } from '../hooks'
 import { LessonBar, LoadState } from '../parts'
 import { ResultScreen } from '../ResultScreen'
 import { loadSceneIndex } from '../scene-loader'
@@ -235,7 +236,12 @@ function Summary({ info, lesson, lessonCount, flow, words, onRestart }: { info: 
   const name = t(`lesson.char.${who}`)
   const unitHref = learnHref({ screen: 'unit', unitId: info.id })
   const hasNext = lesson.order < lessonCount
-  const nextHref = hasNext ? learnHref({ screen: 'lesson', unitId: info.id, n: lesson.order + 1 }) : unitHref
+  // Pelajaran terakhir -> ujian unit (terbuka karena semua pelajaran selesai), kecuali ujian sudah lulus.
+  const progress = useProgress()
+  const toExam = !hasNext && !isExamPassed(progress, info.id)
+  const nextHref = hasNext ? learnHref({ screen: 'lesson', unitId: info.id, n: lesson.order + 1 }) : toExam ? learnHref({ screen: 'practice', unitId: info.id }) : unitHref
+  // Hadiah: satu game singkat dengan kata unit ini (bergiliran per pelajaran); hub game tetap di halaman unit.
+  const game = closingGame(info.order + lesson.order)
 
   useHotkeys((e) => {
     if (e.key === 'Enter' && !isInteractiveTarget(e.target)) {
@@ -262,12 +268,16 @@ function Summary({ info, lesson, lessonCount, flow, words, onRestart }: { info: 
         wrongTitle={t('lesson.summary.wrongTitle')}
       >
         <a className="btn btn-big" href={nextHref}>
-          {hasNext ? t('lesson.summary.next') : t('lesson.summary.back')}
+          {hasNext ? t('lesson.summary.next') : toExam ? t('lesson.summary.toExam') : t('lesson.summary.back')}
+        </a>
+        <a className="btn btn-yellow" href={learnHref({ screen: 'game', unitId: info.id, game })}>
+          {t('lesson.summary.game')}
+          <span className="sr-only">: {t(`game.${game}.name`)}</span>
         </a>
         <button type="button" className="btn btn-purple" onClick={onRestart}>
           {t('lesson.summary.retry')}
         </button>
-        {hasNext ? (
+        {hasNext || toExam ? (
           <a className="btn btn-white" href={unitHref}>
             {t('lesson.summary.back')}
           </a>

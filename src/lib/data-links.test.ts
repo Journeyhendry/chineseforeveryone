@@ -3,6 +3,7 @@ import casualFile from '../../data/hsk1/casual.json'
 import dialogsFile from '../../data/hsk1/dialogs.json'
 import sentencesFile from '../../data/hsk1/sentences.json'
 import scenesFile from '../../data/hsk1/scenes.json'
+import basicsScenesFile from '../../data/basics/scenes.json'
 import unitsFile from '../../data/hsk1/units.json'
 import visualsFile from '../../data/hsk1/visuals.json'
 import words from '../../data/hsk1/words.json'
@@ -24,6 +25,7 @@ const real: DataSet = {
   dialogs: dialogsFile.dialogs as DataSet['dialogs'],
   visuals: visualsFile.items,
   scenes: scenesFile.scenes,
+  basicsScenes: basicsScenesFile.scenes,
   lessonIndex,
   lessonUnits: Object.fromEntries(Object.entries(lessonUnitFiles).map(([p, f]) => [p.replace('../../public/data/hsk1/units/', '').replace('.json', ''), f])),
   sceneIndexIds: Object.keys(sceneIndex.scenes),
@@ -59,12 +61,13 @@ describe('checkDataLinks finds problems', () => {
     ],
     visuals: [{ wordId: 'A' }, { wordId: 'B', pairWordId: 'A' }],
     scenes: [{ wordId: 'A', unitId: 'u01' }],
+    basicsScenes: [{ wordId: 'B0-hi', unitId: 'basics' }],
     lessonIndex: { units: [{ id: 'u01', order: 1, wordCount: 1 }, { id: 'u02', order: 2, wordCount: 1 }] },
     lessonUnits: {
       u01: { unit: { id: 'u01' }, words: [{ id: 'A', examples: [] }], casual: [{ id: 'c1', unit: 'u01', hsk: { wordIds: ['A'] } }], relatedCasual: [], dialog: { id: 'd0' } },
       u02: { unit: { id: 'u02' }, words: [{ id: 'B', examples: [] }], casual: [], relatedCasual: [], dialog: { id: 'd1' } },
     },
-    sceneIndexIds: ['A'],
+    sceneIndexIds: ['A', 'B0-hi'],
     hanziChars: ['一', '二'],
     preview: { words: [{ id: 'P', hsk: 2, previewFrom: 'hsk1-2021' }], visuals: [{ wordId: 'P' }], scenes: [] },
   })
@@ -99,6 +102,12 @@ describe('checkDataLinks finds problems', () => {
     expect(check((d) => delete d.lessonUnits.u02)).toContain('public/data/hsk1/units/u02.json: missing')
     expect(check((d) => (d.lessonUnits.u01.words = []))).toContain('public/data/hsk1/units/u01.json: words differ from units.json')
     expect(check((d) => d.sceneIndexIds.push('B'))).toContain('public/art/scenes/index.json: differs from scenes.json')
+    expect(check((d) => d.sceneIndexIds.pop())).toContain('public/art/scenes/index.json: differs from scenes.json')
+    expect(check((d) => d.sceneIndexIds.push('B0-zz'))).toContain('public/art/scenes/index.json: unknown word id B0-zz')
+  })
+  it('Tahap 0 scenes with a word id, a bad id or another unit', () => {
+    expect(check((d) => d.basicsScenes.push({ wordId: 'A', unitId: 'basics' }))).toContain('data/basics/scenes.json A: id must be B0-<name> and not a word id')
+    expect(check((d) => (d.basicsScenes[0].unitId = 'u01'))).toContain('data/basics/scenes.json B0-hi: unitId must be basics')
     expect(check((d) => (d.hanziChars = ['一']))).toContain('public/hanzi: no stroke file for 二 (B 二)')
   })
   it('preview words that are also HSK 1 words or point to nothing', () => {

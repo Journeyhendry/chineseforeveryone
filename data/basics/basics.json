@@ -422,16 +422,16 @@
         "sound": "w",
         "group": "semi",
         "audioId": "py-i-w",
-        "hanzi": "乌",
-        "pinyin": "wū",
+        "hanzi": "问",
+        "pinyin": "wèn",
         "meaning": {
-          "id": "gagak, hitam",
-          "en": "crow, black"
+          "id": "bertanya",
+          "en": "to ask"
         },
         "distractors": [
-          "yū",
-          "hū",
-          "fū"
+          "fèn",
+          "hèn",
+          "mèn"
         ],
         "note": {
           "id": "Sebenarnya bukan bunyi awal: w ditulis di depan u kalau tidak ada bunyi awal lain.",
@@ -552,16 +552,16 @@
         "sound": "ai",
         "group": "compound",
         "audioId": "py-f-ai",
-        "hanzi": "爱",
-        "pinyin": "ài",
+        "hanzi": "菜",
+        "pinyin": "cài",
         "meaning": {
-          "id": "cinta",
-          "en": "love"
+          "id": "sayur, masakan",
+          "en": "vegetable, dish"
         },
         "distractors": [
-          "èi",
-          "ào",
-          "àn"
+          "cào",
+          "càn",
+          "cè"
         ]
       },
       {
@@ -1201,16 +1201,16 @@
     ],
     "neutral": [
       {
-        "audioId": "tn-n-mama",
-        "hanzi": "妈妈",
-        "pinyin": "māma",
+        "audioId": "tn-n-gege",
+        "hanzi": "哥哥",
+        "pinyin": "gēge",
         "syllables": [
-          "mā",
-          "ma"
+          "gē",
+          "ge"
         ],
         "meaning": {
-          "id": "ibu, mama",
-          "en": "mom"
+          "id": "kakak laki-laki",
+          "en": "older brother"
         }
       },
       {
@@ -2238,12 +2238,12 @@
             }
           },
           {
-            "audioId": "rd-shei2-8c01",
-            "hanzi": "谁",
-            "pinyin": "shéi",
+            "audioId": "rd-xie4-8c22",
+            "hanzi": "谢",
+            "pinyin": "xiè",
             "meaning": {
-              "id": "siapa",
-              "en": "who"
+              "id": "berterima kasih",
+              "en": "to thank"
             }
           }
         ]

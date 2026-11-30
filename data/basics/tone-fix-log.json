@@ -1,0 +1,11129 @@
+{
+ "version": 1,
+ "replaced": 114,
+ "results": [
+  {
+   "key": "tn-yi3",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.2395,
+    "acc": 0.0,
+    "conf": 0.002,
+    "rr": 0.56,
+    "dist": 4.38,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2368,
+     "acc": 0.0,
+     "conf": 0.011,
+     "rr": 0.3,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7615,
+     "acc": 1.0,
+     "conf": 0.502,
+     "rr": 0.49,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9178,
+     "acc": 1.0,
+     "conf": 0.893,
+     "rr": 0.75,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.024,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('音乐。 | x3: 红颜色。红颜色。红颜色。'); 0.75: Whisper tidak lolos ('红叶。 | x3: 扑捏。扑捏。扑捏。'))",
+   "control": false
+  },
+  {
+   "key": "tn-ma3",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.0929,
+    "acc": 0.0,
+    "conf": 0.002,
+    "rr": 0.31,
+    "dist": 4.17,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3424,
+     "acc": 0.0,
+     "conf": 0.109,
+     "rr": 0.68,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9239,
+     "acc": 1.0,
+     "conf": 0.89,
+     "rr": 0.81,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.984,
+     "acc": 1.0,
+     "conf": 0.967,
+     "rr": 1.01,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9834,
+    "acc": 1.0,
+    "conf": 0.965,
+    "rr": 1.0,
+    "dist": 0.47,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吗?",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吗?",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.72,
+      "e": 0.72,
+      "mn": -0.78,
+      "mx": 1.35,
+      "pmn": 0.46,
+      "mean": -0.05,
+      "frames": 38
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-e",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.123,
+    "acc": 0.0,
+    "conf": 0.001,
+    "rr": 0.27,
+    "dist": 1.87,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9168,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.65,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9496,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.79,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9666,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.89,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.303,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9739,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.92,
+    "dist": 0.53,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "噁心。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "噁心。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.63,
+      "e": 3.44,
+      "mn": 0.1,
+      "mx": 4.26,
+      "pmn": 0.33,
+      "mean": 1.24,
+      "frames": 39
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n9",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.1851,
+    "acc": 0.0,
+    "conf": 0.002,
+    "rr": 0.61,
+    "dist": 2.25,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.342,
+     "acc": 0.0,
+     "conf": 0.043,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.4109,
+     "acc": 0.0,
+     "conf": 0.277,
+     "rr": 0.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9516,
+     "acc": 1.0,
+     "conf": 0.943,
+     "rr": 0.87,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.448,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9609,
+    "acc": 1.0,
+    "conf": 0.933,
+    "rr": 0.93,
+    "dist": 0.5,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": " | x3: 9、9、9。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": " | x3: 9、9、9。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.52,
+      "e": 0.37,
+      "mn": -0.78,
+      "mx": 1.17,
+      "pmn": 0.45,
+      "mean": -0.09,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-jiao3-997a",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2223,
+    "acc": 0.0,
+    "conf": 0.006,
+    "rr": 0.77,
+    "dist": 1.99,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3273,
+     "acc": 0.0,
+     "conf": 0.014,
+     "rr": 0.69,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.376,
+     "acc": 0.0,
+     "conf": 0.143,
+     "rr": 0.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8987,
+     "acc": 1.0,
+     "conf": 0.854,
+     "rr": 0.71,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.355,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.906,
+    "acc": 1.0,
+    "conf": 0.868,
+    "rr": 0.73,
+    "dist": 0.42,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "脚。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "脚。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.25,
+      "e": 0.7,
+      "mn": -0.79,
+      "mx": 1.34,
+      "pmn": 0.39,
+      "mean": -0.12,
+      "frames": 35
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-tang3",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.27,
+    "acc": 0.0,
+    "conf": 0.004,
+    "rr": 0.5,
+    "dist": 1.86,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2749,
+     "acc": 0.0,
+     "conf": 0.018,
+     "rr": 0.4,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8,
+     "acc": 1.0,
+     "conf": 0.591,
+     "rr": 0.54,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9042,
+     "acc": 1.0,
+     "conf": 0.886,
+     "rr": 0.7,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9201,
+    "acc": 1.0,
+    "conf": 0.926,
+    "rr": 0.73,
+    "dist": 0.44,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一行。 | x3: 一汤。一汤。一汤。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一行。 | x3: 一汤。一汤。一汤。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.15,
+      "e": 0.96,
+      "mn": -0.79,
+      "mx": 1.51,
+      "pmn": 0.41,
+      "mean": -0.08,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ie",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.2851,
+    "acc": 0.0,
+    "conf": 0.083,
+    "rr": 0.43,
+    "dist": 1.3,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8594,
+     "acc": 1.0,
+     "conf": 0.808,
+     "rr": 0.6,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7899,
+     "acc": 1.0,
+     "conf": 0.57,
+     "rr": 0.51,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.911,
+     "acc": 1.0,
+     "conf": 0.867,
+     "rr": 0.76,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.105,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('线。 | x3: 先。先。先。'); 0.5: Whisper tidak lolos ('线。 | x3: 先。先。先。'); 0.75: Whisper tidak lolos ('线。 | x3: 先。先。先。'))",
+   "control": false
+  },
+  {
+   "key": "py-f-ang",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3046,
+    "acc": 0.0,
+    "conf": 0.055,
+    "rr": 0.6,
+    "dist": 1.75,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3729,
+     "acc": 0.0,
+     "conf": 0.372,
+     "rr": 0.46,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8965,
+     "acc": 1.0,
+     "conf": 0.962,
+     "rr": 0.57,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9078,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.57,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.055,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9288,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.67,
+    "dist": 0.22,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "满意。 | x3: 忙。忙。忙。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "满意。 | x3: 忙。忙。忙。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.84,
+      "e": 1.64,
+      "mn": 0.22,
+      "mx": 2.17,
+      "pmn": 0.39,
+      "mean": 0.75,
+      "frames": 34
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-nihao",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.3302,
+    "acc": 0.0,
+    "conf": 0.032,
+    "rr": 0.775,
+    "dist": 1.97,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.322,
+     "acc": 0.0,
+     "conf": 0.032,
+     "rr": 0.645,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3277,
+     "acc": 0.0,
+     "conf": 0.012,
+     "rr": 0.655,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.358,
+     "acc": 0.0,
+     "conf": 0.057,
+     "rr": 0.745,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.043,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.3567,
+    "acc": 0.0,
+    "conf": 0.051,
+    "rr": 0.745,
+    "dist": 0.3,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "你好。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "你好。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-zao3-65e9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3417,
+    "acc": 0.0,
+    "conf": 0.018,
+    "rr": 0.84,
+    "dist": 1.84,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7878,
+     "acc": 1.0,
+     "conf": 0.519,
+     "rr": 0.59,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8525,
+     "acc": 1.0,
+     "conf": 0.781,
+     "rr": 0.56,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9241,
+     "acc": 1.0,
+     "conf": 0.906,
+     "rr": 0.77,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.135,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9409,
+    "acc": 1.0,
+    "conf": 0.932,
+    "rr": 0.82,
+    "dist": 0.37,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "噪。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "噪。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": -0.69,
+      "e": 1.2,
+      "mn": -0.76,
+      "mx": 1.59,
+      "pmn": 0.15,
+      "mean": -0.1,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ao",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3663,
+    "acc": 0.0,
+    "conf": 0.009,
+    "rr": 1.04,
+    "dist": 2.16,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3371,
+     "acc": 0.0,
+     "conf": 0.166,
+     "rr": 0.57,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3436,
+     "acc": 0.0,
+     "conf": 0.297,
+     "rr": 0.38,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8347,
+     "acc": 1.0,
+     "conf": 0.772,
+     "rr": 0.5,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.135,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.785,
+    "acc": 1.0,
+    "conf": 0.572,
+    "rr": 0.51,
+    "dist": 0.6,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "噪音。 | x3: 好。好。好。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "噪音。 | x3: 好。好。好。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": -0.65,
+      "e": 1.37,
+      "mn": -0.72,
+      "mx": 1.46,
+      "pmn": 0.15,
+      "mean": 0.01,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-iao",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3717,
+    "acc": 0.0,
+    "conf": 0.017,
+    "rr": 1.01,
+    "dist": 1.96,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.767,
+     "acc": 1.0,
+     "conf": 0.485,
+     "rr": 0.56,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7833,
+     "acc": 1.0,
+     "conf": 0.595,
+     "rr": 0.45,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9376,
+     "acc": 1.0,
+     "conf": 0.944,
+     "rr": 0.79,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.105,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9401,
+    "acc": 1.0,
+    "conf": 0.955,
+    "rr": 0.79,
+    "dist": 0.4,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "小。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "小。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": -0.76,
+      "e": 1.11,
+      "mn": -0.76,
+      "mx": 1.48,
+      "pmn": 0.12,
+      "mean": -0.1,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-k",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3836,
+    "acc": 0.0,
+    "conf": 0.057,
+    "rr": 5.25,
+    "dist": 1.84,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9794,
+     "acc": 1.0,
+     "conf": 0.965,
+     "rr": 2.58,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9937,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.28,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.3247,
+     "acc": 0.0,
+     "conf": 0.069,
+     "rr": 12.13,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9928,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.25,
+    "dist": 0.42,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "呵呵。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "呵呵。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 5.03,
+      "e": 4.08,
+      "mn": 4.08,
+      "mx": 5.04,
+      "pmn": 0.93,
+      "mean": 4.59,
+      "frames": 23
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-an",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.4121,
+    "acc": 0.0,
+    "conf": 0.252,
+    "rr": 3.77,
+    "dist": 3.05,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9745,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.9,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9868,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.12,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.883,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.42,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9872,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.25,
+    "dist": 0.76,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": " | x3: 三、三、三",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": " | x3: 三、三、三",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.12,
+      "e": 4.4,
+      "mn": 4.0,
+      "mx": 4.4,
+      "pmn": 0.24,
+      "mean": 4.19,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-nimenhao",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.5129,
+    "acc": 0.5,
+    "conf": 0.385,
+    "rr": 0.545,
+    "dist": 2.04,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7619,
+     "acc": 1.0,
+     "conf": 0.682,
+     "rr": 0.475,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8103,
+     "acc": 1.0,
+     "conf": 0.753,
+     "rr": 0.585,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8469,
+     "acc": 1.0,
+     "conf": 0.794,
+     "rr": 0.68,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.333,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8392,
+    "acc": 1.0,
+    "conf": 0.772,
+    "rr": 0.67,
+    "dist": 0.27,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "你们好。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "你们好。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-shi2-65f6",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.6288,
+    "acc": 1.0,
+    "conf": 0.521,
+    "rr": 0.37,
+    "dist": 1.53,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8295,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.7,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8563,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.82,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8753,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.91,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8713,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.89,
+    "dist": 0.34,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "10.",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "10.",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.42,
+      "e": 3.63,
+      "mn": 0.13,
+      "mx": 4.24,
+      "pmn": 0.24,
+      "mean": 1.32,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yixia",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.6616,
+    "acc": 0.5,
+    "conf": 0.543,
+    "rr": 0.835,
+    "dist": 0.97,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9423,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.755,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9583,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.83,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9815,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.96,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9781,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.94,
+    "dist": 0.53,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一下。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一下。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-nin2-60a8",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7385,
+    "acc": 1.0,
+    "conf": 0.941,
+    "rr": 0.36,
+    "dist": 1.12,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9347,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.72,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9579,
+     "acc": 1.0,
+     "conf": 0.98,
+     "rr": 0.85,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9688,
+     "acc": 1.0,
+     "conf": 0.974,
+     "rr": 0.92,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.107,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9546,
+    "acc": 1.0,
+    "conf": 0.974,
+    "rr": 0.84,
+    "dist": 0.42,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "您好。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "您好。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.92,
+      "e": 3.68,
+      "mn": 0.48,
+      "mx": 4.36,
+      "pmn": 0.3,
+      "mean": 1.55,
+      "frames": 34
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-m",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.7659,
+    "acc": 1.0,
+    "conf": 0.587,
+    "rr": 1.88,
+    "dist": 1.86,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9782,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.97,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9492,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8751,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.38,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.385,
+   "al": 0,
+   "decision": "tetap (0.5: Whisper tidak lolos ('MuaMua | x3: MuaMuaMua'); 0.75: Whisper tidak lolos ('MuaMua | x3: MuaMuaMua'); 1.0: Whisper tidak lolos ('MuaMua | x3: MuaMuaMua'))",
+   "control": false
+  },
+  {
+   "key": "cp-ming2",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.7792,
+    "acc": 1.0,
+    "conf": 0.752,
+    "rr": 0.3,
+    "dist": 1.13,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.931,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.71,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9522,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.8,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.983,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.96,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.055,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.2,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9502,
+    "acc": 1.0,
+    "conf": 0.99,
+    "rr": 0.79,
+    "dist": 0.31,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "鸣。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "鸣。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 1.01,
+      "e": 3.6,
+      "mn": 0.52,
+      "mx": 4.3,
+      "pmn": 0.35,
+      "mean": 1.57,
+      "frames": 35
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ping2-82f9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7835,
+    "acc": 1.0,
+    "conf": 0.99,
+    "rr": 0.49,
+    "dist": 0.72,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8475,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.76,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.866,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.87,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8723,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.9,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.303,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.8,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8637,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.85,
+    "dist": 0.36,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "评。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "评。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.69,
+      "e": 3.81,
+      "mn": 0.35,
+      "mx": 4.22,
+      "pmn": 0.2,
+      "mean": 1.62,
+      "frames": 31
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-zhao3-627e",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8057,
+    "acc": 1.0,
+    "conf": 0.797,
+    "rr": 0.35,
+    "dist": 0.81,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8964,
+     "acc": 1.0,
+     "conf": 0.933,
+     "rr": 0.59,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9207,
+     "acc": 1.0,
+     "conf": 0.951,
+     "rr": 0.68,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9363,
+     "acc": 1.0,
+     "conf": 0.982,
+     "rr": 0.74,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('印象。 | x3: 印象。印象。印象。'); 0.75: Whisper tidak lolos ('印象。 | x3: 印象印象印象'); 0.5: Whisper tidak lolos ('印象。 | x3: 印钓。印钓。印钓。'))",
+   "control": false
+  },
+  {
+   "key": "rd-mei4-59b9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8189,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.65,
+    "dist": 0.64,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9418,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9448,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.951,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.192,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9411,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.75,
+    "dist": 0.52,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "妹妹。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "妹妹。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.38,
+      "e": 0.82,
+      "mn": 0.53,
+      "mx": 5.54,
+      "pmn": 1.0,
+      "mean": 3.57,
+      "frames": 29
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "cp-zi4",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.8284,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.69,
+    "dist": 0.56,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9472,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.79,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9603,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.87,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9512,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.292,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.8,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.958,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.86,
+    "dist": 0.83,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "字。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "字。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.84,
+      "e": 0.29,
+      "mn": 0.26,
+      "mx": 6.08,
+      "pmn": 1.0,
+      "mean": 2.71,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-x",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8388,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.22,
+    "dist": 0.3,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8384,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.2,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8391,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.2,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8813,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.41,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -3.0,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8793,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.4,
+    "dist": 0.04,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "押忍。 | x3: 欧西。欧西。欧西。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "押忍。 | x3: 欧西。欧西。欧西。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.8,
+      "e": 4.98,
+      "mn": 4.8,
+      "mx": 4.98,
+      "pmn": 0.12,
+      "mean": 4.85,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-h",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8438,
+    "acc": 1.0,
+    "conf": 0.558,
+    "rr": 3.71,
+    "dist": 2.75,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9774,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.7,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9429,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.77,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9134,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.57,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9774,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.67,
+    "dist": 1.34,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "喝。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "喝。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.15,
+      "e": 3.7,
+      "mn": 3.35,
+      "mx": 4.31,
+      "pmn": 0.44,
+      "mean": 3.64,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yiban",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8554,
+    "acc": 1.0,
+    "conf": 0.973,
+    "rr": 0.595,
+    "dist": 0.41,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9348,
+     "acc": 1.0,
+     "conf": 0.977,
+     "rr": 0.725,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9585,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.83,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9803,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.965,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.19,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9771,
+    "acc": 1.0,
+    "conf": 0.99,
+    "rr": 0.945,
+    "dist": 0.56,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一半。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一半。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-jian1-95f4",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8615,
+    "acc": 1.0,
+    "conf": 0.947,
+    "rr": 2.27,
+    "dist": 1.51,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9424,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8945,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.51,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8895,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.45,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.333,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -15.9,
+    "tp": -3.0,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9424,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.78,
+    "dist": 0.81,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "间奏。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "间奏。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.25,
+      "e": 4.07,
+      "mn": 4.05,
+      "mx": 4.29,
+      "pmn": 0.5,
+      "mean": 4.12,
+      "frames": 29
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-ninhao",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8674,
+    "acc": 1.0,
+    "conf": 0.786,
+    "rr": 0.685,
+    "dist": 0.96,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9076,
+     "acc": 1.0,
+     "conf": 0.82,
+     "rr": 0.8,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.728,
+     "acc": 0.5,
+     "conf": 0.717,
+     "rr": 0.89,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.7319,
+     "acc": 0.5,
+     "conf": 0.714,
+     "rr": 0.91,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "decision": "tetap (0.5: setelah enkode skor tidak lebih baik)",
+   "control": false
+  },
+  {
+   "key": "ph-n7",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8769,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.23,
+    "dist": 1.37,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8935,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.52,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8564,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.31,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8674,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.34,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.2,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": false
+  },
+  {
+   "key": "rd-chang4-5531",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8923,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.52,
+    "dist": 0.61,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9346,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.72,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9487,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.8,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9492,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9485,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.8,
+    "dist": 0.68,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "上。 | x3: 唱。唱。唱。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "上。 | x3: 唱。唱。唱。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.83,
+      "e": 0.82,
+      "mn": 0.74,
+      "mx": 6.13,
+      "pmn": 1.0,
+      "mean": 3.09,
+      "frames": 28
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-a",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9077,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.56,
+    "dist": 0.25,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9363,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.69,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9344,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.69,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9365,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.69,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.946,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.74,
+    "dist": 0.11,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嗯啊。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嗯啊。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.68,
+      "e": 4.85,
+      "mn": 4.67,
+      "mx": 4.88,
+      "pmn": 0.0,
+      "mean": 4.78,
+      "frames": 35
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ba4",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.9264,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.68,
+    "dist": 0.49,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9461,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.79,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9598,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.87,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9523,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.83,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9595,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.87,
+    "dist": 0.83,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嘣吧!",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嘣吧!",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.87,
+      "e": 0.59,
+      "mn": 0.38,
+      "mx": 6.2,
+      "pmn": 1.0,
+      "mean": 2.98,
+      "frames": 42
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ta1-4ed6",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.938,
+    "acc": 1.0,
+    "conf": 0.966,
+    "rr": 2.74,
+    "dist": 3.21,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.971,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.19,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9356,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9261,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.64,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.5: Whisper tidak lolos ('太明镜需要您的支持 欢迎 | x3: 中文字幕志愿者 杨茜茜'))",
+   "control": true
+  },
+  {
+   "key": "py-i-p",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9874,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 2.77,
+    "dist": 0.71,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9939,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.4,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9907,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.97,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9247,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.63,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "py-f-ong",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8785,
+    "acc": 1.0,
+    "conf": 0.74,
+    "rr": 4.23,
+    "dist": 3.39,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9682,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 2.66,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9811,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 2.43,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9908,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 4.21,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.75: volume/puncak/klik tidak lolos ({'lufs': -16.1, 'tp': -2.6, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}); 1.0: volume/puncak/klik tidak lolos ({'lufs': -16.2, 'tp': -2.6, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}); 0.5: volume/puncak/klik tidak lolos ({'lufs': -16.2, 'tp': -2.6, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}))",
+   "control": true
+  },
+  {
+   "key": "py-f-ai",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9382,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.74,
+    "dist": 0.58,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9439,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9489,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9501,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "sd-shuiguo",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.9217,
+    "acc": 1.0,
+    "conf": 0.835,
+    "rr": 0.9,
+    "dist": 1.01,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.923,
+     "acc": 1.0,
+     "conf": 0.755,
+     "rr": 0.98,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9389,
+     "acc": 1.0,
+     "conf": 0.794,
+     "rr": 1.06,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9653,
+     "acc": 1.0,
+     "conf": 0.903,
+     "rr": 1.135,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.043,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9781,
+    "acc": 1.0,
+    "conf": 0.934,
+    "rr": 1.02,
+    "dist": 0.32,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "水果。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "水果。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "rd-ji1-673a",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2486,
+    "acc": 0.0,
+    "conf": 0.001,
+    "rr": 7.12,
+    "dist": 3.1,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.4272,
+     "acc": 0.0,
+     "conf": 0.21,
+     "rr": 3.47,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9868,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.69,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8813,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.41,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.286,
+   "al": 0,
+   "decision": "tetap (0.75: Whisper tidak lolos ('接。 | x3: 接。接。接。'); 1.0: Whisper tidak lolos ('接。 | x3: 接。接。接。'); 0.5: Whisper tidak lolos ('接。 | x3: 进。进。进。'))",
+   "control": false
+  },
+  {
+   "key": "rd-qing3-8bf7",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.1186,
+    "acc": 0.0,
+    "conf": 0.002,
+    "rr": 0.39,
+    "dist": 3.59,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2975,
+     "acc": 0.0,
+     "conf": 0.012,
+     "rr": 0.56,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3514,
+     "acc": 0.0,
+     "conf": 0.137,
+     "rr": 0.62,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9007,
+     "acc": 1.0,
+     "conf": 0.867,
+     "rr": 0.7,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.448,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.3983,
+    "acc": 0.0,
+    "conf": 0.356,
+    "rr": 0.58,
+    "dist": 0.4,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "请。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "请。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.76,
+      "e": 1.44,
+      "mn": 0.0,
+      "mx": 1.8,
+      "pmn": 0.32,
+      "mean": 0.63,
+      "frames": 28
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ba2",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.1555,
+    "acc": 0.0,
+    "conf": 0.007,
+    "rr": 0.39,
+    "dist": 1.46,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8991,
+     "acc": 1.0,
+     "conf": 0.964,
+     "rr": 0.61,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.955,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9805,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.94,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.384,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.899,
+    "acc": 1.0,
+    "conf": 0.955,
+    "rr": 0.62,
+    "dist": 0.83,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "Bad | x3: 吧。吧。吧。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "Bad | x3: 吧。吧。吧。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 1.95,
+      "e": 4.26,
+      "mn": 1.47,
+      "mx": 4.42,
+      "pmn": 0.26,
+      "mean": 2.5,
+      "frames": 39
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-xiang3-60f3",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2089,
+    "acc": 0.0,
+    "conf": 0.021,
+    "rr": 0.72,
+    "dist": 2.42,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3666,
+     "acc": 0.0,
+     "conf": 0.157,
+     "rr": 0.7,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8331,
+     "acc": 1.0,
+     "conf": 0.566,
+     "rr": 0.74,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8948,
+     "acc": 1.0,
+     "conf": 0.836,
+     "rr": 0.71,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.167,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9018,
+    "acc": 1.0,
+    "conf": 0.864,
+    "rr": 0.71,
+    "dist": 0.37,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "响。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "响。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.3,
+      "e": 0.71,
+      "mn": -0.78,
+      "mx": 1.2,
+      "pmn": 0.4,
+      "mean": -0.14,
+      "frames": 31
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ni3-4f60",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2248,
+    "acc": 0.0,
+    "conf": 0.011,
+    "rr": 0.38,
+    "dist": 3.24,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2948,
+     "acc": 0.0,
+     "conf": 0.132,
+     "rr": 0.39,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3683,
+     "acc": 0.0,
+     "conf": 0.286,
+     "rr": 0.53,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.926,
+     "acc": 1.0,
+     "conf": 0.941,
+     "rr": 0.74,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.135,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9249,
+    "acc": 1.0,
+    "conf": 0.929,
+    "rr": 0.75,
+    "dist": 0.44,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "逆。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "逆。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.2,
+      "e": 0.44,
+      "mn": -0.78,
+      "mx": 1.05,
+      "pmn": 0.39,
+      "mean": -0.2,
+      "frames": 35
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-bian1-8fb9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2724,
+    "acc": 0.0,
+    "conf": 0.069,
+    "rr": 2.74,
+    "dist": 2.69,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9763,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 1.23,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9402,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.76,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8874,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.44,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.161,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9763,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 1.37,
+    "dist": 1.39,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "编。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "编。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.61,
+      "e": 4.04,
+      "mn": 3.29,
+      "mx": 4.04,
+      "pmn": 0.3,
+      "mean": 3.64,
+      "frames": 34
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-da3-6253",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2891,
+    "acc": 0.0,
+    "conf": 0.036,
+    "rr": 0.61,
+    "dist": 2.51,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3668,
+     "acc": 0.0,
+     "conf": 0.241,
+     "rr": 0.6,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8422,
+     "acc": 1.0,
+     "conf": 0.752,
+     "rr": 0.56,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9116,
+     "acc": 1.0,
+     "conf": 0.935,
+     "rr": 0.67,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.024,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.916,
+    "acc": 1.0,
+    "conf": 0.942,
+    "rr": 0.68,
+    "dist": 0.33,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "打音。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "打音。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.33,
+      "e": 0.84,
+      "mn": -0.76,
+      "mx": 1.41,
+      "pmn": 0.4,
+      "mean": -0.12,
+      "frames": 37
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-uo",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3101,
+    "acc": 0.0,
+    "conf": 0.012,
+    "rr": 0.73,
+    "dist": 2.33,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3003,
+     "acc": 0.0,
+     "conf": 0.128,
+     "rr": 0.43,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7831,
+     "acc": 1.0,
+     "conf": 0.554,
+     "rr": 0.51,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9266,
+     "acc": 1.0,
+     "conf": 0.928,
+     "rr": 0.75,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.077,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.922,
+    "acc": 1.0,
+    "conf": 0.913,
+    "rr": 0.75,
+    "dist": 0.37,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "What? | x3: 我。我。我。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "What? | x3: 我。我。我。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.5,
+      "e": 0.99,
+      "mn": -0.81,
+      "mx": 1.4,
+      "pmn": 0.42,
+      "mean": -0.05,
+      "frames": 38
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-yi3-6905",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3307,
+    "acc": 0.0,
+    "conf": 0.242,
+    "rr": 0.45,
+    "dist": 1.18,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7935,
+     "acc": 1.0,
+     "conf": 0.557,
+     "rr": 0.57,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8625,
+     "acc": 1.0,
+     "conf": 0.729,
+     "rr": 0.67,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9267,
+     "acc": 1.0,
+     "conf": 0.905,
+     "rr": 0.79,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('红叶。 | x3: 普通话录音'); 0.75: Whisper tidak lolos ('红叶。 | x3: 普通话录音。'); 0.5: Whisper tidak lolos ('红叶。 | x3: 普通话录音。'))",
+   "control": false
+  },
+  {
+   "key": "rd-zen3-600e",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3481,
+    "acc": 0.0,
+    "conf": 0.256,
+    "rr": 0.48,
+    "dist": 0.72,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9259,
+     "acc": 1.0,
+     "conf": 0.945,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9472,
+     "acc": 1.0,
+     "conf": 0.979,
+     "rr": 0.8,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.957,
+     "acc": 1.0,
+     "conf": 0.987,
+     "rr": 0.84,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.75: Whisper tidak lolos ('步骤。 | x3: 不曾。不曾。不曾。'); 1.0: Whisper tidak lolos ('无伤。 | x3: 不曾。不曾。不曾。'); 0.5: Whisper tidak lolos ('午餐。 | x3: 不曾。不曾。不曾。'))",
+   "control": false
+  },
+  {
+   "key": "cp-hao3",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.3691,
+    "acc": 0.0,
+    "conf": 0.017,
+    "rr": 1.04,
+    "dist": 2.1,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.834,
+     "acc": 1.0,
+     "conf": 0.769,
+     "rr": 0.53,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8409,
+     "acc": 1.0,
+     "conf": 0.819,
+     "rr": 0.46,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8791,
+     "acc": 1.0,
+     "conf": 0.882,
+     "rr": 0.57,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8078,
+    "acc": 1.0,
+    "conf": 0.725,
+    "rr": 0.41,
+    "dist": 0.33,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "号机。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "号机。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.41,
+      "e": 1.22,
+      "mn": -0.06,
+      "mx": 1.43,
+      "pmn": 0.31,
+      "mean": 0.36,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-yi1",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.3719,
+    "acc": 0.0,
+    "conf": 0.078,
+    "rr": 4.24,
+    "dist": 2.86,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9742,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 2.02,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9876,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.05,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8756,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.38,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.75: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 0.5: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 1.0: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'))",
+   "control": false
+  },
+  {
+   "key": "ph-n1",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.3861,
+    "acc": 0.0,
+    "conf": 0.132,
+    "rr": 4.3,
+    "dist": 2.81,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9672,
+     "acc": 1.0,
+     "conf": 0.983,
+     "rr": 2.92,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9814,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 2.5,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9961,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.02,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 0.75: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 0.5: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'))",
+   "control": false
+  },
+  {
+   "key": "tn-ba1",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.4401,
+    "acc": 0.0,
+    "conf": 0.353,
+    "rr": 3.98,
+    "dist": 2.89,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9686,
+     "acc": 1.0,
+     "conf": 0.985,
+     "rr": 3.21,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.983,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 2.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9948,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 2.68,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9948,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 2.79,
+    "dist": 0.3,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "umba! | x3: 嗯吧。嗯吧。嗯吧。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "umba! | x3: 嗯吧。嗯吧。嗯吧。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.77,
+      "e": 4.86,
+      "mn": 4.73,
+      "mx": 4.93,
+      "pmn": 0.0,
+      "mean": 4.81,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-buhao",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.5386,
+    "acc": 0.5,
+    "conf": 0.496,
+    "rr": 0.555,
+    "dist": 1.29,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.6379,
+     "acc": 0.5,
+     "conf": 0.506,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.6547,
+     "acc": 0.5,
+     "conf": 0.524,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.663,
+     "acc": 0.5,
+     "conf": 0.529,
+     "rr": 0.8,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.316,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -3.1,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.6561,
+    "acc": 0.5,
+    "conf": 0.521,
+    "rr": 0.79,
+    "dist": 0.43,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不好。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不好。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-duibuqi",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.6352,
+    "acc": 0.5,
+    "conf": 0.621,
+    "rr": 0.8,
+    "dist": 1.3,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8957,
+     "acc": 1.0,
+     "conf": 0.767,
+     "rr": 0.845,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9358,
+     "acc": 1.0,
+     "conf": 0.856,
+     "rr": 0.925,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.7327,
+     "acc": 0.5,
+     "conf": 0.69,
+     "rr": 0.955,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.389,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9151,
+    "acc": 1.0,
+    "conf": 0.752,
+    "rr": 0.955,
+    "dist": 0.84,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "对不起。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "对不起。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yitian",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.666,
+    "acc": 0.5,
+    "conf": 0.504,
+    "rr": 1.565,
+    "dist": 2.1,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.972,
+     "acc": 1.0,
+     "conf": 0.972,
+     "rr": 1.545,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9789,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 1.565,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9837,
+     "acc": 1.0,
+     "conf": 0.974,
+     "rr": 2.555,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.042,
+   "al": 1,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9714,
+    "acc": 1.0,
+    "conf": 0.966,
+    "rr": 1.465,
+    "dist": 1.21,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一天。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一天。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-jia1-5bb6",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7526,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.28,
+    "dist": 0.2,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8708,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.36,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8611,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.31,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8875,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.44,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.091,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8815,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.41,
+    "dist": 0.03,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "接下来。 | x3: 假。假。假。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "接下来。 | x3: 假。假。假。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.77,
+      "e": 4.84,
+      "mn": 4.75,
+      "mx": 4.88,
+      "pmn": 0.0,
+      "mean": 4.81,
+      "frames": 31
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ma2",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.7697,
+    "acc": 1.0,
+    "conf": 0.971,
+    "rr": 0.46,
+    "dist": 0.91,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9311,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.7,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9633,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.85,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.97,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.88,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.477,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9549,
+    "acc": 1.0,
+    "conf": 0.986,
+    "rr": 0.82,
+    "dist": 0.34,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "妈妈。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "妈妈。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.86,
+      "e": 3.55,
+      "mn": 0.36,
+      "mx": 4.09,
+      "pmn": 0.26,
+      "mean": 1.48,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yinian",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.7808,
+    "acc": 1.0,
+    "conf": 0.841,
+    "rr": 0.465,
+    "dist": 1.35,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8539,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.585,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8786,
+     "acc": 1.0,
+     "conf": 0.991,
+     "rr": 0.7,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.9088,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.84,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.19,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8927,
+    "acc": 1.0,
+    "conf": 0.989,
+    "rr": 0.77,
+    "dist": 0.52,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一年。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一年。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ma1",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.7854,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 0.6,
+    "dist": 2.04,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8892,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.53,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8677,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.38,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8794,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.4,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.286,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -3.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8792,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.48,
+    "dist": 1.0,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "妈。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "妈。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.93,
+      "e": 4.24,
+      "mn": 3.93,
+      "mx": 4.26,
+      "pmn": 0.0,
+      "mean": 4.07,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n2",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8102,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 0.58,
+    "dist": 0.3,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9415,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.76,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9453,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9503,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.148,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9419,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.76,
+    "dist": 0.6,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "二。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "二。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.5,
+      "e": 0.69,
+      "mn": 0.43,
+      "mx": 5.78,
+      "pmn": 1.0,
+      "mean": 2.76,
+      "frames": 27
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n4",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8218,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.65,
+    "dist": 0.43,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9477,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.8,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9588,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.86,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9505,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.409,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.1,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9573,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.86,
+    "dist": 0.87,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嘶。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嘶。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.86,
+      "e": 0.53,
+      "mn": 0.33,
+      "mx": 6.1,
+      "pmn": 1.0,
+      "mean": 2.89,
+      "frames": 27
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-zh",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8291,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.2,
+    "dist": 0.65,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8223,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.14,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8581,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.3,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9093,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.55,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.029,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8814,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.41,
+    "dist": 0.03,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "音质。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "音质。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.8,
+      "e": 4.86,
+      "mn": 4.76,
+      "mx": 4.93,
+      "pmn": 0.0,
+      "mean": 4.83,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-budui",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8403,
+    "acc": 1.0,
+    "conf": 0.941,
+    "rr": 0.595,
+    "dist": 0.84,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8701,
+     "acc": 1.0,
+     "conf": 0.961,
+     "rr": 0.69,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.9004,
+     "acc": 1.0,
+     "conf": 0.978,
+     "rr": 0.815,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.9198,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.905,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9168,
+    "acc": 1.0,
+    "conf": 0.985,
+    "rr": 0.89,
+    "dist": 0.45,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不对。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不对。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-wan3-665a",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8479,
+    "acc": 1.0,
+    "conf": 0.76,
+    "rr": 0.68,
+    "dist": 1.69,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7838,
+     "acc": 1.0,
+     "conf": 0.606,
+     "rr": 0.48,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8406,
+     "acc": 1.0,
+     "conf": 0.805,
+     "rr": 0.48,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9015,
+     "acc": 1.0,
+     "conf": 0.89,
+     "rr": 0.68,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.2,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9063,
+    "acc": 1.0,
+    "conf": 0.909,
+    "rr": 0.68,
+    "dist": 0.42,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "晚安。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "晚安。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.19,
+      "e": 1.12,
+      "mn": -0.78,
+      "mx": 1.12,
+      "pmn": 0.36,
+      "mean": -0.08,
+      "frames": 37
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-j",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8562,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.29,
+    "dist": 0.1,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8689,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.35,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8833,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.42,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8913,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.46,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -3.7,
+    "clip": 0,
+    "click": true,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8853,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.43,
+    "dist": 0.04,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "5G。 | x3: 无稽。无稽。无稽。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "5G。 | x3: 无稽。无稽。无稽。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.78,
+      "e": 4.94,
+      "mn": 4.77,
+      "mx": 4.96,
+      "pmn": 0.44,
+      "mean": 4.82,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-bulai",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8631,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.64,
+    "dist": 0.83,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9481,
+     "acc": 1.0,
+     "conf": 0.982,
+     "rr": 0.805,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9645,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.865,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9802,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.94,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9784,
+    "acc": 1.0,
+    "conf": 0.993,
+    "rr": 0.935,
+    "dist": 0.42,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不来。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不来。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-q",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8695,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.95,
+    "dist": 1.22,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8914,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.51,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8531,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.29,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8853,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.43,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.286,
+   "al": 0,
+   "decision": "tetap (0.5: setelah enkode skor tidak lebih baik)",
+   "control": false
+  },
+  {
+   "key": "rd-wen4-95ee",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8855,
+    "acc": 1.0,
+    "conf": 0.983,
+    "rr": 0.55,
+    "dist": 1.21,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9193,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.67,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9331,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.73,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9442,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.79,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9329,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.73,
+    "dist": 0.76,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "问。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "问。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.46,
+      "e": 0.9,
+      "mn": 0.83,
+      "mx": 5.54,
+      "pmn": 1.0,
+      "mean": 3.02,
+      "frames": 38
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-bushi",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8925,
+    "acc": 1.0,
+    "conf": 0.945,
+    "rr": 0.575,
+    "dist": 0.53,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9342,
+     "acc": 1.0,
+     "conf": 0.955,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9611,
+     "acc": 1.0,
+     "conf": 0.975,
+     "rr": 0.87,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9784,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 0.95,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.042,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9759,
+    "acc": 1.0,
+    "conf": 0.977,
+    "rr": 0.955,
+    "dist": 0.56,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不是。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不是。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-tang4",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.9167,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.62,
+    "dist": 0.43,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9437,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.77,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9544,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.84,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9502,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.956,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.85,
+    "dist": 0.83,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "烫。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "烫。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.73,
+      "e": 0.46,
+      "mn": 0.39,
+      "mx": 6.06,
+      "pmn": 1.0,
+      "mean": 2.6,
+      "frames": 23
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ke4-5ba2",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9325,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.69,
+    "dist": 0.32,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9461,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9566,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.85,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9497,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.033,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.956,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.85,
+    "dist": 0.83,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "客气。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "客气。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.74,
+      "e": 0.45,
+      "mn": 0.38,
+      "mx": 6.09,
+      "pmn": 1.0,
+      "mean": 2.79,
+      "frames": 20
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-iu",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9261,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.73,
+    "dist": 1.13,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9362,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9435,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.77,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9515,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9495,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.81,
+    "dist": 0.74,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "略。 | x3: 流。流。流。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "略。 | x3: 流。流。流。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.7,
+      "e": 0.45,
+      "mn": 0.35,
+      "mx": 6.03,
+      "pmn": 1.0,
+      "mean": 2.83,
+      "frames": 31
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "cp-xiu1",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.95,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.89,
+    "dist": 1.67,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8599,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.37,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8691,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.38,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9088,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.55,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.029,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "rd-chi1-5403",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9204,
+    "acc": 1.0,
+    "conf": 0.768,
+    "rr": 3.43,
+    "dist": 1.29,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9878,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 1.65,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9938,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.14,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9629,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.83,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.5: Whisper tidak lolos ('音设。 | x3: 不是。不是。不是。'); 0.75: Whisper tidak lolos ('音设。 | x3: Bullshit, bullshit, bullshit.'); 1.0: setelah enkode skor tidak lebih baik)",
+   "control": true
+  },
+  {
+   "key": "rd-dao4-9053",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8899,
+    "acc": 1.0,
+    "conf": 0.96,
+    "rr": 1.56,
+    "dist": 7.52,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9247,
+     "acc": 1.0,
+     "conf": 0.933,
+     "rr": 1.01,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9568,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 1.18,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9565,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.37,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9578,
+    "acc": 1.0,
+    "conf": 0.992,
+    "rr": 1.18,
+    "dist": 2.41,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "等到。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "等到。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 4.69,
+      "e": -2.55,
+      "mn": -2.8,
+      "mx": 4.69,
+      "pmn": 0.95,
+      "mean": 1.2,
+      "frames": 32
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "rd-jiao4-53eb",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9245,
+    "acc": 1.0,
+    "conf": 0.989,
+    "rr": 0.76,
+    "dist": 1.49,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9234,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9401,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9358,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.75,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "py-f-u",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3155,
+    "acc": 0.0,
+    "conf": 0.007,
+    "rr": 0.76,
+    "dist": 2.29,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3305,
+     "acc": 0.0,
+     "conf": 0.293,
+     "rr": 0.37,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7721,
+     "acc": 1.0,
+     "conf": 0.554,
+     "rr": 0.46,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9288,
+     "acc": 1.0,
+     "conf": 0.951,
+     "rr": 0.74,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('欢迎订阅评论� | x3: wellwellwell'); 0.75: Whisper tidak lolos ('录音。 | x3: 哇哦。哇哦。哇哦。'))",
+   "control": false
+  },
+  {
+   "key": "tn-yi2",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.1198,
+    "acc": 0.0,
+    "conf": 0.003,
+    "rr": 0.2,
+    "dist": 1.26,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8623,
+     "acc": 1.0,
+     "conf": 0.927,
+     "rr": 0.5,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.946,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9712,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.93,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.166,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9671,
+    "acc": 1.0,
+    "conf": 0.976,
+    "rr": 0.93,
+    "dist": 0.78,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.35,
+      "e": 3.69,
+      "mn": 0.11,
+      "mx": 4.45,
+      "pmn": 0.26,
+      "mean": 1.34,
+      "frames": 39
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-vn",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.1707,
+    "acc": 0.0,
+    "conf": 0.035,
+    "rr": 0.31,
+    "dist": 10.66,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.294,
+     "acc": 0.0,
+     "conf": 0.28,
+     "rr": 0.6,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.222,
+     "acc": 0.0,
+     "conf": 0.079,
+     "rr": 0.39,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.2785,
+     "acc": 0.0,
+     "conf": 0.077,
+     "rr": 0.68,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.007,
+   "al": 0,
+   "decision": "tetap (0.5: Whisper tidak lolos (' | x3: 人。人。人。'); 1.0: Whisper tidak lolos ('音量。 | x3: 录音。'); 0.75: Whisper tidak lolos ('录音。 | x3: 录音。'))",
+   "control": false
+  },
+  {
+   "key": "py-i-y",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.211,
+    "acc": 0.0,
+    "conf": 0.2,
+    "rr": 0.45,
+    "dist": 1.74,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9318,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9563,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.83,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.973,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.92,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.266,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9724,
+    "acc": 1.0,
+    "conf": 0.99,
+    "rr": 0.92,
+    "dist": 0.55,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "亚。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "亚。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.41,
+      "e": 3.39,
+      "mn": 0.1,
+      "mx": 4.23,
+      "pmn": 0.26,
+      "mean": 1.22,
+      "frames": 40
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n10",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.2348,
+    "acc": 0.0,
+    "conf": 0.347,
+    "rr": 0.37,
+    "dist": 1.56,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.834,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.72,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8658,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.86,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8778,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.93,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8727,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.9,
+    "dist": 0.42,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "10。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "10。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.33,
+      "e": 3.89,
+      "mn": 0.14,
+      "mx": 4.21,
+      "pmn": 0.19,
+      "mean": 1.34,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-g",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.2776,
+    "acc": 0.0,
+    "conf": 0.114,
+    "rr": 4.76,
+    "dist": 3.06,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9725,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 2.76,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9853,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.76,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9278,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.65,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.241,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9371,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.75,
+    "dist": 0.77,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": " | x3: 歌。歌。歌。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": " | x3: 歌。歌。歌。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.35,
+      "e": 4.28,
+      "mn": 3.99,
+      "mx": 4.42,
+      "pmn": 0.35,
+      "mean": 4.18,
+      "frames": 34
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ba3",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.2925,
+    "acc": 0.0,
+    "conf": 0.038,
+    "rr": 0.63,
+    "dist": 2.58,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7445,
+     "acc": 1.0,
+     "conf": 0.453,
+     "rr": 0.48,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8678,
+     "acc": 1.0,
+     "conf": 0.847,
+     "rr": 0.56,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9266,
+     "acc": 1.0,
+     "conf": 0.966,
+     "rr": 0.71,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9303,
+    "acc": 1.0,
+    "conf": 0.965,
+    "rr": 0.73,
+    "dist": 0.42,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吧。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吧。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.34,
+      "e": 0.73,
+      "mn": -0.8,
+      "mx": 1.29,
+      "pmn": 0.38,
+      "mean": -0.12,
+      "frames": 43
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-jie3-59d0",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3137,
+    "acc": 0.0,
+    "conf": 0.015,
+    "rr": 0.73,
+    "dist": 2.16,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.851,
+     "acc": 1.0,
+     "conf": 0.858,
+     "rr": 0.51,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8903,
+     "acc": 1.0,
+     "conf": 0.963,
+     "rr": 0.53,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9406,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.76,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8957,
+    "acc": 1.0,
+    "conf": 0.963,
+    "rr": 0.56,
+    "dist": 0.42,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "空姐。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "空姐。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.13,
+      "e": 1.42,
+      "mn": 0.03,
+      "mx": 1.62,
+      "pmn": 0.21,
+      "mean": 0.51,
+      "frames": 28
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-n-wode",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.335,
+    "acc": 0.0,
+    "conf": 0.013,
+    "rr": 0.79,
+    "dist": 1.57,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8969,
+     "acc": 1.0,
+     "conf": 0.775,
+     "rr": 0.81,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9633,
+     "acc": 1.0,
+     "conf": 0.962,
+     "rr": 0.88,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9715,
+     "acc": 1.0,
+     "conf": 0.954,
+     "rr": 0.93,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.043,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9586,
+    "acc": 1.0,
+    "conf": 0.947,
+    "rr": 0.88,
+    "dist": 0.25,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "我的。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "我的。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-n-haoma",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.3508,
+    "acc": 0.0,
+    "conf": 0.003,
+    "rr": 1.12,
+    "dist": 2.99,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8387,
+     "acc": 1.0,
+     "conf": 0.477,
+     "rr": 0.95,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9609,
+     "acc": 1.0,
+     "conf": 0.923,
+     "rr": 0.94,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9682,
+     "acc": 1.0,
+     "conf": 0.964,
+     "rr": 0.9,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9529,
+    "acc": 1.0,
+    "conf": 0.891,
+    "rr": 0.94,
+    "dist": 0.47,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "好吗?",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "好吗?",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n8",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.3695,
+    "acc": 0.0,
+    "conf": 0.08,
+    "rr": 5.35,
+    "dist": 3.02,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9816,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 2.38,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9891,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.36,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9113,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.56,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.979,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 2.37,
+    "dist": 1.17,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吧。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吧。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.7,
+      "e": 3.51,
+      "mn": 3.37,
+      "mx": 4.68,
+      "pmn": 0.0,
+      "mean": 3.96,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yi",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.3722,
+    "acc": 0.0,
+    "conf": 0.077,
+    "rr": 4.24,
+    "dist": 2.83,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9692,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 2.89,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9829,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 2.56,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9935,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 2.47,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('1、2、3、4、5、6 | x3: 音乐。音乐。音乐。'); 0.75: Whisper tidak lolos (' | x3: 耶。耶。耶。'); 0.5: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'))",
+   "control": false
+  },
+  {
+   "key": "rd-zhuo1-684c",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3875,
+    "acc": 0.0,
+    "conf": 0.18,
+    "rr": 5.5,
+    "dist": 3.45,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9712,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 2.56,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9859,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.38,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8633,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.32,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.029,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9859,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.38,
+    "dist": 0.84,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "桌。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "桌。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.44,
+      "e": 4.18,
+      "mn": 4.09,
+      "mx": 4.54,
+      "pmn": 0.38,
+      "mean": 4.22,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ian",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.4655,
+    "acc": 0.0,
+    "conf": 0.437,
+    "rr": 3.54,
+    "dist": 2.62,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9775,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.66,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9767,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.94,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8952,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.48,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9772,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.5,
+    "dist": 1.33,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "天。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "天。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.98,
+      "e": 3.81,
+      "mn": 3.27,
+      "mx": 4.15,
+      "pmn": 0.35,
+      "mean": 3.62,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-buyao",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.5934,
+    "acc": 0.5,
+    "conf": 0.717,
+    "rr": 0.51,
+    "dist": 0.78,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9017,
+     "acc": 1.0,
+     "conf": 0.866,
+     "rr": 0.695,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9407,
+     "acc": 1.0,
+     "conf": 0.936,
+     "rr": 0.805,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.965,
+     "acc": 1.0,
+     "conf": 0.967,
+     "rr": 0.905,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.471,
+   "al": 1,
+   "decision": "tetap (1.0: Whisper tidak lolos ('模样。'); 0.75: Whisper tidak lolos ('模样。'); 0.5: Whisper tidak lolos ('模样。'))",
+   "control": false
+  },
+  {
+   "key": "sd-diyi",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.6442,
+    "acc": 0.5,
+    "conf": 0.629,
+    "rr": 1.515,
+    "dist": 2.29,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9759,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 1.575,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9842,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 1.345,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9938,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 1.3,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.182,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.8,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9811,
+    "acc": 1.0,
+    "conf": 0.982,
+    "rr": 2.105,
+    "dist": 0.87,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "第一,",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "第一,",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-c",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.6836,
+    "acc": 1.0,
+    "conf": 0.771,
+    "rr": 0.31,
+    "dist": 1.27,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8209,
+     "acc": 1.0,
+     "conf": 0.97,
+     "rr": 0.67,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8578,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.82,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8787,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.93,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.477,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.858,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.82,
+    "dist": 0.28,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "3、4、5、6、7、8 | x3: 词。词。词。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "3、4、5、6、7、8 | x3: 词。词。词。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.91,
+      "e": 3.38,
+      "mn": 0.46,
+      "mx": 4.09,
+      "pmn": 0.27,
+      "mean": 1.48,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-hai2-8fd8",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7545,
+    "acc": 1.0,
+    "conf": 0.917,
+    "rr": 0.45,
+    "dist": 0.89,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8285,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 0.71,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.9491,
+     "acc": 1.0,
+     "conf": 0.941,
+     "rr": 0.86,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9589,
+     "acc": 1.0,
+     "conf": 0.964,
+     "rr": 0.88,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.197,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8601,
+    "acc": 1.0,
+    "conf": 0.982,
+    "rr": 0.86,
+    "dist": 0.44,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嘿。 | x3: 海。海。海。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嘿。 | x3: 海。海。海。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.94,
+      "e": 3.49,
+      "mn": 0.31,
+      "mx": 3.94,
+      "pmn": 0.29,
+      "mean": 1.39,
+      "frames": 32
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ming2-660e",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7712,
+    "acc": 1.0,
+    "conf": 0.725,
+    "rr": 0.3,
+    "dist": 1.2,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9122,
+     "acc": 1.0,
+     "conf": 0.956,
+     "rr": 0.65,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9389,
+     "acc": 1.0,
+     "conf": 0.966,
+     "rr": 0.76,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9529,
+     "acc": 1.0,
+     "conf": 0.931,
+     "rr": 0.9,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.055,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9633,
+    "acc": 1.0,
+    "conf": 0.956,
+    "rr": 0.92,
+    "dist": 0.58,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "名。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "名。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.66,
+      "e": 3.58,
+      "mn": 0.12,
+      "mx": 4.24,
+      "pmn": 0.29,
+      "mean": 1.27,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-d",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.7821,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.48,
+    "dist": 0.76,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8354,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.71,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8565,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.82,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8795,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.95,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8814,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.96,
+    "dist": 0.56,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "4. | x3: 嘚 嘚 嘚",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "4. | x3: 嘚 嘚 嘚",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.52,
+      "e": 3.22,
+      "mn": 0.14,
+      "mx": 4.11,
+      "pmn": 0.27,
+      "mean": 1.21,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-ma1-5988",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.7934,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.64,
+    "dist": 2.04,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8869,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.52,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8774,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.43,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8772,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.39,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.286,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -3.2,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8812,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.49,
+    "dist": 1.0,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "妈。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "妈。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.93,
+      "e": 4.24,
+      "mn": 3.91,
+      "mx": 4.26,
+      "pmn": 0.05,
+      "mean": 4.06,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-er",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8116,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 0.58,
+    "dist": 0.22,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.941,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9512,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9487,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.148,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9495,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.81,
+    "dist": 0.74,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "耳朵。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "耳朵。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.68,
+      "e": 0.41,
+      "mn": 0.41,
+      "mx": 5.99,
+      "pmn": 0.89,
+      "mean": 2.65,
+      "frames": 27
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-r",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8228,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.68,
+    "dist": 0.77,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9396,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9457,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9494,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.107,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9416,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.76,
+    "dist": 0.6,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "日。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "日。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.34,
+      "e": 0.67,
+      "mn": 0.44,
+      "mx": 5.62,
+      "pmn": 1.0,
+      "mean": 3.39,
+      "frames": 29
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-zi4-5b57",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8296,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.69,
+    "dist": 0.49,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9454,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9596,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.87,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9499,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.292,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -4.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9582,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.86,
+    "dist": 0.82,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "字。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "字。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.85,
+      "e": 0.35,
+      "mn": 0.34,
+      "mx": 6.1,
+      "pmn": 1.0,
+      "mean": 2.74,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-bukeqi",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8416,
+    "acc": 1.0,
+    "conf": 0.924,
+    "rr": 0.565,
+    "dist": 1.15,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9322,
+     "acc": 1.0,
+     "conf": 0.978,
+     "rr": 0.74,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9188,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.82,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.9817,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.97,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": true,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9776,
+    "acc": 1.0,
+    "conf": 0.992,
+    "rr": 0.945,
+    "dist": 0.56,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不客气。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不客气。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-zhe4-8fd9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8491,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.79,
+    "dist": 0.51,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9475,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.79,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9604,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.88,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9495,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.148,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9604,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.88,
+    "dist": 0.92,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "热点。 | x3: 这。这。这。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "热点。 | x3: 这。这。这。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.91,
+      "e": 0.35,
+      "mn": 0.34,
+      "mx": 6.24,
+      "pmn": 0.94,
+      "mean": 2.8,
+      "frames": 27
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-zaijian",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.8608,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.62,
+    "dist": 0.72,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9511,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.79,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9701,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.89,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.979,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.93,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.19,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9688,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.88,
+    "dist": 0.4,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "再见。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "再见。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ia",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.865,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.34,
+    "dist": 0.17,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.885,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.43,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8714,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.36,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8754,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.38,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.885,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.43,
+    "dist": 0.05,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "家家。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "家家。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.71,
+      "e": 4.65,
+      "mn": 4.62,
+      "mx": 4.74,
+      "pmn": 0.65,
+      "mean": 4.67,
+      "frames": 29
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-sh",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8727,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.39,
+    "dist": 0.31,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8848,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.44,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8983,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.5,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8653,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.33,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.75: setelah enkode skor tidak lebih baik)",
+   "control": false
+  },
+  {
+   "key": "cp-wen4",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.887,
+    "acc": 1.0,
+    "conf": 0.986,
+    "rr": 0.55,
+    "dist": 1.17,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9197,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.66,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9304,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.7,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9511,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.1,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.947,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.8,
+    "dist": 0.76,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "问。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "问。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.94,
+      "e": 0.66,
+      "mn": 0.38,
+      "mx": 6.03,
+      "pmn": 1.0,
+      "mean": 3.2,
+      "frames": 39
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-ma4",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.8951,
+    "acc": 1.0,
+    "conf": 0.991,
+    "rr": 0.58,
+    "dist": 1.12,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9285,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.71,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9341,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.73,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9506,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('麦。 | x3: 卖卖卖'); 0.75: Whisper tidak lolos ('麦。 | x3: 卖卖卖'); 0.5: Whisper tidak lolos ('麦。 | x3: 卖卖卖'))",
+   "control": false
+  },
+  {
+   "key": "rd-cai4-83dc",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9169,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.63,
+    "dist": 0.47,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9418,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9527,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9528,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.033,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9517,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.82,
+    "dist": 0.73,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "菜。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "菜。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.98,
+      "e": 0.46,
+      "mn": 0.44,
+      "mx": 6.1,
+      "pmn": 1.0,
+      "mean": 2.84,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-hua4-8bdd",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9409,
+    "acc": 1.0,
+    "conf": 0.996,
+    "rr": 0.82,
+    "dist": 1.33,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9312,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9417,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.79,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9477,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "ph-n6",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.9236,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.72,
+    "dist": 1.15,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9329,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.74,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9424,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.77,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9522,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('略。 | x3: 略略略'))",
+   "control": true
+  },
+  {
+   "key": "py-i-t",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9741,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.96,
+    "dist": 1.06,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9527,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.83,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9612,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.88,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9506,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "py-f-ve",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9359,
+    "acc": 1.0,
+    "conf": 0.986,
+    "rr": 0.85,
+    "dist": 1.84,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9249,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.72,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9364,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.73,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9509,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (tidak ada kandidat yang lebih baik)",
+   "control": true
+  },
+  {
+   "key": "ph-xiexie",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.9259,
+    "acc": 1.0,
+    "conf": 0.902,
+    "rr": 1.12,
+    "dist": 2.97,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9267,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9617,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.91,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9583,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.88,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9587,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.91,
+    "dist": 1.31,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "谢谢。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "谢谢。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "ph-n5",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.3639,
+    "acc": 0.0,
+    "conf": 0.027,
+    "rr": 1.26,
+    "dist": 2.57,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2865,
+     "acc": 0.0,
+     "conf": 0.141,
+     "rr": 0.36,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3058,
+     "acc": 0.0,
+     "conf": 0.232,
+     "rr": 0.3,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9035,
+     "acc": 1.0,
+     "conf": 0.917,
+     "rr": 0.65,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8907,
+    "acc": 1.0,
+    "conf": 0.888,
+    "rr": 0.63,
+    "dist": 0.44,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "无。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "无。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.2,
+      "e": 0.5,
+      "mn": -0.81,
+      "mx": 1.1,
+      "pmn": 0.41,
+      "mean": -0.19,
+      "frames": 41
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-n",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.1216,
+    "acc": 0.0,
+    "conf": 0.003,
+    "rr": 0.27,
+    "dist": 1.98,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9134,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.63,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9553,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.82,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9777,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 0.94,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.342,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9756,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.93,
+    "dist": 0.53,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "NOT | x3: 那,那,那。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "NOT | x3: 那,那,那。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.43,
+      "e": 3.53,
+      "mn": 0.11,
+      "mx": 4.27,
+      "pmn": 0.29,
+      "mean": 1.25,
+      "frames": 42
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ou",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.1833,
+    "acc": 0.0,
+    "conf": 0.022,
+    "rr": 0.55,
+    "dist": 1.93,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7597,
+     "acc": 1.0,
+     "conf": 0.345,
+     "rr": 0.68,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8914,
+     "acc": 1.0,
+     "conf": 0.756,
+     "rr": 0.8,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9644,
+     "acc": 1.0,
+     "conf": 0.944,
+     "rr": 0.93,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.235,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8728,
+    "acc": 1.0,
+    "conf": 0.681,
+    "rr": 0.82,
+    "dist": 0.68,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "够了。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "够了。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.94,
+      "e": 1.08,
+      "mn": -0.06,
+      "mx": 1.56,
+      "pmn": 0.39,
+      "mean": 0.49,
+      "frames": 35
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "cp-guo2",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.219,
+    "acc": 0.0,
+    "conf": 0.278,
+    "rr": 0.38,
+    "dist": 1.59,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8982,
+     "acc": 1.0,
+     "conf": 0.989,
+     "rr": 0.54,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9236,
+     "acc": 1.0,
+     "conf": 0.988,
+     "rr": 0.66,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9305,
+     "acc": 1.0,
+     "conf": 0.984,
+     "rr": 0.7,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.231,
+   "al": 0,
+   "decision": "tetap (0.75: Whisper tidak lolos ('锅。 | x3: 过。过。过。'); 1.0: Whisper tidak lolos ('故障。 | x3: 过,过,过。'); 0.5: Whisper tidak lolos ('锅。 | x3: 过,过,过。'))",
+   "control": false
+  },
+  {
+   "key": "rd-cha2-8336",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.2467,
+    "acc": 0.0,
+    "conf": 0.024,
+    "rr": 0.35,
+    "dist": 1.76,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9318,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.72,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9585,
+     "acc": 1.0,
+     "conf": 0.981,
+     "rr": 0.86,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9793,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.94,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9567,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.83,
+    "dist": 0.48,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "以下。 | x3: 语差。语差。语差。",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "以下。 | x3: 语差。语差。语差。",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 1.05,
+      "e": 4.69,
+      "mn": 0.96,
+      "mx": 4.93,
+      "pmn": 0.0,
+      "mean": 2.73,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-eng",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.2814,
+    "acc": 0.0,
+    "conf": 0.046,
+    "rr": 0.57,
+    "dist": 2.64,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7958,
+     "acc": 1.0,
+     "conf": 0.627,
+     "rr": 0.52,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8509,
+     "acc": 1.0,
+     "conf": 0.768,
+     "rr": 0.58,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.923,
+     "acc": 1.0,
+     "conf": 0.933,
+     "rr": 0.74,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9029,
+    "acc": 1.0,
+    "conf": 0.852,
+    "rr": 0.75,
+    "dist": 0.61,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "冷。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "冷。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.54,
+      "e": 0.62,
+      "mn": -0.8,
+      "mx": 1.3,
+      "pmn": 0.39,
+      "mean": -0.08,
+      "frames": 42
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-v",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.2957,
+    "acc": 0.0,
+    "conf": 0.157,
+    "rr": 1.0,
+    "dist": 2.61,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.2898,
+     "acc": 0.0,
+     "conf": 0.126,
+     "rr": 0.39,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.3247,
+     "acc": 0.0,
+     "conf": 0.237,
+     "rr": 0.37,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8746,
+     "acc": 1.0,
+     "conf": 0.808,
+     "rr": 0.64,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.2,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9031,
+    "acc": 1.0,
+    "conf": 0.89,
+    "rr": 0.68,
+    "dist": 0.33,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "语音。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "语音。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 0.33,
+      "e": 0.53,
+      "mn": -0.79,
+      "mx": 1.1,
+      "pmn": 0.41,
+      "mean": -0.14,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-mang2-5fd9",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.3158,
+    "acc": 0.0,
+    "conf": 0.048,
+    "rr": 0.67,
+    "dist": 1.81,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3868,
+     "acc": 0.0,
+     "conf": 0.421,
+     "rr": 0.47,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8901,
+     "acc": 1.0,
+     "conf": 0.96,
+     "rr": 0.54,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.3699,
+     "acc": 0.0,
+     "conf": 0.396,
+     "rr": 0.4,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.055,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8841,
+    "acc": 1.0,
+    "conf": 0.936,
+    "rr": 0.54,
+    "dist": 0.47,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "满意。 | x3: 忙。忙。忙。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "满意。 | x3: 忙。忙。忙。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 3,
+     "f0": {
+      "s": 1.4,
+      "e": 2.16,
+      "mn": 0.4,
+      "mx": 2.66,
+      "pmn": 0.36,
+      "mean": 1.16,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-en",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3408,
+    "acc": 0.0,
+    "conf": 0.033,
+    "rr": 0.88,
+    "dist": 2.6,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7812,
+     "acc": 1.0,
+     "conf": 0.554,
+     "rr": 0.55,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8678,
+     "acc": 1.0,
+     "conf": 0.846,
+     "rr": 0.57,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9346,
+     "acc": 1.0,
+     "conf": 0.974,
+     "rr": 0.73,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -1.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.7795,
+    "acc": 1.0,
+    "conf": 0.549,
+    "rr": 0.55,
+    "dist": 1.06,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "无痕。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "无痕。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 3,
+     "toneDetected": 3,
+     "f0": {
+      "s": 1.47,
+      "e": 1.82,
+      "mn": 0.42,
+      "mx": 2.07,
+      "pmn": 0.39,
+      "mean": 1.07,
+      "frames": 27
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-n3",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.364,
+    "acc": 0.0,
+    "conf": 0.047,
+    "rr": 3.82,
+    "dist": 2.87,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9762,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.69,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.956,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.84,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8755,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.38,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9769,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.79,
+    "dist": 1.37,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "3.",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "3.",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.53,
+      "e": 4.02,
+      "mn": 3.29,
+      "mx": 4.02,
+      "pmn": 0.25,
+      "mean": 3.57,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-b",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3695,
+    "acc": 0.0,
+    "conf": 0.08,
+    "rr": 5.35,
+    "dist": 3.02,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9816,
+     "acc": 1.0,
+     "conf": 0.995,
+     "rr": 2.38,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9891,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.36,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9113,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.56,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.979,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 2.37,
+    "dist": 1.17,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吧。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吧。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.7,
+      "e": 3.51,
+      "mn": 3.37,
+      "mx": 4.68,
+      "pmn": 0.0,
+      "mean": 3.96,
+      "frames": 36
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-zaoshanghao",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.3761,
+    "acc": 0.0,
+    "conf": 0.003,
+    "rr": 1.01,
+    "dist": 1.48,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.3775,
+     "acc": 0.0,
+     "conf": 0.128,
+     "rr": 0.78,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.6682,
+     "acc": 0.5,
+     "conf": 0.527,
+     "rr": 0.83,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.6792,
+     "acc": 0.5,
+     "conf": 0.511,
+     "rr": 0.895,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "decision": "tetap (1.0: volume/puncak/klik tidak lolos ({'lufs': -16.2, 'tp': -2.5, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}); 0.75: volume/puncak/klik tidak lolos ({'lufs': -16.2, 'tp': -2.5, 'clip': 0, 'click': True, 'cutStart': False, 'cutEnd': False}))",
+   "control": false
+  },
+  {
+   "key": "py-f-i",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.3927,
+    "acc": 0.0,
+    "conf": 0.158,
+    "rr": 4.25,
+    "dist": 2.81,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9583,
+     "acc": 1.0,
+     "conf": 0.942,
+     "rr": 3.6,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9859,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 3.32,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9946,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 3.38,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.75: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 1.0: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'); 0.5: Whisper tidak lolos ('耶。 | x3: 耶。耶。耶。'))",
+   "control": false
+  },
+  {
+   "key": "py-f-un",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.475,
+    "acc": 0.0,
+    "conf": 0.455,
+    "rr": 2.03,
+    "dist": 2.32,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9804,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.06,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9403,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8993,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.5,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9389,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.8,
+    "dist": 1.25,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "孙。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "孙。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.21,
+      "e": 4.55,
+      "mn": 4.14,
+      "mx": 4.67,
+      "pmn": 0.19,
+      "mean": 4.29,
+      "frames": 25
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-buchi",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.6179,
+    "acc": 0.5,
+    "conf": 0.5,
+    "rr": 2.28,
+    "dist": 1.93,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9218,
+     "acc": 1.0,
+     "conf": 0.761,
+     "rr": 1.22,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.978,
+     "acc": 1.0,
+     "conf": 0.975,
+     "rr": 0.975,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9911,
+     "acc": 1.0,
+     "conf": 0.98,
+     "rr": 1.02,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.25,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -15.9,
+    "tp": -2.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.952,
+    "acc": 1.0,
+    "conf": 0.978,
+    "rr": 0.805,
+    "dist": 0.21,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "不吃。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "不吃。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-meiguanxi",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.652,
+    "acc": 0.5,
+    "conf": 0.5,
+    "rr": 3.38,
+    "dist": 2.89,
+    "short": 0,
+    "flags": [
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.7205,
+     "acc": 0.5,
+     "conf": 0.665,
+     "rr": 1.865,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9869,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 1.495,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9771,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.92,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.987,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 1.27,
+    "dist": 0.69,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "没关系。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "没关系。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "ph-laoshihao",
+   "kind": "basics-ph",
+   "before": {
+    "S": 0.7134,
+    "acc": 0.667,
+    "conf": 0.616,
+    "rr": 0.99,
+    "dist": 2.32,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_salah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8999,
+     "acc": 1.0,
+     "conf": 0.712,
+     "rr": 0.97,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9481,
+     "acc": 1.0,
+     "conf": 0.843,
+     "rr": 1.03,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9582,
+     "acc": 1.0,
+     "conf": 0.863,
+     "rr": 1.1,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.182,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9589,
+    "acc": 1.0,
+    "conf": 0.866,
+    "rr": 1.06,
+    "dist": 0.46,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "老师好。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "老师好。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-o",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.7601,
+    "acc": 1.0,
+    "conf": 0.54,
+    "rr": 3.2,
+    "dist": 1.49,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9877,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.26,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9426,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.74,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8694,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.35,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -15.9,
+    "tp": -3.8,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8856,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.43,
+    "dist": 0.02,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "播放。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "播放。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.75,
+      "e": 4.86,
+      "mn": 4.74,
+      "mx": 4.92,
+      "pmn": 0.0,
+      "mean": 4.81,
+      "frames": 33
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "cp-nan2",
+   "kind": "basics-cp",
+   "before": {
+    "S": 0.7713,
+    "acc": 1.0,
+    "conf": 0.977,
+    "rr": 0.45,
+    "dist": 0.78,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9363,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.72,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9607,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.84,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9762,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.92,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.08,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('9 | x3: 9 9 9'); 0.75: Whisper tidak lolos ('9. | x3: 9, 9, 9'); 0.5: Whisper tidak lolos ('9. | x3: 内。内。内。'))",
+   "control": false
+  },
+  {
+   "key": "rd-mei2-6ca1",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.783,
+    "acc": 1.0,
+    "conf": 0.987,
+    "rr": 0.51,
+    "dist": 0.95,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8288,
+     "acc": 1.0,
+     "conf": 0.965,
+     "rr": 0.73,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8598,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.84,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8772,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.92,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.5,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8715,
+    "acc": 1.0,
+    "conf": 0.998,
+    "rr": 0.89,
+    "dist": 0.36,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "眉毛。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "眉毛。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.53,
+      "e": 3.55,
+      "mn": 0.1,
+      "mx": 4.21,
+      "pmn": 0.27,
+      "mean": 1.23,
+      "frames": 38
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-ch",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8052,
+    "acc": 1.0,
+    "conf": 0.849,
+    "rr": 1.24,
+    "dist": 3.43,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.917,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.73,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9095,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.62,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8775,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.39,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.091,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9111,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.7,
+    "dist": 1.73,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "吃。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "吃。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 3.54,
+      "e": 3.57,
+      "mn": 3.26,
+      "mx": 3.7,
+      "pmn": 0.5,
+      "mean": 3.45,
+      "frames": 29
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-tang2",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.8188,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.66,
+    "dist": 0.72,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek",
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8498,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.78,
+     "short": 1
+    },
+    "0.75": {
+     "S": 0.8638,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.86,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.8687,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.9,
+     "short": 1
+    }
+   },
+   "mode": "level",
+   "stretch": 1.477,
+   "al": 0,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8651,
+    "acc": 1.0,
+    "conf": 0.989,
+    "rr": 0.87,
+    "dist": 0.37,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "疼。 | x3: 糖。糖。糖。",
+    "check": "exact(x3)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "疼。 | x3: 糖。糖。糖。",
+     "check": "exact(x3)",
+     "sound": true,
+     "toneTarget": 2,
+     "toneDetected": 2,
+     "f0": {
+      "s": 0.48,
+      "e": 3.51,
+      "mn": 0.15,
+      "mx": 4.22,
+      "pmn": 0.25,
+      "mean": 1.28,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ei",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8252,
+    "acc": 1.0,
+    "conf": 0.512,
+    "rr": 3.42,
+    "dist": 3.16,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9717,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 1.61,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.952,
+     "acc": 1.0,
+     "conf": 0.986,
+     "rr": 0.85,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8853,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.45,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9711,
+    "acc": 1.0,
+    "conf": 0.991,
+    "rr": 1.4,
+    "dist": 1.6,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "背。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "背。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.05,
+      "e": 3.74,
+      "mn": 3.52,
+      "mx": 4.05,
+      "pmn": 0.5,
+      "mean": 3.73,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-he1-559d",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.8386,
+    "acc": 1.0,
+    "conf": 0.537,
+    "rr": 3.62,
+    "dist": 2.74,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.977,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 1.82,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9881,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.05,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.8709,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.36,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9881,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 1.05,
+    "dist": 0.71,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "喝。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "喝。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.49,
+      "e": 4.28,
+      "mn": 4.05,
+      "mx": 4.56,
+      "pmn": 0.44,
+      "mean": 4.21,
+      "frames": 24
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-keyi",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8436,
+    "acc": 1.0,
+    "conf": 0.895,
+    "rr": 0.705,
+    "dist": 1.27,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.8812,
+     "acc": 1.0,
+     "conf": 0.766,
+     "rr": 0.75,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7249,
+     "acc": 0.5,
+     "conf": 0.705,
+     "rr": 0.9,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9121,
+     "acc": 1.0,
+     "conf": 0.819,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.333,
+   "al": 1,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.7,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.8864,
+    "acc": 1.0,
+    "conf": 0.84,
+    "rr": 0.685,
+    "dist": 0.63,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "可以。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "可以。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-s",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8525,
+    "acc": 1.0,
+    "conf": 0.917,
+    "rr": 1.27,
+    "dist": 1.6,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9354,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.76,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7871,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.48,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.9087,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 0.55,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.286,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -15.9,
+    "tp": -4.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9321,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.74,
+    "dist": 0.86,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "嘶。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "嘶。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.22,
+      "e": 3.96,
+      "mn": 3.86,
+      "mx": 4.4,
+      "pmn": 1.0,
+      "mean": 4.22,
+      "frames": 26
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "sd-yige",
+   "kind": "basics-sd",
+   "before": {
+    "S": 0.8608,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.36,
+    "dist": 0.59,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9497,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.77,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9725,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.89,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9899,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.96,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.042,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.6,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9904,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 0.96,
+    "dist": 0.09,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "一个。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "一个。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-i-f",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8672,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.81,
+    "dist": 1.92,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9526,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.84,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.7897,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.49,
+     "short": 1
+    },
+    "1.0": {
+     "S": 0.9016,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.51,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.333,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.9,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9603,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.88,
+    "dist": 0.93,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "发声。",
+    "check": "sound+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "发声。",
+     "check": "sound+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.14,
+      "e": 4.01,
+      "mn": 3.95,
+      "mx": 4.18,
+      "pmn": 1.0,
+      "mean": 4.05,
+      "frames": 32
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-tang1",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.8737,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.2,
+    "dist": 1.54,
+    "short": 1,
+    "flags": [
+     "terlalu_pendek"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9032,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.58,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.8335,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.2,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9095,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.55,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.241,
+   "al": 0,
+   "decision": "tetap (0.5: setelah enkode skor tidak lebih baik; 1.0: setelah enkode skor tidak lebih baik)",
+   "control": false
+  },
+  {
+   "key": "py-i-z",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8895,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.47,
+    "dist": 0.26,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9967,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.22,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9474,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.75,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9681,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.85,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.059,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -15.9,
+    "tp": -3.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9967,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 1.07,
+    "dist": 0.19,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "字幕由 Amara.org 社群 | x3: 字、字、字",
+    "check": "sound(x3)+f0",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "字幕由 Amara.org 社群 | x3: 字、字、字",
+     "check": "sound(x3)+f0",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.85,
+      "e": 4.94,
+      "mn": 4.78,
+      "mx": 5.02,
+      "pmn": 0.0,
+      "mean": 4.95,
+      "frames": 32
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "tn-n-baba",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.9057,
+    "acc": 1.0,
+    "conf": 0.988,
+    "rr": 0.62,
+    "dist": 0.92,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9619,
+     "acc": 1.0,
+     "conf": 0.992,
+     "rr": 0.87,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9857,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.98,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9936,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 1.11,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.2,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9905,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.0,
+    "dist": 0.52,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "Baba。",
+    "check": "text(latin)",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "Baba。",
+     "check": "text(latin)",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "py-f-ui",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.9227,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 0.67,
+    "dist": 0.64,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9265,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.68,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9526,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.83,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.951,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.82,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9561,
+    "acc": 1.0,
+    "conf": 0.999,
+    "rr": 0.85,
+    "dist": 0.82,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "对。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "对。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 5.43,
+      "e": 0.55,
+      "mn": 0.3,
+      "mx": 5.78,
+      "pmn": 1.0,
+      "mean": 2.52,
+      "frames": 30
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": false
+  },
+  {
+   "key": "rd-fan4-996d",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9439,
+    "acc": 1.0,
+    "conf": 0.995,
+    "rr": 0.79,
+    "dist": 0.77,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9614,
+     "acc": 1.0,
+     "conf": 0.993,
+     "rr": 0.89,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9513,
+     "acc": 1.0,
+     "conf": 0.997,
+     "rr": 0.84,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9784,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.99,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (1.0: Whisper tidak lolos ('翻译。 | x3: 翻译。'))",
+   "control": true
+  },
+  {
+   "key": "py-i-l",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8995,
+    "acc": 1.0,
+    "conf": 0.757,
+    "rr": 3.54,
+    "dist": 2.39,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9781,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.84,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9904,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.87,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9968,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 1.63,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.75,
+   "tech": {
+    "lufs": -16.0,
+    "tp": -2.3,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9893,
+    "acc": 1.0,
+    "conf": 1.0,
+    "rr": 1.3,
+    "dist": 0.64,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "啦。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "啦。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 1,
+     "toneDetected": 1,
+     "f0": {
+      "s": 4.54,
+      "e": 4.16,
+      "mn": 4.16,
+      "mx": 4.75,
+      "pmn": 0.85,
+      "mean": 4.42,
+      "frames": 38
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "rd-ta1-5979",
+   "kind": "basics-rd",
+   "before": {
+    "S": 0.9306,
+    "acc": 1.0,
+    "conf": 0.937,
+    "rr": 2.36,
+    "dist": 3.22,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9718,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.1,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.931,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.73,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9123,
+     "acc": 1.0,
+     "conf": 1.0,
+     "rr": 0.57,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "decision": "tetap (0.5: Whisper tidak lolos ('淘汰。 | x3: 谈谈谈'))",
+   "control": true
+  },
+  {
+   "key": "tn-n-xiexie",
+   "kind": "basics-tn",
+   "before": {
+    "S": 0.8984,
+    "acc": 1.0,
+    "conf": 0.972,
+    "rr": 0.71,
+    "dist": 2.2,
+    "short": 0,
+    "flags": []
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9451,
+     "acc": 1.0,
+     "conf": 0.99,
+     "rr": 0.84,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9684,
+     "acc": 1.0,
+     "conf": 0.996,
+     "rr": 0.92,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9941,
+     "acc": 1.0,
+     "conf": 0.998,
+     "rr": 1.05,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 1,
+   "strength": 1.0,
+   "tech": {
+    "lufs": -16.2,
+    "tp": -2.4,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9938,
+    "acc": 1.0,
+    "conf": 0.997,
+    "rr": 1.05,
+    "dist": 0.33,
+    "short": 0,
+    "flags": []
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "谢谢。",
+    "check": "text",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "谢谢。",
+     "check": "text",
+     "sound": null,
+     "toneTarget": null,
+     "toneDetected": null,
+     "f0": null,
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  },
+  {
+   "key": "py-i-w",
+   "kind": "basics-py",
+   "before": {
+    "S": 0.8848,
+    "acc": 1.0,
+    "conf": 0.984,
+    "rr": 0.55,
+    "dist": 1.28,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "candidates": {
+    "0.5": {
+     "S": 0.9201,
+     "acc": 1.0,
+     "conf": 0.994,
+     "rr": 0.68,
+     "short": 0
+    },
+    "0.75": {
+     "S": 0.9266,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.7,
+     "short": 0
+    },
+    "1.0": {
+     "S": 0.9458,
+     "acc": 1.0,
+     "conf": 0.999,
+     "rr": 0.81,
+     "short": 0
+    }
+   },
+   "mode": "level",
+   "stretch": 1.0,
+   "al": 0,
+   "strength": 0.5,
+   "tech": {
+    "lufs": -16.1,
+    "tp": -2.5,
+    "clip": 0,
+    "click": false,
+    "cutStart": false,
+    "cutEnd": false
+   },
+   "after": {
+    "S": 0.9169,
+    "acc": 1.0,
+    "conf": 0.994,
+    "rr": 0.67,
+    "dist": 0.94,
+    "short": 0,
+    "flags": [
+     "nada_lemah"
+    ]
+   },
+   "whisper": {
+    "ok": true,
+    "transcript": "问。",
+    "check": "exact",
+    "via": "basics",
+    "full": {
+     "ok": true,
+     "transcript": "问。",
+     "check": "exact",
+     "sound": true,
+     "toneTarget": 4,
+     "toneDetected": 4,
+     "f0": {
+      "s": 4.88,
+      "e": 1.14,
+      "mn": 0.73,
+      "mx": 5.34,
+      "pmn": 0.72,
+      "mean": 2.91,
+      "frames": 37
+     },
+     "reason": null
+    }
+   },
+   "decision": "ganti",
+   "control": true
+  }
+ ]
+}

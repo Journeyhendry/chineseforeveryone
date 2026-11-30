@@ -2,18 +2,6 @@
  "version": 1,
  "issues": [
   {
-   "key": "word-L1-0001",
-   "kind": "word",
-   "text": "爱",
-   "transcript": "哎",
-   "carrierTranscript": "这个词是哎",
-   "x3Transcript": "哎,哎,哎。",
-   "check": "nada 3 bukan 4",
-   "tone": 3,
-   "pitchFixTried": true,
-   "attempts": 12
-  },
-  {
    "key": "word-L1-0004",
    "kind": "word",
    "text": "爸爸",
@@ -22,16 +10,6 @@
    "x3Transcript": "Baba,Baba,Baba。",
    "check": "beda",
    "attempts": 9
-  },
-  {
-   "key": "word-L1-0169",
-   "kind": "word",
-   "text": "家",
-   "transcript": "讲。",
-   "carrierTranscript": "这个词是叫",
-   "x3Transcript": "交,交,交。",
-   "check": "beda",
-   "attempts": 12
   },
   {
    "key": "word-L1-0227",
@@ -104,26 +82,6 @@
    "attempts": 12
   },
   {
-   "key": "word-L1-0423",
-   "kind": "word",
-   "text": "要",
-   "transcript": "以后。",
-   "carrierTranscript": "这个词是又",
-   "x3Transcript": "以后,以后,以后。",
-   "check": "beda",
-   "attempts": 12
-  },
-  {
-   "key": "word-L1-0529",
-   "kind": "word",
-   "text": "椅子",
-   "transcript": "义字。",
-   "carrierTranscript": "这个词是一字。",
-   "x3Transcript": "义字,义字,义字。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
    "key": "word-slow-L1-0046",
    "kind": "word-slow",
    "text": "吃",
@@ -132,46 +90,6 @@
    "x3Transcript": "音痴,音痴,音痴。",
    "check": "beda",
    "attempts": 12
-  },
-  {
-   "key": "word-slow-L1-0058",
-   "kind": "word-slow",
-   "text": "打电话",
-   "transcript": "你打的电话。",
-   "carrierTranscript": "这个词是带电话。",
-   "x3Transcript": "你打个电话,你打个电话,你打个电话。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0139",
-   "kind": "word-slow",
-   "text": "好吃",
-   "transcript": "您好,我吃。",
-   "carrierTranscript": "这个词是音后痴。",
-   "x3Transcript": "您好之,您好之,您好之。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0140",
-   "kind": "word-slow",
-   "text": "好看",
-   "transcript": "后看",
-   "carrierTranscript": "这个词是一后看。",
-   "x3Transcript": "以后看,以后看,以后看。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0142",
-   "kind": "word-slow",
-   "text": "好玩儿",
-   "transcript": "以后玩。",
-   "carrierTranscript": "这个词是以后文。",
-   "x3Transcript": "以后玩,以后玩,以后玩。",
-   "check": "beda",
-   "attempts": 9
   },
   {
    "key": "word-slow-L1-0511",
@@ -194,52 +112,12 @@
    "attempts": 9
   },
   {
-   "key": "word-slow-L1-0180",
-   "kind": "word-slow",
-   "text": "今年",
-   "transcript": "经年",
-   "carrierTranscript": "这个词是以不经年。",
-   "x3Transcript": "不经年,不经年,不经年。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
    "key": "word-slow-L1-0252",
    "kind": "word-slow",
    "text": "哪儿",
    "transcript": "音囊。",
    "carrierTranscript": "这个词是inner。",
    "x3Transcript": "音囊,音囊,音囊。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0253",
-   "kind": "word-slow",
-   "text": "哪些",
-   "transcript": "那些",
-   "carrierTranscript": "这个词是无那些。",
-   "x3Transcript": "宇纳西。",
-   "check": "beda",
-   "attempts": 3
-  },
-  {
-   "key": "word-slow-L1-0288",
-   "kind": "word-slow",
-   "text": "起床",
-   "transcript": "音器床。",
-   "carrierTranscript": "这个词是一气窗。",
-   "x3Transcript": "音气床,音气床,音气床。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0299",
-   "kind": "word-slow",
-   "text": "请问",
-   "transcript": "提请问。",
-   "carrierTranscript": "这个词是一庆问。",
-   "x3Transcript": "你请问,你请问,你请问。",
    "check": "beda",
    "attempts": 9
   },
@@ -252,16 +130,6 @@
    "x3Transcript": "烧烧烧烧",
    "check": "beda",
    "attempts": 12
-  },
-  {
-   "key": "word-slow-L1-0334",
-   "kind": "word-slow",
-   "text": "时间",
-   "transcript": "不识贱。",
-   "carrierTranscript": "这个词是不实践。",
-   "x3Transcript": "不实践,不实践,不实践。",
-   "check": "beda",
-   "attempts": 9
   },
   {
    "key": "word-slow-L1-0367",
@@ -294,16 +162,6 @@
    "attempts": 12
   },
   {
-   "key": "word-slow-L1-0373",
-   "kind": "word-slow",
-   "text": "晚饭",
-   "transcript": "问饭。",
-   "carrierTranscript": "这个词是问份。",
-   "x3Transcript": "午晚饭。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
    "key": "word-slow-L1-0374",
    "kind": "word-slow",
    "text": "晚上",
@@ -330,16 +188,6 @@
    "transcript": "一小时小事",
    "carrierTranscript": "这个词是一小时小事。",
    "x3Transcript": "音效时小声。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "word-slow-L1-0407",
-   "kind": "word-slow",
-   "text": "小学生",
-   "transcript": "校学生",
-   "carrierTranscript": "这个词是,一校学生",
-   "x3Transcript": "一校学生 一校学生 一校学生",
    "check": "beda",
    "attempts": 9
   },
@@ -372,14 +220,6 @@
    "x3Transcript": "一早上 一早上 一早上",
    "check": "beda",
    "attempts": 9
-  },
-  {
-   "key": "sentence-332881",
-   "kind": "sentence",
-   "text": "我的房间号是多少？",
-   "transcript": "我的房间耗时多少?",
-   "check": "beda",
-   "attempts": 5
   },
   {
    "key": "sentence-332889",
@@ -452,16 +292,6 @@
    "transcript": "我只有五十零日元。",
    "check": "beda",
    "attempts": 5
-  },
-  {
-   "key": "sentence-545888",
-   "kind": "sentence",
-   "text": "晚上好，你好吗？",
-   "transcript": "问声好,你好吗?",
-   "carrierTranscript": "这个词是,问生猴你好吗?",
-   "x3Transcript": "问声好你好吗?问声好你好吗?问声好你好吗?",
-   "check": "beda",
-   "attempts": 9
   },
   {
    "key": "sentence-622486",
@@ -642,26 +472,6 @@
    "attempts": 9
   },
   {
-   "key": "casual-c-u06-06",
-   "kind": "casual",
-   "text": "开吃",
-   "transcript": "开斥。",
-   "carrierTranscript": "这个词是开斥。",
-   "x3Transcript": "开翅,开翅,开翅。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "casual-c-u09-01",
-   "kind": "casual",
-   "text": "里头",
-   "transcript": "里头里。",
-   "carrierTranscript": "这个词是,力投力投。",
-   "x3Transcript": "里头里。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
    "key": "casual-c-u06-05",
    "kind": "casual",
    "text": "馋",
@@ -762,52 +572,12 @@
    "attempts": 9
   },
   {
-   "key": "casual-slow-c-u15-05",
-   "kind": "casual-slow",
-   "text": "唠叨",
-   "transcript": "金楼道",
-   "carrierTranscript": "这个词是一楼道。",
-   "x3Transcript": "金楼道,金楼道,金楼道。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "casual-slow-c-u08-07",
-   "kind": "casual-slow",
-   "text": "熬夜",
-   "transcript": "N-L-E",
-   "carrierTranscript": "这个词是Eloi。",
-   "x3Transcript": "N-L-E N-L-E N-L-E",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "casual-slow-c-u17-03",
-   "kind": "casual-slow",
-   "text": "打工",
-   "transcript": "一大公。",
-   "carrierTranscript": "这个词是一大功。",
-   "x3Transcript": "一大公,一大公,一大公。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
    "key": "casual-slow-c-u18-01",
    "kind": "casual-slow",
    "text": "扫码",
    "transcript": "寄手码。",
    "carrierTranscript": "这个词是一首吗?",
    "x3Transcript": "寄扫码。",
-   "check": "beda",
-   "attempts": 9
-  },
-  {
-   "key": "casual-slow-c-u19-03",
-   "kind": "casual-slow",
-   "text": "打游戏",
-   "transcript": "大游戏",
-   "carrierTranscript": "这个词是大游戏。",
-   "x3Transcript": "温大游戏。",
    "check": "beda",
    "attempts": 9
   },
@@ -872,14 +642,6 @@
    "kind": "dialog",
    "text": "嗯……有点儿大。有小一点儿的吗？",
    "transcript": "能有点大有小一点的吗?",
-   "check": "beda",
-   "attempts": 5
-  },
-  {
-   "key": "dialog-n-u21-04",
-   "kind": "dialog",
-   "text": "有。您再穿这件看看。",
-   "transcript": "呦,您再穿这件看看。",
    "check": "beda",
    "attempts": 5
   }

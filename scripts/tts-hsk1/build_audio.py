@@ -48,6 +48,14 @@ import tone  # noqa: E402
 AUDIO_DIR = ROOT / "public" / "audio" / "hsk1"
 ITEMS_FILE = ROOT / "data" / "hsk1" / "audio-items.json"
 ISSUES_FILE = ROOT / "data" / "hsk1" / "audio-issues.json"
+
+
+def issue_entry(key: str, e: dict) -> dict:
+    """Satu catatan audio-issues.json dari satu entri manifest yang gagal Whisper (kind dan text ada di entri manifest)."""
+    return {"key": key, "kind": e["kind"], "text": e["text"], "transcript": e["transcript"],
+            **{k: e[k] for k in ("carrierTranscript", "x3Transcript") if k in e},
+            "check": e["check"], **({"tone": e["tone"]} if "tone" in e else {}),
+            **({"pitchFixTried": True} if e.get("pitchFixTried") else {}), "attempts": e["attempts"]}
 SAMPLE_RATE = 24000
 MAX_ATTEMPTS = 3
 R3_EXTRA_ATTEMPTS = 3  # ronde 3: variasi sintesis tambahan untuk item yang tetap gagal
@@ -103,6 +111,18 @@ def read_items() -> list[dict]:
 def read_manifest() -> dict:
     p = AUDIO_DIR / "manifest.json"
     return load_json(p) if p.exists() else {"files": {}}
+
+
+def version_and_tuning(prev: dict, files: dict) -> tuple[int, dict | None]:
+    """Versi manifest (dipakai browser untuk cache-busting) tidak boleh turun: naik 1 bila isi file berubah (entri berubah,
+    ditambah, atau dibuang), selain itu tetap. Blok `tuning` task 4c dibawa dari manifest lama; `replaced` dihitung ulang."""
+    ver = prev.get("version", 1)
+    if prev.get("files") != files:
+        ver += 1
+    tuning = prev.get("tuning")
+    if tuning is not None:
+        tuning = {**tuning, "replaced": sum(1 for e in files.values() if e.get("tuning"))}
+    return ver, tuning
 
 
 def todo_items(items: list[dict], ck: "check.Checker | None" = None) -> list[tuple[dict, str]]:
@@ -719,8 +739,9 @@ def cmd_merge(args):
             m = f"{e['check']}/{e.get('via', 'plain')}" + ("/pitchFixed" if e.get("pitchFixed") else "")
             methods[m] = methods.get(m, 0) + 1
     pitch_fixed = sum(1 for e in files.values() if e.get("pitchFixed"))
+    version, tuning = version_and_tuning(read_manifest(), files)
     manifest = {
-        "version": 1,
+        "version": version,
         "settingsVersion": doc["settingsVersion"],
         "format": {"codec": "mp3", "channels": 1, "bitrate": "64k", "sampleRate": SAMPLE_RATE, "lufs": -16},
         "voices": voices,
@@ -730,11 +751,13 @@ def cmd_merge(args):
                     "byKind": {k: by_kind[k] for k in hsk1_items.KINDS}, "byMethod": dict(sorted(methods.items()))},
         "files": {it["key"]: files[it["key"]] for it in items if it["key"] in files},
     }
+    if tuning is not None:
+        manifest["tuning"] = tuning
     dump_json(AUDIO_DIR / "manifest.json", manifest, indent=1)
 
     # Indeks ringkas untuk website: teks -> berkas (tanpa .mp3), dimuat malas.
     # Urutan prioritas P3: kata > ungkapan > kalimat > dialog; L3 hanya dialog laki-laki.
-    idx: dict = {"v": 1, "P3": {}, "L3": {}, "slow": {}}
+    idx: dict = {"v": version, "P3": {}, "L3": {}, "slow": {}}
     order = {"word": 0, "casual": 1, "sentence": 2, "dialog": 3}
     for it in sorted((i for i in items if i["key"] in files and i["kind"] in order), key=lambda i: order[i["kind"]]):
         tbl = idx[it["voice"]]
@@ -744,14 +767,7 @@ def cmd_merge(args):
             idx["slow"].setdefault(it["text"], mp3_rel(it)[:-4])
     dump_json(AUDIO_DIR / "index.json", idx, indent=None)
 
-    issues = []
-    for it in items:
-        e = files.get(it["key"])
-        if e and not e["ok"]:
-            issues.append({"key": it["key"], "kind": it["kind"], "text": it["text"], "transcript": e["transcript"],
-                           **{k: e[k] for k in ("carrierTranscript", "x3Transcript") if k in e},
-                           "check": e["check"], **({"tone": e["tone"]} if "tone" in e else {}),
-                           **({"pitchFixTried": True} if e.get("pitchFixTried") else {}), "attempts": e["attempts"]})
+    issues = [issue_entry(it["key"], files[it["key"]]) for it in items if it["key"] in files and not files[it["key"]]["ok"]]
     dump_json(ISSUES_FILE, {"version": 1, "issues": issues})
 
     log(f"[merge] Whisper lolos {passed}/{total}; kata (300, normal) {wp}/{wt}; nada diluruskan {pitch_fixed}; masalah {len(issues)}")

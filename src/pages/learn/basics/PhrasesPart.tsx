@@ -4,6 +4,8 @@ import { splitSyllables } from '../../../lib/pinyin'
 import { useSettings } from '../../../lib/settings-context'
 import { ToneHanzi, TonePinyin } from '../parts'
 import { AudioNote, PlayIconButton, SoundTile } from './common'
+import { SCENE_LINKS, SceneButton } from './SceneLink'
+import { phraseLink } from '../../../lib/basics-scenes'
 
 export function PhrasesPart({ data }: { data: BasicsData }) {
   const t = useT()
@@ -25,7 +27,7 @@ export function PhrasesPart({ data }: { data: BasicsData }) {
         </h2>
         <ul className="number-grid">
           {d.numbers.map((n) => (
-            <li key={n.audioId}>
+            <li key={n.audioId} className="number-item">
               <SoundTile item={n} label={`${n.value}: ${n.hanzi} ${n.pinyin}`} className="sound-tile-word number-tile">
                 <span className="number-value" aria-hidden="true">
                   {n.value}
@@ -34,6 +36,16 @@ export function PhrasesPart({ data }: { data: BasicsData }) {
                 <TonePinyin pinyin={n.pinyin} className="sound-pinyin" />
                 <span className="sound-meaning">{n.meaning[lang]}</span>
               </SoundTile>
+              <SceneButton
+                link={phraseLink(SCENE_LINKS.numbers, n)}
+                short
+                label={`${n.value}: ${n.hanzi} ${n.pinyin}`}
+                title={
+                  <>
+                    <span lang="zh-CN">{n.hanzi}</span> <span lang="zh-Latn-pinyin">{n.pinyin}</span> · {n.value}
+                  </>
+                }
+              />
             </li>
           ))}
         </ul>
@@ -55,6 +67,16 @@ export function PhrasesPart({ data }: { data: BasicsData }) {
                 <span>{g.use[lang]}</span>
               </div>
               <PlayIconButton item={g} label={`${g.hanzi} ${g.pinyin}`} />
+              <SceneButton
+                link={phraseLink(SCENE_LINKS.greetings, g)}
+                label={`${g.hanzi} ${g.pinyin}`}
+                className="greet-scene"
+                title={
+                  <>
+                    <span lang="zh-CN">{g.hanzi}</span> <span lang="zh-Latn-pinyin">{g.pinyin}</span> · {g.meaning[lang]}
+                  </>
+                }
+              />
             </li>
           ))}
         </ul>

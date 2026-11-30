@@ -147,7 +147,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p m2
-          if [ "${{ matrix.shard }}" = "0" ]; then
+          # 25 pasangan pemilik hanya diukur sebelum ronde 3 diterapkan (label r3/only_pairs): "sesudah" = file yang pemilik dengar
+          if [ "${{ matrix.shard }}" = "0" ] && [ "${{ inputs.label }}" != "r3-after" ]; then
             python scripts/tts-hsk1/tone_m2.py run --set pairs --out m2/pairs.json --dump m2/pairs-dump.json
             python scripts/tts-hsk1/tone_score.py pairs --out m2/pairs-old.json
           fi

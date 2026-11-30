@@ -37,6 +37,7 @@ Diperbarui oleh setiap sesi kerja. Format: `- [x] Task — tanggal — model —
 - [x] 9 · Kamus + Sumber + lapor salah — 2026-11-23 — Sonnet (diperiksa Opus, 1 kali perbaikan kecil) — cari lewat huruf/pinyin (dengan/tanpa tanda nada, angka nada, ü/v)/arti ID/EN, halaman detail kata + tautan ke unit, halaman `#/sumber` dari CREDITS.md, tombol "Lapor salah" (kamus & kenalan kata) membuka GitHub Issue terisi; axe lolos terang & gelap, tanpa scroll samping di 375 px
 - [x] 5c · Tata letak layar lebar — 2026-11-25 — Haiku (diperiksa sendiri) — isi lebar lentur (maks 1600 px, di tengah) mengisi 1366/1920/2560 tanpa ruang kosong besar di kanan; menu samping sticky penuh tinggi (perbaikan `inset`); kartu adegan kenalan kata sama lebar; soal nada 4 sebaris dari lebar isi 880 px, 2x2 di sempit; game hub melebar; axe 0 pelanggaran terang & gelap; tanpa scroll samping di 375 px
 - [ ] 11 · Pelajaran kecil + ujian acak + kelulusan level (v1, sebelum rilis) — disetujui pemilik 2026-11-30 17:08 WIB; PRD `docs/tasks/task-11.md`; cabang `task-11`; stage A model pelajaran+migrasi progres, B alur pelajaran, C bank soal + ujian acak, D peta jalur, E kelulusan level; siap diambil
+  - [ ] 11 stage A · model pelajaran kecil + migrasi progres — **SEDANG DIKERJAKAN (mulai 2026-11-30 10:12 UTC)**
 - [ ] 10 · Pengecekan akhir + rilis v1 (menunggu: 11, 6c stage 3, 4c final; pemilik harus mendengar samples-tone.html dulu)
 
 ## Butuh pemilik

@@ -180,7 +180,7 @@ def improves(after: dict | None, before: dict | None, gain: float = M2_GAIN, mos
 # --------------------------------------------------------------------------
 
 class M2:
-    def __init__(self, repo: str = MODEL_REPO):
+    def __init__(self, repo: str = MODEL_REPO, require_mos: bool = False):
         import torch
         import torchaudio
         from huggingface_hub import snapshot_download
@@ -201,11 +201,20 @@ class M2:
         self.dump: dict | None = None
         self.mos = None
         if os.environ.get("M2_MOS", "1") == "1":
-            try:  # UTMOS22 (SpeechMOS, MIT): penduga kealamian suara terlatih, juga bukan templat penyetel
-                self.mos = torch.hub.load(f"tarepan/SpeechMOS:{MOS_REV}", "utmos22_strong", trust_repo=True).eval()
-                log(f"[m2] UTMOS tarepan/SpeechMOS:{MOS_REV} dimuat")
-            except Exception as e:  # noqa: BLE001
-                log(f"[m2] UTMOS tidak dimuat: {type(e).__name__}: {e}")
+            import time
+
+            for attempt in range(4):
+                try:  # UTMOS22 (SpeechMOS, MIT): penduga kealamian suara terlatih, juga bukan templat penyetel
+                    # skip_validation: tanpa panggilan API GitHub (batas laju 403 bila banyak shard memuat bersamaan)
+                    self.mos = torch.hub.load(f"tarepan/SpeechMOS:{MOS_REV}", "utmos22_strong", trust_repo=True,
+                                              skip_validation=True).eval()
+                    log(f"[m2] UTMOS tarepan/SpeechMOS:{MOS_REV} dimuat")
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log(f"[m2] UTMOS tidak dimuat (percobaan {attempt + 1}): {type(e).__name__}: {e}")
+                    time.sleep(20 * (attempt + 1))
+            if self.mos is None and require_mos:
+                raise RuntimeError("UTMOS wajib untuk gerbang ronde 3 tetapi tidak bisa dimuat")
 
     def naturalness(self, x: np.ndarray) -> float | None:
         if self.mos is None:
@@ -339,7 +348,9 @@ def group_summary(files: dict) -> dict:
     syl = [s for v in ok for s in v.get("syl", []) if s[1] is not None]
     neu = [s for s in syl if s[0] == 5]
     t14 = [s for s in syl if s[0] in (1, 2, 3, 4)]
+    mos = [v["mos"] for v in files.values() if v.get("mos") is not None]
     return {"files": len(files), "scored": len(ok), "m2": round(float(np.mean([v["m2"] for v in ok])), 4) if ok else None,
+            "mos": round(float(np.mean(mos)), 3) if mos else None,
             "sylAcc": round(sum(1 for s in syl if s[2] == s[0]) / len(syl), 4) if syl else None,
             "acc14": round(sum(1 for s in t14 if s[2] == s[0]) / len(t14), 4) if t14 else None,
             "neuSyl": len(neu), "neuPost": round(float(np.mean([s[1] for s in neu])), 4) if neu else None,

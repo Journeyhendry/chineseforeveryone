@@ -605,7 +605,7 @@ def cmd_shard(a):
     if r3:
         import tone_m2
 
-        m2 = tone_m2.M2()
+        m2 = tone_m2.M2(require_mos=True)
         if a.collection == "basics" and any(k in STUBBORN for k in plan):
             natives = load_natives(env, ctx)
     results, t0 = [], time.time()

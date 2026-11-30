@@ -4,6 +4,8 @@ import type { BasicsData, Composition, Radical } from '../../../lib/basics'
 import { useSettings } from '../../../lib/settings-context'
 import { TonePinyin } from '../parts'
 import { AudioNote, PlayIconButton, SoundTile } from './common'
+import { SCENE_LINKS, SceneButton } from './SceneLink'
+import { radicalLink } from '../../../lib/basics-scenes'
 
 export function RadicalsPart({ data }: { data: BasicsData }) {
   const t = useT()
@@ -51,6 +53,7 @@ function RadicalCard({ r }: { r: Radical }) {
   const lang = useSettings().settings.lang
   const [sel, setSel] = useState<number | null>(null)
   const ex = sel === null ? null : r.examples[sel]
+  const link = radicalLink(SCENE_LINKS.radicals, r)
   return (
     <li className="radical-card">
       <div className="radical-head">
@@ -93,6 +96,21 @@ function RadicalCard({ r }: { r: Radical }) {
           <span className="muted">{t('basics.radicals.tapHint')}</span>
         )}
       </p>
+      {link ? (
+        <SceneButton
+          link={link}
+          label={t('basics.scene.charInWord', { char: link.hanzi, word: link.word })}
+          className="radical-scene"
+          title={
+            <>
+              <span lang="zh-CN">
+                {r.radical} → {link.hanzi}
+              </span>{' '}
+              {t('basics.scene.inWord')} <span lang="zh-CN">{link.word}</span>
+            </>
+          }
+        />
+      ) : null}
     </li>
   )
 }

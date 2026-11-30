@@ -4,7 +4,7 @@
 // data/basics/scene-dialogs.json -> dialog 4 salam yang bukan entri kata (adegan B0-... di data/basics/scenes.json)
 // public/data/basics/scene-lines.json (npm run build:basics-scenes) -> kalimat/dialog semua adegan yang ditautkan,
 //   dimuat lewat fetch hanya saat adegan pertama kali dibuka.
-// Fungsi di sini murni (tanpa akses file), dipakai UI, skrip, dan tes.
+// Fungsi di sini murni (tanpa akses file), dipakai UI, skrip, dan tes. Pemuat UI ada di src/pages/learn/basics/SceneLink.tsx.
 import type { Speaker, UnitData, WordDialog, WordSentence } from './lesson-types.ts'
 import type { BasicsData, Greeting, NumberItem, Radical } from './basics.ts'
 
@@ -96,7 +96,7 @@ export function buildSceneLines(links: SceneLinksFile, dialogs: BasicsDialogsFil
   const basics = new Map(dialogs.entries.map((e) => [e.wordId, e]))
   const scenes: Record<string, SceneLine> = {}
   const used: Record<string, Speaker> = {}
-  const useSpeaker = (id: string | null, from: Record<string, Speaker>) => {
+  const addSpeaker = (id: string | null, from: Record<string, Speaker>) => {
     if (!id) return
     const sp = from[id]
     if (!sp) throw new Error(`speaker ${id} unknown`)
@@ -107,16 +107,16 @@ export function buildSceneLines(links: SceneLinksFile, dialogs: BasicsDialogsFil
     const b = basics.get(link.sceneId)
     if (b) {
       scenes[link.sceneId] = { word: b.hanzi, sentence: b.sentence, dialog: b.dialog }
-      useSpeaker(b.sentence.speaker, speakers)
-      for (const l of b.dialog.lines) useSpeaker(l.who, speakers)
+      addSpeaker(b.sentence.speaker, speakers)
+      for (const l of b.dialog.lines) addSpeaker(l.who, speakers)
       continue
     }
     const hit = words.get(link.sceneId)
     if (!hit) throw new Error(`scene link ${link.hanzi} -> ${link.sceneId}: no such word or basics dialog`)
     if (!hit.w.sentence) throw new Error(`scene link ${link.hanzi} -> ${link.sceneId}: word has no sentence`)
     scenes[link.sceneId] = { word: hit.w.hanzi, sentence: hit.w.sentence, dialog: hit.w.dialog }
-    useSpeaker(hit.w.sentence.speaker, hit.speakers)
-    for (const l of hit.w.dialog?.lines ?? []) useSpeaker(l.who, hit.speakers)
+    addSpeaker(hit.w.sentence.speaker, hit.speakers)
+    for (const l of hit.w.dialog?.lines ?? []) addSpeaker(l.who, hit.speakers)
   }
   const file: SceneLinesFile = { version: 1, speakers: sortKeys(used), scenes: sortKeys(scenes) }
   return `${JSON.stringify(file, null, 2)}\n`
@@ -161,20 +161,4 @@ export function checkSceneLinks(links: SceneLinksFile, basics: BasicsData, scene
     }
   }
   return errors
-}
-
-// ---------------------------------------------------------------- pemuat (UI)
-
-let linesCache: Promise<SceneLinesFile> | null = null
-
-/** Kalimat/dialog adegan Tahap 0; dimuat sekali, saat adegan pertama dibuka. */
-export function loadSceneLines(): Promise<SceneLinesFile> {
-  if (!linesCache) {
-    linesCache = fetch(`${import.meta.env.BASE_URL}data/basics/scene-lines.json`).then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`)
-      return r.json() as Promise<SceneLinesFile>
-    })
-    linesCache.catch(() => (linesCache = null))
-  }
-  return linesCache
 }

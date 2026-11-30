@@ -392,6 +392,7 @@ def test_tone_model_features_have_no_label_leak_and_fixed_size():
 
 
 def test_tone_model_loso_verification_and_threshold():
+    pytest.importorskip("sklearn")
     import tone_model as tm
 
     rows = _toy_rows()

@@ -11,6 +11,8 @@ export interface DataSet {
   dialogs: { id: string; unit: string; lines: { tokens: { wordId?: string; casualId?: string }[] }[] }[]
   visuals: { wordId: string; pairWordId?: string }[]
   scenes: { wordId: string; unitId: string }[]
+  /** data/basics/scenes.json (task 6c stage 5): Tahap 0 greeting scenes that are not word entries (ids B0-...) */
+  basicsScenes: { wordId: string; unitId: string }[]
   /** public/data/hsk1/index.json */
   lessonIndex: { units: { id: string; order: number; wordCount: number }[] }
   /** public/data/hsk1/units/<id>.json, by file name without .json */
@@ -117,9 +119,16 @@ export function checkDataLinks(d: DataSet): string[] {
     if ((file.dialog?.id ?? null) !== (dialog?.id ?? null)) errors.push(`${at}: dialog ${file.dialog?.id ?? 'none'} but dialogs.json has ${dialog?.id ?? 'none'}`)
   }
   for (const name of Object.keys(d.lessonUnits)) if (!unitIds.has(name)) errors.push(`public/data/hsk1/units/${name}.json: no such unit in units.json`)
-  for (const id of d.sceneIndexIds) word('public/art/scenes/index.json', id)
-  const sceneIds = new Set(d.scenes.map((s) => s.wordId))
-  if (d.sceneIndexIds.join() !== d.scenes.map((s) => s.wordId).join() || sceneIds.size !== d.sceneIndexIds.length) errors.push('public/art/scenes/index.json: differs from scenes.json')
+  const basicsIds = new Set(d.basicsScenes.map((s) => s.wordId))
+  for (const s of d.basicsScenes) {
+    if (!/^B0-[a-z]+$/.test(s.wordId) || wordIds.has(s.wordId)) errors.push(`data/basics/scenes.json ${s.wordId}: id must be B0-<name> and not a word id`)
+    if (s.unitId !== 'basics') errors.push(`data/basics/scenes.json ${s.wordId}: unitId must be basics`)
+  }
+  for (const id of dupes(d.basicsScenes.map((s) => s.wordId))) errors.push(`data/basics/scenes.json: two scenes for ${id}`)
+  for (const id of d.sceneIndexIds) if (!basicsIds.has(id)) word('public/art/scenes/index.json', id)
+  // index.json = the HSK 1 scenes, then the Tahap 0 scenes
+  const expectedIndex = [...d.scenes, ...d.basicsScenes].map((s) => s.wordId)
+  if (d.sceneIndexIds.join() !== expectedIndex.join() || new Set(expectedIndex).size !== d.sceneIndexIds.length) errors.push('public/art/scenes/index.json: differs from scenes.json')
   const have = new Set(d.hanziChars)
   for (const w of d.words) for (const ch of w.chars) if (!have.has(ch)) errors.push(`public/hanzi: no stroke file for ${ch} (${w.id} ${w.hanzi})`)
 

@@ -236,7 +236,7 @@ describe('cadangan', () => {
     expect(r.progress).toEqual(normalizeProgress(oldProgress))
     expect(r.settings).toEqual({ ...DEFAULT_SETTINGS, lang: 'en', showPinyin: false, voiceSpeed: 0.75, theme: 'dark', dailyGoal: 30 })
     const lessons = ['u01', 'u02', 'u03', 'u04'].reduce((n, u) => n + MINI_LESSON_INDEX[u].length, 0)
-    expect(r.summary).toEqual({ unitsDone: 4, wordsTracked: 3, wordsMastered: 1, bestStreak: 6, lessonsDone: lessons, unitsGold: 1, exportedAt: '2026-11-28T12:00:00.000Z' })
+    expect(r.summary).toEqual({ unitsDone: 4, wordsTracked: 3, wordsMastered: 1, bestStreak: 6, lessonsDone: lessons, unitsGold: 1, levelsPassed: 0, exportedAt: '2026-11-28T12:00:00.000Z' })
   })
 
   it('v2 bolak-balik sama persis', () => {

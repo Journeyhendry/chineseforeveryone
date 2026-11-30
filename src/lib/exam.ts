@@ -5,7 +5,7 @@
 // di ujian terakhir dihindari selama bank masih cukup; satu kata sebisanya hanya sekali; jenis soal diratakan.
 // Tanpa suara: soal dengar (audio-hanzi) tidak dipakai.
 import { mulberry32, shuffle } from './quiz.ts'
-import type { BankKind, BankQuestion } from './question-bank.ts'
+import type { BankQuestion } from './question-bank.ts'
 
 export const EXAM_LENGTH = 15
 /** Bagian maksimum soal pengulangan dari unit sebelumnya. */
@@ -24,13 +24,21 @@ const usable = (q: BankQuestion, audio: boolean) => audio || q.kind !== 'audio-h
  * Pilih `n` soal dari `pool` dengan aturan (urut kepentingan): bukan soal terakhir (`avoid`), kata belum dipakai,
  * unit sumber yang paling jarang (tes loncat / pengulangan), jenis yang paling jarang; seri diacak.
  */
-export function pickBalanced(pool: readonly BankQuestion[], n: number, rng: () => number, avoid: ReadonlySet<string> = new Set(), usedWords: Set<string> = new Set()): BankQuestion[] {
+/** Yang dibutuhkan pickBalanced dari sebuah soal (soal HSK 1, atau soal Tahap 0 yang dibungkus: unit = bagian). */
+export interface Pickable {
+  id: string
+  unit: string
+  kind: string
+  wordId: string
+}
+
+export function pickBalanced<Q extends Pickable>(pool: readonly Q[], n: number, rng: () => number, avoid: ReadonlySet<string> = new Set(), usedWords: Set<string> = new Set()): Q[] {
   const rest = shuffle(pool, rng)
-  const kinds = new Map<BankKind, number>()
+  const kinds = new Map<string, number>()
   const units = new Map<string, number>()
-  const out: BankQuestion[] = []
+  const out: Q[] = []
   while (out.length < n && rest.length > 0) {
-    const score = (q: BankQuestion) => (avoid.has(q.id) ? 10_000 : 0) + (usedWords.has(q.wordId) ? 1_000 : 0) + (units.get(q.unit) ?? 0) * 10 + (kinds.get(q.kind) ?? 0)
+    const score = (q: Q) => (avoid.has(q.id) ? 10_000 : 0) + (usedWords.has(q.wordId) ? 1_000 : 0) + (units.get(q.unit) ?? 0) * 10 + (kinds.get(q.kind) ?? 0)
     let best = 0
     for (let i = 1; i < rest.length; i++) if (score(rest[i]) < score(rest[best])) best = i
     const q = rest.splice(best, 1)[0]
@@ -55,9 +63,9 @@ export function shuffleChoices(q: BankQuestion, rng: () => number): BankQuestion
 }
 
 /** Urutan akhir: diacak, lalu sebisanya tidak ada dua soal berjenis sama berurutan. */
-function order(qs: BankQuestion[], rng: () => number): BankQuestion[] {
+export function order<Q extends { kind: string }>(qs: Q[], rng: () => number): Q[] {
   const rest = shuffle(qs, rng)
-  const out: BankQuestion[] = []
+  const out: Q[] = []
   while (rest.length) {
     const prev = out[out.length - 1]
     const i = rest.findIndex((q) => q.kind !== prev?.kind)

@@ -96,8 +96,20 @@ describe('parseLearnRoute', () => {
       { screen: 'practice', unitId: 'u01' },
       { screen: 'lesson', unitId: 'u09', n: 2 },
       { screen: 'skip', unitId: 'u04' },
+      { screen: 'level', level: 'hsk1' },
+      { screen: 'level', level: 'basics' },
     ] as const
     for (const r of routes) expect(learn(learnHref(r))).toEqual(r)
+  })
+
+  it('ujian kelulusan level', () => {
+    expect(learn('#/belajar/ujian-level/hsk1')).toEqual({ screen: 'level', level: 'hsk1' })
+    expect(learn('#/belajar/ujian-level/tahap-0')).toEqual({ screen: 'level', level: 'basics' })
+    expect(learn('#/belajar/ujian-level/HSK1')).toEqual({ screen: 'level', level: 'hsk1' })
+    expect(learn('#/belajar/ujian-level')).toEqual({ screen: 'notfound' })
+    expect(learn('#/belajar/ujian-level/hsk2')).toEqual({ screen: 'notfound' })
+    expect(learn('#/belajar/ujian-level/basics')).toEqual({ screen: 'notfound' })
+    expect(learn('#/belajar/ujian-level/hsk1/x')).toEqual({ screen: 'notfound' })
   })
 })
 

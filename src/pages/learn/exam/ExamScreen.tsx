@@ -9,6 +9,7 @@ import { localDay } from '../../../lib/dates'
 import { drawExam, EXAM_LENGTH } from '../../../lib/exam'
 import { recordAnswers } from '../../../lib/leitner'
 import { lessonOfWord } from '../../../lib/lesson-list'
+import { levelState } from '../../../lib/level'
 import type { LessonIndex, LessonUnitInfo, LessonWord } from '../../../lib/lessons'
 import { isUnitGold, isUnitUnlocked, recordExamOutcome, SKIP_PASS, starsFor } from '../../../lib/progress'
 import type { BankQuestion } from '../../../lib/question-bank'
@@ -144,6 +145,8 @@ function ExamResultView({ index, info, data, r, onRetake }: { index: LessonIndex
   const progress = useProgress()
   const nextUnit = index.units.find((u) => u.order === info.order + 1)
   const nextOpen = nextUnit ? isUnitUnlocked(nextUnit, index.units, progress) : false
+  // Semua unit tuntas dan ujian kelulusan HSK 1 belum lulus -> tawarkan ujiannya (stage E).
+  const levelOpen = pass && levelState(progress, 'hsk1', index.units) === 'open'
 
   // Soal yang salah, satu per kata, masing-masing dengan pelajaran yang memuat kata itu.
   const missedWords = useMemo(() => {
@@ -174,6 +177,7 @@ function ExamResultView({ index, info, data, r, onRetake }: { index: LessonIndex
     e.preventDefault()
     if (!pass) go(relearnHref)
     else if (nextUnit && nextOpen) go(learnHref({ screen: 'unit', unitId: nextUnit.id }))
+    else if (levelOpen) go(learnHref({ screen: 'level', level: 'hsk1' }))
   })
 
   const message = gold ? t('exam.goldMsg') : pass ? (nextUnit ? t('exam.passMsg', { pct: pct(score) }) : t('exam.passMsgLast', { pct: pct(score) })) : t('exam.failMsg', { pct: pct(score), pass: pct(SKIP_PASS) })
@@ -202,6 +206,10 @@ function ExamResultView({ index, info, data, r, onRetake }: { index: LessonIndex
           <a className="btn btn-big" href={learnHref({ screen: 'unit', unitId: nextUnit.id })}>
             {t('learn.result.nextUnit')}
             <span className="sr-only">: {nextUnit.title[lang]}</span>
+          </a>
+        ) : levelOpen ? (
+          <a className="btn btn-big" href={learnHref({ screen: 'level', level: 'hsk1' })}>
+            {t('level.cta.hsk1')}
           </a>
         ) : null
       ) : (

@@ -5,6 +5,7 @@ import { waitForAudio } from '../../../lib/audio'
 import { BASICS_PARTS, loadBasics, nextPart, type AudioItem, type BasicsData, type BasicsPart } from '../../../lib/basics'
 import { loadBasicsAudio } from '../../../lib/basics-audio'
 import { buildBasicsQuiz, type BQuestion } from '../../../lib/basics-quiz'
+import { levelState } from '../../../lib/level'
 import { basicsDoneCount, recordBasicsResult, starsFor } from '../../../lib/progress'
 import { learnHref, type LearnRoute } from '../../../lib/router'
 import { useSettings } from '../../../lib/settings-context'
@@ -12,6 +13,7 @@ import { updateProgress, useDocumentTitle, useFocusOnChange, useProgress, useRes
 import { BackLink, LoadState, Stars } from '../parts'
 import { ResultScreen } from '../ResultScreen'
 import { BasicsQuizRunner, type BasicsQuizResult } from './BasicsQuiz'
+import { BasicsLevelEntry } from '../level/LevelEntry'
 import { PartNav } from './common'
 import { PhrasesPart } from './PhrasesPart'
 import { PinyinPart } from './PinyinPart'
@@ -103,6 +105,7 @@ function BasicsHome() {
       </header>
       <section className="card" aria-label={t('basics.home.partsLabel')}>
         <PartList />
+        <BasicsLevelEntry />
       </section>
     </div>
   )
@@ -210,6 +213,9 @@ function BasicsResult({ part, result, onRetry }: { part: BasicsPart; result: Bas
     updateProgress((p) => recordBasicsResult(p, part, score, new Date()))
   }, [part, score])
   const next = nextPart(part)
+  const progress = useProgress()
+  // Semua bagian selesai dan ujian kelulusan Tahap 0 belum lulus -> tawarkan ujiannya (stage E).
+  const levelOpen = levelState(progress, 'basics', []) === 'open'
   const message = stars === 3 ? t('basics.result.msg3') : stars >= 1 ? t('basics.result.msgPass') : t('basics.result.msg0')
   const wrongItems = result.wrong.map((q, i) => ({
     key: `${i}`,
@@ -237,6 +243,11 @@ function BasicsResult({ part, result, onRetry }: { part: BasicsPart; result: Bas
           {t('basics.result.toUnit1')}
         </a>
       )}
+      {levelOpen ? (
+        <a className="btn btn-orange" href={learnHref({ screen: 'level', level: 'basics' })}>
+          {t('level.cta.basics')}
+        </a>
+      ) : null}
       <button type="button" className="btn btn-purple" onClick={onRetry}>
         {t('learn.result.retry')}
       </button>

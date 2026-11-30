@@ -1,5 +1,6 @@
 // Cadangan progres: file JSON yang diunduh murid dan dipulihkan di browser lain.
 // Versi 2 (task 11) membawa progres v2; file versi 1 tetap dibaca (progresnya dimigrasi di normalizeProgress).
+// Kolom `levels` (stage E, lencana level) ikut di dalam progres; file tanpa kolom itu tetap valid (versi tidak naik).
 import { localDay } from './dates.ts'
 import { isMastered } from './leitner.ts'
 import { normalizeProgress, type Progress } from './progress.ts'
@@ -26,6 +27,8 @@ export interface BackupSummary {
   /** Task 11: pelajaran kecil selesai & unit emas. */
   lessonsDone: number
   unitsGold: number
+  /** Task 11 stage E: level yang sudah lulus ujian kelulusan (lencana). */
+  levelsPassed: number
   /** ISO, atau null bila tanggal di file tidak terbaca. */
   exportedAt: string | null
 }
@@ -51,6 +54,7 @@ export function summarize(progress: Progress, exportedAt: string | null): Backup
     bestStreak: progress.streak?.best ?? 0,
     lessonsDone: Object.keys(progress.lessons ?? {}).length,
     unitsGold: Object.values(progress.exams ?? {}).filter((e) => e.gold === true).length,
+    levelsPassed: Object.values(progress.levels ?? {}).filter((l) => l?.passedAt !== undefined).length,
     exportedAt,
   }
 }

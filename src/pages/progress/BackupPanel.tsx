@@ -127,6 +127,7 @@ export function BackupPanel() {
             <li>{t('backup.sum.tracked', { n: s.wordsTracked })}</li>
             <li>{t('backup.sum.mastered', { n: s.wordsMastered })}</li>
             <li>{t('backup.sum.streak', { n: s.bestStreak })}</li>
+            {s.levelsPassed > 0 ? <li>{t('backup.sum.levels', { n: s.levelsPassed })}</li> : null}
           </ul>
           <p className="backup-warn">{t('backup.warn')}</p>
           <div className="row-actions">

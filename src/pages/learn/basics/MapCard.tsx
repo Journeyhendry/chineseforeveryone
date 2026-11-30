@@ -5,6 +5,7 @@ import { basicsDoneCount } from '../../../lib/progress'
 import { learnHref } from '../../../lib/router'
 import { useProgress } from '../hooks'
 import { Stars } from '../parts'
+import { BasicsLevelEntry } from '../level/LevelEntry'
 import './map-card.css'
 
 const partNo = (i: number) => i + 1
@@ -61,6 +62,7 @@ export function BasicsMapCard() {
           <span className="sr-only">: {t(`basics.part.${first}.title`)}</span>
         </a>
       ) : null}
+      <BasicsLevelEntry />
     </section>
   )
 }

@@ -8,7 +8,7 @@
 // - Di unit terbuka yang belum tuntas: pelajaran 1 terbuka; pelajaran n+1 terbuka setelah pelajaran n selesai
 //   (>= 1 bintang); ujian terbuka setelah semua pelajaran unit itu selesai (atau bila ujian pernah dicoba).
 // - Unit terkunci: semua pelajaran dan ujiannya terkunci (bisa dibuka lewat tes loncat).
-import { isExamPassed, isLessonDone, isUnitDone, isUnitGold, isUnitUnlocked, type Progress, type Stars, type UnitRef } from './progress.ts'
+import { isExamPassed, isLessonDone, isLevelPassed, isUnitDone, isUnitGold, isUnitUnlocked, type Progress, type Stars, type UnitRef } from './progress.ts'
 import type { LessonIndex } from './mini-lessons.ts'
 
 export type ClearedBy = 'exam' | 'legacy' | 'skip'
@@ -42,6 +42,8 @@ export interface UnitPath<T extends UnitRef = UnitRef> {
 export type NextStep =
   | { kind: 'lesson'; unitId: string; n: number; lessonId: string }
   | { kind: 'exam'; unitId: string }
+  /** Semua unit HSK 1 tuntas, ujian kelulusan HSK 1 belum lulus (stage E). */
+  | { kind: 'level'; level: 'hsk1' }
   | { kind: 'done' }
 
 const byOrder = <T extends UnitRef>(units: readonly T[]) => [...units].sort((a, b) => a.order - b.order)
@@ -83,7 +85,8 @@ export function canOpenExam(p: Progress, unit: UnitRef, units: readonly UnitRef[
 
 /**
  * Langkah berikutnya: unit pertama (urut) yang belum tuntas -> pelajaran pertama yang belum selesai, atau ujiannya.
- * Unit sesudah unit tuntas selalu terbuka, jadi langkah ini selalu bisa dibuka. Semua tuntas -> done.
+ * Unit sesudah unit tuntas selalu terbuka, jadi langkah ini selalu bisa dibuka. Semua tuntas -> ujian kelulusan HSK 1
+ * (bila belum lulus), lalu done.
  */
 export function nextStep(p: Progress, units: readonly UnitRef[], lessons: LessonIndex): NextStep {
   for (const u of byOrder(units)) {
@@ -94,7 +97,7 @@ export function nextStep(p: Progress, units: readonly UnitRef[], lessons: Lesson
     if (i >= 0) return { kind: 'lesson', unitId: u.id, n: i + 1, lessonId: ids[i] }
     return { kind: 'exam', unitId: u.id }
   }
-  return { kind: 'done' }
+  return units.length > 0 && !isLevelPassed(p, 'hsk1') ? { kind: 'level', level: 'hsk1' } : { kind: 'done' }
 }
 
 /** Seluruh jalur untuk peta: status unit, titik pelajaran, titik ujian, dan titik aktif (langkah berikutnya). */

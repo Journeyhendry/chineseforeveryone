@@ -4,7 +4,7 @@ import oldBackup from './__fixtures__/backup-v1.json'
 import oldProgress from './__fixtures__/progress-v1.json'
 import { parseBackup } from './backup'
 import { buildPath, canOpenExam, canOpenLesson, nextStep, unitClearedBy, unitPathStatus } from './path'
-import { emptyProgress, MINI_LESSON_INDEX, normalizeProgress, recordExamOutcome, recordLessonResult, recordSkipResult, recordUnitResult, type Progress } from './progress'
+import { emptyProgress, MINI_LESSON_INDEX, normalizeProgress, recordExamOutcome, recordLessonResult, recordLevelResult, recordSkipResult, recordUnitResult, type Progress } from './progress'
 
 const now = new Date('2026-11-30T10:00:00Z')
 const units = Array.from({ length: 21 }, (_, i) => ({ id: `u${String(i + 1).padStart(2, '0')}`, order: i + 1 }))
@@ -171,7 +171,7 @@ describe('progres v1 termigrasi (fixture)', () => {
     if (!r.ok) return
     const step = nextStep(r.progress, units, L)
     expect(step.kind).not.toBe('done')
-    if (step.kind === 'done') return
+    if (step.kind === 'done' || step.kind === 'level') return
     const target = units.find((x) => x.id === step.unitId)!
     // Semua unit sebelum langkah berikut tuntas.
     for (const x of units.filter((x) => x.order < target.order)) expect(unitPathStatus(r.progress, x, units)).toBe('cleared')
@@ -179,8 +179,10 @@ describe('progres v1 termigrasi (fixture)', () => {
 })
 
 describe('semua tuntas', () => {
-  it('nextStep -> done', () => {
+  it('nextStep -> ujian kelulusan HSK 1, lalu done setelah lulus', () => {
     const p = units.reduce((acc, x) => recordExamOutcome(acc, x.id, 0.9, [], now), emptyProgress())
-    expect(nextStep(p, units, L)).toEqual({ kind: 'done' })
+    expect(nextStep(p, units, L)).toEqual({ kind: 'level', level: 'hsk1' })
+    expect(nextStep(recordLevelResult(p, 'hsk1', 0.7, [], now), units, L)).toEqual({ kind: 'level', level: 'hsk1' })
+    expect(nextStep(recordLevelResult(p, 'hsk1', 0.85, [], now), units, L)).toEqual({ kind: 'done' })
   })
 })

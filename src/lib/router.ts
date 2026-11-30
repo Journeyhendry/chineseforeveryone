@@ -77,6 +77,7 @@ export type LearnRoute =
   | { screen: 'unit'; unitId: string }
   | { screen: 'word'; unitId: string; index: number }
   | { screen: 'practice'; unitId: string }
+  | { screen: 'lesson'; unitId: string; n: number }
   | { screen: 'skip'; unitId: string }
   | { screen: 'basics' }
   | { screen: 'basics-part'; part: BasicsPart }
@@ -88,7 +89,8 @@ export type LearnRoute =
 const UNIT_SEGMENT = /^[a-z0-9-]{1,32}$/
 
 /**
- * Segmen setelah `#/belajar`: [], unit/<id>, unit/<id>/kata/<n> (mulai 1), unit/<id>/latihan, loncat/<id>,
+ * Segmen setelah `#/belajar`: [], unit/<id>, unit/<id>/kata/<n> (mulai 1), unit/<id>/latihan,
+ * unit/<id>/pelajaran/<n> (pelajaran kecil, mulai 1), loncat/<id>,
  * unit/<id>/game, unit/<id>/game/<jenis>, dasar (Tahap 0), dasar/<bagian>, dasar/<bagian>/latihan.
  */
 export function parseLearnRoute(segments: string[]): LearnRoute {
@@ -111,6 +113,7 @@ export function parseLearnRoute(segments: string[]): LearnRoute {
     if (s.length === 4 && s[2] === 'kata' && /^[1-9]\d{0,2}$/.test(s[3])) {
       return { screen: 'word', unitId: id, index: Number(s[3]) }
     }
+    if (s.length === 4 && s[2] === 'pelajaran' && /^[1-9]$/.test(s[3])) return { screen: 'lesson', unitId: id, n: Number(s[3]) }
   }
   if (s[0] === 'loncat' && s.length === 2) return { screen: 'skip', unitId: id }
   return { screen: 'notfound' }
@@ -127,6 +130,8 @@ export function learnHref(route: LearnRoute): string {
       return `#/belajar/unit/${route.unitId}/kata/${route.index}`
     case 'practice':
       return `#/belajar/unit/${route.unitId}/latihan`
+    case 'lesson':
+      return `#/belajar/unit/${route.unitId}/pelajaran/${route.n}`
     case 'skip':
       return `#/belajar/loncat/${route.unitId}`
     case 'basics':

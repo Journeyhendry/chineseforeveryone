@@ -7,7 +7,6 @@ import type { Tone } from '../../lib/pinyin'
 import { charTones, syllableColors, toneBadge } from '../../lib/tones'
 import { useAudio, useNativeRecordings } from './hooks'
 import { pinyinWords } from './text'
-import './learn.css'
 
 const toneStyle = (tone: Tone | null) => (tone ? { color: `var(--tone-${tone})` } : undefined)
 
@@ -85,6 +84,17 @@ export function Stars({ stars, className }: { stars: number; className?: string 
 
 export function Badge({ children, tone = 'plain' }: { children: ReactNode; tone?: 'plain' | 'purple' | 'yellow' | 'machine' }) {
   return <span className={`badge badge-${tone}`}>{children}</span>
+}
+
+/** Lencana unit emas (ujian unit 100 %, task 11). */
+export function GoldBadge() {
+  const t = useT()
+  return (
+    <span className="badge badge-yellow gold-badge">
+      <StarIcon filled />
+      <span>{t('exam.gold')}</span>
+    </span>
+  )
 }
 
 export function MachineTag() {

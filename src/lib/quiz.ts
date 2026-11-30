@@ -1,6 +1,6 @@
 // Pembuat soal latihan (fungsi murni, deterministik dengan seed).
 import { stripTones, syllableTone, type Tone } from './pinyin.ts'
-import type { Lang } from './settings.ts'
+import type { Lang } from './lang.ts'
 
 export type QuestionKind = 'hanzi-meaning' | 'meaning-hanzi' | 'audio-hanzi' | 'tone'
 export const QUESTION_KINDS: QuestionKind[] = ['hanzi-meaning', 'meaning-hanzi', 'audio-hanzi', 'tone']

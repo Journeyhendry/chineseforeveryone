@@ -16,7 +16,6 @@ import { MatchGame } from './MatchGame'
 import { SentenceGame } from './SentenceGame'
 import { ToneGame } from './ToneGame'
 import type { GameProps, GameResult } from './types'
-import '../quiz.css'
 import './games.css'
 
 export default function GamesRoute({ route, info, data }: { route: LearnRoute; info: LessonUnitInfo; data: UnitData }) {

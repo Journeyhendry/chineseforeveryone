@@ -84,7 +84,7 @@ export function ChoiceStep({ step, words, last, onDone }: StepProps & { step: St
 }
 
 /** Gambar adegan kata tanpa balon teks (supaya hurufnya tidak terlihat) + terjemahan kalimatnya. */
-function PicturePrompt({ word }: { word: LessonWord }) {
+export function PicturePrompt({ word }: { word: LessonWord }) {
   const t = useT()
   const { settings } = useSettings()
   const scene = useSceneSvg(word.id)

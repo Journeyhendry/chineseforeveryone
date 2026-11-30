@@ -13,6 +13,16 @@ export const CONFUSABLE_PAIRS: readonly (readonly [string, string])[] = [
   ['星期天', '星期日'],
   ['爸爸', '父亲'],
   ['妈妈', '母亲'],
+  // Task 11 stage C (pemeriksa bank soal): arti dekat yang sama-sama cocok dengan gambar/kalimat yang sama.
+  ['到', '来'],
+  ['到', '回'],
+  ['看病', '医院'],
+  ['哪', '怎么'],
+  ['手机', '电话'],
+  ['上学', '学校'],
+  ['看病', '医生'],
+  ['上班', '工作'],
+  ['中国', '中文'],
 ]
 
 const PAIRS = new Set(CONFUSABLE_PAIRS.flatMap(([a, b]) => [`${a}|${b}`, `${b}|${a}`]))

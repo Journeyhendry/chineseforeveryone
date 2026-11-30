@@ -241,3 +241,187 @@ Whisper medium pada 426 file yang diganti: lolos sebelum 405 -> sesudah 412.
 - Menjalankan ulang `build-audio.yml` dengan `retry_failed`/`recheck`, atau `basics-audio.yml`, dapat membuat ulang file yang GAGAL cek Whisper (file yang lolos tidak disentuh). Setelah itu jalankan langkah (2)-(4) lagi.
 - `manifest.version` dinaikkan tiap ada penggantian; `index.json` HSK 1 ikut (`v`).
 
+<!-- ronde3:mulai -->
+
+## Ronde 3 (uji A/B pemilik 60 % → nada ringan, batas rentang, pengukur kedua)
+
+Dibuat oleh `scripts/tts-hsk1/tone_report_r3.py` dari `data/hsk1/4c-r3/`. Claude tidak bisa mendengar; semua angka dari pengukur otomatis. Penentu akhir tetap telinga pemilik (bagian 4 `public/samples-tone.html`).
+
+**Ringkasan ronde 3 (jujur, 2026-11-30):**
+
+- **Langkah 1 nada ringan: dikerjakan.** Modul terpisah `tone_neutral.py`; penyetel tidak lagi meregangkan suku kata ringan dan tidak memakai templat nada 1-4 untuknya. HSK 1: suku kata ringan ≥ ambang 69,3 % → 79,6 % (rujukan asli: 90 % menurut definisi ambang). Tabel R3.1.
+- **Langkah 2 batas rentang: dikerjakan, sebagian.** 歌: rentang 1,59× → 0,84×, jarak kontur 1,58 → 0,82. 它: 4,0× → 1,76× (jarak 1,29 → 0,63) — **masih di atas 1,3×**: file TTS aslinya sudah 9,9× dan tidak ada kandidat yang turun sampai 1,3× (terbaik 1,58× saat disetel); gerbang menerimanya karena rentang turun jauh dan kedua pengukur tidak turun. 课: tidak diubah di ronde 3 (rentang 0,87×, sudah di bawah batas; jarak kontur tetap 1,42).
+- **Langkah 3 pengukur kedua (M2): dikerjakan, kesepakatan dengan telinga pemilik lemah.** Sendiri-sendiri, M2 GOP nada searah dengan pemilik 11/18 (61 %) dan UTMOS hanya 7/19 (37 %); pengukur lama malah 15/19 (79 %). Gabungan sebagai gerbang (semua pengukur tidak turun + M2 atau nada ringan membaik) cocok 17/25 (68 %) dan dari 9 pasangan yang diterima gerbang 8 dipilih "sesudah" oleh pemilik (89 %), tetapi toleransi dipilih memakai 25 vonis yang sama, jadi angka ini optimis. Gerbang ini dipakai di `tone-fix.yml` ronde 3 sebelum uji telinga.
+- **Langkah 4 tiga suku kata bandel: pindah kontur dicoba, GAGAL untuk ketiganya.** 五 wǔ: kandidat pindah kontur kalah dari PSOLA biasa (yang dipilih: PSOLA 1,0 dari file sebelum 4c, suara P3; M2 kini mengenali nada 3: 0,25 → 0,70). 椅 yǐ: semua kandidat (termasuk pindah kontur) ditolak gerbang → **tetap file P3 apa adanya** (pengukur lama 0 % nada benar, M2 juga salah). 机/鸡 jī: semua kandidat ditolak → **tetap file P3 apa adanya** (kedua pengukur menilai nada 1 sudah benar; pemilik memilih "sebelum" untuk 机 di uji ronde 2, jadi perlu didengar lagi). Rekaman asli TIDAK dipakai sebagai suara akhir di mana pun; hanya bentuk nadanya yang dicoba dipindah.
+- **Whisper** HSK 1 97,5 %, Tahap 0 100 % (syarat ≥ 96,3 %: lolos). **Volume**: semua file −16 ± 1 LUFS, puncak ≤ −1,5 dBTP (file ronde 3: −16,2 s.d. −15,9 LUFS). **Versi manifest** dinaikkan: HSK 1 6 → 9, Tahap 0 3 → 5.
+- **Belum diketahui:** apakah telinga pemilik setuju. Bar uji ronde 3 (bagian 4 `samples-tone.html`, 29 pasangan): "sesudah" ≥ 70 % DAN kelompok nada ringan ≥ 60 %. Status 4c tetap "menunggu telinga pemilik".
+
+### R3.1 Modul nada ringan (`tone_neutral.py`)
+
+Nada ringan diukur TERPISAH dari nada 1-4 (tidak masuk akurasi/skor S lama): rasio durasi terhadap suku kata sebelumnya, selisih puncak energi (dB), tinggi rata-rata dan kemiringan kontur relatif akhir suku kata sebelumnya; templat per nada suku kata sebelumnya dari rekaman asli. Skor 0-1 per suku kata; ambang = persentil-10 skor rujukan asli (**0.837**; rata-rata rujukan 0.954, n = 264). Penyetel tidak lagi meregangkan suku kata ringan (hanya boleh memendekkan) dan tidak memakai templat nada 1-4 untuknya.
+
+| rujukan asli | n | rasio durasi (median) | energi dB (median) | tinggi st (median) | kemiringan st (median) |
+|---|---|---|---|---|---|
+| sesudah nada 1 | 52 | 0.73 | -7.0 | -4.6 | -3.5 |
+| sesudah nada 2 | 68 | 0.70 | -3.0 | -4.8 | -3.8 |
+| sesudah nada 3 | 60 | 0.78 | -4.0 | 2.7 | 3.0 |
+| sesudah nada 4 | 84 | 0.61 | -12.0 | 0.5 | -0.1 |
+
+| kumpulan | suku kata ringan | skor sebelum r3 | skor sesudah r3 | >= ambang sebelum | >= ambang sesudah | file `ringan_janggal` sebelum | sesudah |
+|---|---|---|---|---|---|---|---|
+| HSK 1 | 1302 | 0.864 | 0.902 | 69.3% | 79.6% | 387 | 256 |
+| Tahap 0 | 12 | 0.927 | 0.957 | 83.3% | 91.7% | 2 | 1 |
+
+Per jenis (HSK 1):
+
+| jenis | suku kata ringan | skor sebelum | sesudah | >= ambang sebelum | sesudah |
+|---|---|---|---|---|---|
+| word | 47 | 0.936 | 0.956 | 83.0% | 89.4% |
+| word-slow | 47 | 0.934 | 0.950 | 83.0% | 89.4% |
+| casual | 17 | 0.936 | 0.962 | 82.4% | 88.2% |
+| casual-slow | 17 | 0.939 | 0.953 | 82.4% | 88.2% |
+| dialog | 84 | 0.899 | 0.935 | 77.4% | 84.5% |
+| scene | 156 | 0.883 | 0.913 | 75.0% | 84.0% |
+| sentence | 934 | 0.848 | 0.890 | 65.7% | 77.2% |
+
+### R3.2 Batas rentang nada
+
+Koreksi tidak boleh melebihi 1,3 × median rentang rujukan asli untuk kelas/nada itu (penyetel memakai 1,1 × sebagai cadangan galat PSOLA; gerbang menolak hasil > 1,3 × kecuali sumbernya sendiri sudah lebih lebar dan tidak bertambah).
+
+| kasus | rentang/rujukan sebelum r3 | sesudah | jarak kontur DTW sebelum | sesudah | skor S sebelum | sesudah | metode sekarang |
+|---|---|---|---|---|---|---|---|
+| 它 (dialog) | 4.00 | 1.76 | 1.29 | 0.63 | 0.961 | 0.989 | psola-tone-4c-r3 |
+| 歌 (kata) | 1.59 | 0.84 | 1.58 | 0.82 | 0.974 | 0.954 | psola-tone-4c-r3 |
+| 课 (kata) | 0.87 | 0.87 | 1.42 | 1.42 | 0.944 | 0.944 | psola-tone-4c |
+
+Suku kata nada 1-4 dengan rentang > 1,3 × rujukan (HSK 1, semua file): sebelum r3 1670, sesudah 1572 (dari 11812; termasuk file yang tidak pernah disetel, yaitu rentang bawaan TTS). Di file yang disetel: sebelum 447, sesudah 349.
+
+### R3.3 Pengukur kedua M2 (`tone_m2.py`) dan kesepakatan dengan 25 vonis pemilik
+
+M2 tidak memakai kontur F0 atau templat penyetel. Dua bagian, keduanya model terlatih yang diunduh di GitHub Actions:
+
+1. **GOP nada dari pengenal huruf**: wav2vec2 XLSR-53 zh-CN (`jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn`, CTC ~3.500 huruf). Teks diselaraskan paksa; untuk tiap huruf, massa peluang huruf-huruf bersuku kata sama dikelompokkan per nada; skor = porsi nada yang benar.
+2. **Kealamian (UTMOS22, `tarepan/SpeechMOS`)**: penduga MOS terlatih. Ditambahkan karena GOP nada saja tidak cocok dengan telinga pemilik (lihat tabel).
+
+| pengukur (selisih sesudah - sebelum) | arah benar (butir sebelum/sesudah) | 3 arah (pita 'sama') |
+|---|---|---|
+| pengukur lama (skor S, templat penyetel) | 15/19 (78.9%) | 15/25 (60.0%) |
+| M2 GOP nada | 11/18 (61.1%) | 10/24 (41.7%) |
+| M2 kealamian UTMOS | 7/19 (36.8%) | 7/25 (28.0%) |
+| modul nada ringan (7 butir bernada ringan) | 1/4 | 4/7 |
+
+**Gerbang ronde 3 diterapkan pada 25 pasangan pemilik** (pengukur lama tidak turun, M2 tidak turun [GOP nada turun ≤ 0,02 dan UTMOS turun ≤ 0,3], dan M2 membaik [GOP nada +0,03 atau UTMOS +0,2] atau nada ringan +0,05): lolos 9 pasangan, 8 di antaranya dipilih "sesudah" oleh pemilik (88.9%; dasar tanpa gerbang 15/25 = 60 %). Pasangan yang pemilik pilih "sebelum": 3 dari 4 ditolak gerbang. Kesepakatan gerbang (terima = sesudah) dengan vonis pemilik: 17/25 (68.0%).
+
+Pilihan toleransi UTMOS (M2 'tidak lebih buruk'):
+
+| toleransi | diterima | pemilik: sesudah | sebelum | sama |
+|---|---|---|---|---|
+| 0.3 | 10 | 9 | 1 | 0 |
+| 0.5 | 14 | 9 | 2 | 3 |
+| 0.7 | 15 | 9 | 3 | 3 |
+
+Catatan jujur: toleransi 0,3 dipilih dari 3 nilai memakai 25 vonis yang sama (hanya 4 vonis "sebelum"), jadi angka kesepakatan di atas optimis untuk butir baru; uji ronde 3 pemilik adalah pemeriksaan sesungguhnya.
+
+| kumpulan | file | M2 GOP sebelum r3 | sesudah | nada benar M2 sebelum | sesudah | GOP ringan sebelum | sesudah | UTMOS sebelum | sesudah |
+|---|---|---|---|---|---|---|---|---|---|
+| hsk1 | 2756 | 0.884 | 0.888 | 94.2% | 94.4% | 0.920 | 0.932 | 3.22 (n=2297) | 3.23 (n=2756) |
+| basics | 162 | 0.697 | 0.701 | 77.2% | 78.1% | 0.921 | 0.926 | 2.43 (n=162) | 2.43 (n=162) |
+
+### R3.4 Penyetelan ronde 3 (`tone-fix.yml`, `round=3`)
+
+Sumber kandidat = file SEBELUM penyetelan 4c (dari git) bila file pernah disetel. Kandidat: PSOLA kekuatan 0,5/0,75/1,0 × nada ringan `rel` (ikut geseran akhir suku kata sebelumnya) / `tpl` (templat nada ringan), plus kembali ke file 4b (khusus butir bernada ringan), plus (Tahap 0, 五/椅/机鸡) pindah kontur rekaman asli audio-cmn ke suara P3. Pembanding gerbang = file SEKARANG.
+
+**HSK 1**: 397 file diganti dari 984 diproses.
+
+| jenis | diproses | diganti |
+|---|---|---|
+| casual | 29 | 17 |
+| casual-slow | 29 | 7 |
+| dialog | 56 | 28 |
+| scene | 99 | 43 |
+| sentence | 596 | 236 |
+| word | 91 | 36 |
+| word-slow | 84 | 30 |
+
+| kandidat terpilih | jumlah |
+|---|---|
+| psola/rel | 135 |
+| psola/tpl | 128 |
+| psola | 91 |
+| kembali | 43 |
+
+| alasan tidak diganti (teratas) | jumlah |
+|---|---|
+| M2 turun / tak terukur | 193 |
+| tidak ada yang membaik (M2 / nada ringan) | 65 |
+| pengukur lama turun | 59 |
+| semua kandidat menurunkan pengukur lama | 52 |
+| tidak ada yang membaik (M2 / nada ringan / rentang) | 34 |
+| nada ringan turun | 28 |
+| M2 turun | 22 |
+| kealamian tidak naik cukup | 12 |
+
+Rata-rata file yang diganti: skor S lama 0.862 → 0.857; nada ringan 0.801 → 0.961; M2 GOP 0.902 → 0.939; UTMOS 3.03 → 3.13.
+
+**Tahap 0**: 13 file diganti dari 30 diproses.
+
+| jenis | diproses | diganti |
+|---|---|---|
+| basics-ph | 10 | 3 |
+| basics-py | 6 | 3 |
+| basics-rd | 4 | 1 |
+| basics-sd | 3 | 1 |
+| basics-tn | 7 | 5 |
+
+| kandidat terpilih | jumlah |
+|---|---|
+| psola | 7 |
+| psola/rel | 4 |
+| psola/tpl | 1 |
+| kembali | 1 |
+
+| alasan tidak diganti (teratas) | jumlah |
+|---|---|
+| tidak ada yang membaik (M2 / nada ringan) | 4 |
+| M2 turun / tak terukur | 3 |
+| M2 turun | 2 |
+| tidak ada yang membaik (M2 / nada ringan / rentang) | 2 |
+| pengukur lama turun | 2 |
+| kealamian tidak naik cukup | 1 |
+| rentang 1.98 > 1.30 x rujukan | 1 |
+| semua kandidat menurunkan pengukur lama | 1 |
+
+Rata-rata file yang diganti: skor S lama 0.914 → 0.958; nada ringan 0.929 → 0.989; M2 GOP 0.656 → 0.789; UTMOS 2.57 → 2.56.
+
+### R3.5 Tiga suku kata Tahap 0 yang bandel (五 wǔ, 椅 yǐ, 机/鸡 jī)
+
+| file | huruf | S sebelum r3 | nada benar sebelum | kandidat pindah kontur (pengukur lama) | keputusan | S sesudah | nada benar sesudah | Whisper |
+|---|---|---|---|---|---|---|---|---|
+| ph-n5 | 五 wǔ | 0.88 | 100.0% | transplant-sekarang: S 0.41, nada benar 0.0%; transplant-sumber: S 0.82, nada benar 100.0% | ganti | 0.89 | 100.0% | lolos |
+| py-f-u | 五 wǔ | 0.88 | 100.0% | transplant-sekarang: S 0.41, nada benar 0.0%; transplant-sumber: S 0.81, nada benar 100.0% | ganti | 0.92 | 100.0% | lolos |
+| tn-yi3 | 椅 yǐ | 0.29 | 0.0% | transplant-sekarang: S 0.37, nada benar 0.0% | tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang me | 0.29 | 0.0% | lolos |
+| rd-yi3-6905 | 椅 yǐ | 0.29 | 0.0% | transplant-sekarang: S 0.37, nada benar 0.0% | tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.75: tidak ada yang me | 0.29 | 0.0% | lolos |
+| rd-ji1-673a | 机 jī | 0.88 | 100.0% | transplant-sekarang: S 0.84, nada benar 100.0% | tetap (psola-0.5: tidak ada yang membaik (M2 / nada ringan); psola-1.0: tidak ada yang mem | 0.88 | 100.0% | lolos |
+| py-i-j | 鸡 jī | 0.88 | 100.0% | transplant-sekarang: S 0.84, nada benar 100.0%; transplant-sumber: S 0.85, nada benar 100.0% | tetap (psola-1.0: tidak ada yang membaik (M2 / nada ringan); psola-0.5: tidak ada yang mem | 0.88 | 100.0% | lolos |
+
+### R3.6 Standar teknis dan Whisper
+
+| Whisper large-v3 (manifest) | lolos | syarat | lolos? |
+|---|---|---|---|
+| HSK 1 | 2688/2756 (97.5%) | ≥ 96,3 % | ya |
+| Tahap 0 | 162/162 (100.0%) | ≥ 96,3 % | ya |
+
+| kumpulan | nada benar 1-4 (pengukur lama) sebelum r3 | sesudah | nada 3 sebelum | sesudah | file di luar -16±1 LUFS / puncak > -1,5 dBTP sebelum | sesudah |
+|---|---|---|---|---|---|---|
+| HSK 1 | 79.6% | 79.4% | 49.3% | 49.2% | 0/0 | 0/0 |
+| Tahap 0 | 90.4% | 90.9% | 75.0% | 75.0% | 0/0 | 0/0 |
+
+File yang diganti di ronde 3 (397): LUFS -16.2 s.d. -15.9, puncak tertinggi -2.0 dBTP.
+
+### R3.7 Uji ulang terarah (samples-tone.html bagian 4)
+
+29 pasangan, kelompok: ringan 14, nada3 8, rentang 2, kontrol 5. Sebelum = file asli sebelum penyetelan 4c; sesudah = file sekarang. Syarat: sesudah ≥ 70 % DAN kelompok nada ringan ≥ 60 %.
+
+`word-L1-0245` (ringan), `word-L1-0118` (ringan), `sentence-4956714` (ringan), `tn-n-gege` (ringan), `casual-c-u20-07` (ringan), `casual-slow-c-u15-05` (ringan), `dialog-n-u02-02` (ringan), `scene-L1-0526-s` (ringan), `sentence-420108` (ringan), `word-L1-0515` (ringan), `word-slow-L1-0187` (ringan), `sd-yige` (ringan), `casual-c-u09-04` (ringan), `casual-slow-c-u09-01` (ringan), `py-f-u` (nada3), `ph-n5` (nada3), `casual-c-u17-03` (nada3), `casual-slow-c-u07-01` (nada3), `dialog-n-u18-08` (nada3), `scene-L1-0269-d02` (nada3), `sentence-2299585` (nada3), `word-L1-0275` (nada3), `dialog-n-u05-05` (rentang), `word-L1-0119` (rentang), `rd-bian1-8fb9` (kontrol), `casual-c-u07-07` (kontrol), `word-L1-0325` (kontrol), `py-f-e` (kontrol), `py-i-g` (kontrol)
+
+<!-- ronde3:selesai -->

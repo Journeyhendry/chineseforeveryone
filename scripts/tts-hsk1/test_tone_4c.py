@@ -547,3 +547,191 @@ def test_version_and_tuning_keep_cache_bust_monotonic():
     assert ba.version_and_tuning(prev, {**f1, "c": {"ok": True}})[1]["replaced"] == 1
     assert ba.version_and_tuning({"files": {}}, {})[0] == 1                    # tanpa manifest lama
     assert ba.version_and_tuning({"files": {}}, {"a": {"ok": True}}) == (2, None)  # tanpa blok tuning lama: tidak dibuat
+
+
+# ---- ronde 3: nada ringan, batas rentang, gerbang dua pengukur -------------
+
+def neutral_feats():
+    """Rujukan sintetis: ringan setelah nada 1 turun ~4 st, lebih pendek dan ~7 dB lebih lemah dari suku kata sebelumnya."""
+    rng = np.random.default_rng(0)
+    out = []
+    for t in (1, 2, 3, 4):
+        for _ in range(30):
+            lvl = (3.0 if t == 3 else -4.0) + rng.normal(0, 1)
+            c = list(lvl + np.linspace(0, -1.0, 10) + rng.normal(0, 0.3, 10))
+            out.append({"prevTone": t, "ldr": float(np.log(0.65) + rng.normal(0, 0.15)), "de": float(-7 + rng.normal(0, 2)), "c": c})
+    return out
+
+
+def test_neutral_features_pairs_and_relative_contour():
+    import tone_neutral as tn
+
+    syl = [{"tone": 1, "d": 0.3, "c": [5.0] * 10, "inn": [-3, 0, -1, -2, -9]},
+           {"tone": 0, "d": 0.15, "c": [2.0] * 10, "inn": [-8, -7, -9, -12, -20]},
+           {"tone": 0, "d": 0.1, "c": None, "inn": None}]
+    p = tn.pairs(syl)
+    assert [i for i, _ in p] == [1]                       # ringan setelah ringan tidak dihitung
+    f = p[0][1]
+    assert f["prevTone"] == 1 and f["de"] == -7 and abs(f["ldr"] - np.log(0.5)) < 1e-9 and f["c"][0] == -3.0
+
+
+def test_neutral_score_penalizes_long_loud_and_wrong_pitch():
+    import tone_neutral as tn
+
+    tpl = tn.build(neutral_feats())
+    assert set(tpl["byPrev"]) >= {"1", "2", "3", "4", "all"} and 0 < tpl["threshold"] <= 1
+    good = {"prevTone": 1, "ldr": float(np.log(0.65)), "de": -7.0, "c": list(-4 + np.linspace(0, -1, 10))}
+    assert tn.syllable_score(good, tpl)["n"] > 0.95
+    long_loud = {**good, "ldr": float(np.log(1.6)), "de": 3.0}
+    s = tn.syllable_score(long_loud, tpl)
+    assert s["dur"] < 0.5 and s["en"] < 0.5 and s["n"] < 0.8
+    high = {**good, "c": list(4 + np.linspace(0, 3, 10))}    # naik tinggi setelah nada 1 = janggal
+    assert tn.syllable_score(high, tpl)["pitch"] < 0.5
+    after3 = {**good, "prevTone": 3, "c": list(3 + np.linspace(0, -1, 10))}  # setelah nada 3: tinggi = wajar
+    assert tn.syllable_score(after3, tpl)["pitch"] > 0.9
+    summ = tn.file_neutral({1: {"n": 0.9}, 3: {"n": 0.2}}, tpl["threshold"])
+    assert summ["nNeu"] == 2 and summ["neuMin"] == 0.2 and summ["neuFlag"]
+
+
+def test_neutral_tuner_targets_only_shorten_and_attenuate():
+    import tone_neutral as tn
+
+    tpl = tn.build(neutral_feats())
+    assert tn.neutral_duration_factor(0.3, 0.1, 1, tpl) == 1.0          # sudah pendek: tidak diregangkan
+    f = tn.neutral_duration_factor(0.3, 0.45, 1, tpl)
+    assert tn.DUR_SHORTEN_MIN <= f < 1.0
+    assert tn.neutral_gain_db(-8.0, 1, tpl) == 0.0
+    assert tn.GAIN_MIN_DB <= tn.neutral_gain_db(4.0, 1, tpl) < 0
+    cur = np.full(8, 0.0)
+    tg = tn.neutral_target(5.0, cur, 1, tpl, 1.0)
+    assert tg is not None and tg.mean() < 5.0 - 2                       # turun dari akhir suku kata nada 1
+    assert np.allclose(tn.neutral_target(5.0, cur, 1, tpl, 0.0), cur)
+
+
+def test_cap_range_limits_to_ref_and_keeps_shape():
+    import rebuild_tone as rb
+
+    x = np.linspace(0, 8, 10)
+    y = rb.cap_range(x, 2.0)
+    assert abs((y.max() - y.min()) - rb.RANGE_CAP * 2.0) < 1e-9 and abs(y.mean() - x.mean()) < 1e-9
+    assert np.all(np.diff(y) > 0)
+    assert np.allclose(rb.cap_range(x, 10.0), x) and np.allclose(rb.cap_range(x, None), x)
+
+
+def test_target_track_neutral_never_uses_tone_templates():
+    import rebuild_tone as rb
+    import tone_neutral as tn
+
+    tpl = mini_templates()
+    tpl["neutral"] = tn.build(neutral_feats())
+    times = np.arange(0, 0.6, 0.01)
+    st = np.full(len(times), 2.0)
+    syl = [{"tone": 1, "t0": 0.0, "t1": 0.3, "c": [2.0] * 10}, {"tone": 0, "t0": 0.3, "t1": 0.6, "c": [2.0] * 10}]
+    old = rb.target_track(st, times, syl, tpl, 0.0, 1.0, "level", "word", neutral_mode=None)
+    assert np.allclose(old[30:], 2.0)                                   # None: ringan tidak disentuh
+    rel = rb.target_track(st, times, syl, tpl, 0.0, 1.0, "level", "word", neutral_mode="rel")
+    shift = rel[29] - st[29]
+    assert np.allclose(rel[30:], 2.0 + shift)                           # ikut geseran akhir suku kata sebelumnya
+    tp = rb.target_track(st, times, syl, tpl, 0.0, 1.0, "level", "word", neutral_mode="tpl")
+    assert tp[30:].mean() < rel[29] - 2                                 # templat ringan setelah nada 1: turun
+    first = tp[:30]
+    ref = ts.get_stat(tpl, "word", 1)["range"]["p50"]
+    assert first.max() - first.min() <= rb.RANGE_CAP_TARGET * ref + 1e-6  # batas rentang
+
+
+def test_stretch_factors_never_stretch_neutral():
+    import rebuild_tone as rb
+    import tone_neutral as tn
+
+    tpl = mini_templates()
+    tpl["neutral"] = tn.build(neutral_feats())
+    f = rb.stretch_factors([{"tone": 1, "d": 0.3}, {"tone": 0, "d": 0.02}, {"tone": 4, "d": 0.3}, {"tone": 0, "d": 0.6}], tpl, "word")
+    assert f[1] == 1.0 and f[3] < 1.0
+
+
+def test_gate_r3_rules():
+    import rebuild_tone as rb
+
+    b = {"S": 0.9, "acc": 1.0, "short": 0, "neu": 0.8}
+    m2b = {"m2": 0.5, "m2neu": 0.6}
+    assert rb.gate_r3({**b, "S": 0.89}, b, {"m2": 0.6, "m2neu": 0.6}, m2b) == (True, "M2 naik")
+    assert rb.gate_r3({**b, "neu": 0.9}, b, {"m2": 0.5, "m2neu": 0.6}, m2b) == (True, "nada ringan naik")
+    assert not rb.gate_r3({**b, "S": 0.85}, b, {"m2": 0.9}, m2b)[0]               # pengukur lama turun
+    assert not rb.gate_r3({**b, "acc": 0.5}, b, {"m2": 0.9}, m2b)[0]
+    assert not rb.gate_r3({**b, "neu": 0.95}, b, {"m2": 0.45, "m2neu": 0.6}, m2b)[0]  # M2 turun
+    assert not rb.gate_r3({**b, "neu": 0.95}, b, {"m2": 0.6, "m2neu": 0.5}, m2b)[0]   # M2 ringan turun
+    assert not rb.gate_r3(b, b, {"m2": 0.51, "m2neu": 0.6}, m2b)[0]                    # tak ada yang membaik
+    assert not rb.gate_r3({**b, "neu": 0.95}, b, None, m2b)[0]
+
+
+def test_make_plan_r3_neutral_rangecap_stubborn():
+    import rebuild_tone as rb
+
+    mf = {"w0": {"kind": "word"}, "w1": {"kind": "word", "tuning": {"method": "x"}}, "s0": {"kind": "sentence"},
+          "s1": {"kind": "sentence", "tuning": {"method": "x"}}, "r": {"kind": "word", "tuning": {"method": "x"}},
+          "ok": {"kind": "word", "tuning": {"method": "x"}}, "done": {"kind": "word", "tuning": {"round": 3}}}
+    neu = [[1, 1, 0.3, 1.0, 1.0], [0, None, 0.1, 0.5, None]]
+    one = [[4, 4, 0.3, 8.0, 1.0]]
+    rep = {"files": {"w0": {"S": 0.9, "flags": [], "syl": neu}, "w1": {"S": 0.9, "flags": [], "syl": neu},
+                     "s0": {"S": 0.5, "flags": [], "syl": neu}, "s1": {"S": 0.5, "flags": [], "syl": neu},
+                     "r": {"S": 0.9, "flags": [], "syl": one, "rrMax": 4.0}, "ok": {"S": 0.9, "flags": [], "syl": one, "rrMax": 1.1},
+                     "done": {"S": 0.1, "flags": [], "syl": neu}}}
+    plan = rb.make_plan_r3(rep, {"files": mf}, sentences=5)
+    assert set(plan) == {"w0", "w1", "s1", "r"} and plan.index("w0") < plan.index("r") and plan[-1] == "s1"
+    assert "s1" not in rb.make_plan_r3(rep, {"files": mf}, sentences=0)
+    bf = {"ph-n5": {"tuning": {"method": "x"}}, "py-x": {}}
+    brep = {"files": {"ph-n5": {"S": 0.9, "flags": [], "syl": one}, "py-x": {"S": 0.2, "flags": ["nada_salah"], "syl": one}}}
+    assert rb.make_plan_r3(brep, {"files": bf}, 0, "basics") == ["ph-n5"]
+
+
+def test_m2_groups_posterior_and_gate():
+    import tone_m2 as m2
+
+    vocab = {"<pad>": 0, "[UNK]": 1, "五": 2, "吴": 3, "舞": 4, "无": 5, "了": 6, "乐": 7}
+    g = m2.Groups(vocab)
+    sets = g.sets("五", "wu", 3)
+    assert 2 in sets[3] and 3 in sets[2] and 2 not in sets[2]
+    probs = np.zeros((3, len(vocab)))
+    probs[:, 3] = 0.7
+    probs[:, 2] = 0.2
+    post, best = m2.tone_posterior(probs, sets, 3)
+    assert best == 2 and 0.1 < post < 0.3
+    assert m2.split_numbered("lv4") == ("lv", 4) and m2.split_numbered("ma") == ("ma", 5)
+    s = m2.summarize_file([{"tone": 3, "post": 0.2, "best": 2}, {"tone": 5, "post": 0.9, "best": 5}, {"tone": 1, "post": None, "best": None}])
+    assert s["n"] == 2 and s["m2acc"] == 0.5 and s["m2neu"] == 0.9
+    assert m2.not_worse({"m2": 0.49}, {"m2": 0.5}) and not m2.not_worse({"m2": 0.4}, {"m2": 0.5})
+    assert not m2.not_worse({"m2": None}, {"m2": 0.5}) and m2.improves({"m2": 0.6}, {"m2": 0.5})
+
+
+def test_m2_calibration_agreement():
+    import tone_m2 as m2
+
+    rows = [{"id": "a", "owner": "sesudah", "d": 0.2}, {"id": "b", "owner": "sebelum", "d": -0.1},
+            {"id": "c", "owner": "sama", "d": 0.0}, {"id": "e", "owner": "sebelum", "d": 0.3}, {"id": "f", "owner": "sama", "d": None}]
+    ag = m2.agreement(rows, "d", 0.05)
+    assert ag["n"] == 4 and ag["agree3"] == 3 and ag["decisive"] == 3 and ag["agreeSign"] == 2
+    assert ag["pred"]["c"] == "sama"
+
+
+def test_gate_r3_revert_rules():
+    import rebuild_tone as rb
+
+    b = {"S": 0.95, "acc": 1.0, "short": 0, "neu": 0.8}
+    a = {"S": 0.40, "acc": 0.0, "short": 0, "neu": 0.8}         # pengukur lama turun jauh: boleh untuk kembali-4b
+    m2b, m2a = {"m2": 0.5, "mos": 2.0}, {"m2": 0.5, "mos": 2.5}
+    assert rb.gate_r3(a, b, m2a, m2b, revert=True)[0]
+    assert not rb.gate_r3(a, b, {"m2": 0.5, "mos": 2.1}, m2b, revert=True)[0]   # kealamian tidak naik cukup
+    assert not rb.gate_r3(a, b, {"m2": 0.4, "mos": 2.9}, m2b, revert=True)[0]   # GOP nada turun
+    assert not rb.gate_r3({**a, "short": 1}, b, m2a, m2b, revert=True)[0]       # suku kata pendek bertambah
+    assert not rb.gate_r3({**a, "neu": 0.7}, b, m2a, m2b, revert=True)[0]       # nada ringan turun
+
+
+def test_gate_r3_range_fix_counts_as_improvement():
+    import rebuild_tone as rb
+
+    b = {"S": 0.96, "acc": 1.0, "short": 0, "neu": None, "rrMax": 4.0}
+    m2 = {"m2": 0.99, "mos": 1.5}
+    assert rb.gate_r3({**b, "S": 0.99, "rrMax": 1.2}, b, m2, m2) == (True, "batas rentang (rentang berlebih dikurangi)")
+    assert not rb.gate_r3({**b, "rrMax": 3.9}, b, m2, m2)[0]                       # hampir tidak berkurang
+    ok = {**b, "rrMax": 1.2}
+    assert not rb.gate_r3(ok, {**b, "rrMax": 1.25}, m2, m2)[0]                      # sekarang tidak melanggar

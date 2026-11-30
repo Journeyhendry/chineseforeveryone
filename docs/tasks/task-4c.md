@@ -71,3 +71,19 @@ Temuan ronde 1: pengenal nada hanya 85,5 % pada rekaman ORANG ASLI (suku kata tu
 Kriteria baru: (a) suku kata tunggal ≥ 90 % (sudah tercapai pada rujukan asli); (b) kata/kalimat: ≥ 90 % pada rujukan asli jika tercapai; bila tidak tercapai setelah langkah 1–5, target suara kita = ≥ 90 % dari angka rujukan asli untuk tiap kelas (usulan pemilik disetujui oleh Opus pemeriksa), dan catat alasannya di `task-4c-hasil.md`. Setelah pengukur membaik, ulangi pengukuran "sebelum" dan penyetelan.
 
 **Standar ukur resmi ronde 2: `docs/STANDAR-UKUR-SUARA.md`** (3 lapis: otomatis, murid otomatis, manusia). Ikuti itu; bila ada beda dengan kriteria di atas, standar itu yang berlaku (disetujui pemilik 2026-11-25).
+
+## RONDE 3 — setelah uji A/B pemilik (2026-11-30: sesudah dipilih 60 %, bar 70 % → TIDAK lolos)
+Rincian: `docs/tasks/task-4c-ab-pemilik.md`. Intinya: butir tanpa nada ringan 12/15 (80 %), butir DENGAN nada ringan 2/7; pengukur lama terlalu optimis (menilai dengan templat yang sama dengan yang dipakai menyetel). Telinga pemilik = penentu.
+Keputusan pemilik 2026-11-30: tiga suku kata Tahap 0 yang bandel (五 wǔ, 椅 yǐ, 机/鸡 jī) **tetap suara P3**; tidak boleh pakai rekaman orang asli.
+
+### Tugas (berurutan)
+1. **Modul nada ringan.** Ukur terpisah dari nada 1–4: durasi pendek, energi lemah, tinggi suara mengikuti nada suku kata sebelumnya (templat per nada sebelumnya, dari rujukan asli). Penyetel TIDAK BOLEH meregangkan/menaikkan-menurunkan suku kata nada ringan memakai templat nada 1–4. Kata/kalimat berisi 了 吗 呢 吧 的 们 子 etc. ikut. Terapkan ulang pada 60 kata HSK 1 bernada ringan + kalimat yang memuat partikel.
+2. **Batas rentang nada.** Koreksi tak boleh melebihi 1,3× rentang median rujukan asli untuk nada itu (kasus: 它 ~4×, 歌 ~1,6×). Cek ulang jarak kontur 课, 歌, 它.
+3. **Pengukur kedua yang berbeda** dari templat penyetel (mis. pengenal terlatih lain / fitur berbeda), dikalibrasi dengan 25 vonis pemilik. Laporan memuat kesepakatan pengukur dengan vonis pemilik; pengukur baru dipakai sebagai gerbang sebelum uji telinga.
+4. **Tiga suku kata bandel:** coba pindahkan bentuk nada dari rekaman asli ke suara P3 (pitch transplant; timbre tetap P3). Bila gagal → **tetap file P3 apa adanya** dan catat di `task-4c-hasil.md` (bukan bendera gagal total). DILARANG memakai rekaman asli sebagai suara akhir.
+5. **Uji ulang terarah** ±30 butir (banyak nada ringan & nada 3, plus beberapa kontrol non-ringan yang sudah lolos), halaman `samples-tone.html` bagian "Ronde 3", dilaporkan per kelompok. Bar tetap ≥ 70 % "sesudah" keseluruhan DAN kelompok nada ringan ≥ 60 %.
+6. Pakai jalur yang ada (`tone-score.yml` → `tone-fix.yml` → `tone-score.yml`); jangan buat jalur kedua. Naikkan versi manifest saat mengganti file. Whisper tidak boleh turun dari 96,3 %; −16 LUFS.
+
+### Aturan
+- Jangan bentrok dengan 6c stage 3 (audio kalimat baru): pakai kunci PROGRESS; bila stage 3 sedang jalan, kerjakan langkah 1–3 (pengukuran/kode) dulu, ganti audio setelah stage 3 selesai agar tidak dua kali menyetel file yang sama.
+- Status akhir 4c tetap "menunggu telinga pemilik" sampai uji ronde 3 didengar.

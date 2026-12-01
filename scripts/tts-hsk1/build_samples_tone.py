@@ -639,6 +639,8 @@ def build_round3(args):
 
 B0_START, B0_END = "<!-- tahap0b:mulai -->", "<!-- tahap0b:selesai -->"
 B0_MEASURE = BDATA / "task-0b-measure.json"
+# Gagal hanya di Whisper (ukuran lain lolos): telinga pemilik yang menentukan; sampai itu situs belum memakainya.
+B0_WHISPER_TAG = '<span class="tag bad">Whisper gagal, ukuran lain lolos: perlu telinga pemilik (belum dipakai situs)</span>'
 
 
 def b0_num(x, nd=2) -> str:
@@ -681,7 +683,9 @@ def build_task0b(args):
             continue
         old_src = f"audio/basics/{man[b['audioId']]['path']}"
         new_src = f"audio/basics/{man[a['audioId']]['path']}"
-        tag = "" if a.get("ok") else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>'
+        failed = [k for k, v in (a.get("checks") or {}).items() if v is False]
+        tag = ("" if a.get("ok") else B0_WHISPER_TAG if failed == ["whisper"]
+               else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>')
         nums = (f"Panjang bagian bersuara: lama {b0_num(b['voicedSec'])} s, baru {b0_num(a['voicedSec'])} s "
                 f"(guru {b0_num(r['teacherSec'])} s). Hembusan: lama {round(1000 * (b['vot'] or 0))} ms, baru {round(1000 * (a['vot'] or 0))} ms.")
         cards_i.append(
@@ -697,7 +701,8 @@ def build_task0b(args):
         old_src = f"audio/basics/{man[b['audioId']]['path']}"
         new_src = f"audio/basics/{man[a['audioId']]['path']}"
         mb, ma = b["metrics"] or {}, a["metrics"] or {}
-        tag = "" if (a.get("ok") and a.get("shapeOk")) else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>'
+        tag = ("" if (a.get("ok") and a.get("shapeOk")) else B0_WHISPER_TAG if (a.get("shapeOk") and not a.get("click"))
+               else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>')
         nums = f"Naik-turun nada: lama {b0_num(mb.get('span'), 1)} st, baru {b0_num(ma.get('span'), 1)} st. {a.get('why') or ''}"
         key = f"{r['set']}{r['tone']}"
         cards_t.append(

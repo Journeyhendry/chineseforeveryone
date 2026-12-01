@@ -2,6 +2,9 @@
 """Task 4c · E. public/samples-tone.html: telinga pemilik (Lapis 3 docs/STANDAR-UKUR-SUARA.md).
 
   python3 scripts/tts-hsk1/build_samples_tone.py --before-ref <commit sebelum penyetelan>
+  python3 scripts/tts-hsk1/build_samples_tone.py --round3     (bagian 4 saja)
+  python3 scripts/tts-hsk1/build_samples_tone.py --task0b     (bagian 5 Tahap 0b saja; butuh data/basics/task-0b-measure.json
+                                                               dari scripts/tts-basics/report_0b.py)
 
 Isi halaman (mandiri: CSS/SVG/JS inline, hanya memuat file situs sendiri, tanpa jaringan luar):
   1. Sebelum vs sesudah (~30 baris, Tahap 0 DULU): dua tombol putar + grafik kontur (sebelum, sesudah, rata-rata penutur asli)
@@ -630,12 +633,121 @@ def build_round3(args):
     log(f"[r3] {len(rows)} pasangan {counts}; sebelum: {sz / 1e3:.0f} KB")
 
 
+# --------------------------------------------------------------------------
+# Task 0b: bunyi huruf awal + contoh nada mengajar (bagian baru 5; bagian 1-4 tidak dibangun ulang)
+# --------------------------------------------------------------------------
+
+B0_START, B0_END = "<!-- tahap0b:mulai -->", "<!-- tahap0b:selesai -->"
+B0_MEASURE = BDATA / "task-0b-measure.json"
+# Gagal hanya di Whisper (ukuran lain lolos): telinga pemilik yang menentukan; sampai itu situs belum memakainya.
+B0_WHISPER_TAG = '<span class="tag bad">Whisper gagal, ukuran lain lolos: perlu telinga pemilik (belum dipakai situs)</span>'
+
+
+def b0_num(x, nd=2) -> str:
+    return "-" if x is None else f"{x:.{nd}f}".replace(".", ",")
+
+
+B0_JS = r"""
+(function(){
+var root=document.getElementById('b0');if(!root){return;}var cur=null;
+function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
+root.querySelectorAll('button.b0play').forEach(function(btn){btn.addEventListener('click',function(){play(btn.getAttribute('data-src'));});});
+var picks={};var ta=document.getElementById('b0-text');var sum=document.getElementById('b0-sum');
+function count(g){var s={baru:0,lama:0,sama:0,n:0};root.querySelectorAll('[data-g="'+g+'"]').forEach(function(c){s.n++;var p=picks[c.getAttribute('data-id')];if(p){s[p]++;}});return s;}
+function update(){var a=count('huruf'),t=count('nada');var done=Object.keys(picks).length;
+sum.textContent='Sudah dipilih '+done+' dari '+(a.n+t.n)+'. Bunyi huruf: baru '+a.baru+', lama '+a.lama+', sama '+a.sama+'. Contoh nada: baru '+t.baru+', lama '+t.lama+', sama '+t.sama+'.';
+var rinci=Object.keys(picks).map(function(k){return k+'='+picks[k];}).join(', ');
+ta.value='Uji Tahap 0b (samples-tone.html), '+new Date().toISOString().slice(0,10)+'\nBunyi huruf ('+a.n+'): baru '+a.baru+', lama '+a.lama+', sama '+a.sama+', belum '+(a.n-a.baru-a.lama-a.sama)+'\nContoh nada ('+t.n+'): baru '+t.baru+', lama '+t.lama+', sama '+t.sama+', belum '+(t.n-t.baru-t.lama-t.sama)+'\nRinci: '+rinci;}
+root.querySelectorAll('.b0card').forEach(function(c){var id=c.getAttribute('data-id');c.querySelectorAll('button[data-p]').forEach(function(btn){btn.addEventListener('click',function(){picks[id]=btn.getAttribute('data-p');
+c.querySelectorAll('button[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});update();});});});
+document.getElementById('b0-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
+update();
+})();
+"""
+
+
+def b0_pick(gid: str) -> str:
+    return (f'<div class="choices" role="group" aria-label="Pilih yang lebih baik"><button type="button" data-p="baru" aria-pressed="false">Baru lebih baik</button>'
+            f'<button type="button" data-p="lama" aria-pressed="false">Lama lebih baik</button><button type="button" data-p="sama" aria-pressed="false">Sama saja</button></div>')
+
+
+def build_task0b(args):
+    d = load(B0_MEASURE)
+    if not d:
+        sys.exit(f"{B0_MEASURE.relative_to(ROOT)} belum ada: jalankan python3 scripts/tts-basics/report_0b.py dulu")
+    man = load(AUDIO / "basics" / "manifest.json")["files"]
+    cards_i, cards_t = [], []
+    for r in d["initials"]:
+        b, a = r["before"], r["after"]
+        if not a:
+            continue
+        old_src = f"audio/basics/{man[b['audioId']]['path']}"
+        new_src = f"audio/basics/{man[a['audioId']]['path']}"
+        failed = [k for k, v in (a.get("checks") or {}).items() if v is False]
+        tag = ("" if a.get("ok") else B0_WHISPER_TAG if failed == ["whisper"]
+               else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>')
+        nums = (f"Panjang bagian bersuara: lama {b0_num(b['voicedSec'])} s, baru {b0_num(a['voicedSec'])} s "
+                f"(guru {b0_num(r['teacherSec'])} s). Hembusan: lama {round(1000 * (b['vot'] or 0))} ms, baru {round(1000 * (a['vot'] or 0))} ms.")
+        cards_i.append(
+            f'<article class="card b0card" data-g="huruf" data-id="{h(r["initial"])}"><div class="title"><span class="hz" lang="zh-Latn-pinyin">{h(r["initial"])}</span>'
+            f'<span>lama: <span lang="zh-CN">{h(b["hanzi"])}</span> {h(b["pinyin"])} · baru: {h(a["pinyin"])}</span>{tag}</div>'
+            f'<div class="btns"><button type="button" class="b0play" data-src="{h(old_src)}">▶ Lama ({h(b["pinyin"])})</button>'
+            f'<button type="button" class="b0play after" data-src="{h(new_src)}">▶ Baru ({h(a["pinyin"])})</button></div>'
+            f'<p class="small">{h(nums)}</p>{b0_pick(r["initial"])}</article>')
+    for r in d["tones"]:
+        b, a = r["before"], r["after"]
+        if not a:
+            continue
+        old_src = f"audio/basics/{man[b['audioId']]['path']}"
+        new_src = f"audio/basics/{man[a['audioId']]['path']}"
+        mb, ma = b["metrics"] or {}, a["metrics"] or {}
+        tag = ("" if (a.get("ok") and a.get("shapeOk")) else B0_WHISPER_TAG if (a.get("shapeOk") and not a.get("click"))
+               else '<span class="tag bad">belum lolos cek, tidak dipakai situs</span>')
+        nums = f"Naik-turun nada: lama {b0_num(mb.get('span'), 1)} st, baru {b0_num(ma.get('span'), 1)} st. {a.get('why') or ''}"
+        key = f"{r['set']}{r['tone']}"
+        cards_t.append(
+            f'<article class="card b0card" data-g="nada" data-id="{h(key)}"><div class="title"><span class="hz" lang="zh-CN">{h(r["hanzi"])}</span>'
+            f'<span>{h(r["pinyin"])} · nada {r["tone"]}</span>{tag}</div>'
+            f'<div class="btns"><button type="button" class="b0play" data-src="{h(old_src)}">▶ Lama</button>'
+            f'<button type="button" class="b0play after" data-src="{h(new_src)}">▶ Baru</button></div>'
+            f'<p class="small">{h(nums)}</p>{b0_pick(key)}</article>')
+    block = f"""{B0_START}
+<h2 id="tahap0b">5. Tahap 0b: bunyi huruf dan contoh nada (baru)</h2>
+<div class="box howto"><p><strong>Ini bagian baru (task 0b).</strong> Suara tetap P3. Bagian 1-4 di atas tidak berubah.</p>
+<p>A. <strong>Bunyi huruf awal</strong> ({len(cards_i)}): versi lama membaca satu kata contoh (b = 八 bā). Versi baru membaca seperti guru: semua nada 1 dan sedikit lebih panjang (b = bō, d = dē, j = jī ...). Yang diperpanjang hanya vokalnya.<br>
+B. <strong>Contoh nada</strong> ({len(cards_t)}): 妈麻马骂, 八拔把爸, 衣姨椅意, 汤糖躺烫. Versi baru: nada 2 naik tajam di akhir, nada 3 turun jauh lalu naik, nada 4 langsung turun dari atas, nada 1 datar. Panjangnya sama.</p>
+<p>Dengarkan "Lama" dan "Baru" di tiap kotak, lalu pilih. Di akhir, salin teks hasil dan kirim ke Claude. Tidak harus semua kotak dipilih.</p></div>
+<div id="b0">
+<h3>A. Bunyi huruf awal</h3>
+<div class="grid2">{''.join(cards_i)}</div>
+<h3>B. Contoh nada</h3>
+<div class="grid2">{''.join(cards_t)}</div>
+<div class="box"><p class="res" id="b0-sum" aria-live="polite"></p><label for="b0-text">Teks hasil (salin dan kirim ke Claude):</label>
+<textarea id="b0-text" readonly></textarea><div class="btns"><button type="button" class="primary" id="b0-copy">Salin</button></div></div>
+</div>
+<script>{B0_JS}</script>
+{B0_END}"""
+    doc = OUT.read_text(encoding="utf-8")
+    if B0_START in doc:
+        doc = doc[:doc.index(B0_START)] + block + doc[doc.index(B0_END) + len(B0_END):]
+    else:
+        doc = doc.replace("</main>", block + "\n</main>", 1)
+    nav_old = '<a href="#ronde3">4. Ronde 3 (baru)</a></nav>'
+    if nav_old in doc:
+        doc = doc.replace(nav_old, '<a href="#ronde3">4. Ronde 3</a><a href="#tahap0b">5. Tahap 0b (baru)</a></nav>', 1)
+    OUT.write_text(doc, encoding="utf-8")
+    log(f"[0b] halaman: {len(cards_i)} bunyi huruf, {len(cards_t)} contoh nada")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before-ref", help="commit sebelum penyetelan (mis. 936a6e0)")
     ap.add_argument("--round3", action="store_true", help="hanya bagian Ronde 3 (bagian lama halaman tidak diubah)")
+    ap.add_argument("--task0b", action="store_true", help="hanya bagian 5 Tahap 0b (bagian 1-4 tidak diubah)")
     a = ap.parse_args()
-    if a.round3:
+    if a.task0b:
+        build_task0b(a)
+    elif a.round3:
         build_round3(a)
     elif not a.before_ref:
         ap.error("--before-ref wajib (kecuali --round3)")

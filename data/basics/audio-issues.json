@@ -3,9 +3,62 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 162,
-    "total": 162
+    "passed": 197,
+    "total": 201
   },
   "pending": [],
-  "items": []
+  "items": [
+    {
+      "audioId": "py-r-j",
+      "hanzi": "基",
+      "pinyin": "jī",
+      "transcript": " | x3: 录音。 || prompt 0b: 五声练习。 | x3: 呼吸。呼吸。呼吸。 || tanpa prompt: 明镜需要您的支持 | x3: 喂喂喂",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek 0b gagal: whisper",
+      "attempts": 31,
+      "pitchNote": null,
+      "file": "py-r-j.mp3"
+    },
+    {
+      "audioId": "py-r-r",
+      "hanzi": "日",
+      "pinyin": "rī",
+      "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 咦?咦?咦? || tanpa prompt: 耶 | x3: 耶!耶!耶!",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek 0b gagal: whisper",
+      "attempts": 14,
+      "pitchNote": null,
+      "file": "py-r-r.mp3"
+    },
+    {
+      "audioId": "py-r-z",
+      "hanzi": "资",
+      "pinyin": "zī",
+      "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek 0b gagal: whisper",
+      "attempts": 38,
+      "pitchNote": null,
+      "file": "py-r-z.mp3"
+    },
+    {
+      "audioId": "tn2-yi3",
+      "hanzi": "椅",
+      "pinyin": "yǐ",
+      "transcript": "音乐。 | x3: 普通话录音。 || prompt 0b: 五声练习。 | x3: 普尼斯。普尼斯。普尼斯。 || tanpa prompt: 噗咽 | x3: 不念不念不念",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
+      "attempts": 14,
+      "pitchNote": null,
+      "file": "tn2-yi3.mp3"
+    }
+  ]
 }

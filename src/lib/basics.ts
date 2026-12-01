@@ -27,6 +27,8 @@ export interface SoundItem extends AudioItem {
   /** Pengecoh mirip (suku kata bertanda nada, nada sama dengan pinyin). */
   distractors: string[]
   note?: Bilingual
+  /** Bunyi awal saja: cara guru membacanya (task 0b, mis. b -> bō, nada 1, file `py-r-*`); diputar sebelum contoh kata. */
+  reading?: AudioItem
 }
 
 export type ToneNo = 1 | 2 | 3 | 4 | 5
@@ -42,6 +44,8 @@ export interface ToneInfo {
 
 export interface ToneSetItem extends AudioItem {
   meaning: Bilingual
+  /** Contoh nada mengajar (task 0b, file `tn2-*`): suara P3 yang sama, bentuk nada diperjelas. */
+  teach?: AudioItem
 }
 
 export interface NeutralItem extends AudioItem {
@@ -178,6 +182,21 @@ export function loadBasics(): Promise<BasicsData> {
   }
   return cache
 }
+
+/** Jeda (ms, kecepatan 1) antara bunyi huruf dan contoh kata: file `py-r-*` +-1,0-1,3 dtk termasuk jeda sunyi. */
+export const READING_GAP_MS = 1500
+
+/** Urutan putar kartu bunyi awal (task 0b): bunyi huruf (mis. bō) bila filenya ada, lalu contoh kata (八 bā). */
+export function initialSequence(item: SoundItem, hasFile: (i: AudioItem) => boolean): AudioItem[] {
+  return item.reading && hasFile(item.reading) ? [item.reading, item] : [item]
+}
+
+/** Jeda sebelum contoh kata pada kecepatan putar `rate` (pelan = file sama diputar lebih lambat). */
+export const readingGapMs = (rate: number) => Math.round(READING_GAP_MS / Math.max(0.25, rate))
+
+/** Contoh nada yang diputar (task 0b): versi mengajar `tn2-*` bila filenya ada, selain itu file lama. */
+export const teachItem = (it: ToneSetItem, hasFile: (i: AudioItem) => boolean): AudioItem =>
+  it.teach && hasFile(it.teach) ? it.teach : it
 
 /** Indeks suku kata yang dibaca berbeda dari tulisan dasarnya. */
 export const changedSyllables = (ex: Pick<SandhiExample, 'base' | 'spoken'>) =>

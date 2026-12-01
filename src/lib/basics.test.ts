@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import raw from '../../data/basics/basics.json'
 import words from '../../data/hsk1/words.json'
 import fontChars from '../assets/fonts/lxgw-wenkai-chars.json'
-import { audioItems, basicsChars, BASICS_PARTS, changedSyllables, isBasicsPart, nextPart, type BasicsData } from './basics'
+import { audioItems, basicsChars, BASICS_PARTS, changedSyllables, initialSequence, isBasicsPart, nextPart, readingGapMs, READING_GAP_MS, teachItem, type BasicsData } from './basics'
 import { normalizeNumbered, splitSyllables, syllableTone, toNumbered } from './pinyin'
 
 const data = raw as unknown as BasicsData
@@ -229,10 +229,13 @@ describe('basics.json · audio & pinyin', () => {
       chars.forEach((ch, k) => expect(matchesCedict(ch, syl[k]), `${id}: ${ch} ${syl[k]}`).toBe(true))
     }
     const sandhiIds = new Set(data.sandhi.rules.flatMap((r) => r.examples.map((e) => e.audioId)))
+    // Bunyi huruf (task 0b, py-r-*): huruf hanya masukan suara/cek Whisper; bunyinya (tanpa nada) harus sama
+    // dengan bacaan CC-CEDICT huruf itu, nadanya selalu 1 (cara guru membaca bunyi awal). Dicek di tes sendiri.
+    const readingIds = new Set(data.pinyin.initials.flatMap((i) => (i.reading ? [i.reading.audioId] : [])))
     // Contoh perubahan nada: yang dicek pinyin dasarnya (nada yang berubah memang tidak ada di kamus).
     for (const r of data.sandhi.rules) for (const e of r.examples) check(e.hanzi, e.base, e.audioId)
     for (const i of items) {
-      if (sandhiIds.has(i.audioId)) continue
+      if (sandhiIds.has(i.audioId) || readingIds.has(i.audioId)) continue
       if (i.audioId === 'ph-nihao' || i.audioId === 'ph-bukeqi') continue // dicek terpisah di bawah
       check(i.hanzi, i.pinyin, i.audioId)
     }
@@ -240,6 +243,43 @@ describe('basics.json · audio & pinyin', () => {
     expect(matchesCedict('不', 'bù') && matchesCedict('客', 'kè')).toBe(true)
     for (const s of data.strokes.basic) check(s.hanzi, s.pinyin, s.id)
     for (const r of data.radicals.items) if (r.from !== r.radical || readings.has(r.from)) check(r.from, r.pinyin, r.radical)
+  })
+})
+
+describe('basics.json · bunyi huruf awal (task 0b)', () => {
+  const vowel: Record<string, string> = { b: 'o', p: 'o', m: 'o', f: 'o', d: 'e', t: 'e', n: 'e', l: 'e', g: 'e', k: 'e', h: 'e', j: 'i', q: 'i', x: 'i', zh: 'i', ch: 'i', sh: 'i', r: 'i', z: 'i', c: 'i', s: 'i', y: 'i', w: 'u' }
+  it('tiap bunyi awal punya bacaan nada 1 sesuai cara guru (bō pō mō fō dē ... yī wū), audioId baru py-r-*', () => {
+    for (const i of data.pinyin.initials) {
+      const r = i.reading
+      expect(r, i.sound).toBeDefined()
+      expect(r!.audioId).toBe(`py-r-${i.sound}`)
+      expect(syllableTone(r!.pinyin), i.sound).toBe(1)
+      expect(base(r!.pinyin), i.sound).toBe(i.sound === 'y' ? 'yi' : i.sound === 'w' ? 'wu' : i.sound + vowel[i.sound])
+      expect(i.audioId, i.sound).toBe(`py-i-${i.sound}`) // contoh kata lama tetap
+      const chars = hanOf(r!.hanzi)
+      expect(chars, i.sound).toHaveLength(1)
+      const ch = chars[0] ?? ''
+      // huruf masukan berbunyi sama (nada boleh beda, mis. 佛 fó untuk fō)
+      expect([...(readings.get(ch) ?? [])].some((x) => x.slice(0, -1) === base(r!.pinyin)), `${i.sound}: ${ch}`).toBe(true)
+    }
+  })
+  it('urutan putar: bunyi huruf dulu bila filenya ada, lalu contoh kata; pelan = jeda lebih panjang', () => {
+    const b = data.pinyin.initials[0]
+    expect(initialSequence(b, () => true).map((i) => i.audioId)).toEqual(['py-r-b', 'py-i-b'])
+    expect(initialSequence(b, (i) => i.audioId !== 'py-r-b').map((i) => i.audioId)).toEqual(['py-i-b'])
+    expect(initialSequence({ ...b, reading: undefined }, () => true).map((i) => i.audioId)).toEqual(['py-i-b'])
+    expect(readingGapMs(1)).toBe(READING_GAP_MS)
+    expect(readingGapMs(0.6)).toBe(2500)
+    expect(readingGapMs(0.75)).toBe(2000)
+    const ma3 = data.tones.sets[0].items[2]
+    expect(teachItem(ma3, () => true).audioId).toBe('tn2-ma3')
+    expect(teachItem(ma3, (i) => i.audioId.startsWith('tn-')).audioId).toBe('tn-ma3')
+  })
+  it('contoh nada punya versi mengajar tn2-* dengan huruf dan pinyin yang sama', () => {
+    for (const set of data.tones.sets)
+      for (const it of set.items) {
+        expect(it.teach, it.audioId).toEqual({ audioId: it.audioId.replace(/^tn-/, 'tn2-'), hanzi: it.hanzi, pinyin: it.pinyin })
+      }
   })
 })
 

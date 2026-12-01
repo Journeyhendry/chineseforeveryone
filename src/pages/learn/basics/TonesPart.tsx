@@ -1,6 +1,6 @@
 import { PlayIcon } from '../../../components/icons'
 import { useT } from '../../../i18n/context'
-import type { BasicsData } from '../../../lib/basics'
+import { teachItem, type AudioItem, type BasicsData } from '../../../lib/basics'
 import { syllableTone } from '../../../lib/pinyin'
 import { useSettings } from '../../../lib/settings-context'
 import { ToneHanzi, TonePinyin } from '../parts'
@@ -14,6 +14,9 @@ export function TonesPart({ data }: { data: BasicsData }) {
   const audio = useBasicsAudio()
   const seq = useSequence(audio.play)
   const firstSet = d.sets[0]
+  // Task 0b: contoh nada memakai versi mengajar (tn2-*, bentuk nada diperjelas) bila filenya ada.
+  const hasFile = (i: AudioItem) => audio.source(i) === 'file'
+  const teach = (it: (typeof firstSet.items)[number]) => teachItem(it, hasFile)
   return (
     <>
       <section className="card basics-intro" aria-labelledby="tn-what">
@@ -21,7 +24,7 @@ export function TonesPart({ data }: { data: BasicsData }) {
           {t('basics.tones.what')}
         </h2>
         <p>{d.intro[lang]}</p>
-        <AudioNote items={d.sets.flatMap((s) => s.items)} />
+        <AudioNote items={d.sets.flatMap((s) => s.items.map(teach))} />
       </section>
 
       <section aria-labelledby="tn-cards">
@@ -42,7 +45,11 @@ export function TonesPart({ data }: { data: BasicsData }) {
                 </div>
                 <h3 className="tone-card-name">{tn.name[lang]}</h3>
                 <p className="tone-card-desc">{tn.desc[lang]}</p>
-                <SoundTile item={example} label={`${example.hanzi} ${example.pinyin}`} className="sound-tile-inline">
+                <SoundTile
+                  item={tn.tone === 5 ? example : teach(firstSet.items[tn.tone - 1])}
+                  label={`${example.hanzi} ${example.pinyin}`}
+                  className="sound-tile-inline"
+                >
                   <ToneHanzi hanzi={example.hanzi} syllables={syllables} className="sound-hanzi-sm" />
                   <TonePinyin pinyin={example.pinyin} className="sound-pinyin" />
                 </SoundTile>
@@ -68,7 +75,7 @@ export function TonesPart({ data }: { data: BasicsData }) {
                   disabled={!set.items.some(audio.has)}
                   aria-label={t('basics.tones.playAllLabel', { text: name })}
                   aria-pressed={seq.playing === set.id}
-                  onClick={() => seq.run(set.id, set.items.filter(audio.has))}
+                  onClick={() => seq.run(set.id, set.items.map(teach).filter(audio.has))}
                 >
                   <PlayIcon />
                   <span>{t('basics.tones.playAll')}</span>
@@ -76,7 +83,7 @@ export function TonesPart({ data }: { data: BasicsData }) {
                 <ul className="tone-set-items">
                   {set.items.map((it) => (
                     <li key={it.audioId}>
-                      <SoundTile item={it} label={`${it.hanzi} ${it.pinyin}, ${t(`tone.${syllableTone(it.pinyin)}`)}`} className="sound-tile-word">
+                      <SoundTile item={teach(it)} label={`${it.hanzi} ${it.pinyin}, ${t(`tone.${syllableTone(it.pinyin)}`)}`} className="sound-tile-word">
                         <ToneHanzi hanzi={it.hanzi} syllables={[it.pinyin]} className="sound-hanzi" />
                         <TonePinyin pinyin={it.pinyin} className="sound-pinyin" />
                         <span className="sound-meaning">{it.meaning[lang]}</span>

@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { useT } from '../../../i18n/context'
-import type { BasicsData, SoundItem } from '../../../lib/basics'
+import type { AudioItem, BasicsData, SoundItem } from '../../../lib/basics'
 import { useSettings } from '../../../lib/settings-context'
 import { TonePinyin } from '../parts'
+import { useInitialPlayer } from './audio'
 import { AudioNote, SoundTile } from './common'
 
 const INITIAL_GROUPS = ['lips', 'tongueTip', 'throat', 'flat', 'curled', 'teeth', 'semi'] as const
@@ -43,7 +45,7 @@ export function PinyinPart({ data }: { data: BasicsData }) {
             </small>
           </span>
         </p>
-        <AudioNote items={[...p.initials, ...p.finals]} />
+        <AudioNote items={[...p.initials, ...p.finals, ...p.initials.flatMap((i) => (i.reading ? [i.reading] : []))]} />
       </section>
 
       <SoundTable
@@ -52,6 +54,7 @@ export function PinyinPart({ data }: { data: BasicsData }) {
         hint={t('basics.pinyin.initialsHint')}
         items={p.initials}
         groups={INITIAL_GROUPS.map((g) => ({ id: g, label: t(`basics.pinyin.group.${g}`) }))}
+        withReading
       />
       <SoundTable
         id="py-finals"
@@ -70,22 +73,40 @@ function SoundTable({
   hint,
   items,
   groups,
+  withReading = false,
 }: {
   id: string
   title: string
   hint: string
   items: SoundItem[]
   groups: { id: string; label: string }[]
+  /** Bunyi awal (task 0b): kartu memutar bunyi huruf (bō) lalu contoh kata (八 bā); ada tombol "Pelan". */
+  withReading?: boolean
 }) {
   const t = useT()
   const lang = useSettings().settings.lang
   const notes = items.filter((i) => i.note)
+  const playInitial = useInitialPlayer()
+  const [slow, setSlow] = useState(false)
+  const label = (s: SoundItem) => {
+    const word = `${s.hanzi} ${s.pinyin}`
+    if (!withReading || !s.reading) return `${s.sound}: ${word}`
+    return `${s.sound}: ${t('basics.pinyin.readingLabel', { reading: s.reading.pinyin, word })}${slow ? ` (${t('learn.audio.slow')})` : ''}`
+  }
   return (
     <section className="card" aria-labelledby={id}>
       <h2 id={id} className="card-title">
         {title}
       </h2>
       <p className="muted">{hint}</p>
+      {withReading ? (
+        <p className="sound-slow-row">
+          <button type="button" className="btn btn-white btn-small" aria-pressed={slow} onClick={() => setSlow((v) => !v)}>
+            {t('basics.pinyin.slow')}
+          </button>
+          <span className="muted">{t(slow ? 'basics.pinyin.slowOn' : 'basics.pinyin.slowOff')}</span>
+        </p>
+      ) : null}
       {groups.map((g) => {
         const list = items.filter((i) => i.group === g.id)
         if (list.length === 0) return null
@@ -95,10 +116,16 @@ function SoundTable({
             <ul className="sound-grid">
               {list.map((s) => (
                 <li key={s.audioId}>
-                  <SoundTile item={s} label={`${s.sound}: ${s.hanzi} ${s.pinyin}`} className="sound-tile-pinyin">
+                  <SoundTile
+                    item={s}
+                    label={label(s)}
+                    className="sound-tile-pinyin"
+                    playItem={withReading ? () => playInitial(s, slow) : undefined}
+                  >
                     <span className="sound-big" lang="zh-Latn-pinyin">
                       {s.sound}
                     </span>
+                    {withReading && s.reading ? <ReadingLine reading={s.reading} /> : null}
                     <span className="sound-example">
                       <span lang="zh-CN" className="hanzi">
                         {s.hanzi}
@@ -136,5 +163,15 @@ function SoundTable({
         </div>
       ) : null}
     </section>
+  )
+}
+
+/** Cara membaca bunyi awal (mis. "→ bō"), berwarna nada 1. */
+function ReadingLine({ reading }: { reading: AudioItem }) {
+  return (
+    <span className="sound-reading">
+      <span aria-hidden="true">→ </span>
+      <TonePinyin pinyin={reading.pinyin} />
+    </span>
   )
 }

@@ -39,6 +39,17 @@ function distinct<T>(pool: readonly T[], answer: { id: string; en: string }, mea
 /** Kode huruf untuk id (id soal hanya boleh ASCII). */
 const cp = (s: string) => [...s].map((c) => c.codePointAt(0)!.toString(16)).join('-')
 
+/**
+ * Item suara di soal tanpa tambahan task 0b (bunyi huruf `reading`, versi mengajar `teach`): soal dengar tetap
+ * memutar file contoh yang sudah diuji (py-i-*, tn-*), dan bank soal tidak berubah karena field baru.
+ */
+function soundOnly<T extends object>(it: T): T {
+  const o = { ...it } as T & { reading?: unknown; teach?: unknown }
+  delete o.reading
+  delete o.teach
+  return o
+}
+
 /** Semua soal Tahap 0. `hasAudio`: item punya file suara yang lolos cek (soal dengar hanya untuk itu). */
 export function buildBasicsBank(d: BasicsData, hasAudio: (item: AudioItem) => boolean): BasicsBankFile {
   const out: BasicsBankQuestion[] = []
@@ -49,7 +60,7 @@ export function buildBasicsBank(d: BasicsData, hasAudio: (item: AudioItem) => bo
     if (hasAudio(it)) {
       const id = `b.lp.${it.audioId}`
       const r = rngFor(id)
-      out.push({ id, part: 'pinyin', kind: 'listen-pinyin', audio: it, prompt: {}, ...withAnswer(pinyinChoice(it.pinyin), shuffle(it.distractors, r).map(pinyinChoice), r), reveal })
+      out.push({ id, part: 'pinyin', kind: 'listen-pinyin', audio: soundOnly(it), prompt: {}, ...withAnswer(pinyinChoice(it.pinyin), shuffle(it.distractors, r).map(pinyinChoice), r), reveal })
     }
     const id = `b.rp.${it.audioId}`
     const r = rngFor(id)
@@ -58,7 +69,7 @@ export function buildBasicsBank(d: BasicsData, hasAudio: (item: AudioItem) => bo
 
   for (const it of d.tones.sets.flatMap((s) => s.items).filter((i) => syllableTone(i.pinyin) !== 5)) {
     const base = { part: 'nada' as const, choices: toneChoices(it.pinyin), answer: syllableTone(it.pinyin) - 1, reveal: { hanzi: it.hanzi, pinyin: it.pinyin, meaning: it.meaning } }
-    if (hasAudio(it)) out.push({ id: `b.lt.${it.audioId}`, kind: 'listen-tone', audio: it, prompt: { meaning: it.meaning }, ...base })
+    if (hasAudio(it)) out.push({ id: `b.lt.${it.audioId}`, kind: 'listen-tone', audio: soundOnly(it), prompt: { meaning: it.meaning }, ...base })
     out.push({ id: `b.rt.${it.audioId}`, kind: 'read-tone', prompt: { hanzi: it.hanzi, pinyin: stripTones(it.pinyin), meaning: it.meaning }, ...base })
   }
 

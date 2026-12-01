@@ -2,7 +2,7 @@
   "version": 5,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-11-30T01:46:25Z",
+  "generatedAt": "2026-12-01T13:16:51Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,18 +21,18 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 162,
-    "total": 162
+    "passed": 181,
+    "total": 201
   },
   "toneCheck": {
     "method": "praat-parselmouth F0, aturan di scripts/tts-basics/tonecheck.py",
     "refSemitones": [
-      93.83,
-      99.13
+      91.69,
+      99.52
     ],
     "refHz": [
-      226,
-      307
+      200,
+      314
     ]
   },
   "pitch": {
@@ -51,12 +51,17 @@
     },
     "counts": {
       "audio-cmn": 19,
-      "standard": 2
+      "standard": 14
     },
-    "notFixed": 4
+    "notFixed": 0
   },
   "complete": true,
   "pending": [],
+  "tuning": {
+    "task": "4c",
+    "replaced": 117,
+    "note": "file ber-`tuning` disetel nadanya (PSOLA, pengukur ronde 2) oleh tone-fix.yml (collection=basics)."
+  },
   "files": {
     "py-i-b": {
       "pitchSource": null,
@@ -140,6 +145,56 @@
         "previousMethod": "psola-tone-4c"
       }
     },
+    "py-r-b": {
+      "path": "py-r-b.mp3",
+      "durationSec": 1.0,
+      "transcript": "不。 | x3: 不。不。不。",
+      "ok": false,
+      "attempts": 4,
+      "check": "none",
+      "variant": "bingkai 玻，玻。 -> pertama",
+      "hanzi": "玻",
+      "pinyin": "bō",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.2,
+        "e": 3.88,
+        "mn": 3.24,
+        "mx": 4.22,
+        "pmn": 1.0,
+        "mean": 4.08,
+        "frames": 64
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'bo'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "b",
+        "targetSec": 0.64,
+        "voicedSec": 0.638,
+        "baseVoicedSec": 0.274,
+        "stretch": 2.436,
+        "protectSec": 0.03,
+        "vot": 0.0,
+        "baseVot": 0.0345,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 283.7,
+        "rangeSt": 1.53,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-p": {
       "pitchSource": null,
       "path": "py-i-p.mp3",
@@ -166,6 +221,56 @@
       },
       "reason": null
     },
+    "py-r-p": {
+      "path": "py-r-p.mp3",
+      "durationSec": 0.93,
+      "transcript": "普通话。 | x3: 普通话录音。",
+      "ok": false,
+      "attempts": 4,
+      "check": "none",
+      "variant": "huruf 坡, speed 1.0",
+      "hanzi": "坡",
+      "pinyin": "pō",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.54,
+        "e": 3.1,
+        "mn": 2.96,
+        "mx": 3.78,
+        "pmn": 0.59,
+        "mean": 3.15,
+        "frames": 50
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'po'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "p",
+        "targetSec": 0.5,
+        "voicedSec": 0.497,
+        "baseVoicedSec": 0.254,
+        "stretch": 2.177,
+        "protectSec": 0.03,
+        "vot": 0.0592,
+        "baseVot": 0.0599,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 254.2,
+        "rangeSt": 1.83,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-m": {
       "pitchSource": null,
       "path": "py-i-m.mp3",
@@ -191,6 +296,56 @@
         "frames": 25
       },
       "reason": null
+    },
+    "py-r-m": {
+      "path": "py-r-m.mp3",
+      "durationSec": 1.18,
+      "transcript": "抹。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "fonem ㄇㄛ1, speed 1.0",
+      "hanzi": "摸",
+      "pinyin": "mō",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.22,
+        "e": 3.38,
+        "mn": 2.85,
+        "mx": 3.66,
+        "pmn": 0.3,
+        "mean": 3.17,
+        "frames": 73
+      },
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "m",
+        "targetSec": 0.73,
+        "voicedSec": 0.727,
+        "baseVoicedSec": 0.32,
+        "stretch": 2.745,
+        "protectSec": 0.07,
+        "vot": 0.0015,
+        "baseVot": -0.0025,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 258.3,
+        "rangeSt": 1.19,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
     },
     "py-i-f": {
       "pitchSource": null,
@@ -244,6 +399,56 @@
         },
         "sha": "221c66f208",
         "bytesBefore": 5420
+      }
+    },
+    "py-r-f": {
+      "path": "py-r-f.mp3",
+      "durationSec": 0.94,
+      "transcript": "服务。 | x3: 风。风。风。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "fonem ㄈㄛ1, speed 1.0",
+      "hanzi": "佛",
+      "pinyin": "fō",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 2.82,
+        "e": 3.44,
+        "mn": 2.79,
+        "mx": 3.44,
+        "pmn": 0.12,
+        "mean": 3.09,
+        "frames": 50
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'fo'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "f",
+        "targetSec": 0.5,
+        "voicedSec": 0.499,
+        "baseVoicedSec": 0.242,
+        "stretch": 2.31,
+        "protectSec": 0.03,
+        "vot": 0.0777,
+        "baseVot": 0.077,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 255.9,
+        "rangeSt": 1.28,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-d": {
@@ -303,6 +508,56 @@
         "bytesBefore": 5228
       }
     },
+    "py-r-d": {
+      "path": "py-r-d.mp3",
+      "durationSec": 1.0,
+      "transcript": "嘚。",
+      "ok": true,
+      "attempts": 8,
+      "check": "exact",
+      "variant": "bingkai 嘚，嘚。 -> pertama + metode A (nada 1 didatarkan)",
+      "hanzi": "嘚",
+      "pinyin": "dē",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.72,
+        "mx": 4.76,
+        "pmn": 0.95,
+        "mean": 4.74,
+        "frames": 65
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "d",
+        "targetSec": 0.64,
+        "voicedSec": 0.639,
+        "baseVoicedSec": 0.312,
+        "stretch": 2.228,
+        "protectSec": 0.03,
+        "vot": 0.0017,
+        "baseVot": -0.0025,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.11,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-t": {
       "pitchSource": null,
       "path": "py-i-t.mp3",
@@ -328,6 +583,56 @@
         "frames": 26
       },
       "reason": null
+    },
+    "py-r-t": {
+      "path": "py-r-t.mp3",
+      "durationSec": 1.12,
+      "transcript": "特录音。",
+      "ok": false,
+      "attempts": 4,
+      "check": "sound+f0",
+      "variant": "fonem ㄊㄜ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "特",
+      "pinyin": "tē",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.24,
+        "mean": 4.74,
+        "frames": 61
+      },
+      "reason": "cek 0b gagal: single",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "t",
+        "targetSec": 0.61,
+        "voicedSec": 0.601,
+        "baseVoicedSec": 0.254,
+        "stretch": 2.703,
+        "protectSec": 0.03,
+        "vot": 0.0456,
+        "baseVot": 0.0379,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 2,
+        "f0Hz": 304.8,
+        "rangeSt": 0.1,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": false,
+          "noClick": true,
+          "vot": true
+        }
+      }
     },
     "py-i-n": {
       "pitchSource": "audio-cmn",
@@ -386,6 +691,56 @@
         "bytesBefore": 5996
       }
     },
+    "py-r-n": {
+      "path": "py-r-n.mp3",
+      "durationSec": 1.11,
+      "transcript": "录音室。 | x3: 录音。",
+      "ok": false,
+      "attempts": 3,
+      "check": "none",
+      "variant": "fonem ㄋㄜ1, speed 1.0",
+      "hanzi": "讷",
+      "pinyin": "nē",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.28,
+        "e": 3.01,
+        "mn": 2.93,
+        "mx": 3.46,
+        "pmn": 0.36,
+        "mean": 3.08,
+        "frames": 66
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ne'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "n",
+        "targetSec": 0.65,
+        "voicedSec": 0.65,
+        "baseVoicedSec": 0.314,
+        "stretch": 2.467,
+        "protectSec": 0.07,
+        "vot": 0.0104,
+        "baseVot": 0.0068,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 253.3,
+        "rangeSt": 1.06,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-l": {
       "pitchSource": null,
       "path": "py-i-l.mp3",
@@ -436,6 +791,56 @@
         },
         "sha": "aba751af86",
         "bytesBefore": 6764
+      }
+    },
+    "py-r-l": {
+      "path": "py-r-l.mp3",
+      "durationSec": 1.03,
+      "transcript": "了。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "fonem ㄌㄜ1, speed 1.0",
+      "hanzi": "肋",
+      "pinyin": "lē",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.51,
+        "e": 3.28,
+        "mn": 2.65,
+        "mx": 3.64,
+        "pmn": 0.43,
+        "mean": 3.08,
+        "frames": 68
+      },
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "l",
+        "targetSec": 0.66,
+        "voicedSec": 0.661,
+        "baseVoicedSec": 0.305,
+        "stretch": 2.614,
+        "protectSec": 0.07,
+        "vot": 0.001,
+        "baseVot": -0.0005,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 256.5,
+        "rangeSt": 1.93,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-g": {
@@ -493,6 +898,56 @@
         "bytesBefore": 5804
       }
     },
+    "py-r-g": {
+      "path": "py-r-g.mp3",
+      "durationSec": 0.94,
+      "transcript": "歌。",
+      "ok": true,
+      "attempts": 6,
+      "check": "exact",
+      "variant": "bingkai fonem 'ㄍㄜ1, ㄍㄜ1.' -> pertama + metode A (nada 1 didatarkan)",
+      "hanzi": "哥",
+      "pinyin": "gē",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.95,
+        "mean": 4.74,
+        "frames": 56
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "g",
+        "targetSec": 0.56,
+        "voicedSec": 0.555,
+        "baseVoicedSec": 0.225,
+        "stretch": 2.861,
+        "protectSec": 0.03,
+        "vot": 0.0278,
+        "baseVot": 0.0247,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.09,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-k": {
       "pitchSource": null,
       "path": "py-i-k.mp3",
@@ -547,6 +1002,56 @@
         "bytesBefore": 8492
       }
     },
+    "py-r-k": {
+      "path": "py-r-k.mp3",
+      "durationSec": 1.26,
+      "transcript": "歌。 | x3: 好。好。好。",
+      "ok": false,
+      "attempts": 6,
+      "check": "none",
+      "variant": "fonem ㄎㄜ1, speed 1.0",
+      "hanzi": "科",
+      "pinyin": "kē",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 2.89,
+        "e": 3.19,
+        "mn": 2.85,
+        "mx": 3.51,
+        "pmn": 0.05,
+        "mean": 3.22,
+        "frames": 83
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ke'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "k",
+        "targetSec": 0.84,
+        "voicedSec": 0.833,
+        "baseVoicedSec": 0.304,
+        "stretch": 3.068,
+        "protectSec": 0.03,
+        "vot": 0.0763,
+        "baseVot": 0.0648,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 256.7,
+        "rangeSt": 1.31,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-h": {
       "pitchSource": null,
       "path": "py-i-h.mp3",
@@ -599,6 +1104,56 @@
         },
         "sha": "43f6f75fda",
         "bytesBefore": 6188
+      }
+    },
+    "py-r-h": {
+      "path": "py-r-h.mp3",
+      "durationSec": 1.31,
+      "transcript": "喝。",
+      "ok": true,
+      "attempts": 2,
+      "check": "exact",
+      "variant": "fonem ㄏㄜ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "喝",
+      "pinyin": "hē",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.03,
+        "mean": 4.74,
+        "frames": 84
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "h",
+        "targetSec": 0.83,
+        "voicedSec": 0.828,
+        "baseVoicedSec": 0.237,
+        "stretch": 4.089,
+        "protectSec": 0.03,
+        "vot": 0.1008,
+        "baseVot": 0.102,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.07,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-j": {
@@ -659,6 +1214,56 @@
         "bytesBefore": 7148
       }
     },
+    "py-r-j": {
+      "path": "py-r-j.mp3",
+      "durationSec": 1.13,
+      "transcript": "无尽。 | x3: 无稽。无稽。无稽。",
+      "ok": false,
+      "attempts": 6,
+      "check": "sound(x3)+f0",
+      "variant": "fonem ㄐㄧ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "基",
+      "pinyin": "jī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.74,
+        "mx": 4.76,
+        "pmn": 0.48,
+        "mean": 4.74,
+        "frames": 70
+      },
+      "reason": "cek 0b gagal: single",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "j",
+        "targetSec": 0.73,
+        "voicedSec": 0.752,
+        "baseVoicedSec": 0.234,
+        "stretch": 3.115,
+        "protectSec": 0.03,
+        "vot": 0.0094,
+        "baseVot": 0.1293,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 2,
+        "f0Hz": 304.6,
+        "rangeSt": 0.14,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": false,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-q": {
       "pitchSource": null,
       "path": "py-i-q.mp3",
@@ -684,6 +1289,56 @@
         "frames": 20
       },
       "reason": null
+    },
+    "py-r-q": {
+      "path": "py-r-q.mp3",
+      "durationSec": 1.2,
+      "transcript": "7",
+      "ok": false,
+      "attempts": 8,
+      "check": "exact",
+      "variant": "huruf 七, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "七",
+      "pinyin": "qī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.74,
+        "mx": 4.75,
+        "pmn": 0.0,
+        "mean": 4.74,
+        "frames": 69
+      },
+      "reason": "cek 0b gagal: single",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "q",
+        "targetSec": 0.69,
+        "voicedSec": 0.69,
+        "baseVoicedSec": 0.233,
+        "stretch": 3.559,
+        "protectSec": 0.03,
+        "vot": 0.126,
+        "baseVot": 0.1222,
+        "prevoiced": false,
+        "voicedRuns": 2,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.09,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": false,
+          "noClick": true,
+          "vot": true
+        }
+      }
     },
     "py-i-x": {
       "pitchSource": "audio-cmn",
@@ -741,6 +1396,56 @@
         },
         "sha": "e56529a78c",
         "bytesBefore": 7340
+      }
+    },
+    "py-r-x": {
+      "path": "py-r-x.mp3",
+      "durationSec": 1.08,
+      "transcript": "游戏。",
+      "ok": false,
+      "attempts": 6,
+      "check": "sound+f0",
+      "variant": "huruf 西, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "西",
+      "pinyin": "xī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.74,
+        "mean": 4.74,
+        "frames": 57
+      },
+      "reason": "cek 0b gagal: single",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "x",
+        "targetSec": 0.58,
+        "voicedSec": 0.568,
+        "baseVoicedSec": 0.209,
+        "stretch": 3.26,
+        "protectSec": 0.03,
+        "vot": 0.1439,
+        "baseVot": 0.1437,
+        "prevoiced": false,
+        "voicedRuns": 2,
+        "peaks": 1,
+        "f0Hz": 304.6,
+        "rangeSt": 0.09,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": false,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-zh": {
@@ -801,6 +1506,56 @@
         "bytesBefore": 6380
       }
     },
+    "py-r-zh": {
+      "path": "py-r-zh.mp3",
+      "durationSec": 1.01,
+      "transcript": "音乐。 | x3: 音质。音质。音质。",
+      "ok": true,
+      "attempts": 3,
+      "check": "sound(x3)+f0",
+      "variant": "huruf 知, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "知",
+      "pinyin": "zhī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.71,
+        "mx": 4.76,
+        "pmn": 0.25,
+        "mean": 4.74,
+        "frames": 65
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "zh",
+        "targetSec": 0.65,
+        "voicedSec": 0.648,
+        "baseVoicedSec": 0.346,
+        "stretch": 2.01,
+        "protectSec": 0.03,
+        "vot": 0.002,
+        "baseVot": 0.0051,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.7,
+        "rangeSt": 0.12,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-ch": {
       "pitchSource": null,
       "path": "py-i-ch.mp3",
@@ -855,6 +1610,56 @@
         "bytesBefore": 5996
       }
     },
+    "py-r-ch": {
+      "path": "py-r-ch.mp3",
+      "durationSec": 0.93,
+      "transcript": "吃鸭。",
+      "ok": true,
+      "attempts": 2,
+      "check": "sound+f0",
+      "variant": "fonem ㄔ十1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "吃",
+      "pinyin": "chī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.24,
+        "mean": 4.74,
+        "frames": 50
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "ch",
+        "targetSec": 0.5,
+        "voicedSec": 0.494,
+        "baseVoicedSec": 0.259,
+        "stretch": 2.126,
+        "protectSec": 0.03,
+        "vot": 0.0714,
+        "baseVot": 0.0697,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.1,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-sh": {
       "pitchSource": "audio-cmn",
       "path": "py-i-sh.mp3",
@@ -882,6 +1687,56 @@
       "reason": null,
       "pitchVersion": 1,
       "pitchTried": 1
+    },
+    "py-r-sh": {
+      "path": "py-r-sh.mp3",
+      "durationSec": 1.18,
+      "transcript": "是我。",
+      "ok": true,
+      "attempts": 2,
+      "check": "sound+f0",
+      "variant": "huruf 诗, speed 1.0",
+      "hanzi": "诗",
+      "pinyin": "shī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.24,
+        "e": 3.12,
+        "mn": 3.1,
+        "mx": 3.39,
+        "pmn": 0.96,
+        "mean": 3.28,
+        "frames": 75
+      },
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "sh",
+        "targetSec": 0.74,
+        "voicedSec": 0.744,
+        "baseVoicedSec": 0.181,
+        "stretch": 5.11,
+        "protectSec": 0.03,
+        "vot": 0.069,
+        "baseVot": 0.0685,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 257.4,
+        "rangeSt": 0.53,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
     },
     "py-i-r": {
       "pitchSource": null,
@@ -938,6 +1793,56 @@
         "bytesBefore": 5228
       }
     },
+    "py-r-r": {
+      "path": "py-r-r.mp3",
+      "durationSec": 1.0,
+      "transcript": "通话录音。 | x3: 通话录音。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "bingkai fonem 'ㄖ十1, ㄖ十1.' -> pertama",
+      "hanzi": "日",
+      "pinyin": "rī",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.37,
+        "e": 3.75,
+        "mn": 3.52,
+        "mx": 4.66,
+        "pmn": 1.0,
+        "mean": 4.26,
+        "frames": 66
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "r",
+        "targetSec": 0.65,
+        "voicedSec": 0.65,
+        "baseVoicedSec": 0.305,
+        "stretch": 2.567,
+        "protectSec": 0.07,
+        "vot": 0.0011,
+        "baseVot": 0.0008,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 281.0,
+        "rangeSt": 1.9,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-z": {
       "pitchSource": "audio-cmn",
       "path": "py-i-z.mp3",
@@ -992,6 +1897,56 @@
         },
         "sha": "9495a9bc17",
         "bytesBefore": 6188
+      }
+    },
+    "py-r-z": {
+      "path": "py-r-z.mp3",
+      "durationSec": 1.14,
+      "transcript": "音质。 | x3: 冰子。冰子。冰子。",
+      "ok": false,
+      "attempts": 6,
+      "check": "sound(x3)+f0",
+      "variant": "fonem ㄗㄭ1, speed 1.0",
+      "hanzi": "资",
+      "pinyin": "zī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.02,
+        "e": 3.31,
+        "mn": 2.7,
+        "mx": 4.05,
+        "pmn": 0.6,
+        "mean": 3.31,
+        "frames": 76
+      },
+      "reason": "cek 0b gagal: single",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "z",
+        "targetSec": 0.76,
+        "voicedSec": 0.758,
+        "baseVoicedSec": 0.331,
+        "stretch": 2.5,
+        "protectSec": 0.03,
+        "vot": 0.0073,
+        "baseVot": 0.0074,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 2,
+        "f0Hz": 262.0,
+        "rangeSt": 2.61,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": false,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-c": {
@@ -1051,6 +2006,56 @@
         "bytesBefore": 5804
       }
     },
+    "py-r-c": {
+      "path": "py-r-c.mp3",
+      "durationSec": 0.91,
+      "transcript": "飞。 | x3: 随随随随",
+      "ok": false,
+      "attempts": 4,
+      "check": "none",
+      "variant": "fonem ㄘㄭ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "雌",
+      "pinyin": "cī",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.73,
+        "mn": 4.73,
+        "mx": 4.76,
+        "pmn": 0.88,
+        "mean": 4.74,
+        "frames": 51
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ci'; cek 0b gagal: whisper",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "c",
+        "targetSec": 0.5,
+        "voicedSec": 0.501,
+        "baseVoicedSec": 0.202,
+        "stretch": 2.9,
+        "protectSec": 0.03,
+        "vot": 0.056,
+        "baseVot": 0.0552,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.7,
+        "rangeSt": 0.09,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-s": {
       "pitchSource": null,
       "path": "py-i-s.mp3",
@@ -1103,6 +2108,56 @@
         },
         "sha": "13cabfcceb",
         "bytesBefore": 5612
+      }
+    },
+    "py-r-s": {
+      "path": "py-r-s.mp3",
+      "durationSec": 1.27,
+      "transcript": "嘶。",
+      "ok": true,
+      "attempts": 2,
+      "check": "exact",
+      "variant": "fonem ㄙㄭ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "思",
+      "pinyin": "sī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.74,
+        "e": 4.74,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.91,
+        "mean": 4.74,
+        "frames": 83
+      },
+      "reason": null,
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "s",
+        "targetSec": 0.77,
+        "voicedSec": 0.826,
+        "baseVoicedSec": 0.233,
+        "stretch": 3.856,
+        "protectSec": 0.03,
+        "vot": 0.0856,
+        "baseVot": 0.0833,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.8,
+        "rangeSt": 0.09,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-i-y": {
@@ -1162,7 +2217,58 @@
         "bytesBefore": 6380
       }
     },
+    "py-r-y": {
+      "path": "py-r-y.mp3",
+      "durationSec": 0.9,
+      "transcript": "音乐。 | x3: 本歌曲来自〖云上工作室〗",
+      "ok": false,
+      "attempts": 6,
+      "check": "none",
+      "variant": "huruf 衣, speed 1.0 + metode A (nada 1 didatarkan)",
+      "hanzi": "衣",
+      "pinyin": "yī",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.75,
+        "e": 4.75,
+        "mn": 4.73,
+        "mx": 4.75,
+        "pmn": 0.8,
+        "mean": 4.74,
+        "frames": 52
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
+      "pitchSource": "standard",
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "y",
+        "targetSec": 0.52,
+        "voicedSec": 0.523,
+        "baseVoicedSec": 0.306,
+        "stretch": 1.82,
+        "protectSec": 0.03,
+        "vot": 0.0184,
+        "baseVot": 0.0192,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 304.7,
+        "rangeSt": 0.12,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
     "py-i-w": {
+      "pitchSource": null,
       "path": "py-i-w.mp3",
       "durationSec": 0.76,
       "transcript": "问。",
@@ -1186,7 +2292,6 @@
         "frames": 37
       },
       "reason": null,
-      "pitchSource": null,
       "tuning": {
         "method": "psola-tone-4c",
         "strength": 0.5,
@@ -1216,6 +2321,56 @@
         },
         "sha": "a7bdfa3196",
         "bytesBefore": 6764
+      }
+    },
+    "py-r-w": {
+      "path": "py-r-w.mp3",
+      "durationSec": 1.04,
+      "transcript": "Word。 | x3: 录音室。",
+      "ok": false,
+      "attempts": 4,
+      "check": "none",
+      "variant": "fonem ㄨ1, speed 1.0",
+      "hanzi": "乌",
+      "pinyin": "wū",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 3.57,
+        "e": 2.65,
+        "mn": 2.59,
+        "mx": 3.76,
+        "pmn": 0.82,
+        "mean": 3.24,
+        "frames": 58
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'wu'; cek 0b gagal: whisper",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "reading": {
+        "initial": "w",
+        "targetSec": 0.58,
+        "voicedSec": 0.583,
+        "baseVoicedSec": 0.314,
+        "stretch": 1.989,
+        "protectSec": 0.03,
+        "vot": 0.0197,
+        "baseVot": 0.013,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 257.6,
+        "rangeSt": 2.32,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
       }
     },
     "py-f-a": {
@@ -1566,6 +2721,7 @@
       }
     },
     "py-f-ai": {
+      "pitchSource": null,
       "path": "py-f-ai.mp3",
       "durationSec": 0.69,
       "transcript": "塞。 | x3: 彩。彩。彩。",
@@ -1588,8 +2744,7 @@
         "mean": 1.99,
         "frames": 26
       },
-      "reason": null,
-      "pitchSource": null
+      "reason": null
     },
     "py-f-ei": {
       "pitchSource": null,
@@ -2656,6 +3811,69 @@
         "bytesBefore": 5036
       }
     },
+    "tn2-ma1": {
+      "path": "tn2-ma1.mp3",
+      "durationSec": 0.68,
+      "transcript": "妈。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "kontur mengajar x1.0 pada tn-ma1",
+      "hanzi": "妈",
+      "pinyin": "mā",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.77,
+        "e": 4.77,
+        "mn": 4.77,
+        "mx": 4.78,
+        "pmn": 0.91,
+        "mean": 4.77,
+        "frames": 33
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ma1",
+        "tone": 1,
+        "strength": 1.0,
+        "sourceSec": 0.68,
+        "before": {
+          "start": 97.79,
+          "end": 98.18,
+          "min": 97.64,
+          "max": 98.2,
+          "posMin": 0.19,
+          "posMax": 0.91,
+          "span": 0.56,
+          "rise": 0.53,
+          "fall": 0.14,
+          "dropToEnd": 0.03,
+          "dipFirstHalf": 0.14,
+          "lowShare": 1.0
+        },
+        "after": {
+          "start": 99.07,
+          "end": 99.09,
+          "min": 99.05,
+          "max": 99.12,
+          "posMin": 0.48,
+          "posMax": 0.93,
+          "span": 0.08,
+          "rise": 0.05,
+          "fall": 0.03,
+          "dropToEnd": 0.03,
+          "dipFirstHalf": 0.03,
+          "lowShare": 1.0
+        },
+        "shapeOk": true,
+        "why": "datar: rentang 0.08 st (<= 1,5)"
+      }
+    },
     "tn-ma2": {
       "pitchSource": null,
       "path": "tn-ma2.mp3",
@@ -2709,6 +3927,69 @@
         },
         "sha": "d2956bd599",
         "bytesBefore": 5228
+      }
+    },
+    "tn2-ma2": {
+      "path": "tn2-ma2.mp3",
+      "durationSec": 0.75,
+      "transcript": "妈妈。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "kontur mengajar x1.0 pada tn-ma2",
+      "hanzi": "麻",
+      "pinyin": "má",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 1.96,
+        "e": 4.79,
+        "mn": 1.96,
+        "mx": 5.3,
+        "pmn": 0.05,
+        "mean": 3.03,
+        "frames": 33
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ma2",
+        "tone": 2,
+        "strength": 1.0,
+        "sourceSec": 0.75,
+        "before": {
+          "start": 95.29,
+          "end": 98.29,
+          "min": 92.77,
+          "max": 98.65,
+          "posMin": 0.4,
+          "posMax": 1.0,
+          "span": 5.87,
+          "rise": 5.51,
+          "fall": 2.52,
+          "dropToEnd": 0.36,
+          "dipFirstHalf": 2.52,
+          "lowShare": 0.52
+        },
+        "after": {
+          "start": 93.7,
+          "end": 103.1,
+          "min": 93.55,
+          "max": 103.69,
+          "posMin": 0.2,
+          "posMax": 1.0,
+          "span": 10.14,
+          "rise": 9.55,
+          "fall": 0.15,
+          "dropToEnd": 0.59,
+          "dipFirstHalf": 0.15,
+          "lowShare": 0.45
+        },
+        "shapeOk": true,
+        "why": "naik 9.55 st (>= 8), turun awal 0.15 st (<= 1,5)"
       }
     },
     "tn-ma3": {
@@ -2766,6 +4047,69 @@
         "bytesBefore": 5420
       }
     },
+    "tn2-ma3": {
+      "path": "tn2-ma3.mp3",
+      "durationSec": 0.72,
+      "transcript": "吗?",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "kontur mengajar x1.0 pada tn-ma3",
+      "hanzi": "马",
+      "pinyin": "mǎ",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "f0": {
+        "s": 1.93,
+        "e": 0.11,
+        "mn": -0.71,
+        "mx": 2.6,
+        "pmn": 0.69,
+        "mean": 0.12,
+        "frames": 38
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ma3",
+        "tone": 3,
+        "strength": 1.0,
+        "sourceSec": 0.72,
+        "before": {
+          "start": 96.38,
+          "end": 94.28,
+          "min": 91.29,
+          "max": 97.44,
+          "posMin": 0.56,
+          "posMax": 0.0,
+          "span": 6.15,
+          "rise": 2.99,
+          "fall": 5.09,
+          "dropToEnd": 3.16,
+          "dipFirstHalf": 5.08,
+          "lowShare": 0.54
+        },
+        "after": {
+          "start": 96.3,
+          "end": 91.44,
+          "min": 88.32,
+          "max": 96.61,
+          "posMin": 0.65,
+          "posMax": 0.0,
+          "span": 8.29,
+          "rise": 3.12,
+          "fall": 7.98,
+          "dropToEnd": 5.17,
+          "dipFirstHalf": 7.86,
+          "lowShare": 0.48
+        },
+        "shapeOk": true,
+        "why": "turun 7.98 st (>= 6), tertahan rendah 48%, naik lagi 3.12 st (>= 2)"
+      }
+    },
     "tn-ma4": {
       "pitchSource": null,
       "path": "tn-ma4.mp3",
@@ -2791,6 +4135,69 @@
         "frames": 33
       },
       "reason": null
+    },
+    "tn2-ma4": {
+      "path": "tn2-ma4.mp3",
+      "durationSec": 0.77,
+      "transcript": "卖。 | x3: 卖卖卖。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-ma4",
+      "hanzi": "骂",
+      "pinyin": "mà",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "f0": {
+        "s": 5.04,
+        "e": 1.79,
+        "mn": 1.5,
+        "mx": 5.34,
+        "pmn": 1.0,
+        "mean": 3.42,
+        "frames": 32
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ma'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ma4",
+        "tone": 4,
+        "strength": 1.0,
+        "sourceSec": 0.75,
+        "before": {
+          "start": 95.65,
+          "end": 94.92,
+          "min": 92.74,
+          "max": 98.84,
+          "posMin": 0.82,
+          "posMax": 0.27,
+          "span": 6.1,
+          "rise": 2.18,
+          "fall": 2.92,
+          "dropToEnd": 3.92,
+          "dipFirstHalf": 0.22,
+          "lowShare": 0.19
+        },
+        "after": {
+          "start": 101.35,
+          "end": 92.16,
+          "min": 91.9,
+          "max": 101.53,
+          "posMin": 1.0,
+          "posMax": 0.0,
+          "span": 9.63,
+          "rise": 0.26,
+          "fall": 9.45,
+          "dropToEnd": 9.37,
+          "dipFirstHalf": 4.47,
+          "lowShare": 0.17
+        },
+        "shapeOk": true,
+        "why": "turun 9.37 st (>= 8), puncak di 0% awal (<= 15 %)"
+      }
     },
     "tn-ba1": {
       "pitchSource": null,
@@ -2874,6 +4281,69 @@
         "previousMethod": "psola-tone-4c"
       }
     },
+    "tn2-ba1": {
+      "path": "tn2-ba1.mp3",
+      "durationSec": 0.79,
+      "transcript": "嘣吧。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "kontur mengajar x1.0 pada tn-ba1",
+      "hanzi": "八",
+      "pinyin": "bā",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.77,
+        "e": 4.77,
+        "mn": 4.76,
+        "mx": 4.78,
+        "pmn": 0.19,
+        "mean": 4.77,
+        "frames": 41
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ba1",
+        "tone": 1,
+        "strength": 1.0,
+        "sourceSec": 0.77,
+        "before": {
+          "start": 97.27,
+          "end": 97.88,
+          "min": 95.73,
+          "max": 98.43,
+          "posMin": 0.0,
+          "posMax": 0.4,
+          "span": 2.69,
+          "rise": 2.15,
+          "fall": 1.54,
+          "dropToEnd": 0.55,
+          "dipFirstHalf": 1.54,
+          "lowShare": 0.05
+        },
+        "after": {
+          "start": 99.07,
+          "end": 99.07,
+          "min": 99.01,
+          "max": 99.13,
+          "posMin": 0.32,
+          "posMax": 0.26,
+          "span": 0.12,
+          "rise": 0.06,
+          "fall": 0.06,
+          "dropToEnd": 0.06,
+          "dipFirstHalf": 0.06,
+          "lowShare": 1.0
+        },
+        "shapeOk": true,
+        "why": "datar: rentang 0.12 st (<= 1,5)"
+      }
+    },
     "tn-ba2": {
       "pitchSource": null,
       "path": "tn-ba2.mp3",
@@ -2931,6 +4401,69 @@
         "bytesBefore": 5996
       }
     },
+    "tn2-ba2": {
+      "path": "tn2-ba2.mp3",
+      "durationSec": 0.78,
+      "transcript": "Bub. | x3: bubbubbub",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-ba2",
+      "hanzi": "拔",
+      "pinyin": "bá",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 2.09,
+        "e": 3.77,
+        "mn": 1.98,
+        "mx": 4.28,
+        "pmn": 0.3,
+        "mean": 2.47,
+        "frames": 30
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'ba'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ba2",
+        "tone": 2,
+        "strength": 1.0,
+        "sourceSec": 0.78,
+        "before": {
+          "start": 94.97,
+          "end": 98.46,
+          "min": 94.28,
+          "max": 98.91,
+          "posMin": 0.23,
+          "posMax": 1.0,
+          "span": 4.62,
+          "rise": 4.18,
+          "fall": 0.69,
+          "dropToEnd": 0.45,
+          "dipFirstHalf": 0.69,
+          "lowShare": 0.55
+        },
+        "after": {
+          "start": 93.66,
+          "end": 102.98,
+          "min": 93.51,
+          "max": 103.88,
+          "posMin": 0.15,
+          "posMax": 1.0,
+          "span": 10.37,
+          "rise": 9.47,
+          "fall": 0.15,
+          "dropToEnd": 0.91,
+          "dipFirstHalf": 0.15,
+          "lowShare": 0.44
+        },
+        "shapeOk": true,
+        "why": "naik 9.47 st (>= 8), turun awal 0.15 st (<= 1,5)"
+      }
+    },
     "tn-ba3": {
       "pitchSource": null,
       "path": "tn-ba3.mp3",
@@ -2983,6 +4516,69 @@
         },
         "sha": "4e4b6430a9",
         "bytesBefore": 6956
+      }
+    },
+    "tn2-ba3": {
+      "path": "tn2-ba3.mp3",
+      "durationSec": 0.79,
+      "transcript": "嗯吧。",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "kontur mengajar x1.0 pada tn-ba3",
+      "hanzi": "把",
+      "pinyin": "bǎ",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "f0": {
+        "s": 0.89,
+        "e": 0.2,
+        "mn": -0.72,
+        "mx": 1.92,
+        "pmn": 0.63,
+        "mean": -0.08,
+        "frames": 40
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ba3",
+        "tone": 3,
+        "strength": 1.0,
+        "sourceSec": 0.79,
+        "before": {
+          "start": 95.15,
+          "end": 94.33,
+          "min": 91.21,
+          "max": 95.86,
+          "posMin": 0.48,
+          "posMax": 0.0,
+          "span": 4.65,
+          "rise": 3.12,
+          "fall": 3.94,
+          "dropToEnd": 1.53,
+          "dipFirstHalf": 3.94,
+          "lowShare": 0.56
+        },
+        "after": {
+          "start": 96.37,
+          "end": 91.44,
+          "min": 88.27,
+          "max": 96.67,
+          "posMin": 0.72,
+          "posMax": 0.0,
+          "span": 8.4,
+          "rise": 3.17,
+          "fall": 8.1,
+          "dropToEnd": 5.23,
+          "dipFirstHalf": 7.92,
+          "lowShare": 0.48
+        },
+        "shapeOk": true,
+        "why": "turun 8.1 st (>= 6), tertahan rendah 48%, naik lagi 3.17 st (>= 2)"
       }
     },
     "tn-ba4": {
@@ -3041,6 +4637,69 @@
         "bytesBefore": 6956
       }
     },
+    "tn2-ba4": {
+      "path": "tn2-ba4.mp3",
+      "durationSec": 1.13,
+      "transcript": "嘣吧!",
+      "ok": true,
+      "attempts": 1,
+      "check": "sound+f0",
+      "variant": "kontur mengajar x1.0 pada tn-ba4",
+      "hanzi": "爸",
+      "pinyin": "bà",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "f0": {
+        "s": 5.02,
+        "e": 1.65,
+        "mn": 1.32,
+        "mx": 5.35,
+        "pmn": 1.0,
+        "mean": 3.33,
+        "frames": 43
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-ba4",
+        "tone": 4,
+        "strength": 1.0,
+        "sourceSec": 1.08,
+        "before": {
+          "start": 100.93,
+          "end": 92.75,
+          "min": 92.59,
+          "max": 100.96,
+          "posMin": 1.0,
+          "posMax": 0.04,
+          "span": 8.37,
+          "rise": 0.16,
+          "fall": 8.35,
+          "dropToEnd": 8.21,
+          "dipFirstHalf": 4.21,
+          "lowShare": 0.3
+        },
+        "after": {
+          "start": 101.44,
+          "end": 92.14,
+          "min": 91.56,
+          "max": 101.56,
+          "posMin": 1.0,
+          "posMax": 0.0,
+          "span": 10.01,
+          "rise": 0.58,
+          "fall": 9.88,
+          "dropToEnd": 9.42,
+          "dipFirstHalf": 4.57,
+          "lowShare": 0.15
+        },
+        "shapeOk": true,
+        "why": "turun 9.42 st (>= 8), puncak di 0% awal (<= 15 %)"
+      }
+    },
     "tn-yi1": {
       "pitchSource": null,
       "path": "tn-yi1.mp3",
@@ -3066,6 +4725,69 @@
         "frames": 35
       },
       "reason": null
+    },
+    "tn2-yi1": {
+      "path": "tn2-yi1.mp3",
+      "durationSec": 0.74,
+      "transcript": "耶。 | x3: 耶。耶。耶。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-yi1",
+      "hanzi": "衣",
+      "pinyin": "yī",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.77,
+        "e": 4.77,
+        "mn": 4.76,
+        "mx": 4.78,
+        "pmn": 0.83,
+        "mean": 4.77,
+        "frames": 36
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-yi1",
+        "tone": 1,
+        "strength": 1.0,
+        "sourceSec": 0.72,
+        "before": {
+          "start": 95.18,
+          "end": 94.42,
+          "min": 93.49,
+          "max": 98.22,
+          "posMin": 0.91,
+          "posMax": 0.5,
+          "span": 4.72,
+          "rise": 0.92,
+          "fall": 1.68,
+          "dropToEnd": 3.8,
+          "dipFirstHalf": 0.55,
+          "lowShare": 0.19
+        },
+        "after": {
+          "start": 99.08,
+          "end": 99.08,
+          "min": 99.0,
+          "max": 99.11,
+          "posMin": 0.87,
+          "posMax": 0.62,
+          "span": 0.11,
+          "rise": 0.08,
+          "fall": 0.08,
+          "dropToEnd": 0.03,
+          "dipFirstHalf": 0.03,
+          "lowShare": 1.0
+        },
+        "shapeOk": true,
+        "why": "datar: rentang 0.11 st (<= 1,5)"
+      }
     },
     "tn-yi2": {
       "pitchSource": null,
@@ -3122,6 +4844,69 @@
         "bytesBefore": 6380
       }
     },
+    "tn2-yi2": {
+      "path": "tn2-yi2.mp3",
+      "durationSec": 0.79,
+      "transcript": "音乐。 | x3: 耶。耶。耶。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-yi2",
+      "hanzi": "姨",
+      "pinyin": "yí",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 1.96,
+        "e": 5.12,
+        "mn": 1.96,
+        "mx": 5.6,
+        "pmn": 0.0,
+        "mean": 3.19,
+        "frames": 33
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-yi2",
+        "tone": 2,
+        "strength": 1.0,
+        "sourceSec": 0.79,
+        "before": {
+          "start": 94.49,
+          "end": 98.54,
+          "min": 92.48,
+          "max": 98.9,
+          "posMin": 0.36,
+          "posMax": 1.0,
+          "span": 6.43,
+          "rise": 6.07,
+          "fall": 2.02,
+          "dropToEnd": 0.36,
+          "dipFirstHalf": 2.02,
+          "lowShare": 0.55
+        },
+        "after": {
+          "start": 93.7,
+          "end": 103.05,
+          "min": 93.52,
+          "max": 103.52,
+          "posMin": 0.15,
+          "posMax": 1.0,
+          "span": 10.0,
+          "rise": 9.53,
+          "fall": 0.18,
+          "dropToEnd": 0.47,
+          "dipFirstHalf": 0.18,
+          "lowShare": 0.43
+        },
+        "shapeOk": true,
+        "why": "naik 9.53 st (>= 8), turun awal 0.18 st (<= 1,5)"
+      }
+    },
     "tn-yi3": {
       "pitchSource": null,
       "path": "tn-yi3.mp3",
@@ -3158,6 +4943,69 @@
         "reason": "bunyi sama persis (yǐ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
       }
     },
+    "tn2-yi3": {
+      "path": "tn2-yi3.mp3",
+      "durationSec": 0.76,
+      "transcript": "音乐。 | x3: 普通话录音",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-yi3",
+      "hanzi": "椅",
+      "pinyin": "yǐ",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "f0": {
+        "s": 1.42,
+        "e": 0.0,
+        "mn": -0.72,
+        "mx": 2.14,
+        "pmn": 0.64,
+        "mean": -0.03,
+        "frames": 37
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-yi3",
+        "tone": 3,
+        "strength": 1.0,
+        "sourceSec": 0.76,
+        "before": {
+          "start": 95.64,
+          "end": 93.25,
+          "min": 93.18,
+          "max": 96.04,
+          "posMin": 0.96,
+          "posMax": 0.0,
+          "span": 2.86,
+          "rise": 0.07,
+          "fall": 2.46,
+          "dropToEnd": 2.79,
+          "dipFirstHalf": 0.99,
+          "lowShare": 0.52
+        },
+        "after": {
+          "start": 96.41,
+          "end": 91.33,
+          "min": 88.33,
+          "max": 96.66,
+          "posMin": 0.72,
+          "posMax": 0.0,
+          "span": 8.33,
+          "rise": 3.0,
+          "fall": 8.08,
+          "dropToEnd": 5.33,
+          "dipFirstHalf": 7.95,
+          "lowShare": 0.48
+        },
+        "shapeOk": true,
+        "why": "turun 8.08 st (>= 6), tertahan rendah 48%, naik lagi 3.0 st (>= 2)"
+      }
+    },
     "tn-yi4": {
       "pitchSource": null,
       "path": "tn-yi4.mp3",
@@ -3184,6 +5032,69 @@
       },
       "reason": null
     },
+    "tn2-yi4": {
+      "path": "tn2-yi4.mp3",
+      "durationSec": 0.72,
+      "transcript": "耶! | x3: 一一一",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact(x3)",
+      "variant": "kontur mengajar x1.0 pada tn-yi4",
+      "hanzi": "意",
+      "pinyin": "yì",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "f0": {
+        "s": 5.02,
+        "e": 1.82,
+        "mn": 1.45,
+        "mx": 5.39,
+        "pmn": 1.0,
+        "mean": 3.41,
+        "frames": 33
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-yi4",
+        "tone": 4,
+        "strength": 1.0,
+        "sourceSec": 0.7,
+        "before": {
+          "start": 95.02,
+          "end": 92.07,
+          "min": 91.2,
+          "max": 99.88,
+          "posMin": 0.9,
+          "posMax": 0.47,
+          "span": 8.68,
+          "rise": 0.87,
+          "fall": 3.82,
+          "dropToEnd": 7.8,
+          "dipFirstHalf": 0.63,
+          "lowShare": 0.14
+        },
+        "after": {
+          "start": 101.41,
+          "end": 92.05,
+          "min": 91.65,
+          "max": 101.58,
+          "posMin": 1.0,
+          "posMax": 0.0,
+          "span": 9.93,
+          "rise": 0.4,
+          "fall": 9.76,
+          "dropToEnd": 9.53,
+          "dipFirstHalf": 4.54,
+          "lowShare": 0.15
+        },
+        "shapeOk": true,
+        "why": "turun 9.53 st (>= 8), puncak di 0% awal (<= 15 %)"
+      }
+    },
     "tn-tang1": {
       "pitchSource": null,
       "path": "tn-tang1.mp3",
@@ -3209,6 +5120,69 @@
         "frames": 20
       },
       "reason": null
+    },
+    "tn2-tang1": {
+      "path": "tn2-tang1.mp3",
+      "durationSec": 0.64,
+      "transcript": "汤。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "kontur mengajar x1.0 pada tn-tang1",
+      "hanzi": "汤",
+      "pinyin": "tāng",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.78,
+        "e": 4.79,
+        "mn": 4.77,
+        "mx": 4.79,
+        "pmn": 0.62,
+        "mean": 4.78,
+        "frames": 20
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-tang1",
+        "tone": 1,
+        "strength": 1.0,
+        "sourceSec": 0.59,
+        "before": {
+          "start": 98.0,
+          "end": 96.08,
+          "min": 95.86,
+          "max": 98.02,
+          "posMin": 0.93,
+          "posMax": 0.03,
+          "span": 2.17,
+          "rise": 0.22,
+          "fall": 2.15,
+          "dropToEnd": 1.95,
+          "dipFirstHalf": 0.88,
+          "lowShare": 0.38
+        },
+        "after": {
+          "start": 99.09,
+          "end": 99.14,
+          "min": 99.05,
+          "max": 99.15,
+          "posMin": 0.71,
+          "posMax": 0.96,
+          "span": 0.1,
+          "rise": 0.09,
+          "fall": 0.04,
+          "dropToEnd": 0.01,
+          "dipFirstHalf": 0.02,
+          "lowShare": 1.0
+        },
+        "shapeOk": true,
+        "why": "datar: rentang 0.1 st (<= 1,5)"
+      }
     },
     "tn-tang2": {
       "pitchSource": null,
@@ -3267,6 +5241,69 @@
         "bytesBefore": 5612
       }
     },
+    "tn2-tang2": {
+      "path": "tn2-tang2.mp3",
+      "durationSec": 0.75,
+      "transcript": "疼。 | x3: 糖。糖。糖。",
+      "ok": true,
+      "attempts": 2,
+      "check": "exact(x3)",
+      "variant": "kontur mengajar x0.9 pada tn-tang2",
+      "hanzi": "糖",
+      "pinyin": "táng",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 2.11,
+        "e": 5.02,
+        "mn": 2.11,
+        "mx": 5.45,
+        "pmn": 0.0,
+        "mean": 3.26,
+        "frames": 26
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-tang2",
+        "tone": 2,
+        "strength": 0.9,
+        "sourceSec": 0.75,
+        "before": {
+          "start": 94.63,
+          "end": 98.6,
+          "min": 92.53,
+          "max": 98.8,
+          "posMin": 0.39,
+          "posMax": 1.0,
+          "span": 6.27,
+          "rise": 6.06,
+          "fall": 2.1,
+          "dropToEnd": 0.2,
+          "dipFirstHalf": 2.1,
+          "lowShare": 0.56
+        },
+        "after": {
+          "start": 93.97,
+          "end": 102.36,
+          "min": 93.83,
+          "max": 103.02,
+          "posMin": 0.18,
+          "posMax": 1.0,
+          "span": 9.18,
+          "rise": 8.53,
+          "fall": 0.14,
+          "dropToEnd": 0.65,
+          "dipFirstHalf": 0.14,
+          "lowShare": 0.45
+        },
+        "shapeOk": true,
+        "why": "naik 8.53 st (>= 8), turun awal 0.14 st (<= 1,5)"
+      }
+    },
     "tn-tang3": {
       "pitchSource": "audio-cmn",
       "path": "tn-tang3.mp3",
@@ -3323,6 +5360,69 @@
         "bytesBefore": 6764
       }
     },
+    "tn2-tang3": {
+      "path": "tn2-tang3.mp3",
+      "durationSec": 0.77,
+      "transcript": "一行。 | x3: 一行。一行。一行。",
+      "ok": false,
+      "attempts": 2,
+      "check": "none",
+      "variant": "kontur mengajar x1.0 pada tn-tang3",
+      "hanzi": "躺",
+      "pinyin": "tǎng",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "f0": {
+        "s": 1.17,
+        "e": 0.24,
+        "mn": -0.71,
+        "mx": 2.24,
+        "pmn": 0.65,
+        "mean": -0.01,
+        "frames": 38
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek 0b gagal: whisper",
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-tang3",
+        "tone": 3,
+        "strength": 1.0,
+        "sourceSec": 0.77,
+        "before": {
+          "start": 95.33,
+          "end": 94.55,
+          "min": 91.28,
+          "max": 95.9,
+          "posMin": 0.52,
+          "posMax": 0.0,
+          "span": 4.62,
+          "rise": 3.27,
+          "fall": 4.06,
+          "dropToEnd": 1.35,
+          "dipFirstHalf": 4.03,
+          "lowShare": 0.54
+        },
+        "after": {
+          "start": 96.51,
+          "end": 91.31,
+          "min": 88.3,
+          "max": 96.68,
+          "posMin": 0.69,
+          "posMax": 0.0,
+          "span": 8.38,
+          "rise": 3.01,
+          "fall": 8.21,
+          "dropToEnd": 5.37,
+          "dipFirstHalf": 8.06,
+          "lowShare": 0.47
+        },
+        "shapeOk": true,
+        "why": "turun 8.21 st (>= 6), tertahan rendah 47%, naik lagi 3.01 st (>= 2)"
+      }
+    },
     "tn-tang4": {
       "pitchSource": null,
       "path": "tn-tang4.mp3",
@@ -3377,7 +5477,71 @@
         "bytesBefore": 5612
       }
     },
+    "tn2-tang4": {
+      "path": "tn2-tang4.mp3",
+      "durationSec": 0.67,
+      "transcript": "烫。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "kontur mengajar x1.0 pada tn-tang4",
+      "hanzi": "烫",
+      "pinyin": "tàng",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "f0": {
+        "s": 4.99,
+        "e": 1.7,
+        "mn": 1.46,
+        "mx": 5.26,
+        "pmn": 1.0,
+        "mean": 3.31,
+        "frames": 23
+      },
+      "reason": null,
+      "pitchSource": "teach",
+      "shapeVersion": 1,
+      "teach": {
+        "source": "tn-tang4",
+        "tone": 4,
+        "strength": 1.0,
+        "sourceSec": 0.67,
+        "before": {
+          "start": 100.98,
+          "end": 92.83,
+          "min": 92.8,
+          "max": 101.03,
+          "posMin": 0.97,
+          "posMax": 0.0,
+          "span": 8.23,
+          "rise": 0.03,
+          "fall": 8.18,
+          "dropToEnd": 8.2,
+          "dipFirstHalf": 4.97,
+          "lowShare": 0.39
+        },
+        "after": {
+          "start": 101.3,
+          "end": 91.89,
+          "min": 91.45,
+          "max": 101.5,
+          "posMin": 1.0,
+          "posMax": 0.0,
+          "span": 10.05,
+          "rise": 0.44,
+          "fall": 9.85,
+          "dropToEnd": 9.61,
+          "dipFirstHalf": 4.65,
+          "lowShare": 0.13
+        },
+        "shapeOk": true,
+        "why": "turun 9.61 st (>= 8), puncak di 0% awal (<= 15 %)"
+      }
+    },
     "tn-n-gege": {
+      "pitchSource": null,
       "path": "tn-n-gege.mp3",
       "durationSec": 0.81,
       "transcript": "哥哥。",
@@ -3393,7 +5557,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
-      "pitchSource": null,
       "tuning": {
         "method": "psola-tone-4c-r3",
         "round": 3,
@@ -5633,6 +7796,7 @@
       }
     },
     "rd-xie4-8c22": {
+      "pitchSource": null,
       "path": "rd-xie4-8c22.mp3",
       "durationSec": 0.7,
       "transcript": "接。",
@@ -5655,8 +7819,7 @@
         "mean": 2.18,
         "frames": 22
       },
-      "reason": null,
-      "pitchSource": null
+      "reason": null
     },
     "rd-mang2-5fd9": {
       "pitchSource": null,
@@ -7860,10 +10023,5 @@
         "bytesBefore": 6956
       }
     }
-  },
-  "tuning": {
-    "task": "4c",
-    "replaced": 117,
-    "note": "file ber-`tuning` disetel nadanya (PSOLA, pengukur ronde 2) oleh tone-fix.yml (collection=basics)."
   }
 }

@@ -13,6 +13,13 @@ Model: Opus (sama seperti audio Tahap 0 / 4c). Cabang kerja: `task-0b`. Jalur su
   (`py-i-*` = 八 bā, 德 dé, 特 tè, 拿 ná, 日 rì, 词 cí, 牙 yá, 问 wèn …): 10/23 beda nada atau vokal.
 - Panjang bagian bersuara: guru rata-rata **0,64 s** (0,42–0,84), P3 rata-rata **0,35 s** (q 0,20; h 0,23; m 0,24).
 - File `py-i-k` berisi dua suku kata.
+- **Dengung sebelum konsonan** (dilihat di spektrogram 2026-12-01): `py-i-b` (±100 ms getaran sebelum bibir membuka —
+  b gaya Inggris/Indonesia), `py-i-p` (±50 ms), `py-i-k`, `py-i-j`, `py-i-x`, `py-i-sh`, `py-i-z` diawali gumpalan
+  bersuara sebelum letupan/desis. Guru (suara sudah dipisah dari musik dengan Spleeter) tidak punya dengung ini.
+  Penyebab belum pasti: b dibuat langsung oleh P3 ("text + 。"), p/k lewat potongan bingkai, j/x/sh/z lewat
+  penyetelan nada metode A. d, g, t bersih.
+- Hembusan guru (suara dipisah dari musik): t ±95–115 ms, k ±100–130 ms; d dan g ±5–35 ms; b ±0.
+  P3: t ±70 ms, d dan g ±10 ms (sudah benar). p guru tidak terukur pasti (pemisah musik ikut meredam desah napas).
 - Contoh nada: P3 nada 2 dan 3 sama-sama "turun sedikit lalu naik", rentang 4–6 semitone; guru 10–15.
   衣 yī tidak datar (4,6 st), 骂 mà dan 意 yì naik dulu sebelum turun, 椅 yǐ hanya turun.
 - Panjang contoh nada guru TIDAK lebih lama dari P3 (á/ǎ ±0,42 s; P3 0,37–0,42 s) → nada diperbaiki bentuknya, bukan diperlambat.
@@ -31,7 +38,8 @@ Model: Opus (sama seperti audio Tahap 0 / 4c). Cabang kerja: `task-0b`. Jalur su
    minimal 0,50 s, maksimal 0,85 s. Yang diperpanjang **hanya vokalnya**; bagian konsonan (letupan, hembusan p/t/k/q/c/ch,
    desis f/s/sh/x/h) tidak ikut diregang, supaya b/p tetap berbeda. Tinggi nada tidak berubah. Volume −16 LUFS seperti 4c.
 3. Cek tiap file: Whisper (suku kata benar), pengecek nada (datar = nada 1), panjang dalam target, tidak ada klik,
-   satu suku kata saja. Hembusan: p/t/k/q/c/ch > 30 ms, b/d/g/j/z/zh ≤ 30 ms dan tanpa getaran sebelum letupan
+   satu suku kata saja, **tanpa dengung/gumpalan bersuara sebelum konsonan** (cek otomatis: tidak ada getaran
+   suara > 15 ms sebelum letupan/desis, kecuali m n l r y w yang memang bersuara). Hembusan: p/t/k/q/c/ch > 30 ms, b/d/g/j/z/zh ≤ 30 ms dan tanpa getaran sebelum letupan
    (Li 2025: tanpa hembusan 0–30 ms, dengan hembusan > 30 ms; bandingkan juga dengan audio-cmn tanpa musik).
 4. Layar Tahap 0 pinyin: kartu huruf memutar bunyi huruf (`py-r-*`), lalu contoh kata yang sudah ada tetap tampil
    sebagai kata (mis. b → bō, lalu 八 bā). Tombol "Pelan" tetap = file yang sama diperlambat.

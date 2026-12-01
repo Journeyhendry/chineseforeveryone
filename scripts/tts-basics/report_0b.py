@@ -200,20 +200,21 @@ def write_md(d: dict):
     L.append("Sebelum = file `py-i-*` (contoh kata). Sesudah = file `py-r-*` (bunyi huruf seperti guru). "
              "Panjang = bagian bersuara (detik). VOT dalam milidetik.")
     L.append("")
-    L.append("| Huruf | Sebelum | Panjang sebelum | VOT sebelum | Sesudah | Target (guru) | Panjang sesudah | Diregang | VOT sesudah | Nada (deteksi) | Whisper sesudah | Lolos semua |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
+    L.append("| Huruf | Sebelum | Panjang sebelum | VOT sebelum | Sesudah | Target (guru) | Panjang sesudah | Diregang | VOT sesudah | Getaran sebelum letupan | Nada (deteksi) | Rentang nada (st) | Whisper sesudah | Lolos semua |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in ini:
         b, a = r["before"], r["after"]
         before = f"{b['hanzi']} {b['pinyin']}" + ("" if b.get("single") else " (2 bagian)")
         tgt = f"{f2(r['targetSec'])} ({f2(r['teacherSec'])})"
         if not a:
-            L.append(f"| {r['initial']} | {before} | {f2(b['voicedSec'])} | {ms(b['vot'])} | (belum ada) | {tgt} | - | - | - | - | - | - |")
+            L.append(f"| {r['initial']} | {before} | {f2(b['voicedSec'])} | {ms(b['vot'])} | (belum ada) | {tgt} | - | - | - | - | - | - | - | - |")
             continue
-        vot = ms(a["vot"]) + (" (getaran sebelum letupan)" if a["prevoiced"] else "")
+        vot = ms(a["vot"])
+        prev = "**ya**" if a["prevoiced"] else "tidak"
         tone = f"{a['toneDetected']}" + ("" if a["checks"]["tone1"] else " **(bukan 1)**")
         L.append(f"| {r['initial']} | {before} | {f2(b['voicedSec'])} | {ms(b['vot'])} | {a['pinyin']} | {tgt} | "
                  f"{f2(a['voicedSec'])}{'' if a['checks']['duration'] else ' **(di luar)**'} | x{f2(a['stretch'])} | "
-                 f"{vot}{'' if a['checks']['vot'] is not False else ' **(gagal)**'} | {tone} | "
+                 f"{vot}{'' if a['checks']['vot'] is not False else ' **(gagal)**'} | {prev} | {tone} | {f2(a['rangeSt'])} | "
                  f"{(a['transcript'] or '').split(' | ')[0]} | {yn(a['ok'])} |")
     L.append("")
     L.append("Masukan suara P3 yang dipakai per huruf (fonem = suku kata bernada 1 dikirim langsung ke P3; "
@@ -247,12 +248,22 @@ def write_md(d: dict):
             bad.append(f"- {r['initial']}: file `py-r-{r['initial']}` belum ada.")
         elif not a.get("ok"):
             failed = [k for k, v in a["checks"].items() if v is False]
-            bad.append(f"- {r['initial']} ({a['pinyin']}): tidak lolos {', '.join(failed) or '(cek manifest)'}; "
-                       f"{a.get('reason') or ''} → situs memakai contoh kata saja untuk huruf ini.")
+            if failed == ["whisper"]:
+                bad.append(f"- {r['initial']} ({a['pinyin']}): **Whisper gagal, ukuran lain lolos — perlu telinga pemilik** "
+                           f"(panjang {f2(a['voicedSec'])} s, rentang nada {f2(a['rangeSt'])} st, VOT {ms(a['vot'])} ms, "
+                           f"tanpa getaran sebelum letupan, satu suku kata). Whisper mendengar: {a.get('transcript')}. "
+                           "Sampai pemilik setuju, situs memakai contoh kata saja untuk huruf ini.")
+            else:
+                bad.append(f"- {r['initial']} ({a['pinyin']}): tidak lolos {', '.join(failed) or '(cek manifest)'}; "
+                           f"{a.get('reason') or ''} → situs memakai contoh kata saja untuk huruf ini.")
     for r in tn:
         a = r["after"]
         if not a:
             bad.append(f"- {r['hanzi']} {r['pinyin']}: file tn2 belum ada.")
+        elif a["shapeOk"] and not a["ok"] and not a["click"]:
+            bad.append(f"- {r['hanzi']} {r['pinyin']}: **Whisper gagal, ukuran lain lolos — perlu telinga pemilik** "
+                       f"(bentuk nada lolos: {a['why']}; nada terdeteksi {a.get('toneDetected')}). Whisper mendengar: "
+                       f"{a.get('transcript')}. Sampai pemilik setuju, situs memakai file lama.")
         elif not (a["shapeOk"] and a["ok"]):
             bad.append(f"- {r['hanzi']} {r['pinyin']}: bentuk {'lolos' if a['shapeOk'] else 'tidak lolos'} ({a['why']}), "
                        f"Whisper + nada {'lolos' if a['ok'] else 'tidak lolos'} → situs memakai file lama.")

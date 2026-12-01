@@ -113,10 +113,16 @@ TEACH_SOURCE_PREFIX = "tn-"
 # 3 = dasar tambahan (fonem speed 0,85; bingkai "X，X，X。" suku kata tengah), lembah tidak diratakan bila menimbulkan
 # klik; contoh nada juga dicoba pada file P3 lama lain yang suku kata + nadanya sama. File versi lama yang sudah
 # lolos tetap (tidak dibuat ulang).
-READ_VERSION = 3
-TEACH_VERSION = 3
-READ_COMPATIBLE = {2}
-TEACH_COMPATIBLE = {1, 2}
+# 4 = bunyi huruf: bagian vokal yang berdesis/melembah dimampatkan (shape.noisy_spans; P3 mengucapkan jī/zī dengan
+# desis di tengah vokal -> terdengar dua suku kata), huruf lain bernada 1 dengan G2P sama sebagai dasar tambahan
+# (ALT_HANZI), dan bila tidak ada yang lolos semua dipilih yang gagal HANYA di Whisper (ukuran lain lolos).
+# Contoh nada: kekuatan kontur 0,95 dan 1,1 sebagai percobaan tambahan.
+READ_VERSION = 4
+TEACH_VERSION = 4
+READ_COMPATIBLE = {2, 3}
+TEACH_COMPATIBLE = {1, 2, 3}
+# Huruf lain bernada 1 (dipakai hanya bila G2P misaki-nya = fonem target).
+ALT_HANZI = {"b": "波拨剥", "d": "得", "f": "", "j": "鸡机积激", "r": "", "z": "姿滋兹", "w": "屋污呜"}
 PROMPT_0B = "拼音四声练习。"
 CHECK_VERSION = 4
 # Versi cek lama yang aturannya himpunan bagian dari versi ini: file yang lolos di sana pasti lolos di
@@ -850,6 +856,14 @@ def reading_bases(tts, it: dict, out: Path | None = None, old_files: dict | None
     bases: list[tuple[str, object]] = [(f"fonem {ps}, speed 1.0", lambda w: tts().synth_ps(ps, 1.0, w))]
     if hanzi_ok:
         bases.append((f"huruf {h}, speed 1.0", lambda w: tts().synth(h, 1.0, w)))
+    for alt in ALT_HANZI.get(it["audioId"][len(READ_PREFIX):], ""):
+        try:
+            ga = tts().g2p(alt)
+        except Exception:  # noqa: BLE001
+            ga = None
+        log(f"[0b] {it['audioId']}: huruf lain {alt} -> {ga!r} ({'dipakai' if ga == ps else 'tidak dipakai'})")
+        if ga == ps:
+            bases.append((f"huruf lain {alt}, speed 1.0", lambda w, alt=alt: tts().synth(alt, 1.0, w)))
     bases.append((f"bingkai fonem '{ps}, {ps}.' -> pertama", frame_ps))
 
     def slow_ps(wav: Path):
@@ -920,10 +934,22 @@ def make_reading(it, out, tmp, checker, tts, entry, log_res, old_files=None) -> 
         if m0.get("voicedSec", 0) < MIN_BASE_VOICED:
             log(f"[0b] {aid} dasar {label}: bagian bersuara {m0.get('voicedSec')} s terlalu pendek untuk diregang")
             continue
-        for flat in (False, True):
-            wav, mp3 = tmp / f"r{n}{'f' if flat else ''}.wav", tmp / f"r{n}{'f' if flat else ''}.mp3"
+        try:
+            has_spans = bool(sh.vowel_spans(x, sh.SR, ini))
+        except Exception:  # noqa: BLE001
+            has_spans = False
+        tried: dict[tuple[bool, bool], dict] = {}
+        for flat, squeeze in ((False, False), (True, False), (False, True), (True, True)):
+            # metode A hanya bila versi tanpa datar gagal nada 1; squeeze hanya bila vokal dasar punya bagian
+            # berdesis/melembah dan versi tanpa squeeze gagal satu-suku-kata atau Whisper.
+            if flat and (tried.get((False, squeeze)) or {}).get("tone1", False):
+                continue
+            if squeeze and (not has_spans or not any(not c["single"] or not c["whisper"] for c in tried.values())):
+                continue
+            tag = f"{'f' if flat else ''}{'s' if squeeze else ''}"
+            wav, mp3 = tmp / f"r{n}{tag}.wav", tmp / f"r{n}{tag}.mp3"
             try:
-                y, info = sh.stretch_vowel(x, sh.SR, ini, target, flat_st if flat else None)
+                y, info = sh.stretch_vowel(x, sh.SR, ini, target, flat_st if flat else None, squeeze=squeeze)
                 sh.write_wav(wav, y)
                 ms.normalize(wav, mp3, tmp)
                 res = check0b(checker, mp3, it, tmp)
@@ -938,20 +964,22 @@ def make_reading(it, out, tmp, checker, tts, entry, log_res, old_files=None) -> 
             checks = {"whisper": bool(res["sound"]), "tone1": res["toneDetected"] == 1,
                       "duration": sh.duration_ok(ini, mm["voicedSec"]), "single": sh.single_syllable(mm),
                       "noClick": not sh.clicks(z), "vot": vot is not False}
+            tried[(flat, squeeze)] = checks
             passed = sum(checks.values())
-            v = f"{label}{' + metode A (nada 1 didatarkan)' if flat else ''}"
+            v = (f"{label}{' + metode A (nada 1 didatarkan)' if flat else ''}"
+                 f"{' + desis tengah vokal dimampatkan' if squeeze else ''}")
             log_res(aid, it, f"0b {v}", res)
             log(f"[0b] {aid} {v}: {checks} bersuara {m0.get('voicedSec')} -> {mm.get('voicedSec')} s (target {target}), "
                 f"faktor {info['factor']}, VOT {mm.get('vot')} s, pre-voicing {mm.get('prevoiced')}, "
                 f"bagian bersuara {mm.get('voicedRuns')}, puncak {mm.get('peaks')}, rentang F0 {mm.get('rangeSt')} st")
-            cand = {"score": (passed, -abs(info["factor"] - 1), not flat), "mp3": mp3, "res": res, "variant": v,
+            # sama banyak lolos -> utamakan yang gagal hanya di Whisper (ukuran objektif lolos semua)
+            objective = all(val for key, val in checks.items() if key != "whisper")
+            cand = {"score": (passed, objective, -abs(info["factor"] - 1), not flat), "mp3": mp3, "res": res, "variant": v,
                     "checks": checks, "m": mm, "m0": m0, "info": info, "flat": flat}
             if best is None or cand["score"] > best["score"]:
                 best = cand
             if passed == len(checks):
                 break
-            if checks["tone1"]:
-                break  # nada sudah datar: metode A tidak perlu
         if best and all(best["checks"].values()):
             break
     if best is None:
@@ -969,6 +997,7 @@ def make_reading(it, out, tmp, checker, tts, entry, log_res, old_files=None) -> 
         "reading": {
             "initial": ini, "targetSec": target, "voicedSec": mm.get("voicedSec"), "baseVoicedSec": m0.get("voicedSec"),
             "stretch": best["info"]["factor"], "protectSec": best["info"]["protectSec"],
+            "squeezedSec": best["info"].get("squeezedSec"),
             "dipFillDb": best["info"].get("dipFillDb"),
             "vot": mm.get("vot"), "baseVot": m0.get("vot"), "prevoiced": mm.get("prevoiced"),
             "voicedRuns": mm.get("voicedRuns"), "peaks": mm.get("peaks"), "f0Hz": mm.get("f0Hz"),
@@ -1000,7 +1029,7 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
         sources.append((oid, sh.load_mono(out / f["path"])))
     best = None
     n_checks = 0
-    for (sid, x), strength in [(s_, k) for s_ in sources for k in (1.0, 0.9)]:
+    for (sid, x), strength in [(s_, k) for s_ in sources for k in (1.0, 0.9, 0.95, 1.1)]:
         wav, mp3 = tmp / f"t-{sid}-{strength}.wav", tmp / f"t-{sid}-{strength}.mp3"
         try:
             y, info = sh.reshape_tone(x, sh.SR, tone, ref, strength)

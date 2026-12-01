@@ -454,21 +454,92 @@ def fill_dips(x: np.ndarray, sr: int, start: float, end: float, max_gain_db: flo
     return y, float(gain.max())
 
 
+SQUEEZE = 0.1  # faktor duration tier di bagian vokal yang berdesis/melembah (versi 4): hampir dibuang
+
+
+def noisy_spans(x: np.ndarray, sr: int, start: float, end: float, hop: float = 0.005, win: float = 0.02,
+                centroid_hz: float = 3000.0, dip_db: float = 6.0, pad: float = 0.01) -> list[tuple[float, float]]:
+    """Bagian di tengah vokal [start, end] yang berdesis (pusat spektrum > centroid_hz) atau melembah
+    (>= dip_db di bawah selubung atas). P3 kadang mengucapkan jī / zī dengan desis di tengah vokal
+    ("ji-(s)i"); setelah diregang terdengar dua suku kata. Hasil: daftar (awal, akhir) detik."""
+    a, b = int(start * sr), int(end * sr)
+    w, h = int(win * sr), int(hop * sr)
+    if b - a < 2 * w:
+        return []
+    f = np.fft.rfftfreq(w, 1 / sr)
+    han = np.hanning(w)
+    ts, es, cs = [], [], []
+    for i in range(a, b - w, h):
+        s = x[i:i + w]
+        spec = np.abs(np.fft.rfft(s * han))
+        ts.append((i + w / 2) / sr)
+        es.append(10 * np.log10(np.mean(s ** 2) + 1e-12))
+        cs.append(float((spec * f).sum() / (spec.sum() + 1e-12)))
+    es, cs = np.array(es), np.array(cs)
+    hull = np.minimum(np.maximum.accumulate(es), np.maximum.accumulate(es[::-1])[::-1])
+    bad = (cs > centroid_hz) | (hull - es >= dip_db)
+    spans, i = [], 0
+    while i < len(bad):
+        if not bad[i]:
+            i += 1
+            continue
+        j = i
+        while j < len(bad) and bad[j]:
+            j += 1
+        spans.append((max(start, ts[i] - pad), min(end, ts[j - 1] + pad)))
+        i = j
+    return spans
+
+
+def squeeze_points(t_on: float, t_off: float, protect: float, k: float, spans: list[tuple[float, float]],
+                   q: float = SQUEEZE, ramp: float = RAMP, end: float | None = None) -> list[tuple[float, float]]:
+    """Seperti duration_points, tetapi bagian `spans` dimampatkan ke faktor q (bagian lain vokal faktor k)."""
+    a = t_on + protect
+    pts = [(0.0, 1.0), (a, 1.0), (a + ramp, k)]
+    for s0, s1 in spans:
+        pts += [(s0 - ramp, k), (s0, q), (s1, q), (s1 + ramp, k)]
+    pts += [(t_off - ramp, k), (t_off, 1.0)]
+    if end is not None:
+        pts.append((max(end, t_off + 0.001), 1.0))
+    return pts
+
+
+def vowel_spans(x: np.ndarray, sr: int, initial: str) -> list[tuple[float, float]]:
+    """Bagian berdesis/melembah di vokal dasar (lihat noisy_spans), di antara protect dan 40 ms sebelum akhir."""
+    m0 = measure(x, sr)
+    if not m0.get("voicedSec"):
+        return []
+    protect = PROTECT[initial_class(initial)]
+    return noisy_spans(x, sr, m0["voicedStart"] + protect + RAMP, m0["voicedEnd"] - 0.04)
+
+
 def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = None,
-                  flat_st: float | None = None) -> tuple[np.ndarray, dict]:
+                  flat_st: float | None = None, squeeze: bool = False) -> tuple[np.ndarray, dict]:
     """Regang hanya vokal sampai panjang bersuara = target (2 putaran: hitung lalu koreksi dengan ukur).
-    flat_st: bila diisi, nada didatarkan di tinggi ini (semiton, 12*log2 Hz) -> metode A nada 1."""
+    flat_st: bila diisi, nada didatarkan di tinggi ini (semiton, 12*log2 Hz) -> metode A nada 1.
+    squeeze: bagian vokal yang berdesis/melembah (noisy_spans) dimampatkan, sisanya diregang lebih."""
     target = target_sec(initial) if target is None else target
     protect = PROTECT[initial_class(initial)]
     m0 = measure(x, sr)
     if not m0.get("voicedSec"):
         raise RuntimeError("tidak ada bagian bersuara")
     t_on, t_off = m0["voicedStart"], m0["voicedEnd"]
+    spans = noisy_spans(x, sr, t_on + protect + RAMP, t_off - 0.04) if squeeze else []
     want = target
     y, k, pts = x, 1.0, None
     for _ in range(3):
-        k = stretch_factor(t_off - t_on, protect, want)
-        pts = duration_points(t_on, t_off, protect, k, end=len(x) / sr)
+        if spans:
+            lo, hi = 0.3, 10.0  # k supaya panjang baru [t_on, t_off] = want (bisection)
+            for _ in range(40):
+                k = (lo + hi) / 2
+                if stretched_length(squeeze_points(t_on, t_off, protect, k, spans), t_on, t_off) < want:
+                    lo = k
+                else:
+                    hi = k
+            pts = squeeze_points(t_on, t_off, protect, k, spans, end=len(x) / sr)
+        else:
+            k = stretch_factor(t_off - t_on, protect, want)
+            pts = duration_points(t_on, t_off, protect, k, end=len(x) / sr)
         contour = None
         if flat_st is not None:
             contour = (t_on, t_off, np.full(8, flat_st))
@@ -480,7 +551,7 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
             cut = m0["soundStart"]
         y = splice(x, y, cut, sr)
         # lembah kenyaringan di vokal yang diregang diratakan (sampai 60 ms sebelum akhir bersuara: ekor tetap turun)
-        new_off = t_on + protect + (t_off - t_on - protect) * k
+        new_off = (t_on + stretched_length(pts, t_on, t_off)) if spans else (t_on + protect + (t_off - t_on - protect) * k)
         filled, dip_gain = fill_dips(y, sr, t_on + protect, new_off - 0.06)
         if clicks(filled * (0.75 / max(1e-9, np.abs(filled).max()))):
             dip_gain = 0.0  # perataan menimbulkan klik: biarkan apa adanya
@@ -491,7 +562,8 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
             break
         want = want + (target - got)
     info = {"protectSec": protect, "factor": round(k, 3), "voicedBefore": m0["voicedSec"], "dipFillDb": round(dip_gain, 1),
-            "consonantSec": round(max(0.0, t_on - m0["burst"]), 4)}
+            "consonantSec": round(max(0.0, t_on - m0["burst"]), 4),
+            "squeezedSec": round(sum(b - a for a, b in spans), 3)}
     return y, info
 
 

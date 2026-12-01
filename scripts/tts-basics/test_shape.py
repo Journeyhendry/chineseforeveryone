@@ -147,6 +147,23 @@ def test_stretch_flatten():
     assert abs(m["f0Hz"] - 290) < 6, m
 
 
+def test_stretch_squeeze_noisy_middle():
+    """Vokal dengan desis di tengah (seperti P3 jī/zī): squeeze memampatkan desis, panjang tetap tepat target."""
+    v = vowel(0.33, 300.0)
+    a, b = int(0.14 * SR), int(0.19 * SR)
+    v[a:b] = 0.3 * v[a:b] + noise(0.05, 0.15)  # 50 ms lebih lemah + desis, getaran tetap ada
+    x = np.concatenate([sil(0.15), noise(0.01, 0.25), v, sil(0.15)])
+    spans = S.vowel_spans(x, SR, "j")
+    assert spans and all(0.28 <= a and b <= 0.40 for a, b in spans), spans
+    y, info = S.stretch_vowel(x, SR, "j", flat_st=12 * np.log2(300.0), squeeze=True)
+    m = S.measure(y)
+    assert abs(m["voicedSec"] - S.target_sec("j")) <= 0.02, (m, info)
+    assert info["squeezedSec"] > 0.03, info
+    # tanpa squeeze: tidak ada perubahan perilaku lama
+    _, info0 = S.stretch_vowel(x, SR, "j", flat_st=12 * np.log2(300.0))
+    assert info0["squeezedSec"] == 0
+
+
 def test_teach_shapes_on_target():
     ref = (93.83, 99.13)  # rentang P3 di manifest Tahap 0
     for tone in (1, 2, 3, 4):

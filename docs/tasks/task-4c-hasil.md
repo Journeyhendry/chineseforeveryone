@@ -425,3 +425,17 @@ File yang diganti di ronde 3 (397): LUFS -16.2 s.d. -15.9, puncak tertinggi -2.0
 `word-L1-0245` (ringan), `word-L1-0118` (ringan), `sentence-4956714` (ringan), `tn-n-gege` (ringan), `casual-c-u20-07` (ringan), `casual-slow-c-u15-05` (ringan), `dialog-n-u02-02` (ringan), `scene-L1-0526-s` (ringan), `sentence-420108` (ringan), `word-L1-0515` (ringan), `word-slow-L1-0187` (ringan), `sd-yige` (ringan), `casual-c-u09-04` (ringan), `casual-slow-c-u09-01` (ringan), `py-f-u` (nada3), `ph-n5` (nada3), `casual-c-u17-03` (nada3), `casual-slow-c-u07-01` (nada3), `dialog-n-u18-08` (nada3), `scene-L1-0269-d02` (nada3), `sentence-2299585` (nada3), `word-L1-0275` (nada3), `dialog-n-u05-05` (rentang), `word-L1-0119` (rentang), `rd-bian1-8fb9` (kontrol), `casual-c-u07-07` (kontrol), `word-L1-0325` (kontrol), `py-f-e` (kontrol), `py-i-g` (kontrol)
 
 <!-- ronde3:selesai -->
+
+### Hasil uji A/B pemilik ronde 3 (2026-12-01) — TIDAK LOLOS
+
+| Kelompok | sesudah | sebelum | sama |
+|---|---|---|---|
+| Semua (29) | 10 (34 %) | 9 | 10 |
+| Nada ringan (14) | 4 (29 %) | 4 | 6 |
+| Nada 3 (8) | 2 (25 %) | 4 | 2 |
+| Rentang dibatasi (2) | 1 | 0 | 1 |
+| Kontrol (5) | 3 (60 %) | 1 | 1 |
+
+Rinci: py-f-e=sesudah, casual-slow-c-u15-05=sebelum, casual-c-u17-03=sesudah, rd-bian1-8fb9=sebelum, py-i-g=sama, dialog-n-u02-02=sama, casual-c-u07-07=sesudah, word-L1-0275=sama, casual-slow-c-u07-01=sesudah, casual-c-u09-04=sama, word-L1-0325=sesudah, casual-slow-c-u09-01=sesudah, scene-L1-0269-d02=sebelum, word-L1-0118=sama, ph-n5=sebelum, sentence-2299585=sebelum, casual-c-u20-07=sebelum, word-slow-L1-0187=sama, scene-L1-0526-s=sebelum, dialog-n-u05-05=sama, word-L1-0245=sesudah, word-L1-0515=sama, dialog-n-u18-08=sama, sd-yige=sama, py-f-u=sebelum, word-L1-0119=sesudah, tn-n-gege=sesudah, sentence-4956714=sesudah, sentence-420108=sebelum
+
+Arti: pada file sulit ini telinga pemilik hampir tidak membedakan versi asli dan versi setelan (10 lawan 9, 10 sama). Nada 3 cenderung lebih disukai versi asli (4 lawan 2). Sesuai keputusan pemilik, 4c tidak dikerjakan ulang otomatis; langkah berikut menunggu keputusan pemilik.

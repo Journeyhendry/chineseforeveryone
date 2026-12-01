@@ -53,7 +53,8 @@ kata/kalimat HSK 1 tidak diubah (tetap ukuran biasa 55/35/214/51).
 Keputusan pemilik tetap berlaku: 五, 椅, 机/鸡 tetap suara P3 (tidak pakai rekaman asli sebagai suara akhir).
 
 ### C. Cara mengajar (kecil, opsional bila waktu cukup)
-Warna tetap per nada (1 merah, 2 kuning, 3 ungu, 4 biru) bila belum ada; urutan kartu tetap. Jangan meniru pinyin
+Warna nada situs yang sudah ada tetap dipakai (theme.css --tone-1..4; jangan ganti ke warna video). Tambahan bila waktu
+cukup: gambar gerakan tangan per nada; urutan kartu tetap. Jangan meniru pinyin
 angka tanpa perubahan nada (一百 ditulis yī bǎi di video — situs kita tetap mengajarkan yì bǎi).
 
 ## Penerimaan

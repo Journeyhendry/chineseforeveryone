@@ -146,6 +146,7 @@
       }
     },
     "py-r-b": {
+      "pitchSource": "standard",
       "path": "py-r-b.mp3",
       "durationSec": 1.0,
       "transcript": "播。",
@@ -169,7 +170,6 @@
         "frames": 65
       },
       "reason": null,
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "b",
@@ -406,6 +406,7 @@
       }
     },
     "py-r-f": {
+      "pitchSource": "standard",
       "path": "py-r-f.mp3",
       "durationSec": 0.94,
       "transcript": "4 | x3: 4、4、4 || prompt 0b: 四声练习。 | x3: 风。风。风。 || tanpa prompt: 4 | x3: 佛佛佛",
@@ -429,7 +430,6 @@
         "frames": 51
       },
       "reason": null,
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "f",
@@ -515,6 +515,7 @@
       }
     },
     "py-r-d": {
+      "pitchSource": "standard",
       "path": "py-r-d.mp3",
       "durationSec": 1.01,
       "transcript": " | x3: 对。对。对。 || prompt 0b: 灯。 | x3: 三声练习。 || tanpa prompt:  | x3: 嘚 嘚 嘚",
@@ -538,7 +539,6 @@
         "frames": 64
       },
       "reason": null,
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "d",
@@ -1229,6 +1229,7 @@
       }
     },
     "py-r-j": {
+      "pitchSource": "standard",
       "path": "py-r-j.mp3",
       "durationSec": 1.1,
       "transcript": " | x3: 录音。 || prompt 0b: 五声练习。 | x3: 呼吸。呼吸。呼吸。 || tanpa prompt: 明镜需要您的支持 | x3: 喂喂喂",
@@ -1252,7 +1253,6 @@
         "frames": 73
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek 0b gagal: whisper",
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "j",
@@ -1815,6 +1815,7 @@
       }
     },
     "py-r-r": {
+      "pitchSource": "standard",
       "path": "py-r-r.mp3",
       "durationSec": 1.03,
       "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 咦?咦?咦? || tanpa prompt: 耶 | x3: 耶!耶!耶!",
@@ -1838,7 +1839,6 @@
         "frames": 65
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek 0b gagal: whisper",
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "r",
@@ -1923,6 +1923,7 @@
       }
     },
     "py-r-z": {
+      "pitchSource": "standard",
       "path": "py-r-z.mp3",
       "durationSec": 1.11,
       "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
@@ -1946,7 +1947,6 @@
         "frames": 76
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek 0b gagal: whisper",
-      "pitchSource": "standard",
       "shapeVersion": 5,
       "reading": {
         "initial": "z",
@@ -4974,6 +4974,7 @@
       }
     },
     "tn2-yi3": {
+      "pitchSource": "teach",
       "path": "tn2-yi3.mp3",
       "durationSec": 0.76,
       "transcript": "音乐。 | x3: 普通话录音。 || prompt 0b: 五声练习。 | x3: 普尼斯。普尼斯。普尼斯。 || tanpa prompt: 噗咽 | x3: 不念不念不念",
@@ -4997,7 +4998,6 @@
         "frames": 32
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
-      "pitchSource": "teach",
       "shapeVersion": 5,
       "teach": {
         "source": "tn-yi3",
@@ -5391,6 +5391,7 @@
       }
     },
     "tn2-tang3": {
+      "pitchSource": "teach",
       "path": "tn2-tang3.mp3",
       "durationSec": 0.77,
       "transcript": "一行。 | x3: 一行。一行。一行。 || prompt 0b: 一行。 | x3: 一行。一行。一行。 || tanpa prompt: 伊唐",
@@ -5414,7 +5415,6 @@
         "frames": 38
       },
       "reason": null,
-      "pitchSource": "teach",
       "shapeVersion": 5,
       "teach": {
         "source": "tn-tang3",

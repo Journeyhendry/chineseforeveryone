@@ -481,7 +481,11 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
         y = splice(x, y, cut, sr)
         # lembah kenyaringan di vokal yang diregang diratakan (sampai 60 ms sebelum akhir bersuara: ekor tetap turun)
         new_off = t_on + protect + (t_off - t_on - protect) * k
-        y, dip_gain = fill_dips(y, sr, t_on + protect, new_off - 0.06)
+        filled, dip_gain = fill_dips(y, sr, t_on + protect, new_off - 0.06)
+        if clicks(filled * (0.75 / max(1e-9, np.abs(filled).max()))):
+            dip_gain = 0.0  # perataan menimbulkan klik: biarkan apa adanya
+        else:
+            y = filled
         got = measure(y, sr)["voicedSec"]
         if abs(got - target) <= 0.015:
             break

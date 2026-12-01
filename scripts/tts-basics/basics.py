@@ -110,9 +110,13 @@ TEACH_SOURCE_PREFIX = "tn-"
 # Versi jalur 0b. Bunyi huruf: 2 = lembah kenyaringan vokal diratakan, dasar tambahan dari file P3 lama yang lolos,
 # cek Whisper kedua dengan prompt latihan pinyin. Contoh nada: 2 = cek Whisper kedua saja (file versi 1 yang
 # sudah lolos tetap; yang gagal dibuat ulang).
-READ_VERSION = 2
-TEACH_VERSION = 2
-TEACH_COMPATIBLE = {1}
+# 3 = dasar tambahan (fonem speed 0,85; bingkai "X，X，X。" suku kata tengah), lembah tidak diratakan bila menimbulkan
+# klik; contoh nada juga dicoba pada file P3 lama lain yang suku kata + nadanya sama. File versi lama yang sudah
+# lolos tetap (tidak dibuat ulang).
+READ_VERSION = 3
+TEACH_VERSION = 3
+READ_COMPATIBLE = {2}
+TEACH_COMPATIBLE = {1, 2}
 PROMPT_0B = "拼音四声练习。"
 CHECK_VERSION = 4
 # Versi cek lama yang aturannya himpunan bagian dari versi ini: file yang lolos di sana pasti lolos di
@@ -513,7 +517,7 @@ def main():
             if args.force or not same_text(it):
                 return "reading" if reading else "teach"
             v = f.get("shapeVersion")
-            if v == want or (not reading and v in TEACH_COMPATIBLE and f.get("ok")):
+            if v == want or (v in (READ_COMPATIBLE if reading else TEACH_COMPATIBLE) and f.get("ok")):
                 return "keep"
             return "reading" if reading else "teach"
         if args.force or not same_text(it):
@@ -847,6 +851,17 @@ def reading_bases(tts, it: dict, out: Path | None = None, old_files: dict | None
     if hanzi_ok:
         bases.append((f"huruf {h}, speed 1.0", lambda w: tts().synth(h, 1.0, w)))
     bases.append((f"bingkai fonem '{ps}, {ps}.' -> pertama", frame_ps))
+
+    def slow_ps(wav: Path):
+        tts().synth_ps(ps, 0.85, wav)
+
+    def middle_ps(wav: Path):
+        f = wav.with_suffix(".frame.wav")
+        tts().synth_ps(f"{ps}, {ps}, {ps}.", 1.0, f)
+        middle_by_valleys(f, wav)
+
+    bases.append((f"fonem {ps}, speed 0.85", slow_ps))
+    bases.append((f"bingkai fonem '{ps}, {ps}, {ps}.' -> tengah", middle_ps))
     if hanzi_ok:
         bases.append((f"bingkai {h}，{h}。 -> pertama", frame_h))
     # File P3 lama yang sudah lolos dengan suku kata + nada yang sama (mis. 哥 gē, 衣 yī), satu suku kata saja.
@@ -973,12 +988,20 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
         log(f"[0b] {aid}: sumber {src_id} tidak ada / belum lolos")
         return None
     tone = target_tone(it["pinyin"])
-    x = sh.load_mono(out / src["path"])
-    before = sh.shape_metrics(sh.contour_st(x))
+    x0 = sh.load_mono(out / src["path"])
+    before = sh.shape_metrics(sh.contour_st(x0))
+    # Dasar: file tn-* itu sendiri, lalu file P3 lama lain yang lolos dengan huruf tunggal berbunyi + bernada sama.
+    sources = [(src_id, x0)]
+    for oid, f in sorted(old_files.items()):
+        if (oid == src_id or oid.startswith((READ_PREFIX, TEACH_PREFIX)) or not f.get("ok")
+                or f.get("pinyin") != it["pinyin"] or len(HAN.findall(f.get("hanzi", ""))) != 1
+                or not (out / f["path"]).exists()):
+            continue
+        sources.append((oid, sh.load_mono(out / f["path"])))
     best = None
     n_checks = 0
-    for strength in (1.0, 0.9):
-        wav, mp3 = tmp / f"t{strength}.wav", tmp / f"t{strength}.mp3"
+    for (sid, x), strength in [(s_, k) for s_ in sources for k in (1.0, 0.9)]:
+        wav, mp3 = tmp / f"t-{sid}-{strength}.wav", tmp / f"t-{sid}-{strength}.mp3"
         try:
             y, info = sh.reshape_tone(x, sh.SR, tone, ref, strength)
             sh.write_wav(wav, y)
@@ -994,9 +1017,9 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
         shape_ok, why = sh.shape_ok(tone, after)
         checks = {"whisper": bool(res["ok"]), "shape": shape_ok, "noClick": not sh.clicks(z)}
         log_res(aid, it, f"0b kontur mengajar x{strength}", res)
-        log(f"[0b] {aid} x{strength}: {checks}; {why}; sebelum rentang {before['span']} st")
-        cand = {"score": (sum(checks.values()), strength), "mp3": mp3, "res": res, "checks": checks,
-                "after": after, "why": why, "strength": strength}
+        log(f"[0b] {aid} {sid} x{strength}: {checks}; {why}; sebelum rentang {before['span']} st")
+        cand = {"score": (sum(checks.values()), sid == src_id, strength), "mp3": mp3, "res": res, "checks": checks,
+                "after": after, "why": why, "strength": strength, "sid": sid}
         if best is None or cand["score"] > best["score"]:
             best = cand
         if all(checks.values()):
@@ -1006,12 +1029,12 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
     rel = f"{aid}.mp3"
     (out / rel).write_bytes(best["mp3"].read_bytes())
     ok = all(best["checks"].values())
-    e = entry(best["res"], rel, n_checks, f"kontur mengajar x{best['strength']} pada {src_id}", it)
+    e = entry(best["res"], rel, n_checks, f"kontur mengajar x{best['strength']} pada {best['sid']}", it)
     failed = [k for k, v in best["checks"].items() if not v]
     e.update({
         "ok": ok, "shapeVersion": TEACH_VERSION, "pitchSource": "teach",
         "reason": None if ok else ("; ".join([best["res"]["reason"] or ""] + [f"cek 0b gagal: {', '.join(failed)}"])).strip("; "),
-        "teach": {"source": src_id, "tone": tone, "strength": best["strength"], "sourceSec": src.get("durationSec"),
+        "teach": {"source": best["sid"], "tone": tone, "strength": best["strength"], "sourceSec": src.get("durationSec"),
                   "before": before, "after": best["after"], "shapeOk": best["checks"]["shape"], "why": best["why"]},
     })
     return e

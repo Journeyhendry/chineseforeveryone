@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { playFile, SLOW_RATE, stopAudio } from '../../../lib/audio'
 import { basicsAudioUrl, loadBasicsAudio } from '../../../lib/basics-audio'
-import type { AudioItem } from '../../../lib/basics'
+import { initialSequence, readingGapMs, type AudioItem, type SoundItem } from '../../../lib/basics'
 import { useSettings } from '../../../lib/settings-context'
 import { useAudio } from '../hooks'
 
@@ -74,3 +74,36 @@ export function useSequence(play: (item: AudioItem) => boolean) {
   return { run, playing }
 }
 
+
+/**
+ * Kartu bunyi awal (task 0b): putar bunyi huruf (`py-r-*`, mis. bō) lalu contoh kata (八 bā).
+ * `slow` = file yang sama diputar pelan. Hanya file sungguhan yang dipakai untuk bunyi huruf
+ * (suara perangkat tidak bisa membaca "bō" tanpa huruf), jadi tanpa file langsung contoh kata.
+ */
+export function useInitialPlayer() {
+  const { source, play } = useBasicsAudio()
+  const { settings } = useSettings()
+  const timer = useRef<number | null>(null)
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+    },
+    [],
+  )
+  return useCallback(
+    (item: SoundItem, slow = false) => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+      timer.current = null
+      const seq = initialSequence(item, (i) => source(i) === 'file')
+      play(seq[0], slow)
+      if (seq.length > 1) {
+        const gap = readingGapMs(slow ? SLOW_RATE : settings.voiceSpeed)
+        timer.current = window.setTimeout(() => {
+          timer.current = null
+          play(seq[1], slow)
+        }, gap)
+      }
+    },
+    [source, play, settings.voiceSpeed],
+  )
+}

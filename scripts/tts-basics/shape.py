@@ -275,10 +275,21 @@ def measure(x: np.ndarray, sr: int = SR) -> dict:
     prevoiced = bool(len(pre) >= 8 and np.median(pre) > lf.max() - 35
                      and (t_burst - t_on > 0.010 or np.sum(pre_f0 > 0) >= 4))
     # suku kata: bagian bersuara panjang + puncak kenyaringan (10 ms, dihaluskan) dengan lembah >= 6 dB
-    runs = voiced_runs(f0)
+    # Bagian bersuara dihitung bila cukup keras (>= puncak - 15 dB): sedikit getaran di dalam desis q/x bukan
+    # suku kata. Puncak kenyaringan hanya dihitung di dalam bagian bersuara itu (desah di ekor bukan suku kata).
     env = frame_db(x, sr, hop=0.01, win=0.02)
     env = np.convolve(np.pad(env, 2, mode="edge"), np.ones(5) / 5, mode="valid")
-    peaks = count_peaks(env, floor=env.max() - 25, dip=6.0)
+    runs = []
+    for ra, rb in voiced_runs(f0):
+        i0, i1 = int(xs[ra] / 0.01), int(xs[rb - 1] / 0.01) + 1
+        if len(env[i0:i1]) and env[i0:i1].max() >= env.max() - 15:
+            runs.append((ra, rb))
+    if runs:
+        i0 = max(0, int((xs[runs[0][0]] - 0.03) / 0.01))
+        i1 = int((xs[runs[-1][1] - 1] + 0.03) / 0.01) + 1
+        peaks = count_peaks(env[i0:i1], floor=env.max() - 25, dip=6.0)
+    else:
+        peaks = count_peaks(env, floor=env.max() - 25, dip=6.0)
     st = 12 * np.log2(voiced)
     n = len(st)
     core = st[int(n * 0.15):max(int(n * 0.9), int(n * 0.15) + 1)]
@@ -323,7 +334,9 @@ def count_peaks(env: np.ndarray, floor: float, dip: float) -> int:
 
 
 def single_syllable(m: dict) -> bool:
-    return m.get("voicedRuns", 0) == 1 and m.get("peaks", 0) == 1
+    """Satu suku kata = satu puncak kenyaringan di daerah bersuara yang keras (dua suku kata selalu dipisah
+    lembah >= 6 dB). Getaran pendek di dalam desis (q x) tanpa lembah bukan suku kata kedua."""
+    return m.get("voicedRuns", 0) >= 1 and m.get("peaks", 0) == 1
 
 
 def vot_ok(initial: str, m: dict) -> bool | None:
@@ -416,6 +429,31 @@ def splice(orig: np.ndarray, new: np.ndarray, cut: float, sr: int = SR, fade: fl
     return np.concatenate([head, mix, new[c:]])
 
 
+def fill_dips(x: np.ndarray, sr: int, start: float, end: float, max_gain_db: float = 15.0) -> tuple[np.ndarray, float]:
+    """Ratakan lembah kenyaringan di vokal yang diregang [start, end] (detik): PSOLA bisa memperdalam lembah kecil
+    sehingga vokal panjang terdengar seperti dua ketukan. Target = selubung atas (min dari maksimum berjalan
+    kiri dan kanan, jendela 20 ms); penguatan maksimal `max_gain_db`, dihaluskan 15 ms. Hanya kenyaringan
+    yang berubah (bukan tinggi nada / warna suara); di luar [start, end] tidak berubah.
+    Hasil: (sinyal, penguatan terbesar dB)."""
+    hop = int(0.005 * sr)
+    w = int(0.02 * sr)
+    a, b = int(start * sr), int(end * sr)
+    if b - a < 4 * w:
+        return x, 0.0
+    seg = x[a:b]
+    n = (len(seg) - w) // hop + 1
+    env = np.array([10 * np.log10(np.mean(seg[k * hop:k * hop + w] ** 2) + 1e-12) for k in range(n)])
+    hull = np.minimum(np.maximum.accumulate(env), np.maximum.accumulate(env[::-1])[::-1])
+    gain = np.clip(hull - env, 0.0, max_gain_db)
+    k = max(1, int(0.0075 * sr / hop))
+    gain = np.convolve(np.pad(gain, k, mode="edge"), np.ones(2 * k + 1) / (2 * k + 1), mode="valid")
+    centers = np.arange(n) * hop + w / 2
+    g = 10 ** (np.interp(np.arange(len(seg)), centers, gain) / 20)
+    y = x.copy()
+    y[a:b] = seg * g
+    return y, float(gain.max())
+
+
 def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = None,
                   flat_st: float | None = None) -> tuple[np.ndarray, dict]:
     """Regang hanya vokal sampai panjang bersuara = target (2 putaran: hitung lalu koreksi dengan ukur).
@@ -441,11 +479,14 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
         if flat_st is not None and initial_class(initial) != "obstruent":
             cut = m0["soundStart"]
         y = splice(x, y, cut, sr)
+        # lembah kenyaringan di vokal yang diregang diratakan (sampai 60 ms sebelum akhir bersuara: ekor tetap turun)
+        new_off = t_on + protect + (t_off - t_on - protect) * k
+        y, dip_gain = fill_dips(y, sr, t_on + protect, new_off - 0.06)
         got = measure(y, sr)["voicedSec"]
         if abs(got - target) <= 0.015:
             break
         want = want + (target - got)
-    info = {"protectSec": protect, "factor": round(k, 3), "voicedBefore": m0["voicedSec"],
+    info = {"protectSec": protect, "factor": round(k, 3), "voicedBefore": m0["voicedSec"], "dipFillDb": round(dip_gain, 1),
             "consonantSec": round(max(0.0, t_on - m0["burst"]), 4)}
     return y, info
 

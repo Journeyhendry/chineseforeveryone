@@ -26,6 +26,7 @@ export function SoundTile({
   className,
   pressed,
   onPlay,
+  playItem,
 }: {
   item: AudioItem
   label: string
@@ -33,6 +34,8 @@ export function SoundTile({
   className?: string
   pressed?: boolean
   onPlay?: () => void
+  /** Ganti cara memutar (mis. bunyi huruf lalu contoh kata); bawaan = putar `item`. */
+  playItem?: () => void
 }) {
   const t = useT()
   const { has, play } = useBasicsAudio()
@@ -44,7 +47,10 @@ export function SoundTile({
       aria-label={can ? t('learn.audio.playLabel', { text: label }) : `${label} (${t('learn.audio.noneShort')})`}
       aria-pressed={pressed}
       onClick={() => {
-        if (can) play(item)
+        if (can) {
+          if (playItem) playItem()
+          else play(item)
+        }
         onPlay?.()
       }}
     >

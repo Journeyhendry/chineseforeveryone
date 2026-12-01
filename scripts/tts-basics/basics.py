@@ -117,10 +117,13 @@ TEACH_SOURCE_PREFIX = "tn-"
 # desis di tengah vokal -> terdengar dua suku kata), huruf lain bernada 1 dengan G2P sama sebagai dasar tambahan
 # (ALT_HANZI), dan bila tidak ada yang lolos semua dipilih yang gagal HANYA di Whisper (ukuran lain lolos).
 # Contoh nada: kekuatan kontur 0,95 dan 1,1 sebagai percobaan tambahan.
-READ_VERSION = 4
-TEACH_VERSION = 4
-READ_COMPATIBLE = {2, 3}
-TEACH_COMPATIBLE = {1, 2, 3}
+# 5 = percobaan Whisper tambahan untuk yang hanya gagal di Whisper: dasar fonem speed 1,1 dan fonem + titik,
+# cek Whisper ketiga tanpa initial_prompt (prompt latihan kadang diulang Whisper sebagai transkrip); contoh nada
+# kekuatan 0,85 / 0,8 / 1,2.
+READ_VERSION = 5
+TEACH_VERSION = 5
+READ_COMPATIBLE = {2, 3, 4}
+TEACH_COMPATIBLE = {1, 2, 3, 4}
 # Huruf lain bernada 1 (dipakai hanya bila G2P misaki-nya = fonem target).
 ALT_HANZI = {"b": "波拨剥", "d": "得", "f": "", "j": "鸡机积激", "r": "", "z": "姿滋兹", "w": "屋污呜"}
 PROMPT_0B = "拼音四声练习。"
@@ -380,7 +383,8 @@ class Checker:
         # max_new_tokens: klip sangat pendek kadang memancing halusinasi panjang; dipotong supaya cepat
         # (transkrip panjang tetap gagal).
         segs, _ = self.model.transcribe(str(path), language="zh", beam_size=5, vad_filter=False,
-                                        condition_on_previous_text=False, initial_prompt=prompt or prompt_for(hanzi),
+                                        condition_on_previous_text=False,
+                                        initial_prompt=None if prompt == "" else (prompt or prompt_for(hanzi)),
                                         without_timestamps=True, max_new_tokens=max_tokens)
         return "".join(s.text for s in segs).strip()
 
@@ -878,6 +882,8 @@ def reading_bases(tts, it: dict, out: Path | None = None, old_files: dict | None
     bases.append((f"bingkai fonem '{ps}, {ps}, {ps}.' -> tengah", middle_ps))
     if hanzi_ok:
         bases.append((f"bingkai {h}，{h}。 -> pertama", frame_h))
+    bases.append((f"fonem {ps}, speed 1.1", lambda w: tts().synth_ps(ps, 1.1, w)))
+    bases.append((f"fonem '{ps}.'", lambda w: tts().synth_ps(f"{ps}.", 1.0, w)))
     # File P3 lama yang sudah lolos dengan suku kata + nada yang sama (mis. 哥 gē, 衣 yī), satu suku kata saja.
     for oid, f in sorted((old_files or {}).items()):
         if (oid.startswith((READ_PREFIX, TEACH_PREFIX)) or not f.get("ok") or f.get("pinyin") != py
@@ -896,7 +902,7 @@ def reading_bases(tts, it: dict, out: Path | None = None, old_files: dict | None
 
 def check0b(checker, mp3: Path, it: dict, tmp: Path) -> dict:
     """Cek Whisper + nada untuk item 0b: cek biasa (huruf Latin = pinyin tanpa nada juga dihitung), lalu bila
-    bunyinya belum terdengar benar, sekali lagi dengan initial_prompt latihan pinyin (PROMPT_0B)."""
+    bunyinya belum terdengar benar, sekali lagi dengan initial_prompt latihan pinyin (PROMPT_0B), lalu tanpa prompt."""
     res = checker.check(mp3, it, tmp, latin=True)
     if res["ok"] or res["sound"]:
         return res
@@ -905,7 +911,13 @@ def check0b(checker, mp3: Path, it: dict, tmp: Path) -> dict:
     if res2["ok"] or res2["sound"]:
         res2["check"] = f"{res2['check']}(prompt 0b)" if res2["ok"] else res2["check"]
         return res2
-    res["transcript"] = res2["transcript"]
+    # ketiga (versi 5): tanpa initial_prompt sama sekali
+    res3 = checker.check(mp3, it, tmp, prompt="", latin=True)
+    res3["transcript"] = f"{res2['transcript']} || tanpa prompt: {res3['transcript']}"
+    if res3["ok"] or res3["sound"]:
+        res3["check"] = f"{res3['check']}(tanpa prompt)" if res3["ok"] else res3["check"]
+        return res3
+    res["transcript"] = res3["transcript"]
     return res
 
 
@@ -1029,7 +1041,7 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
         sources.append((oid, sh.load_mono(out / f["path"])))
     best = None
     n_checks = 0
-    for (sid, x), strength in [(s_, k) for s_ in sources for k in (1.0, 0.9, 0.95, 1.1)]:
+    for (sid, x), strength in [(s_, k) for s_ in sources for k in (1.0, 0.9, 0.95, 1.1, 0.85, 0.8, 1.2)]:
         wav, mp3 = tmp / f"t-{sid}-{strength}.wav", tmp / f"t-{sid}-{strength}.mp3"
         try:
             y, info = sh.reshape_tone(x, sh.SR, tone, ref, strength)

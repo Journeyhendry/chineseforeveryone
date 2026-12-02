@@ -1,0 +1,23 @@
+# Task 0c · Lengkapi pinyin Tahap 0 + suara mengikuti nada/tempo ChineseFor.Us (suara tetap P3)
+Disetujui pemilik 2026-12-02 11:09 WIB, "langsung dimulai". Pemilik: nada di video ChineseFor.Us (terutama b p m f dst.) dan nada 1–4 "sudah pas".
+
+## Izin & aturan (WAJIB)
+Lihat `docs/IZIN-CHINESEFOR-US.md` dan bagian TAMBAHAN di `docs/tasks/task-4c.md`: boleh mengikuti nada (kontur), durasi, tempo, materi; **suara aslinya tidak boleh ada di repo/situs**; hasil akhir = suara P3 (L3 untuk laki-laki). Tanpa kredit di situs. Video Little Fox: tidak dipakai (izin belum ada). Video/audio asli hanya ada di sandbox sesi pemilik (`/mnt/user-data/uploads`, `/tmp/ref/audio`) — **sesi terjadwal tidak punya akses**, jadi Stage A hanya bisa dikerjakan di sesi pemilik; hasilnya (angka saja) di-commit ke `data/reference/chinesefor-us.json`, dan stage berikutnya bisa dikerjakan sesi mana pun.
+
+## Tujuan
+1. Bunyi akhir lengkap (tambah ua, uai, uan, üan, iang, uang, iong; total ±35) + tabel suku kata (awalan × akhiran, ±400, bisa diklik, suara P3).
+2. Suara P3 Tahap 0 (awalan, akhiran, nada 1–4) mengikuti nada & durasi/tempo rujukan ChineseFor.Us, timbre tetap P3.
+3. Metode mengajar mereka: latihan "dengar–ulangi" (jeda untuk menirukan), pasangan pembeda (ba/pa, kao/kou), latihan mendengar, "vokal utama" (ui=uei, iu=iou, un=uen), gambar bentuk mulut ü.
+
+## Alat (sudah dicek ada di sandbox)
+ffmpeg (potong, 16 kHz), praat-parselmouth (F0), pyworld/WORLD (analisis–sintesis ulang: ganti F0 + durasi, pertahankan timbre), tesseract / rapidocr + OpenCV (membaca tulisan suku kata di layar video sebagai label pasti), sherpa-onnx paraformer & whisper-tiny dari GitHub releases (pengecek kedua), pypinyin. Pipeline suara tetap `build-audio.yml` → `tone-score.yml` → `tone-fix.yml` (jangan buat jalur kedua); P3 dari Kokoro (sudah ada).
+
+## Stage
+- **A · Rujukan berlabel (hanya di sesi pemilik, Sonnet).** Label tiap bunyi dari TULISAN DI LAYAR (slate suku kata/huruf tampil saat diucapkan) + cek urutan; potong dengan jeda senyap; simpan per bunyi: label pinyin, nada, durasi, kontur F0 20 titik (semiton relatif median), tinggi median. Cari bagian yang MENGAJARKAN NADA 1–4 (mis. video alfabet 20 menit, panduan alfabet, pelajaran) supaya contoh nada 2/3/4 cukup (kini hanya ±14). Keluaran `data/reference/chinesefor-us.json` (angka saja; DILARANG menyimpan audio). Acceptance: ≥ 95 % label benar pada cek acak 60 butir (diperiksa Opus lewat gambar layar + pitch); jumlah per awalan/akhiran/nada dilaporkan.
+- **B · Suara P3 mengikuti rujukan (Sonnet, workflow).** Untuk tiap suku kata Tahap 0 yang punya rujukan: sintesis ulang P3 dengan F0 + durasi rujukan (batas rentang ≤ 1,3×), lalu Whisper ≥ 96,3 %, −16 LUFS, versi manifest naik. Tiga suku kata bandel (五 wǔ, 椅 yǐ, 机 jī) dicoba di sini; bila gagal tetap P3 apa adanya. Halaman uji dengar pemilik "Ronde 4 (ChineseFor.Us)" sebelum–sesudah, bar ≥ 70 % "sesudah".
+- **C · Data baru (Sonnet).** 7 bunyi akhir + tabel suku kata (daftar baku dari pypinyin, hanya yang valid) + audio P3; `check:data` hijau; Whisper dicek.
+- **D · Latihan & UI (Opus).** Tabel suku kata di layar lebar & 375 px, "dengar–ulangi" (jeda ±1× panjang bunyi), pasangan pembeda, latihan mendengar, "vokal utama", SVG bentuk mulut ü; i18n ID/EN; axe 0; tanpa scroll samping.
+- **E · Periksa + uji dengar pemilik (Opus).** Tidak ada audio/video asli di repo (periksa `git ls-files`), `docs/IZIN-CHINESEFOR-US.md` terpasang.
+
+## Di luar scope
+Mengubah isi HSK 1; memakai Little Fox; mengganti suara P3/L3; kredit di situs.

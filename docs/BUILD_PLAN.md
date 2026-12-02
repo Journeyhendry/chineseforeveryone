@@ -147,6 +147,9 @@ Sistem Leitner 5 kotak, target harian 10/20/30, hari berturut-turut, unduh/pulih
 ### 9 · Kamus + halaman Sumber + lapor salah (Sonnet) — butuh: 2, 5
 Cari lewat huruf/pinyin (dengan/tanpa tanda nada)/arti ID/EN; halaman Sumber dari CREDITS; tombol lapor salah membuka GitHub Issue baru yang terisi otomatis (judul + kata + konteks).
 
+### 0c · Lengkapi pinyin Tahap 0 + suara mengikuti ChineseFor.Us (Sonnet/Opus) — disetujui pemilik 2026-12-02, sebelum rilis
+PRD `docs/tasks/task-0c.md` (stage A–E). Stage A hanya di sesi pemilik (video ada di sandbox sana); stage B–E boleh sesi mana pun setelah `data/reference/chinesefor-us.json` ada. Aturan izin: suara asli tidak boleh masuk repo/situs, hasil tetap P3.
+
 ### 10 · Pengecekan akhir + rilis v1 (Opus) — butuh: semua
 Jalankan seluruh acceptance criteria PRD, cek ukuran & kecepatan (halaman pertama < 3 detik di 4G), aksesibilitas, tampilan 1366×768, 1920×1080, 375 px. Tulis `docs/RELEASE-v1.md` berisi hasil cek. Tandai tag `v1.0.0`.
 

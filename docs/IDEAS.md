@@ -9,6 +9,7 @@ Ide baru dari pemilik dicatat di sini. Sesi kerja **tidak** mengerjakan ide dari
 - Dialog alami sehari-hari (rumah, sekolah, pasar, dst.) → task 3d (2026-11-22)
 
 - Pelajaran kecil + ujian acak + kelulusan level → task 11 (disetujui 2026-11-30 17:08 WIB; rilis v1.0.0 menunggu)
+- Lengkapi pinyin Tahap 0 + suara mengikuti ChineseFor.Us → task 0c (disetujui 2026-12-02 11:09 WIB; sebelum rilis)
 - Animasi per kalimat + dialog per kata, hybrid → task 6c (disetujui 2026-11-25 23:27, mulai ≥ 2026-11-26 01:00 WIB)
 
 ## Ide parkir (untuk nanti / v2)

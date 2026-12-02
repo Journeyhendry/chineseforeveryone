@@ -135,9 +135,10 @@ R2_VERSION = 2
 # 2: cek "vokal ~ asli" dilewati bila formant rekaman asli tidak andal (versi 1 menggagalkan 马 dan 椅 karena itu).
 R2_CHECK_VERSION = 2
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES
-# Disetujui telinga pemilik walau Whisper gagal (hasil dengar samples-tone.html bagian 5, 2026-12-02): situs memutar
-# file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
-OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02"}
+# Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
+# 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
+OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02",
+                  **{f"tn3-{s}{n}": "2026-12-02" for s in ("ma", "ba", "yi") for n in (1, 2, 3, 4)}}
 READ_COMPATIBLE = {2, 3, 4}
 TEACH_COMPATIBLE = {1, 2, 3, 4}
 # Huruf lain bernada 1 (dipakai hanya bila G2P misaki-nya = fonem target).

@@ -756,10 +756,10 @@ B2_CHOICES = (("r2", "Ronde 2 lebih baik"), ("r1", "Ronde 1"), ("lama", "Lama"),
 
 B2_JS = r"""
 (function(){
-var root=document.getElementById('b2');if(!root){return;}var cur=null;
+var root=document.getElementById('tb2');if(!root){return;}var cur=null;
 function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
 root.querySelectorAll('button.b2play').forEach(function(btn){btn.addEventListener('click',function(){play(btn.getAttribute('data-src'));});});
-var picks={};var ta=document.getElementById('b2-text');var sum=document.getElementById('b2-sum');
+var picks={};var ta=document.getElementById('tb2-text');var sum=document.getElementById('tb2-sum');
 var cards=root.querySelectorAll('.b2card');
 function update(){var s={r2:0,r1:0,lama:0,aneh:0};Object.keys(picks).forEach(function(k){s[picks[k]]++;});var done=Object.keys(picks).length;
 sum.textContent='Sudah dipilih '+done+' dari '+cards.length+'. Ronde 2 lebih baik: '+s.r2+', ronde 1: '+s.r1+', lama: '+s.lama+', masih aneh: '+s.aneh+'.';
@@ -767,7 +767,7 @@ var rinci=[];cards.forEach(function(c){var id=c.getAttribute('data-id');if(picks
 ta.value='Uji Tahap 0b ronde 2 (samples-tone.html bagian 6), '+new Date().toISOString().slice(0,10)+'\n'+cards.length+' butir: ronde 2 '+s.r2+', ronde 1 '+s.r1+', lama '+s.lama+', masih aneh '+s.aneh+', belum '+(cards.length-done)+'\nRinci: '+rinci.join(', ');}
 cards.forEach(function(c){var id=c.getAttribute('data-id');c.querySelectorAll('button[data-p]').forEach(function(btn){btn.addEventListener('click',function(){picks[id]=btn.getAttribute('data-p');
 c.querySelectorAll('button[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});update();});});});
-document.getElementById('b2-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
+document.getElementById('tb2-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
 update();
 })();
 """
@@ -831,15 +831,16 @@ def build_task0b2(args):
     cards.append(b2_card("z", '<span class="hz" lang="zh-Latn-pinyin">z</span>', "bunyi huruf zī (资)",
                          [("Lama (资 zī)", b2_src(o)), ("Ronde 1 (zī)", b2_src(a)), ("Ronde 2 (zī)", b2_src(b))], b, nums))
     block = f"""{B2_START}
+<style>@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]) #tb2 button.after,:root:not([data-theme="light"]) #tb2 button.primary{{color:#1b1630}}:root:not([data-theme="light"]) #tb2 .tag.bad{{color:#ffa8a8;border-color:#ffa8a8}}}}</style>
 <h2 id="tahap0b2">6. Tahap 0b ronde 2</h2>
 <div class="box howto"><p><strong>Ini bagian baru (task 0b ronde 2).</strong> Suara tetap P3. Bagian 1-5 di atas tidak berubah.</p>
 <p>Isinya hanya yang Anda kosongkan di bagian 5: 12 contoh nada (妈麻马骂, 八拔把爸, 衣姨椅意) dan bunyi huruf z. 汤糖躺烫 dan 22 bunyi huruf lain sudah Anda setujui, jadi tidak diuji lagi.</p>
 <p>Tiap kotak punya tiga suara: <strong>Lama</strong>, <strong>Ronde 1</strong> (yang Anda dengar di bagian 5) dan <strong>Ronde 2</strong> (baru). Yang diperbaiki di ronde 2: dengung sebelum b dibuang (八 tidak lagi terdengar "m-ba"), bunyi m dipendekkan, ujung vokal yang berubah bunyi dipotong, gerak nada dibuat lebih halus dan sedikit lebih kecil, dan z diberi desis "ts" yang jelas.</p>
 <p>Pilih satu per kotak, lalu salin teks hasil dan kirim ke Claude. Tanda <strong>"mesin pengecek ragu"</strong> berarti pengukur otomatis menemukan masalah; tetap dengarkan, telinga Anda yang memutuskan.</p></div>
-<div id="b2">
+<div id="tb2">
 <div class="grid2">{''.join(cards)}</div>
-<div class="box"><p class="res" id="b2-sum" aria-live="polite"></p><label for="b2-text">Teks hasil (salin dan kirim ke Claude):</label>
-<textarea id="b2-text" readonly></textarea><div class="btns"><button type="button" class="primary" id="b2-copy">Salin</button></div></div>
+<div class="box"><p class="res" id="tb2-sum" aria-live="polite"></p><label for="tb2-text">Teks hasil (salin dan kirim ke Claude):</label>
+<textarea id="tb2-text" readonly></textarea><div class="btns"><button type="button" class="primary" id="tb2-copy">Salin</button></div></div>
 </div>
 <script>{B2_JS}</script>
 {B2_END}"""

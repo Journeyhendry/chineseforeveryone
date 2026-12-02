@@ -1,0 +1,5937 @@
+{
+ "version": 1,
+ "generatedBy": "scripts/tts-basics/report_0b2.py",
+ "cmn": {
+  "ma1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.032,
+   "voicedSec": 0.378,
+   "vot": 0.0,
+   "prevoiced": false,
+   "prevoiceMs": 1.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.321,
+    "end": 0.691,
+    "voicedSec": 0.38,
+    "medianHz": 305.1,
+    "points": [
+     -1.61,
+     -2.74,
+     -0.2,
+     0.33,
+     0.56,
+     0.22,
+     -0.07,
+     0.03,
+     0.2,
+     -0.12,
+     -0.05
+    ],
+    "span": 3.44,
+    "maxJump": 1.59,
+    "jumps1": 1,
+    "rough": 0.304,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.36,
+    "shimmer": 3.24,
+    "hnr": 23.5
+   },
+   "formants": {
+    "p25": [
+     902,
+     1540
+    ],
+    "p50": [
+     898,
+     1553
+    ],
+    "p80": [
+     392,
+     1543
+    ]
+   },
+   "seg": {
+    "soundStart": 0.31,
+    "voiceOn": 0.315,
+    "burst": 0.31,
+    "vowelOn": 0.385,
+    "voiceOff": 0.685,
+    "vowelEnd": 0.6,
+    "murmurSec": 0.07,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 4.43
+   },
+   "shapeOk": false,
+   "shapeWhy": "datar: rentang 3.48 st (<= 1,5)"
+  },
+  "ma2": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.984,
+   "voicedSec": 0.237,
+   "vot": 0.0,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.372,
+    "end": 0.602,
+    "voicedSec": 0.24,
+    "medianHz": 242.1,
+    "points": [
+     1.01,
+     -0.22,
+     -0.16,
+     -0.14,
+     -0.22,
+     -0.55,
+     -0.84,
+     3.77,
+     4.91,
+     6.53,
+     6.87
+    ],
+    "span": 7.73,
+    "maxJump": 4.28,
+    "jumps1": 1,
+    "rough": 1.285,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.31,
+    "shimmer": 6.78,
+    "hnr": 17.48
+   },
+   "formants": {
+    "p25": [
+     252,
+     1242
+    ],
+    "p50": [
+     808,
+     1476
+    ],
+    "p80": [
+     365,
+     1602
+    ]
+   },
+   "seg": {
+    "soundStart": 0.36,
+    "voiceOn": 0.365,
+    "burst": 0.36,
+    "vowelOn": 0.445,
+    "voiceOff": 0.595,
+    "vowelEnd": 0.54,
+    "murmurSec": 0.08,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 3.43
+   },
+   "shapeOk": false,
+   "shapeWhy": "naik 7.46 st (>= 8), turun awal 0.66 st (<= 1,5)"
+  },
+  "ma3": {
+   "syllables": 1,
+   "voicedRuns": 2,
+   "single": true,
+   "fileSec": 1.392,
+   "voicedSec": 0.418,
+   "vot": 0.0,
+   "prevoiced": false,
+   "prevoiceMs": 1.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.311,
+    "end": 0.761,
+    "voicedSec": 0.46,
+    "medianHz": 166.4,
+    "points": [
+     6.24,
+     3.14,
+     3.9,
+     2.89,
+     1.15,
+     -0.34,
+     -1.25,
+     -1.47,
+     -2.06,
+     -0.32,
+     -1.6
+    ],
+    "span": 8.42,
+    "maxJump": 1.77,
+    "jumps1": 2,
+    "rough": 0.474,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 2.35,
+    "shimmer": 9.29,
+    "hnr": 7.74
+   },
+   "formants": {
+    "p25": [
+     901,
+     1530
+    ],
+    "p50": [
+     1417,
+     1619
+    ],
+    "p80": [
+     1223,
+     1569
+    ]
+   },
+   "seg": {
+    "soundStart": 0.3,
+    "voiceOn": 0.305,
+    "burst": 0.3,
+    "vowelOn": 0.375,
+    "voiceOff": 1.025,
+    "vowelEnd": 0.76,
+    "murmurSec": 0.07,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 4.39
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 5.36 st (>= 6), tertahan rendah 37%, naik lagi 2.13 st (>= 2)"
+  },
+  "ma4": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.936,
+   "voicedSec": 0.271,
+   "vot": 0.0,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.273,
+    "end": 0.553,
+    "voicedSec": 0.29,
+    "medianHz": 269.3,
+    "points": [
+     1.84,
+     -0.91,
+     0.99,
+     2.71,
+     2.88,
+     2.47,
+     1.14,
+     -0.53,
+     -2.87,
+     -4.47,
+     -4.72
+    ],
+    "span": 7.62,
+    "maxJump": 1.88,
+    "jumps1": 2,
+    "rough": 0.433,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.01,
+    "shimmer": 4.33,
+    "hnr": 13.41
+   },
+   "formants": {
+    "p25": [
+     739,
+     1255
+    ],
+    "p50": [
+     812,
+     1571
+    ],
+    "p80": [
+     815,
+     1592
+    ]
+   },
+   "seg": {
+    "soundStart": 0.26,
+    "voiceOn": 0.265,
+    "burst": 0.26,
+    "vowelOn": 0.335,
+    "voiceOff": 0.555,
+    "vowelEnd": 0.53,
+    "murmurSec": 0.07,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.42
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 7.34 st (>= 8), puncak di 37% awal (<= 15 %)"
+  },
+  "ba1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.984,
+   "voicedSec": 0.312,
+   "vot": 0.007,
+   "prevoiced": false,
+   "prevoiceMs": 195.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.302,
+    "end": 0.612,
+    "voicedSec": 0.32,
+    "medianHz": 298.1,
+    "points": [
+     0.26,
+     -0.14,
+     -0.24,
+     0.07,
+     0.15,
+     0.03,
+     -0.01,
+     -0.12,
+     -0.05,
+     0.33,
+     0.68
+    ],
+    "span": 1.07,
+    "maxJump": 0.64,
+    "jumps1": 0,
+    "rough": 0.157,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.35,
+    "shimmer": 3.27,
+    "hnr": 20.79
+   },
+   "formants": {
+    "p25": [
+     883,
+     1554
+    ],
+    "p50": [
+     887,
+     1612
+    ],
+    "p80": [
+     666,
+     1580
+    ]
+   },
+   "seg": {
+    "soundStart": 0.28,
+    "voiceOn": 0.295,
+    "burst": 0.3,
+    "vowelOn": 0.305,
+    "voiceOff": 0.605,
+    "vowelEnd": 0.55,
+    "murmurSec": 0.0,
+    "prevoiceMs": 10,
+    "fricSec": 0.0,
+    "offglideBark": 0.91
+   },
+   "shapeOk": true,
+   "shapeWhy": "datar: rentang 0.95 st (<= 1,5)"
+  },
+  "ba2": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.936,
+   "voicedSec": 0.286,
+   "vot": 0.009,
+   "prevoiced": false,
+   "prevoiceMs": 122.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.303,
+    "end": 0.583,
+    "voicedSec": 0.29,
+    "medianHz": 224.7,
+    "points": [
+     0.72,
+     -1.38,
+     -1.65,
+     -1.4,
+     -0.97,
+     -0.25,
+     0.63,
+     1.96,
+     3.54,
+     5.51,
+     7.27
+    ],
+    "span": 8.95,
+    "maxJump": 1.2,
+    "jumps1": 1,
+    "rough": 0.233,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.9,
+    "shimmer": 5.62,
+    "hnr": 13.39
+   },
+   "formants": {
+    "p25": [
+     815,
+     1440
+    ],
+    "p50": [
+     733,
+     1528
+    ],
+    "p80": [
+     700,
+     1610
+    ]
+   },
+   "seg": {
+    "soundStart": 0.28,
+    "voiceOn": 0.295,
+    "burst": 0.3,
+    "vowelOn": 0.295,
+    "voiceOff": 0.585,
+    "vowelEnd": 0.55,
+    "murmurSec": 0.0,
+    "prevoiceMs": 10,
+    "fricSec": 0.0,
+    "offglideBark": 1.1
+   },
+   "shapeOk": false,
+   "shapeWhy": "naik 7.7 st (>= 8), turun awal 0.33 st (<= 1,5)"
+  },
+  "ba3": {
+   "syllables": 2,
+   "voicedRuns": 2,
+   "single": false,
+   "fileSec": 1.176,
+   "voicedSec": 0.216,
+   "vot": 0.008,
+   "prevoiced": false,
+   "prevoiceMs": 46.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.313,
+    "end": 0.483,
+    "voicedSec": 0.18,
+    "medianHz": 183.5,
+    "points": [
+     3.06,
+     2.58,
+     1.81,
+     1.57,
+     0.92,
+     0.0,
+     -1.13,
+     -2.24,
+     -3.32,
+     -4.05,
+     -5.74
+    ],
+    "span": 8.8,
+    "maxJump": 2.05,
+    "jumps1": 1,
+    "rough": 0.742,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.94,
+    "shimmer": 12.9,
+    "hnr": 6.92
+   },
+   "formants": {
+    "p25": [
+     761,
+     1485
+    ],
+    "p50": [
+     834,
+     1520
+    ],
+    "p80": [
+     704,
+     1489
+    ]
+   },
+   "seg": {
+    "soundStart": 0.29,
+    "voiceOn": 0.305,
+    "burst": 0.3,
+    "vowelOn": 0.305,
+    "voiceOff": 0.825,
+    "vowelEnd": 0.61,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.79
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 0.14 st (>= 6), tertahan rendah 21%, naik lagi 5.63 st (>= 2)"
+  },
+  "ba4": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.936,
+   "voicedSec": 0.244,
+   "vot": 0.007,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.303,
+    "end": 0.543,
+    "voicedSec": 0.25,
+    "medianHz": 256.8,
+    "points": [
+     2.69,
+     1.8,
+     1.87,
+     1.8,
+     1.29,
+     0.0,
+     -1.64,
+     -3.14,
+     -4.17,
+     -5.3,
+     -5.54
+    ],
+    "span": 8.23,
+    "maxJump": 0.69,
+    "jumps1": 0,
+    "rough": 0.148,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.16,
+    "shimmer": 6.14,
+    "hnr": 13.32
+   },
+   "formants": {
+    "p25": [
+     861,
+     1569
+    ],
+    "p50": [
+     864,
+     1592
+    ],
+    "p80": [
+     817,
+     1494
+    ]
+   },
+   "seg": {
+    "soundStart": 0.29,
+    "voiceOn": 0.305,
+    "burst": 0.3,
+    "vowelOn": 0.305,
+    "voiceOff": 0.545,
+    "vowelEnd": 0.5,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.0
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 7.47 st (>= 8), puncak di 0% awal (<= 15 %)"
+  },
+  "yi1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.032,
+   "voicedSec": 0.373,
+   "vot": 0.001,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.301,
+    "end": 0.671,
+    "voicedSec": 0.38,
+    "medianHz": 310.2,
+    "points": [
+     -0.53,
+     -1.46,
+     -0.77,
+     -0.54,
+     -0.18,
+     0.09,
+     0.12,
+     -0.02,
+     0.0,
+     0.48,
+     0.6
+    ],
+    "span": 2.3,
+    "maxJump": 0.75,
+    "jumps1": 0,
+    "rough": 0.154,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.55,
+    "shimmer": 3.32,
+    "hnr": 25.85
+   },
+   "formants": {
+    "p25": [
+     307,
+     2997
+    ],
+    "p50": [
+     323,
+     3252
+    ],
+    "p80": [
+     315,
+     3212
+    ]
+   },
+   "seg": {
+    "soundStart": 0.29,
+    "voiceOn": 0.295,
+    "burst": 0.29,
+    "vowelOn": 0.295,
+    "voiceOff": 0.665,
+    "vowelEnd": 0.64,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.25
+   },
+   "shapeOk": false,
+   "shapeWhy": "datar: rentang 2.22 st (<= 1,5)"
+  },
+  "yi2": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.08,
+   "voicedSec": 0.395,
+   "vot": 0.001,
+   "prevoiced": false,
+   "prevoiceMs": 3.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.33,
+    "end": 0.73,
+    "voicedSec": 0.41,
+    "medianHz": 234.6,
+    "points": [
+     -0.1,
+     -1.72,
+     -2.2,
+     -1.56,
+     -0.77,
+     -0.27,
+     0.84,
+     2.16,
+     3.75,
+     7.27,
+     11.05
+    ],
+    "span": 13.24,
+    "maxJump": 1.58,
+    "jumps1": 2,
+    "rough": 0.308,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.83,
+    "shimmer": 5.17,
+    "hnr": 20.38
+   },
+   "formants": {
+    "p25": [
+     226,
+     3446
+    ],
+    "p50": [
+     279,
+     3146
+    ],
+    "p80": [
+     294,
+     3305
+    ]
+   },
+   "seg": {
+    "soundStart": 0.32,
+    "voiceOn": 0.325,
+    "burst": 0.32,
+    "vowelOn": 0.325,
+    "voiceOff": 0.725,
+    "vowelEnd": 0.7,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.4
+   },
+   "shapeOk": true,
+   "shapeWhy": "naik 9.54 st (>= 8), turun awal 0.52 st (<= 1,5)"
+  },
+  "yi3": {
+   "syllables": 2,
+   "voicedRuns": 2,
+   "single": false,
+   "fileSec": 1.296,
+   "voicedSec": 0.332,
+   "vot": -0.003,
+   "prevoiced": false,
+   "prevoiceMs": 3.0,
+   "click": true,
+   "contour": {
+    "ok": true,
+    "start": 0.283,
+    "end": 0.603,
+    "voicedSec": 0.33,
+    "medianHz": 171.7,
+    "points": [
+     4.62,
+     2.2,
+     1.25,
+     0.53,
+     0.36,
+     0.0,
+     -0.81,
+     -1.78,
+     -2.72,
+     -3.55,
+     -2.43
+    ],
+    "span": 8.85,
+    "maxJump": 2.3,
+    "jumps1": 1,
+    "rough": 0.673,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.14,
+    "shimmer": 4.97,
+    "hnr": 11.13
+   },
+   "formants": {
+    "p25": [
+     3148,
+     4190
+    ],
+    "p50": [
+     2904,
+     4146
+    ],
+    "p80": [
+     293,
+     3136
+    ]
+   },
+   "seg": {
+    "soundStart": 0.27,
+    "voiceOn": 0.285,
+    "burst": 0.27,
+    "vowelOn": 0.285,
+    "voiceOff": 0.945,
+    "vowelEnd": 0.68,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 0.78
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 5.85 st (>= 6), tertahan rendah 23%, naik lagi 0.01 st (>= 2)"
+  },
+  "yi4": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.984,
+   "voicedSec": 0.304,
+   "vot": 0.0,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.272,
+    "end": 0.582,
+    "voicedSec": 0.32,
+    "medianHz": 269.7,
+    "points": [
+     2.63,
+     -0.28,
+     1.18,
+     1.72,
+     1.4,
+     0.72,
+     -0.17,
+     -1.46,
+     -2.59,
+     -3.42,
+     -2.59
+    ],
+    "span": 6.12,
+    "maxJump": 1.6,
+    "jumps1": 2,
+    "rough": 0.384,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.8,
+    "shimmer": 4.57,
+    "hnr": 21.68
+   },
+   "formants": {
+    "p25": [
+     299,
+     3293
+    ],
+    "p50": [
+     292,
+     2956
+    ],
+    "p80": [
+     221,
+     3285
+    ]
+   },
+   "seg": {
+    "soundStart": 0.26,
+    "voiceOn": 0.275,
+    "burst": 0.26,
+    "vowelOn": 0.275,
+    "voiceOff": 0.585,
+    "vowelEnd": 0.53,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 6.88
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 5.17 st (>= 8), puncak di 28% awal (<= 15 %)"
+  },
+  "tang1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.08,
+   "voicedSec": 0.362,
+   "vot": 0.087,
+   "prevoiced": false,
+   "prevoiceMs": 2.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.4,
+    "end": 0.73,
+    "voicedSec": 0.34,
+    "medianHz": 314.9,
+    "points": [
+     0.25,
+     0.75,
+     0.23,
+     -0.04,
+     -0.2,
+     -0.08,
+     -0.01,
+     -0.1,
+     -0.08,
+     0.25,
+     0.51
+    ],
+    "span": 0.98,
+    "maxJump": 0.35,
+    "jumps1": 0,
+    "rough": 0.081,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.32,
+    "shimmer": 2.5,
+    "hnr": 29.28
+   },
+   "formants": {
+    "p25": [
+     921,
+     1376
+    ],
+    "p50": [
+     540,
+     1203
+    ],
+    "p80": [
+     318,
+     1187
+    ]
+   },
+   "seg": {
+    "soundStart": 0.28,
+    "voiceOn": 0.395,
+    "burst": 0.32,
+    "vowelOn": 0.395,
+    "voiceOff": 0.735,
+    "vowelEnd": 0.59,
+    "murmurSec": 0.0,
+    "prevoiceMs": 30,
+    "fricSec": 0.0,
+    "offglideBark": 4.33
+   },
+   "shapeOk": true,
+   "shapeWhy": "datar: rentang 0.98 st (<= 1,5)"
+  },
+  "tang2": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.032,
+   "voicedSec": 0.317,
+   "vot": 0.092,
+   "prevoiced": false,
+   "prevoiceMs": 6.0,
+   "click": true,
+   "contour": {
+    "ok": true,
+    "start": 0.371,
+    "end": 0.671,
+    "voicedSec": 0.31,
+    "medianHz": 235.9,
+    "points": [
+     -0.05,
+     -1.4,
+     -1.35,
+     -1.19,
+     -0.87,
+     0.0,
+     0.74,
+     1.83,
+     2.83,
+     4.64,
+     4.38
+    ],
+    "span": 6.38,
+    "maxJump": 0.86,
+    "jumps1": 0,
+    "rough": 0.203,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.64,
+    "shimmer": 3.96,
+    "hnr": 22.03
+   },
+   "formants": {
+    "p25": [
+     692,
+     1310
+    ],
+    "p50": [
+     700,
+     1179
+    ],
+    "p80": [
+     280,
+     1411
+    ]
+   },
+   "seg": {
+    "soundStart": 0.26,
+    "voiceOn": 0.365,
+    "burst": 0.29,
+    "vowelOn": 0.365,
+    "voiceOff": 0.675,
+    "vowelEnd": 0.55,
+    "murmurSec": 0.0,
+    "prevoiceMs": 20,
+    "fricSec": 0.0,
+    "offglideBark": 3.84
+   },
+   "shapeOk": false,
+   "shapeWhy": "naik 6.24 st (>= 8), turun awal 0.16 st (<= 1,5)"
+  },
+  "tang3": {
+   "syllables": 1,
+   "voicedRuns": 2,
+   "single": true,
+   "fileSec": 1.128,
+   "voicedSec": 0.192,
+   "vot": 0.323,
+   "prevoiced": false,
+   "prevoiceMs": 37.0,
+   "click": true,
+   "contour": {
+    "ok": true,
+    "start": 0.634,
+    "end": 0.804,
+    "voicedSec": 0.18,
+    "medianHz": 184.4,
+    "points": [
+     -2.54,
+     -1.63,
+     -1.05,
+     -0.55,
+     -0.31,
+     -0.0,
+     0.29,
+     0.41,
+     0.5,
+     0.59,
+     0.71
+    ],
+    "span": 3.38,
+    "maxJump": 0.58,
+    "jumps1": 0,
+    "rough": 0.212,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.4,
+    "shimmer": 6.09,
+    "hnr": 19.09
+   },
+   "formants": {
+    "p25": [
+     389,
+     1211
+    ],
+    "p50": [
+     460,
+     1981
+    ],
+    "p80": [
+     199,
+     1699
+    ]
+   },
+   "seg": {
+    "soundStart": 0.28,
+    "voiceOn": 0.415,
+    "burst": 0.34,
+    "vowelOn": 0.415,
+    "voiceOff": 0.805,
+    "vowelEnd": 0.64,
+    "murmurSec": 0.0,
+    "prevoiceMs": 50,
+    "fricSec": 0.0,
+    "offglideBark": 3.73
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 0.39 st (>= 6), tertahan rendah 22%, naik lagi 3.18 st (>= 2)"
+  },
+  "tang4": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 0.936,
+   "voicedSec": 0.209,
+   "vot": 0.034,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": true,
+   "contour": {
+    "ok": true,
+    "start": 0.363,
+    "end": 0.553,
+    "voicedSec": 0.2,
+    "medianHz": 241.7,
+    "points": [
+     4.72,
+     3.62,
+     2.85,
+     1.92,
+     0.97,
+     0.0,
+     -1.08,
+     -2.01,
+     -2.67,
+     -3.34,
+     -2.45
+    ],
+    "span": 8.18,
+    "maxJump": 1.01,
+    "jumps1": 1,
+    "rough": 0.297,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.22,
+    "shimmer": 9.75,
+    "hnr": 13.39
+   },
+   "formants": {
+    "p25": [
+     880,
+     1420
+    ],
+    "p50": [
+     981,
+     1295
+    ],
+    "p80": [
+     342,
+     1209
+    ]
+   },
+   "seg": {
+    "soundStart": 0.31,
+    "voiceOn": 0.355,
+    "burst": 0.34,
+    "vowelOn": 0.355,
+    "voiceOff": 0.555,
+    "vowelEnd": 0.5,
+    "murmurSec": 0.0,
+    "prevoiceMs": 20,
+    "fricSec": 0.0,
+    "offglideBark": 0.0
+   },
+   "shapeOk": false,
+   "shapeWhy": "turun 7.49 st (>= 8), puncak di 0% awal (<= 15 %)"
+  },
+  "zi1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.032,
+   "voicedSec": 0.278,
+   "vot": 0.104,
+   "prevoiced": false,
+   "prevoiceMs": 11.0,
+   "click": true,
+   "contour": {
+    "ok": true,
+    "start": 0.411,
+    "end": 0.681,
+    "voicedSec": 0.28,
+    "medianHz": 321.0,
+    "points": [
+     -0.09,
+     -0.96,
+     -0.34,
+     -0.0,
+     0.27,
+     0.34,
+     0.56,
+     -0.05,
+     0.11,
+     0.17,
+     -0.07
+    ],
+    "span": 2.16,
+    "maxJump": 1.16,
+    "jumps1": 1,
+    "rough": 0.527,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 1.55,
+    "shimmer": 3.35,
+    "hnr": 20.88
+   },
+   "formants": {
+    "p25": [
+     358,
+     1600
+    ],
+    "p50": [
+     348,
+     1641
+    ],
+    "p80": [
+     336,
+     1672
+    ]
+   },
+   "seg": {
+    "soundStart": 0.29,
+    "voiceOn": 0.405,
+    "burst": 0.29,
+    "vowelOn": 0.415,
+    "voiceOff": 0.685,
+    "vowelEnd": 0.67,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.12,
+    "offglideBark": 0.25
+   },
+   "shapeOk": false,
+   "shapeWhy": "datar: rentang 2.09 st (<= 1,5)"
+  }
+ },
+ "tones": [
+  {
+   "set": "ma",
+   "tone": 1,
+   "hanzi": "妈",
+   "pinyin": "mā",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.675,
+    "voicedSec": 0.318,
+    "vot": 0.0027,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.183,
+     "end": 0.503,
+     "voicedSec": 0.33,
+     "medianHz": 284.7,
+     "points": [
+      -0.15,
+      -0.08,
+      -0.18,
+      -0.1,
+      0.09,
+      0.0,
+      -0.04,
+      0.05,
+      0.25,
+      0.35,
+      0.14
+     ],
+     "span": 0.57,
+     "maxJump": 0.13,
+     "jumps1": 0,
+     "rough": 0.063,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.97,
+     "shimmer": 4.65,
+     "hnr": 20.08
+    },
+    "formants": {
+     "p25": [
+      365,
+      826
+     ],
+     "p50": [
+      775,
+      1659
+     ],
+     "p80": [
+      758,
+      1689
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.305,
+     "voiceOff": 0.505,
+     "vowelEnd": 0.48,
+     "murmurSec": 0.13,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 1.23
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.56 st (<= 1,5)",
+    "audioId": "tn-ma1",
+    "path": "tn-ma1.mp3",
+    "ok": true,
+    "transcript": "妈。",
+    "check": "exact",
+    "variant": "frame X，X，X。 -> middle syllable",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.677,
+    "voicedSec": 0.32,
+    "vot": 0.0026,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.184,
+     "end": 0.504,
+     "voicedSec": 0.33,
+     "medianHz": 305.8,
+     "points": [
+      0.0,
+      -0.01,
+      0.0,
+      0.0,
+      0.02,
+      -0.01,
+      0.0,
+      0.02,
+      -0.01,
+      0.03,
+      -0.1
+     ],
+     "span": 0.14,
+     "maxJump": 0.06,
+     "jumps1": 0,
+     "rough": 0.035,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.21,
+     "shimmer": 4.45,
+     "hnr": 20.63
+    },
+    "formants": {
+     "p25": [
+      368,
+      843
+     ],
+     "p50": [
+      728,
+      1443
+     ],
+     "p80": [
+      788,
+      1744
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.305,
+     "voiceOff": 0.505,
+     "vowelEnd": 0.49,
+     "murmurSec": 0.13,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.87
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.08 st (<= 1,5)",
+    "audioId": "tn2-ma1",
+    "path": "tn2-ma1.mp3",
+    "ok": true,
+    "transcript": "妈。",
+    "check": "exact",
+    "variant": "kontur mengajar x1.0 pada tn-ma1",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.672,
+    "voicedSec": 0.318,
+    "vot": 0.0009,
+    "prevoiced": false,
+    "prevoiceMs": 1.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.181,
+     "end": 0.501,
+     "voicedSec": 0.33,
+     "medianHz": 298.9,
+     "points": [
+      -0.0,
+      0.0,
+      -0.01,
+      0.0,
+      0.01,
+      0.03,
+      0.02,
+      -0.01,
+      -0.0,
+      0.02,
+      -0.03
+     ],
+     "span": 0.07,
+     "maxJump": 0.06,
+     "jumps1": 0,
+     "rough": 0.042,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.82,
+     "shimmer": 2.37,
+     "hnr": 20.13
+    },
+    "formants": {
+     "p25": [
+      747,
+      1491
+     ],
+     "p50": [
+      757,
+      1477
+     ],
+     "p80": [
+      792,
+      1736
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.245,
+     "voiceOff": 0.505,
+     "vowelEnd": 0.48,
+     "murmurSec": 0.07,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.41
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.07 st (<= 1,5)",
+    "audioId": "tn3-ma1",
+    "path": "tn3-ma1.mp3",
+    "ok": true,
+    "transcript": "嘛。",
+    "check": "sound+f0",
+    "variant": "ronde 2: file lama tn-ma1 (妈), kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "file lama tn-ma1 (妈)",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "datar: rentang 0.07 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.175,
+       "burst": 0.17,
+       "vowelOn": 0.305,
+       "voiceOff": 0.505,
+       "vowelEnd": 0.48,
+       "murmurSec": 0.13,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 1.23
+      },
+      "cutStart": 0.235,
+      "cutEnd": 0.5,
+      "trimmedHeadSec": 0.065,
+      "trimmedTailSec": 0.005
+     }
+    }
+   },
+   "cmnKey": "ma1"
+  },
+  {
+   "set": "ma",
+   "tone": 2,
+   "hanzi": "麻",
+   "pinyin": "má",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.75,
+    "voicedSec": 0.393,
+    "vot": 0.002,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.18,
+     "end": 0.57,
+     "voicedSec": 0.4,
+     "medianHz": 234.5,
+     "points": [
+      2.53,
+      0.73,
+      -0.34,
+      -1.16,
+      -1.65,
+      -1.52,
+      -0.82,
+      0.44,
+      2.09,
+      3.43,
+      4.15
+     ],
+     "span": 5.88,
+     "maxJump": 0.93,
+     "jumps1": 0,
+     "rough": 0.134,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.91,
+     "shimmer": 4.57,
+     "hnr": 17.58
+    },
+    "formants": {
+     "p25": [
+      580,
+      1165
+     ],
+     "p50": [
+      523,
+      1552
+     ],
+     "p80": [
+      677,
+      1575
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.265,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.53,
+     "murmurSec": 0.09,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.11
+    },
+    "shapeOk": false,
+    "shapeWhy": "naik 5.51 st (>= 8), turun awal 2.52 st (<= 1,5)",
+    "audioId": "tn-ma2",
+    "path": "tn-ma2.mp3",
+    "ok": true,
+    "transcript": "妈妈。",
+    "check": "sound+f0",
+    "variant": "frame X，X，X。 -> middle syllable",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.75,
+    "voicedSec": 0.393,
+    "vot": 0.0,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.18,
+     "end": 0.57,
+     "voicedSec": 0.4,
+     "medianHz": 253.5,
+     "points": [
+      -1.95,
+      -2.15,
+      -2.27,
+      -2.05,
+      -1.69,
+      0.0,
+      1.98,
+      3.9,
+      5.59,
+      6.89,
+      7.92
+     ],
+     "span": 10.24,
+     "maxJump": 0.56,
+     "jumps1": 0,
+     "rough": 0.095,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.08,
+     "shimmer": 4.06,
+     "hnr": 16.63
+    },
+    "formants": {
+     "p25": [
+      587,
+      1066
+     ],
+     "p50": [
+      554,
+      1539
+     ],
+     "p80": [
+      717,
+      1615
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.265,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.53,
+     "murmurSec": 0.09,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.44
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 9.55 st (>= 8), turun awal 0.15 st (<= 1,5)",
+    "audioId": "tn2-ma2",
+    "path": "tn2-ma2.mp3",
+    "ok": true,
+    "transcript": "妈妈。",
+    "check": "sound+f0",
+    "variant": "kontur mengajar x1.0 pada tn-ma2",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.744,
+    "voicedSec": 0.39,
+    "vot": 0.0008,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.182,
+     "end": 0.572,
+     "voicedSec": 0.4,
+     "medianHz": 236.4,
+     "points": [
+      -0.15,
+      -0.14,
+      -0.14,
+      -0.39,
+      -0.45,
+      -0.04,
+      1.09,
+      3.26,
+      5.49,
+      7.55,
+      8.03
+     ],
+     "span": 8.6,
+     "maxJump": 0.63,
+     "jumps1": 0,
+     "rough": 0.082,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.96,
+     "shimmer": 3.33,
+     "hnr": 17.9
+    },
+    "formants": {
+     "p25": [
+      693,
+      1106
+     ],
+     "p50": [
+      601,
+      1464
+     ],
+     "p80": [
+      707,
+      1609
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.245,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.55,
+     "murmurSec": 0.07,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.75
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 8.19 st (>= 8), turun awal 0.36 st (<= 1,5)",
+    "audioId": "tn3-ma2",
+    "path": "tn3-ma2.mp3",
+    "ok": true,
+    "transcript": "吗?",
+    "check": "exact",
+    "variant": "ronde 2: file lama tn-ma2 (麻), kontur halus x0.9",
+    "ownerApproved": null,
+    "round2": {
+     "base": "file lama tn-ma2 (麻)",
+     "strength": 0.9,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "naik 8.19 st (>= 8), turun awal 0.36 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.175,
+       "burst": 0.17,
+       "vowelOn": 0.265,
+       "voiceOff": 0.575,
+       "vowelEnd": 0.53,
+       "murmurSec": 0.09,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 2.11
+      },
+      "cutStart": 0.195,
+      "cutEnd": 0.55,
+      "trimmedHeadSec": 0.025,
+      "trimmedTailSec": 0.025
+     }
+    }
+   },
+   "cmnKey": "ma2"
+  },
+  {
+   "set": "ma",
+   "tone": 3,
+   "hanzi": "马",
+   "pinyin": "mǎ",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.725,
+    "voicedSec": 0.372,
+    "vot": 0.0024,
+    "prevoiced": false,
+    "prevoiceMs": 20.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.182,
+     "end": 0.552,
+     "voicedSec": 0.38,
+     "medianHz": 213.1,
+     "points": [
+      4.64,
+      2.89,
+      1.07,
+      -0.33,
+      -1.16,
+      -1.52,
+      -1.39,
+      -0.85,
+      0.14,
+      1.39,
+      2.17
+     ],
+     "span": 6.2,
+     "maxJump": 0.79,
+     "jumps1": 0,
+     "rough": 0.121,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.71,
+     "shimmer": 3.62,
+     "hnr": 17.55
+    },
+    "formants": {
+     "p25": [
+      470,
+      1314
+     ],
+     "p50": [
+      716,
+      1774
+     ],
+     "p80": [
+      712,
+      1673
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.295,
+     "voiceOff": 0.555,
+     "vowelEnd": 0.52,
+     "murmurSec": 0.12,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 1.83
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 5.09 st (>= 6), tertahan rendah 54%, naik lagi 2.99 st (>= 2)",
+    "audioId": "tn-ma3",
+    "path": "tn-ma3.mp3",
+    "ok": true,
+    "transcript": "吗?",
+    "check": "exact",
+    "variant": "frame X，X。 -> first, speed 1.0",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.725,
+    "voicedSec": 0.37,
+    "vot": 0.0023,
+    "prevoiced": false,
+    "prevoiceMs": 8.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.182,
+     "end": 0.552,
+     "voicedSec": 0.38,
+     "medianHz": 188.3,
+     "points": [
+      5.95,
+      5.49,
+      3.68,
+      1.14,
+      -1.15,
+      -2.24,
+      -2.29,
+      -2.35,
+      -1.37,
+      0.6,
+      2.12
+     ],
+     "span": 8.34,
+     "maxJump": 0.78,
+     "jumps1": 0,
+     "rough": 0.129,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.11,
+     "shimmer": 4.28,
+     "hnr": 15.68
+    },
+    "formants": {
+     "p25": [
+      463,
+      1209
+     ],
+     "p50": [
+      725,
+      1777
+     ],
+     "p80": [
+      718,
+      1660
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.295,
+     "voiceOff": 0.555,
+     "vowelEnd": 0.53,
+     "murmurSec": 0.12,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.87
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 7.98 st (>= 6), tertahan rendah 48%, naik lagi 3.12 st (>= 2)",
+    "audioId": "tn2-ma3",
+    "path": "tn2-ma3.mp3",
+    "ok": true,
+    "transcript": "吗?",
+    "check": "exact",
+    "variant": "kontur mengajar x1.0 pada tn-ma3",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.729,
+    "voicedSec": 0.378,
+    "vot": 0.0006,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.185,
+     "end": 0.555,
+     "voicedSec": 0.38,
+     "medianHz": 227.4,
+     "points": [
+      3.41,
+      3.42,
+      2.97,
+      1.68,
+      -0.29,
+      -2.33,
+      -2.79,
+      -2.85,
+      -2.02,
+      0.05,
+      0.82
+     ],
+     "span": 6.32,
+     "maxJump": 0.72,
+     "jumps1": 0,
+     "rough": 0.124,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.93,
+     "shimmer": 1.6,
+     "hnr": 16.76
+    },
+    "formants": {
+     "p25": [
+      711,
+      1734
+     ],
+     "p50": [
+      722,
+      1742
+     ],
+     "p80": [
+      717,
+      1678
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.245,
+     "voiceOff": 0.555,
+     "vowelEnd": 0.54,
+     "murmurSec": 0.07,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.67
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 6.3 st (>= 6), tertahan rendah 42%, naik lagi 3.26 st (>= 2)",
+    "audioId": "tn3-ma3",
+    "path": "tn3-ma3.mp3",
+    "ok": true,
+    "transcript": "吗?",
+    "check": "exact",
+    "variant": "ronde 2: file lama tn-ma3 (马), kontur halus x0.9",
+    "ownerApproved": null,
+    "round2": {
+     "base": "file lama tn-ma3 (马)",
+     "strength": 0.9,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "whisper": true
+     },
+     "why": "turun 6.3 st (>= 6), tertahan rendah 42%, naik lagi 3.26 st (>= 2)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.175,
+       "burst": 0.17,
+       "vowelOn": 0.295,
+       "voiceOff": 0.555,
+       "vowelEnd": 0.52,
+       "murmurSec": 0.12,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 1.83
+      },
+      "cutStart": 0.225,
+      "cutEnd": 0.54,
+      "trimmedHeadSec": 0.055,
+      "trimmedTailSec": 0.015
+     }
+    }
+   },
+   "cmnKey": "ma3"
+  },
+  {
+   "set": "ma",
+   "tone": 4,
+   "hanzi": "骂",
+   "pinyin": "mà",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.746,
+    "voicedSec": 0.32,
+    "vot": -0.001,
+    "prevoiced": false,
+    "prevoiceMs": 15.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.183,
+     "end": 0.493,
+     "voicedSec": 0.32,
+     "medianHz": 251.6,
+     "points": [
+      -0.03,
+      0.17,
+      1.51,
+      3.12,
+      2.4,
+      1.27,
+      -0.31,
+      -2.02,
+      -2.95,
+      -0.84,
+      -1.01
+     ],
+     "span": 6.13,
+     "maxJump": 1.39,
+     "jumps1": 1,
+     "rough": 0.351,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.56,
+     "shimmer": 4.89,
+     "hnr": 14.52
+    },
+    "formants": {
+     "p25": [
+      404,
+      1517
+     ],
+     "p50": [
+      846,
+      1650
+     ],
+     "p80": [
+      738,
+      2099
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.275,
+     "voiceOff": 0.485,
+     "vowelEnd": 0.43,
+     "murmurSec": 0.1,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.84
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 3.92 st (>= 8), puncak di 27% awal (<= 15 %)",
+    "audioId": "tn-ma4",
+    "path": "tn-ma4.mp3",
+    "ok": true,
+    "transcript": "抹。",
+    "check": "sound+f0",
+    "variant": "plain, speed 1.0",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.77,
+    "voicedSec": 0.32,
+    "vot": 0.002,
+    "prevoiced": false,
+    "prevoiceMs": 12.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.185,
+     "end": 0.505,
+     "voicedSec": 0.33,
+     "medianHz": 267.0,
+     "points": [
+      5.65,
+      4.97,
+      3.77,
+      2.45,
+      1.25,
+      0.0,
+      -1.24,
+      -2.5,
+      -3.73,
+      -4.94,
+      -5.84
+     ],
+     "span": 11.56,
+     "maxJump": 0.72,
+     "jumps1": 0,
+     "rough": 0.188,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.99,
+     "shimmer": 5.17,
+     "hnr": 15.09
+    },
+    "formants": {
+     "p25": [
+      389,
+      967
+     ],
+     "p50": [
+      838,
+      1621
+     ],
+     "p80": [
+      678,
+      2109
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.17,
+     "vowelOn": 0.295,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.46,
+     "murmurSec": 0.11,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.0
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 10.27 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn2-ma4",
+    "path": "tn2-ma4.mp3",
+    "ok": true,
+    "transcript": "卖。 | x3: Mario, Mario, Mario。 || prompt 0b: 卖。 | x3: 玛丽玛丽玛丽",
+    "check": "sound(x3)+f0(prompt 0b)",
+    "variant": "kontur mengajar x1.1 pada tn-ma4",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.654,
+    "voicedSec": 0.299,
+    "vot": 0.0019,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.182,
+     "end": 0.482,
+     "voicedSec": 0.31,
+     "medianHz": 294.4,
+     "points": [
+      2.62,
+      2.58,
+      2.49,
+      2.26,
+      1.27,
+      -0.0,
+      -1.39,
+      -2.81,
+      -4.26,
+      -5.92,
+      -6.09
+     ],
+     "span": 8.71,
+     "maxJump": 0.59,
+     "jumps1": 0,
+     "rough": 0.097,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.07,
+     "shimmer": 2.65,
+     "hnr": 16.03
+    },
+    "formants": {
+     "p25": [
+      695,
+      1278
+     ],
+     "p50": [
+      770,
+      1572
+     ],
+     "p80": [
+      834,
+      1913
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.17,
+     "vowelOn": 0.245,
+     "voiceOff": 0.475,
+     "vowelEnd": 0.4,
+     "murmurSec": 0.07,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.91
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.56 st (>= 8), puncak di 11% awal (<= 15 %)",
+    "audioId": "tn3-ma4",
+    "path": "tn3-ma4.mp3",
+    "ok": true,
+    "transcript": "嘛。",
+    "check": "sound+f0",
+    "variant": "ronde 2: huruf, speed 1.0, kontur halus x0.9",
+    "ownerApproved": null,
+    "round2": {
+     "base": "huruf, speed 1.0",
+     "strength": 0.9,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "turun 8.56 st (>= 8), puncak di 11% awal (<= 15 %)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.175,
+       "burst": 0.17,
+       "vowelOn": 0.275,
+       "voiceOff": 0.485,
+       "vowelEnd": 0.44,
+       "murmurSec": 0.1,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 2.75
+      },
+      "cutStart": 0.205,
+      "cutEnd": 0.46,
+      "trimmedHeadSec": 0.035,
+      "trimmedTailSec": 0.025
+     }
+    }
+   },
+   "cmnKey": "ma4"
+  },
+  {
+   "set": "ba",
+   "tone": 1,
+   "hanzi": "八",
+   "pinyin": "bā",
+   "approved": false,
+   "old": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.77,
+    "voicedSec": 0.391,
+    "vot": 0.011,
+    "prevoiced": false,
+    "prevoiceMs": 14.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.205,
+     "end": 0.585,
+     "voicedSec": 0.39,
+     "medianHz": 285.4,
+     "points": [
+      -2.83,
+      -0.4,
+      -0.28,
+      0.24,
+      0.53,
+      0.35,
+      0.12,
+      -0.0,
+      -0.07,
+      -0.01,
+      0.3
+     ],
+     "span": 3.38,
+     "maxJump": 0.91,
+     "jumps1": 0,
+     "rough": 0.177,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.21,
+     "shimmer": 4.17,
+     "hnr": 16.48
+    },
+    "formants": {
+     "p25": [
+      297,
+      781
+     ],
+     "p50": [
+      884,
+      1850
+     ],
+     "p80": [
+      670,
+      1640
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.195,
+     "burst": 0.32,
+     "vowelOn": 0.325,
+     "voiceOff": 0.585,
+     "vowelEnd": 0.56,
+     "murmurSec": 0.0,
+     "prevoiceMs": 130,
+     "fricSec": 0.0,
+     "offglideBark": 0.51
+    },
+    "shapeOk": false,
+    "shapeWhy": "datar: rentang 2.69 st (<= 1,5)",
+    "audioId": "tn-ba1",
+    "path": "tn-ba1.mp3",
+    "ok": true,
+    "transcript": "嗯吧。",
+    "check": "sound+f0",
+    "variant": "text + 。, speed 0.85",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.79,
+    "voicedSec": 0.401,
+    "vot": 0.0071,
+    "prevoiced": false,
+    "prevoiceMs": 11.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.2,
+     "end": 0.6,
+     "voicedSec": 0.41,
+     "medianHz": 305.8,
+     "points": [
+      -0.67,
+      0.0,
+      0.01,
+      -0.03,
+      0.0,
+      -0.04,
+      -0.01,
+      0.01,
+      0.01,
+      0.01,
+      0.08
+     ],
+     "span": 0.74,
+     "maxJump": 0.6,
+     "jumps1": 0,
+     "rough": 0.101,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.13,
+     "shimmer": 4.17,
+     "hnr": 17.6
+    },
+    "formants": {
+     "p25": [
+      317,
+      915
+     ],
+     "p50": [
+      854,
+      1491
+     ],
+     "p80": [
+      702,
+      1701
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.195,
+     "burst": 0.33,
+     "vowelOn": 0.335,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.56,
+     "murmurSec": 0.0,
+     "prevoiceMs": 140,
+     "fricSec": 0.0,
+     "offglideBark": 0.48
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.12 st (<= 1,5)",
+    "audioId": "tn2-ba1",
+    "path": "tn2-ba1.mp3",
+    "ok": true,
+    "transcript": "嘣吧。",
+    "check": "sound+f0",
+    "variant": "kontur mengajar x1.0 pada tn-ba1",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.647,
+    "voicedSec": 0.29,
+    "vot": 0.0028,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.214,
+     "end": 0.474,
+     "voicedSec": 0.27,
+     "medianHz": 298.8,
+     "points": [
+      0.17,
+      0.01,
+      0.0,
+      -0.02,
+      -0.0,
+      -0.01,
+      0.01,
+      -0.01,
+      -0.0,
+      0.02,
+      -0.23
+     ],
+     "span": 0.4,
+     "maxJump": 0.17,
+     "jumps1": 0,
+     "rough": 0.051,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.17,
+     "shimmer": 2.79,
+     "hnr": 17.76
+    },
+    "formants": {
+     "p25": [
+      823,
+      1434
+     ],
+     "p50": [
+      760,
+      1642
+     ],
+     "p80": [
+      703,
+      1731
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.18,
+     "vowelOn": 0.215,
+     "voiceOff": 0.475,
+     "vowelEnd": 0.46,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.31
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.07 st (<= 1,5)",
+    "audioId": "tn3-ba1",
+    "path": "tn3-ba1.mp3",
+    "ok": true,
+    "transcript": "吧。",
+    "check": "exact",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "noPrevoice": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "datar: rentang 0.07 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.195,
+       "burst": 0.3,
+       "vowelOn": 0.325,
+       "voiceOff": 0.575,
+       "vowelEnd": 0.54,
+       "murmurSec": 0.0,
+       "prevoiceMs": 120,
+       "fricSec": 0.0,
+       "offglideBark": 0.73
+      },
+      "cutStart": 0.297,
+      "cutEnd": 0.56,
+      "trimmedHeadSec": 0.127,
+      "trimmedTailSec": 0.015
+     }
+    }
+   },
+   "cmnKey": "ba1"
+  },
+  {
+   "set": "ba",
+   "tone": 2,
+   "hanzi": "拔",
+   "pinyin": "bá",
+   "approved": false,
+   "old": {
+    "syllables": 2,
+    "voicedRuns": 2,
+    "single": false,
+    "fileSec": 0.776,
+    "voicedSec": 0.328,
+    "vot": 0.0921,
+    "prevoiced": false,
+    "prevoiceMs": 1.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.183,
+     "end": 0.593,
+     "voicedSec": 0.42,
+     "medianHz": 242.4,
+     "points": [
+      -0.18,
+      -0.32,
+      0.45,
+      0.12,
+      -0.67,
+      -0.67,
+      -0.11,
+      1.12,
+      2.61,
+      3.28,
+      3.87
+     ],
+     "span": 4.64,
+     "maxJump": 0.62,
+     "jumps1": 0,
+     "rough": 0.186,
+     "breaks": 1
+    },
+    "quality": {
+     "jitter": 1.15,
+     "shimmer": 2.88,
+     "hnr": 16.43
+    },
+    "formants": {
+     "p25": [
+      511,
+      1519
+     ],
+     "p50": [
+      691,
+      1767
+     ],
+     "p80": [
+      575,
+      1512
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.26,
+     "vowelOn": 0.295,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.49,
+     "murmurSec": 0.0,
+     "prevoiceMs": 80,
+     "fricSec": 0.0,
+     "offglideBark": 1.48
+    },
+    "shapeOk": false,
+    "shapeWhy": "naik 4.18 st (>= 8), turun awal 0.69 st (<= 1,5)",
+    "audioId": "tn-ba2",
+    "path": "tn-ba2.mp3",
+    "ok": true,
+    "transcript": "Bad | x3: 吧。吧。吧。",
+    "check": "sound(x3)+f0",
+    "variant": "frame X，X。 -> first, speed 1.0",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 2,
+    "voicedRuns": 2,
+    "single": false,
+    "fileSec": 0.775,
+    "voicedSec": 0.314,
+    "vot": 0.1056,
+    "prevoiced": false,
+    "prevoiceMs": 6.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.183,
+     "end": 0.593,
+     "voicedSec": 0.42,
+     "medianHz": 228.2,
+     "points": [
+      -0.11,
+      -0.13,
+      0.05,
+      -0.23,
+      -0.47,
+      -0.2,
+      0.96,
+      3.51,
+      6.14,
+      8.06,
+      9.99
+     ],
+     "span": 10.5,
+     "maxJump": 0.76,
+     "jumps1": 0,
+     "rough": 0.151,
+     "breaks": 1
+    },
+    "quality": {
+     "jitter": 1.13,
+     "shimmer": 2.9,
+     "hnr": 15.6
+    },
+    "formants": {
+     "p25": [
+      515,
+      1504
+     ],
+     "p50": [
+      690,
+      1753
+     ],
+     "p80": [
+      631,
+      1598
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.27,
+     "vowelOn": 0.295,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.54,
+     "murmurSec": 0.0,
+     "prevoiceMs": 90,
+     "fricSec": 0.0,
+     "offglideBark": 1.49
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 9.47 st (>= 8), turun awal 0.15 st (<= 1,5)",
+    "audioId": "tn2-ba2",
+    "path": "tn2-ba2.mp3",
+    "ok": true,
+    "transcript": "Bub. | x3: bubbubbub || prompt 0b: 吧!",
+    "check": "sound+f0(prompt 0b)",
+    "variant": "kontur mengajar x1.0 pada tn-ba2",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.686,
+    "voicedSec": 0.333,
+    "vot": 0.0019,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.203,
+     "end": 0.513,
+     "voicedSec": 0.32,
+     "medianHz": 251.1,
+     "points": [
+      -1.4,
+      -1.63,
+      -1.78,
+      -1.65,
+      -1.06,
+      -0.0,
+      1.87,
+      3.94,
+      5.79,
+      7.68,
+      7.79
+     ],
+     "span": 9.64,
+     "maxJump": 0.75,
+     "jumps1": 0,
+     "rough": 0.113,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.2,
+     "shimmer": 2.63,
+     "hnr": 16.16
+    },
+    "formants": {
+     "p25": [
+      832,
+      1538
+     ],
+     "p50": [
+      685,
+      1419
+     ],
+     "p80": [
+      818,
+      1665
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.18,
+     "vowelOn": 0.205,
+     "voiceOff": 0.515,
+     "vowelEnd": 0.51,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.68
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 9.6 st (>= 8), turun awal 0.21 st (<= 1,5)",
+    "audioId": "tn3-ba2",
+    "path": "tn3-ba2.mp3",
+    "ok": true,
+    "transcript": "吧。",
+    "check": "sound+f0",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "noPrevoice": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "naik 9.6 st (>= 8), turun awal 0.21 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.185,
+       "burst": 0.3,
+       "vowelOn": 0.325,
+       "voiceOff": 0.605,
+       "vowelEnd": 0.54,
+       "murmurSec": 0.0,
+       "prevoiceMs": 120,
+       "fricSec": 0.0,
+       "offglideBark": 1.3
+      },
+      "cutStart": 0.297,
+      "cutEnd": 0.56,
+      "trimmedHeadSec": 0.127,
+      "trimmedTailSec": 0.045
+     }
+    }
+   },
+   "cmnKey": "ba2"
+  },
+  {
+   "set": "ba",
+   "tone": 3,
+   "hanzi": "把",
+   "pinyin": "bǎ",
+   "approved": false,
+   "old": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.785,
+    "voicedSec": 0.426,
+    "vot": 0.0027,
+    "prevoiced": false,
+    "prevoiceMs": 11.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.193,
+     "end": 0.603,
+     "voicedSec": 0.42,
+     "medianHz": 211.0,
+     "points": [
+      3.72,
+      2.15,
+      0.72,
+      -0.66,
+      -1.15,
+      -1.41,
+      -1.19,
+      -0.64,
+      0.33,
+      1.57,
+      2.38
+     ],
+     "span": 5.16,
+     "maxJump": 0.48,
+     "jumps1": 0,
+     "rough": 0.136,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.04,
+     "shimmer": 5.61,
+     "hnr": 14.58
+    },
+    "formants": {
+     "p25": [
+      360,
+      1480
+     ],
+     "p50": [
+      808,
+      1568
+     ],
+     "p80": [
+      670,
+      1585
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.3,
+     "vowelOn": 0.325,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.55,
+     "murmurSec": 0.0,
+     "prevoiceMs": 120,
+     "fricSec": 0.0,
+     "offglideBark": 1.47
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 3.94 st (>= 6), tertahan rendah 56%, naik lagi 3.12 st (>= 2)",
+    "audioId": "tn-ba3",
+    "path": "tn-ba3.mp3",
+    "ok": true,
+    "transcript": "吧。",
+    "check": "sound+f0",
+    "variant": "text + 。, speed 0.85",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.792,
+    "voicedSec": 0.417,
+    "vot": 0.0109,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.191,
+     "end": 0.601,
+     "voicedSec": 0.42,
+     "medianHz": 187.4,
+     "points": [
+      7.21,
+      5.72,
+      4.3,
+      1.4,
+      -0.69,
+      -2.13,
+      -2.22,
+      -2.3,
+      -1.57,
+      0.28,
+      2.18
+     ],
+     "span": 9.53,
+     "maxJump": 1.14,
+     "jumps1": 1,
+     "rough": 0.195,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.1,
+     "shimmer": 5.66,
+     "hnr": 14.23
+    },
+    "formants": {
+     "p25": [
+      333,
+      797
+     ],
+     "p50": [
+      789,
+      1542
+     ],
+     "p80": [
+      662,
+      1526
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.3,
+     "vowelOn": 0.335,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.58,
+     "murmurSec": 0.0,
+     "prevoiceMs": 120,
+     "fricSec": 0.0,
+     "offglideBark": 0.61
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.1 st (>= 6), tertahan rendah 48%, naik lagi 3.17 st (>= 2)",
+    "audioId": "tn2-ba3",
+    "path": "tn2-ba3.mp3",
+    "ok": true,
+    "transcript": "嗯吧。",
+    "check": "sound+f0",
+    "variant": "kontur mengajar x1.0 pada tn-ba3",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.701,
+    "voicedSec": 0.349,
+    "vot": 0.0015,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.181,
+     "end": 0.531,
+     "voicedSec": 0.36,
+     "medianHz": 216.6,
+     "points": [
+      3.3,
+      3.98,
+      2.65,
+      0.64,
+      -1.58,
+      -2.45,
+      -2.61,
+      -2.47,
+      -1.01,
+      1.34,
+      1.42
+     ],
+     "span": 6.71,
+     "maxJump": 0.71,
+     "jumps1": 0,
+     "rough": 0.159,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.13,
+     "shimmer": 2.79,
+     "hnr": 14.63
+    },
+    "formants": {
+     "p25": [
+      779,
+      1766
+     ],
+     "p50": [
+      782,
+      1571
+     ],
+     "p80": [
+      703,
+      1488
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.18,
+     "vowelOn": 0.205,
+     "voiceOff": 0.535,
+     "vowelEnd": 0.52,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.72
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 6.65 st (>= 6), tertahan rendah 46%, naik lagi 4.12 st (>= 2)",
+    "audioId": "tn3-ba3",
+    "path": "tn3-ba3.mp3",
+    "ok": true,
+    "transcript": "吧。",
+    "check": "sound+f0",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "noPrevoice": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "turun 6.65 st (>= 6), tertahan rendah 46%, naik lagi 4.12 st (>= 2)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.185,
+       "burst": 0.3,
+       "vowelOn": 0.325,
+       "voiceOff": 0.605,
+       "vowelEnd": 0.55,
+       "murmurSec": 0.0,
+       "prevoiceMs": 120,
+       "fricSec": 0.0,
+       "offglideBark": 1.1
+      },
+      "cutStart": 0.297,
+      "cutEnd": 0.57,
+      "trimmedHeadSec": 0.127,
+      "trimmedTailSec": 0.035
+     }
+    }
+   },
+   "cmnKey": "ba3"
+  },
+  {
+   "set": "ba",
+   "tone": 4,
+   "hanzi": "爸",
+   "pinyin": "bà",
+   "approved": false,
+   "old": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 1.085,
+    "voicedSec": 0.416,
+    "vot": 0.0114,
+    "prevoiced": false,
+    "prevoiceMs": 11.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.342,
+     "end": 0.762,
+     "voicedSec": 0.43,
+     "medianHz": 265.7,
+     "points": [
+      4.4,
+      4.3,
+      4.13,
+      3.3,
+      1.87,
+      0.0,
+      -1.56,
+      -2.67,
+      -3.38,
+      -3.86,
+      -4.46
+     ],
+     "span": 8.86,
+     "maxJump": 0.76,
+     "jumps1": 0,
+     "rough": 0.157,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.83,
+     "shimmer": 5.31,
+     "hnr": 16.78
+    },
+    "formants": {
+     "p25": [
+      344,
+      879
+     ],
+     "p50": [
+      802,
+      1742
+     ],
+     "p80": [
+      814,
+      1311
+     ]
+    },
+    "seg": {
+     "soundStart": 0.31,
+     "voiceOn": 0.335,
+     "burst": 0.48,
+     "vowelOn": 0.515,
+     "voiceOff": 0.755,
+     "vowelEnd": 0.67,
+     "murmurSec": 0.0,
+     "prevoiceMs": 160,
+     "fricSec": 0.0,
+     "offglideBark": 1.47
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.21 st (>= 8), puncak di 4% awal (<= 15 %)",
+    "audioId": "tn-ba4",
+    "path": "tn-ba4.mp3",
+    "ok": true,
+    "transcript": "嘣吧!",
+    "check": "sound+f0",
+    "variant": "pitch standard on variant 3",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 1.131,
+    "voicedSec": 0.422,
+    "vot": 0.0035,
+    "prevoiced": false,
+    "prevoiceMs": 8.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.36,
+     "end": 0.78,
+     "voicedSec": 0.43,
+     "medianHz": 269.2,
+     "points": [
+      4.39,
+      4.51,
+      3.43,
+      2.31,
+      1.14,
+      0.0,
+      -1.19,
+      -2.3,
+      -3.44,
+      -4.56,
+      -5.43
+     ],
+     "span": 10.13,
+     "maxJump": 0.45,
+     "jumps1": 0,
+     "rough": 0.102,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.27,
+     "shimmer": 5.93,
+     "hnr": 16.53
+    },
+    "formants": {
+     "p25": [
+      336,
+      765
+     ],
+     "p50": [
+      798,
+      1695
+     ],
+     "p80": [
+      829,
+      1425
+     ]
+    },
+    "seg": {
+     "soundStart": 0.32,
+     "voiceOn": 0.355,
+     "burst": 0.51,
+     "vowelOn": 0.535,
+     "voiceOff": 0.785,
+     "vowelEnd": 0.72,
+     "murmurSec": 0.0,
+     "prevoiceMs": 180,
+     "fricSec": 0.0,
+     "offglideBark": 1.27
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 9.42 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn2-ba4",
+    "path": "tn2-ba4.mp3",
+    "ok": true,
+    "transcript": "嘣吧!",
+    "check": "sound+f0",
+    "variant": "kontur mengajar x1.0 pada tn-ba4",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.669,
+    "voicedSec": 0.315,
+    "vot": 0.0016,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.215,
+     "end": 0.495,
+     "voicedSec": 0.29,
+     "medianHz": 232.0,
+     "points": [
+      6.6,
+      6.27,
+      4.88,
+      3.33,
+      1.72,
+      0.0,
+      -1.88,
+      -1.98,
+      -1.97,
+      -1.99,
+      -1.84
+     ],
+     "span": 8.6,
+     "maxJump": 0.79,
+     "jumps1": 0,
+     "rough": 0.135,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.31,
+     "shimmer": 3.8,
+     "hnr": 13.92
+    },
+    "formants": {
+     "p25": [
+      882,
+      1791
+     ],
+     "p50": [
+      848,
+      1582
+     ],
+     "p80": [
+      934,
+      1753
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.175,
+     "burst": 0.19,
+     "vowelOn": 0.205,
+     "voiceOff": 0.495,
+     "vowelEnd": 0.48,
+     "murmurSec": 0.0,
+     "prevoiceMs": 10,
+     "fricSec": 0.0,
+     "offglideBark": 0.43
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.55 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn3-ba4",
+    "path": "tn3-ba4.mp3",
+    "ok": true,
+    "transcript": "吧。",
+    "check": "sound+f0",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x0.9",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 0.9,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "noPrevoice": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "turun 8.55 st (>= 8), puncak di 0% awal (<= 15 %)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.185,
+       "burst": 0.32,
+       "vowelOn": 0.355,
+       "voiceOff": 0.605,
+       "vowelEnd": 0.59,
+       "murmurSec": 0.0,
+       "prevoiceMs": 140,
+       "fricSec": 0.0,
+       "offglideBark": 0.1
+      },
+      "cutStart": 0.317,
+      "cutEnd": 0.61,
+      "trimmedHeadSec": 0.147,
+      "trimmedTailSec": 0.0
+     }
+    }
+   },
+   "cmnKey": "ba4"
+  },
+  {
+   "set": "yi",
+   "tone": 1,
+   "hanzi": "衣",
+   "pinyin": "yī",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.725,
+    "voicedSec": 0.355,
+    "vot": 0.0224,
+    "prevoiced": false,
+    "prevoiceMs": 1.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.212,
+     "end": 0.552,
+     "voicedSec": 0.35,
+     "medianHz": 259.7,
+     "points": [
+      -2.25,
+      -0.78,
+      -0.06,
+      0.42,
+      1.4,
+      1.97,
+      1.54,
+      0.45,
+      -0.97,
+      -2.42,
+      -0.96
+     ],
+     "span": 4.76,
+     "maxJump": 0.97,
+     "jumps1": 0,
+     "rough": 0.241,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.61,
+     "shimmer": 3.2,
+     "hnr": 20.76
+    },
+    "formants": {
+     "p25": [
+      464,
+      3197
+     ],
+     "p50": [
+      430,
+      3221
+     ],
+     "p80": [
+      522,
+      2598
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.17,
+     "vowelOn": 0.205,
+     "voiceOff": 0.555,
+     "vowelEnd": 0.47,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 1.9
+    },
+    "shapeOk": false,
+    "shapeWhy": "datar: rentang 4.72 st (<= 1,5)",
+    "audioId": "tn-yi1",
+    "path": "tn-yi1.mp3",
+    "ok": true,
+    "transcript": "1.",
+    "check": "exact",
+    "variant": "text + 。, speed 0.9",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.736,
+    "voicedSec": 0.359,
+    "vot": 0.02,
+    "prevoiced": false,
+    "prevoiceMs": 5.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.213,
+     "end": 0.553,
+     "voicedSec": 0.35,
+     "medianHz": 305.8,
+     "points": [
+      0.08,
+      0.0,
+      -0.02,
+      -0.0,
+      -0.01,
+      -0.01,
+      0.02,
+      -0.02,
+      -0.03,
+      0.0,
+      -0.04
+     ],
+     "span": 0.15,
+     "maxJump": 0.08,
+     "jumps1": 0,
+     "rough": 0.038,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.81,
+     "shimmer": 4.32,
+     "hnr": 20.63
+    },
+    "formants": {
+     "p25": [
+      472,
+      3217
+     ],
+     "p50": [
+      440,
+      3255
+     ],
+     "p80": [
+      609,
+      2611
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.17,
+     "vowelOn": 0.205,
+     "voiceOff": 0.555,
+     "vowelEnd": 0.45,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.39
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.11 st (<= 1,5)",
+    "audioId": "tn2-yi1",
+    "path": "tn2-yi1.mp3",
+    "ok": true,
+    "transcript": "耶。 | x3: 耶。耶。耶。 || prompt 0b: 耶。 | x3: 一一一",
+    "check": "exact(x3)(prompt 0b)",
+    "variant": "kontur mengajar x1.0 pada tn-yi1",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.776,
+    "voicedSec": 0.414,
+    "vot": 0.0159,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.203,
+     "end": 0.603,
+     "voicedSec": 0.41,
+     "medianHz": 302.7,
+     "points": [
+      1.28,
+      0.01,
+      0.02,
+      0.02,
+      0.02,
+      -0.02,
+      -0.03,
+      0.01,
+      -0.01,
+      -0.0,
+      -0.04
+     ],
+     "span": 1.32,
+     "maxJump": 1.08,
+     "jumps1": 1,
+     "rough": 0.152,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.94,
+     "shimmer": 1.78,
+     "hnr": 22.14
+    },
+    "formants": {
+     "p25": [
+      566,
+      3132
+     ],
+     "p50": [
+      426,
+      3074
+     ],
+     "p80": [
+      467,
+      3052
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.17,
+     "vowelOn": 0.195,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.57,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.97
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.1 st (<= 1,5)",
+    "audioId": "tn3-yi1",
+    "path": "tn3-yi1.mp3",
+    "ok": true,
+    "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 三声练习。 || tanpa prompt: 咦?",
+    "check": "sound+f0(tanpa prompt)",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.1",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 1.1,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "datar: rentang 0.1 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.205,
+       "burst": 0.17,
+       "vowelOn": 0.205,
+       "voiceOff": 0.615,
+       "vowelEnd": 0.51,
+       "murmurSec": 0.0,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 1.85
+      },
+      "cutStart": 0.165,
+      "cutEnd": 0.53,
+      "trimmedHeadSec": 0.0,
+      "trimmedTailSec": 0.085
+     }
+    }
+   },
+   "cmnKey": "yi1"
+  },
+  {
+   "set": "yi",
+   "tone": 2,
+   "hanzi": "姨",
+   "pinyin": "yí",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.786,
+    "voicedSec": 0.406,
+    "vot": 0.0128,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.223,
+     "end": 0.593,
+     "voicedSec": 0.38,
+     "medianHz": 227.1,
+     "points": [
+      1.2,
+      0.15,
+      -0.8,
+      -1.32,
+      -1.42,
+      -1.11,
+      -0.3,
+      1.14,
+      2.83,
+      4.4,
+      5.16
+     ],
+     "span": 6.6,
+     "maxJump": 0.5,
+     "jumps1": 0,
+     "rough": 0.071,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.9,
+     "shimmer": 3.24,
+     "hnr": 19.4
+    },
+    "formants": {
+     "p25": [
+      452,
+      3282
+     ],
+     "p50": [
+      511,
+      3098
+     ],
+     "p80": [
+      566,
+      2520
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.215,
+     "burst": 0.17,
+     "vowelOn": 0.215,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.52,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 1.97
+    },
+    "shapeOk": false,
+    "shapeWhy": "naik 6.07 st (>= 8), turun awal 2.02 st (<= 1,5)",
+    "audioId": "tn-yi2",
+    "path": "tn-yi2.mp3",
+    "ok": true,
+    "transcript": "一。",
+    "check": "exact",
+    "variant": "text + 。, speed 0.9",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.788,
+    "voicedSec": 0.41,
+    "vot": 0.0088,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.224,
+     "end": 0.594,
+     "voicedSec": 0.38,
+     "medianHz": 258.7,
+     "points": [
+      -2.45,
+      -2.55,
+      -2.64,
+      -2.37,
+      -1.75,
+      0.0,
+      1.94,
+      3.81,
+      5.36,
+      6.74,
+      7.83
+     ],
+     "span": 10.49,
+     "maxJump": 0.65,
+     "jumps1": 0,
+     "rough": 0.084,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.11,
+     "shimmer": 2.77,
+     "hnr": 18.22
+    },
+    "formants": {
+     "p25": [
+      462,
+      3261
+     ],
+     "p50": [
+      494,
+      3087
+     ],
+     "p80": [
+      661,
+      2566
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.215,
+     "burst": 0.17,
+     "vowelOn": 0.215,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.5,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.15
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 9.53 st (>= 8), turun awal 0.18 st (<= 1,5)",
+    "audioId": "tn2-yi2",
+    "path": "tn2-yi2.mp3",
+    "ok": true,
+    "transcript": "音乐。 | x3: 耶。耶。耶。 || prompt 0b: 一。",
+    "check": "exact(prompt 0b)",
+    "variant": "kontur mengajar x1.0 pada tn-yi2",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.777,
+    "voicedSec": 0.418,
+    "vot": 0.0074,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.213,
+     "end": 0.603,
+     "voicedSec": 0.4,
+     "medianHz": 248.6,
+     "points": [
+      -1.61,
+      -1.43,
+      -1.58,
+      -1.5,
+      -0.96,
+      -0.0,
+      1.8,
+      4.02,
+      5.79,
+      7.63,
+      7.88
+     ],
+     "span": 9.55,
+     "maxJump": 0.67,
+     "jumps1": 0,
+     "rough": 0.117,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.94,
+     "shimmer": 1.92,
+     "hnr": 19.78
+    },
+    "formants": {
+     "p25": [
+      446,
+      3218
+     ],
+     "p50": [
+      477,
+      3002
+     ],
+     "p80": [
+      531,
+      2869
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.17,
+     "vowelOn": 0.205,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.58,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.73
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 9.47 st (>= 8), turun awal 0.23 st (<= 1,5)",
+    "audioId": "tn3-yi2",
+    "path": "tn3-yi2.mp3",
+    "ok": true,
+    "transcript": "语音。 | x3: 你?你?你? || prompt 0b: 一。",
+    "check": "exact(prompt 0b)",
+    "variant": "ronde 2: file lama tn-yi2 (姨), kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "file lama tn-yi2 (姨)",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "naik 9.47 st (>= 8), turun awal 0.23 st (<= 1,5)",
+     "clean": {
+      "before": {
+       "soundStart": 0.17,
+       "voiceOn": 0.215,
+       "burst": 0.17,
+       "vowelOn": 0.215,
+       "voiceOff": 0.595,
+       "vowelEnd": 0.52,
+       "murmurSec": 0.0,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 1.97
+      },
+      "cutStart": 0.165,
+      "cutEnd": 0.54,
+      "trimmedHeadSec": 0.0,
+      "trimmedTailSec": 0.055
+     }
+    }
+   },
+   "cmnKey": "yi2"
+  },
+  {
+   "set": "yi",
+   "tone": 3,
+   "hanzi": "椅",
+   "pinyin": "yǐ",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.757,
+    "voicedSec": 0.383,
+    "vot": 0.0235,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.204,
+     "end": 0.584,
+     "voicedSec": 0.39,
+     "medianHz": 236.6,
+     "points": [
+      1.42,
+      0.91,
+      0.56,
+      0.3,
+      0.24,
+      -0.0,
+      -0.21,
+      -0.6,
+      -0.99,
+      -1.33,
+      -1.14
+     ],
+     "span": 2.91,
+     "maxJump": 0.32,
+     "jumps1": 0,
+     "rough": 0.106,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.83,
+     "shimmer": 4.52,
+     "hnr": 20.62
+    },
+    "formants": {
+     "p25": [
+      781,
+      3178
+     ],
+     "p50": [
+      567,
+      2984
+     ],
+     "p80": [
+      530,
+      2734
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.17,
+     "vowelOn": 0.195,
+     "voiceOff": 0.585,
+     "vowelEnd": 0.57,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.81
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 2.46 st (>= 6), tertahan rendah 52%, naik lagi 0.07 st (>= 2)",
+    "audioId": "tn-yi3",
+    "path": "tn-yi3.mp3",
+    "ok": true,
+    "transcript": "红叶。 | x3: 同意。同意。同意。",
+    "check": "sound(x3)+f0",
+    "variant": "pitch audio-cmn on variant 6",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.759,
+    "voicedSec": 0.384,
+    "vot": 0.0235,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.204,
+     "end": 0.584,
+     "voicedSec": 0.39,
+     "medianHz": 173.5,
+     "points": [
+      7.52,
+      6.94,
+      4.96,
+      1.89,
+      -0.88,
+      -2.38,
+      -2.47,
+      -2.56,
+      -1.64,
+      0.73,
+      3.09
+     ],
+     "span": 10.09,
+     "maxJump": 0.91,
+     "jumps1": 0,
+     "rough": 0.163,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.34,
+     "shimmer": 4.86,
+     "hnr": 17.37
+    },
+    "formants": {
+     "p25": [
+      824,
+      3195
+     ],
+     "p50": [
+      558,
+      2932
+     ],
+     "p80": [
+      536,
+      2717
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.17,
+     "vowelOn": 0.195,
+     "voiceOff": 0.585,
+     "vowelEnd": 0.57,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.78
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 9.66 st (>= 6), tertahan rendah 46%, naik lagi 3.57 st (>= 2)",
+    "audioId": "tn2-yi3",
+    "path": "tn2-yi3.mp3",
+    "ok": false,
+    "transcript": "音乐。 | x3: 普通话录音。 || prompt 0b: 五声练习。 | x3: 普尼斯。普尼斯。普尼斯。 || tanpa prompt: 噗咽 | x3: 不念不念不念",
+    "check": "none",
+    "variant": "kontur mengajar x1.2 pada tn-yi3",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.77,
+    "voicedSec": 0.401,
+    "vot": 0.018,
+    "prevoiced": false,
+    "prevoiceMs": 1.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.215,
+     "end": 0.595,
+     "voicedSec": 0.39,
+     "medianHz": 208.7,
+     "points": [
+      4.58,
+      3.78,
+      2.51,
+      0.36,
+      -1.45,
+      -1.83,
+      -1.92,
+      -1.81,
+      -0.38,
+      1.52,
+      2.17
+     ],
+     "span": 6.57,
+     "maxJump": 0.63,
+     "jumps1": 0,
+     "rough": 0.099,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.01,
+     "shimmer": 3.9,
+     "hnr": 18.98
+    },
+    "formants": {
+     "p25": [
+      639,
+      3126
+     ],
+     "p50": [
+      470,
+      3316
+     ],
+     "p80": [
+      527,
+      2949
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.17,
+     "vowelOn": 0.205,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.59,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.71
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 6.09 st (>= 6), tertahan rendah 48%, naik lagi 3.75 st (>= 2)",
+    "audioId": "tn3-yi3",
+    "path": "tn3-yi3.mp3",
+    "ok": false,
+    "transcript": "误音。 | x3: 误音误音误音 || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 哦耶 | x3: 哦耶哦耶哦耶",
+    "check": "none",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 1.0,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "whisper": false
+     },
+     "why": "turun 6.09 st (>= 6), tertahan rendah 48%, naik lagi 3.75 st (>= 2)",
+     "clean": {
+      "before": {
+       "soundStart": 0.15,
+       "voiceOn": 0.185,
+       "burst": 0.15,
+       "vowelOn": 0.185,
+       "voiceOff": 0.595,
+       "vowelEnd": 0.52,
+       "murmurSec": 0.0,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 1.78
+      },
+      "cutStart": 0.145,
+      "cutEnd": 0.54,
+      "trimmedHeadSec": 0.0,
+      "trimmedTailSec": 0.055
+     }
+    }
+   },
+   "cmnKey": "yi3"
+  },
+  {
+   "set": "yi",
+   "tone": 4,
+   "hanzi": "意",
+   "pinyin": "yì",
+   "approved": false,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.7,
+    "voicedSec": 0.356,
+    "vot": 0.0,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.205,
+     "end": 0.525,
+     "voicedSec": 0.33,
+     "medianHz": 260.4,
+     "points": [
+      -2.77,
+      -1.01,
+      0.19,
+      1.45,
+      2.8,
+      3.57,
+      2.31,
+      -0.31,
+      -3.22,
+      -4.86,
+      -2.4
+     ],
+     "span": 8.69,
+     "maxJump": 2.03,
+     "jumps1": 2,
+     "rough": 0.456,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.26,
+     "shimmer": 4.76,
+     "hnr": 18.04
+    },
+    "formants": {
+     "p25": [
+      428,
+      3026
+     ],
+     "p50": [
+      417,
+      3146
+     ],
+     "p80": [
+      606,
+      2637
+     ]
+    },
+    "seg": {
+     "soundStart": 0.16,
+     "voiceOn": 0.195,
+     "burst": 0.16,
+     "vowelOn": 0.195,
+     "voiceOff": 0.525,
+     "vowelEnd": 0.45,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.16
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 7.8 st (>= 8), puncak di 47% awal (<= 15 %)",
+    "audioId": "tn-yi4",
+    "path": "tn-yi4.mp3",
+    "ok": true,
+    "transcript": "1.",
+    "check": "exact",
+    "variant": "text + 。, speed 0.9",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.722,
+    "voicedSec": 0.338,
+    "vot": 0.018,
+    "prevoiced": false,
+    "prevoiceMs": 1.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.211,
+     "end": 0.531,
+     "voicedSec": 0.33,
+     "medianHz": 266.5,
+     "points": [
+      5.02,
+      4.46,
+      3.38,
+      2.24,
+      1.2,
+      0.0,
+      -1.19,
+      -2.31,
+      -3.32,
+      -4.47,
+      -5.27
+     ],
+     "span": 10.29,
+     "maxJump": 0.44,
+     "jumps1": 0,
+     "rough": 0.084,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.92,
+     "shimmer": 5.49,
+     "hnr": 18.15
+    },
+    "formants": {
+     "p25": [
+      441,
+      3120
+     ],
+     "p50": [
+      412,
+      3196
+     ],
+     "p80": [
+      601,
+      2633
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.205,
+     "burst": 0.17,
+     "vowelOn": 0.205,
+     "voiceOff": 0.535,
+     "vowelEnd": 0.46,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.45
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 9.53 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn2-yi4",
+    "path": "tn2-yi4.mp3",
+    "ok": true,
+    "transcript": "耶! | x3: 一一一",
+    "check": "exact(x3)",
+    "variant": "kontur mengajar x1.0 pada tn-yi4",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.777,
+    "voicedSec": 0.404,
+    "vot": 0.0214,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.213,
+     "end": 0.603,
+     "voicedSec": 0.4,
+     "medianHz": 276.5,
+     "points": [
+      3.45,
+      3.49,
+      3.02,
+      2.15,
+      1.0,
+      0.0,
+      -1.15,
+      -2.3,
+      -3.57,
+      -4.69,
+      -4.96
+     ],
+     "span": 8.7,
+     "maxJump": 0.46,
+     "jumps1": 0,
+     "rough": 0.126,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.96,
+     "shimmer": 3.21,
+     "hnr": 20.01
+    },
+    "formants": {
+     "p25": [
+      521,
+      3249
+     ],
+     "p50": [
+      375,
+      3032
+     ],
+     "p80": [
+      526,
+      2915
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.205,
+     "burst": 0.18,
+     "vowelOn": 0.205,
+     "voiceOff": 0.605,
+     "vowelEnd": 0.59,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.97
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.39 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn3-yi4",
+    "path": "tn3-yi4.mp3",
+    "ok": true,
+    "transcript": " | x3: 语言。语言。语言。 || prompt 0b: 音乐。 | x3: 一一一一",
+    "check": "exact(x3)(prompt 0b)",
+    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x0.9",
+    "ownerApproved": null,
+    "round2": {
+     "base": "teks + 。, speed 0.85",
+     "strength": 0.9,
+     "flat": null,
+     "checks": {
+      "single": true,
+      "noClick": true,
+      "hnr": true,
+      "jitter": true,
+      "smooth": true,
+      "offglide": true,
+      "shape": true,
+      "duration": true,
+      "vowel": true,
+      "whisper": true
+     },
+     "why": "turun 8.39 st (>= 8), puncak di 0% awal (<= 15 %)",
+     "clean": {
+      "before": {
+       "soundStart": 0.16,
+       "voiceOn": 0.195,
+       "burst": 0.16,
+       "vowelOn": 0.195,
+       "voiceOff": 0.595,
+       "vowelEnd": 0.52,
+       "murmurSec": 0.0,
+       "prevoiceMs": 0,
+       "fricSec": 0.0,
+       "offglideBark": 2.0
+      },
+      "cutStart": 0.155,
+      "cutEnd": 0.54,
+      "trimmedHeadSec": 0.0,
+      "trimmedTailSec": 0.055
+     }
+    }
+   },
+   "cmnKey": "yi4"
+  },
+  {
+   "set": "tang",
+   "tone": 1,
+   "hanzi": "汤",
+   "pinyin": "tāng",
+   "approved": true,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.59,
+    "voicedSec": 0.225,
+    "vot": 0.064,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.25,
+     "end": 0.44,
+     "voicedSec": 0.2,
+     "medianHz": 279.3,
+     "points": [
+      0.36,
+      0.44,
+      0.01,
+      -0.25,
+      -0.36,
+      -0.06,
+      0.13,
+      0.19,
+      0.03,
+      -1.58,
+      -1.34
+     ],
+     "span": 2.18,
+     "maxJump": 1.32,
+     "jumps1": 1,
+     "rough": 0.6,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.35,
+     "shimmer": 2.56,
+     "hnr": 22.62
+    },
+    "formants": {
+     "p25": [
+      665,
+      1409
+     ],
+     "p50": [
+      507,
+      1358
+     ],
+     "p80": [
+      368,
+      1246
+     ]
+    },
+    "seg": {
+     "soundStart": 0.15,
+     "voiceOn": 0.245,
+     "burst": 0.18,
+     "vowelOn": 0.245,
+     "voiceOff": 0.445,
+     "vowelEnd": 0.36,
+     "murmurSec": 0.0,
+     "prevoiceMs": 20,
+     "fricSec": 0.0,
+     "offglideBark": 1.76
+    },
+    "shapeOk": false,
+    "shapeWhy": "datar: rentang 2.17 st (<= 1,5)",
+    "audioId": "tn-tang1",
+    "path": "tn-tang1.mp3",
+    "ok": true,
+    "transcript": "汤。",
+    "check": "exact",
+    "variant": "frame X，X，X。 -> middle syllable",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.641,
+    "voicedSec": 0.224,
+    "vot": 0.0643,
+    "prevoiced": false,
+    "prevoiceMs": 4.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.27,
+     "end": 0.47,
+     "voicedSec": 0.21,
+     "medianHz": 306.0,
+     "points": [
+      -0.14,
+      -0.0,
+      0.0,
+      0.0,
+      -0.02,
+      -0.02,
+      0.0,
+      -0.04,
+      0.04,
+      0.06,
+      -0.09
+     ],
+     "span": 0.2,
+     "maxJump": 0.15,
+     "jumps1": 0,
+     "rough": 0.052,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.0,
+     "shimmer": 2.55,
+     "hnr": 22.92
+    },
+    "formants": {
+     "p25": [
+      755,
+      1447
+     ],
+     "p50": [
+      555,
+      1543
+     ],
+     "p80": [
+      374,
+      885
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.265,
+     "burst": 0.21,
+     "vowelOn": 0.265,
+     "voiceOff": 0.465,
+     "vowelEnd": 0.39,
+     "murmurSec": 0.0,
+     "prevoiceMs": 30,
+     "fricSec": 0.0,
+     "offglideBark": 2.68
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.1 st (<= 1,5)",
+    "audioId": "tn2-tang1",
+    "path": "tn2-tang1.mp3",
+    "ok": true,
+    "transcript": "汤。",
+    "check": "exact",
+    "variant": "kontur mengajar x1.0 pada tn-tang1",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": null,
+   "cmnKey": "tang1"
+  },
+  {
+   "set": "tang",
+   "tone": 2,
+   "hanzi": "糖",
+   "pinyin": "táng",
+   "approved": true,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.746,
+    "voicedSec": 0.328,
+    "vot": 0.065,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.283,
+     "end": 0.573,
+     "voicedSec": 0.3,
+     "medianHz": 229.1,
+     "points": [
+      1.13,
+      0.38,
+      -0.63,
+      -1.28,
+      -1.54,
+      -1.3,
+      -0.6,
+      0.73,
+      2.48,
+      4.07,
+      5.22
+     ],
+     "span": 6.76,
+     "maxJump": 0.69,
+     "jumps1": 0,
+     "rough": 0.134,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.06,
+     "shimmer": 4.9,
+     "hnr": 20.77
+    },
+    "formants": {
+     "p25": [
+      599,
+      1478
+     ],
+     "p50": [
+      484,
+      1125
+     ],
+     "p80": [
+      343,
+      815
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.275,
+     "burst": 0.22,
+     "vowelOn": 0.275,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.45,
+     "murmurSec": 0.0,
+     "prevoiceMs": 30,
+     "fricSec": 0.0,
+     "offglideBark": 3.13
+    },
+    "shapeOk": false,
+    "shapeWhy": "naik 6.06 st (>= 8), turun awal 2.1 st (<= 1,5)",
+    "audioId": "tn-tang2",
+    "path": "tn-tang2.mp3",
+    "ok": true,
+    "transcript": "疼。 | x3: 糖。糖。糖。",
+    "check": "exact(x3)",
+    "variant": "frame X，X，X。 -> middle syllable",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.746,
+    "voicedSec": 0.318,
+    "vot": 0.0771,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.283,
+     "end": 0.573,
+     "voicedSec": 0.3,
+     "medianHz": 258.0,
+     "points": [
+      -2.04,
+      -2.19,
+      -2.3,
+      -2.08,
+      -1.61,
+      0.0,
+      1.65,
+      3.45,
+      4.95,
+      6.23,
+      7.0
+     ],
+     "span": 9.31,
+     "maxJump": 0.67,
+     "jumps1": 0,
+     "rough": 0.127,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.1,
+     "shimmer": 4.27,
+     "hnr": 20.24
+    },
+    "formants": {
+     "p25": [
+      613,
+      1449
+     ],
+     "p50": [
+      500,
+      1097
+     ],
+     "p80": [
+      370,
+      831
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.275,
+     "burst": 0.22,
+     "vowelOn": 0.275,
+     "voiceOff": 0.575,
+     "vowelEnd": 0.45,
+     "murmurSec": 0.0,
+     "prevoiceMs": 30,
+     "fricSec": 0.0,
+     "offglideBark": 2.04
+    },
+    "shapeOk": true,
+    "shapeWhy": "naik 8.53 st (>= 8), turun awal 0.14 st (<= 1,5)",
+    "audioId": "tn2-tang2",
+    "path": "tn2-tang2.mp3",
+    "ok": true,
+    "transcript": "疼。 | x3: 糖。糖。糖。",
+    "check": "exact(x3)",
+    "variant": "kontur mengajar x0.9 pada tn-tang2",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": null,
+   "cmnKey": "tang2"
+  },
+  {
+   "set": "tang",
+   "tone": 3,
+   "hanzi": "躺",
+   "pinyin": "tǎng",
+   "approved": true,
+   "old": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.767,
+    "voicedSec": 0.392,
+    "vot": 0.0205,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.204,
+     "end": 0.594,
+     "voicedSec": 0.4,
+     "medianHz": 214.7,
+     "points": [
+      3.18,
+      1.96,
+      0.27,
+      -0.88,
+      -1.53,
+      -1.66,
+      -1.39,
+      -0.77,
+      0.36,
+      1.55,
+      3.05
+     ],
+     "span": 4.85,
+     "maxJump": 1.01,
+     "jumps1": 1,
+     "rough": 0.31,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.07,
+     "shimmer": 4.8,
+     "hnr": 14.61
+    },
+    "formants": {
+     "p25": [
+      1221,
+      2091
+     ],
+     "p50": [
+      818,
+      1480
+     ],
+     "p80": [
+      473,
+      1097
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.19,
+     "vowelOn": 0.195,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.43,
+     "murmurSec": 0.0,
+     "prevoiceMs": 10,
+     "fricSec": 0.0,
+     "offglideBark": 4.33
+    },
+    "shapeOk": false,
+    "shapeWhy": "turun 4.06 st (>= 6), tertahan rendah 54%, naik lagi 3.27 st (>= 2)",
+    "audioId": "tn-tang3",
+    "path": "tn-tang3.mp3",
+    "ok": true,
+    "transcript": "一行。 | x3: 一汤。一汤。一汤。",
+    "check": "sound(x3)+f0",
+    "variant": "pitch audio-cmn on existing file",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 2,
+    "voicedRuns": 1,
+    "single": false,
+    "fileSec": 0.767,
+    "voicedSec": 0.394,
+    "vot": 0.0187,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.204,
+     "end": 0.594,
+     "voicedSec": 0.4,
+     "medianHz": 187.6,
+     "points": [
+      6.18,
+      5.66,
+      3.86,
+      1.29,
+      -1.09,
+      -2.17,
+      -2.24,
+      -2.29,
+      -1.2,
+      0.62,
+      2.61
+     ],
+     "span": 8.51,
+     "maxJump": 1.05,
+     "jumps1": 2,
+     "rough": 0.37,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.07,
+     "shimmer": 5.7,
+     "hnr": 14.23
+    },
+    "formants": {
+     "p25": [
+      1256,
+      2082
+     ],
+     "p50": [
+      818,
+      1478
+     ],
+     "p80": [
+      500,
+      1135
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.19,
+     "vowelOn": 0.195,
+     "voiceOff": 0.595,
+     "vowelEnd": 0.43,
+     "murmurSec": 0.0,
+     "prevoiceMs": 10,
+     "fricSec": 0.0,
+     "offglideBark": 3.55
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.21 st (>= 6), tertahan rendah 47%, naik lagi 3.01 st (>= 2)",
+    "audioId": "tn2-tang3",
+    "path": "tn2-tang3.mp3",
+    "ok": true,
+    "transcript": "一行。 | x3: 一行。一行。一行。 || prompt 0b: 一行。 | x3: 一行。一行。一行。 || tanpa prompt: 伊唐",
+    "check": "sound+f0(tanpa prompt)",
+    "variant": "kontur mengajar x1.0 pada tn-tang3",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": null,
+   "cmnKey": "tang3"
+  },
+  {
+   "set": "tang",
+   "tone": 4,
+   "hanzi": "烫",
+   "pinyin": "tàng",
+   "approved": true,
+   "old": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.669,
+    "voicedSec": 0.23,
+    "vot": 0.0847,
+    "prevoiced": false,
+    "prevoiceMs": 4.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.275,
+     "end": 0.495,
+     "voicedSec": 0.23,
+     "medianHz": 251.8,
+     "points": [
+      5.39,
+      5.21,
+      4.8,
+      3.63,
+      1.86,
+      -0.0,
+      -1.44,
+      -2.3,
+      -2.64,
+      -2.86,
+      -2.66
+     ],
+     "span": 8.28,
+     "maxJump": 0.89,
+     "jumps1": 0,
+     "rough": 0.122,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.38,
+     "shimmer": 3.36,
+     "hnr": 17.97
+    },
+    "formants": {
+     "p25": [
+      791,
+      1558
+     ],
+     "p50": [
+      473,
+      990
+     ],
+     "p80": [
+      397,
+      2319
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.265,
+     "burst": 0.2,
+     "vowelOn": 0.265,
+     "voiceOff": 0.495,
+     "vowelEnd": 0.4,
+     "murmurSec": 0.0,
+     "prevoiceMs": 20,
+     "fricSec": 0.0,
+     "offglideBark": 3.24
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 8.2 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn-tang4",
+    "path": "tn-tang4.mp3",
+    "ok": true,
+    "transcript": "烫。",
+    "check": "exact",
+    "variant": "frame X，X，X。 -> middle syllable",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r1": {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.671,
+    "voicedSec": 0.243,
+    "vot": 0.0744,
+    "prevoiced": false,
+    "prevoiceMs": 6.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.27,
+     "end": 0.5,
+     "voicedSec": 0.24,
+     "medianHz": 263.8,
+     "points": [
+      4.98,
+      4.63,
+      3.58,
+      2.44,
+      1.24,
+      0.0,
+      -1.14,
+      -2.29,
+      -3.32,
+      -4.5,
+      -5.36
+     ],
+     "span": 10.34,
+     "maxJump": 0.62,
+     "jumps1": 0,
+     "rough": 0.106,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.19,
+     "shimmer": 3.24,
+     "hnr": 19.57
+    },
+    "formants": {
+     "p25": [
+      793,
+      1529
+     ],
+     "p50": [
+      484,
+      932
+     ],
+     "p80": [
+      361,
+      2008
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.265,
+     "burst": 0.2,
+     "vowelOn": 0.265,
+     "voiceOff": 0.505,
+     "vowelEnd": 0.4,
+     "murmurSec": 0.0,
+     "prevoiceMs": 20,
+     "fricSec": 0.0,
+     "offglideBark": 2.81
+    },
+    "shapeOk": true,
+    "shapeWhy": "turun 9.61 st (>= 8), puncak di 0% awal (<= 15 %)",
+    "audioId": "tn2-tang4",
+    "path": "tn2-tang4.mp3",
+    "ok": true,
+    "transcript": "烫。",
+    "check": "exact",
+    "variant": "kontur mengajar x1.0 pada tn-tang4",
+    "ownerApproved": null,
+    "round2": null
+   },
+   "r2": null,
+   "cmnKey": "tang4"
+  }
+ ],
+ "z": {
+  "old": {
+   "syllables": 2,
+   "voicedRuns": 2,
+   "single": false,
+   "fileSec": 0.707,
+   "voicedSec": 0.22,
+   "vot": 0.1293,
+   "prevoiced": false,
+   "prevoiceMs": 3.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.183,
+    "end": 0.533,
+    "voicedSec": 0.36,
+    "medianHz": 305.4,
+    "points": [
+     -1.07,
+     -0.32,
+     -0.19,
+     -0.01,
+     0.12,
+     0.08,
+     0.05,
+     -0.03,
+     -0.04,
+     0.1,
+     -0.49
+    ],
+    "span": 1.25,
+    "maxJump": 0.68,
+    "jumps1": 0,
+    "rough": 0.149,
+    "breaks": 1
+   },
+   "quality": {
+    "jitter": 0.89,
+    "shimmer": 6.61,
+    "hnr": 17.05
+   },
+   "formants": {
+    "p25": [
+     340,
+     1886
+    ],
+    "p50": [
+     590,
+     1598
+    ],
+    "p80": [
+     585,
+     2000
+    ]
+   },
+   "seg": {
+    "soundStart": 0.17,
+    "voiceOn": 0.185,
+    "burst": 0.27,
+    "vowelOn": 0.315,
+    "voiceOff": 0.525,
+    "vowelEnd": 0.5,
+    "murmurSec": 0.0,
+    "prevoiceMs": 90,
+    "fricSec": 0.04,
+    "offglideBark": 1.03
+   },
+   "frontSec": 0.15,
+   "shapeOk": true,
+   "shapeWhy": "datar: rentang 0.24 st (<= 1,5)",
+   "audioId": "py-i-z",
+   "path": "py-i-z.mp3",
+   "ok": true,
+   "transcript": "字幕由 Amara.org 社群 | x3: 字、字、字",
+   "check": "sound(x3)+f0",
+   "variant": "pitch audio-cmn on variant 4",
+   "ownerApproved": null,
+   "round2": null
+  },
+  "r1": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.114,
+   "voicedSec": 0.757,
+   "vot": 0.0078,
+   "prevoiced": false,
+   "prevoiceMs": 21.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.192,
+    "end": 0.942,
+    "voicedSec": 0.76,
+    "medianHz": 298.1,
+    "points": [
+     -0.13,
+     -0.0,
+     -0.01,
+     0.02,
+     -0.01,
+     -0.08,
+     -0.0,
+     -0.0,
+     0.0,
+     0.04,
+     -0.02
+    ],
+    "span": 0.23,
+    "maxJump": 0.17,
+    "jumps1": 0,
+    "rough": 0.063,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.57,
+    "shimmer": 4.61,
+    "hnr": 22.91
+   },
+   "formants": {
+    "p25": [
+     531,
+     1180
+    ],
+    "p50": [
+     382,
+     1410
+    ],
+    "p80": [
+     613,
+     1750
+    ]
+   },
+   "seg": {
+    "soundStart": 0.17,
+    "voiceOn": 0.185,
+    "burst": 0.17,
+    "vowelOn": 0.185,
+    "voiceOff": 0.925,
+    "vowelEnd": 0.62,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.0,
+    "offglideBark": 2.91
+   },
+   "frontSec": 0.34,
+   "shapeOk": true,
+   "shapeWhy": "datar: rentang 0.25 st (<= 1,5)",
+   "audioId": "py-r-z",
+   "path": "py-r-z.mp3",
+   "ok": false,
+   "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
+   "check": "none",
+   "variant": "fonem ㄗㄭ1, speed 0.85 + metode A (nada 1 didatarkan) + desis tengah vokal dimampatkan",
+   "ownerApproved": null,
+   "round2": null
+  },
+  "r2": {
+   "syllables": 1,
+   "voicedRuns": 1,
+   "single": true,
+   "fileSec": 1.155,
+   "voicedSec": 0.756,
+   "vot": 0.0467,
+   "prevoiced": false,
+   "prevoiceMs": 0.0,
+   "click": false,
+   "contour": {
+    "ok": true,
+    "start": 0.233,
+    "end": 0.983,
+    "voicedSec": 0.76,
+    "medianHz": 298.0,
+    "points": [
+     0.18,
+     -0.03,
+     -0.02,
+     0.01,
+     0.0,
+     0.04,
+     0.0,
+     -0.0,
+     0.04,
+     -0.03,
+     -0.07
+    ],
+    "span": 0.25,
+    "maxJump": 0.15,
+    "jumps1": 0,
+    "rough": 0.044,
+    "breaks": 0
+   },
+   "quality": {
+    "jitter": 0.81,
+    "shimmer": 1.66,
+    "hnr": 25.9
+   },
+   "formants": {
+    "p25": [
+     586,
+     1725
+    ],
+    "p50": [
+     585,
+     1629
+    ],
+    "p80": [
+     553,
+     1765
+    ]
+   },
+   "seg": {
+    "soundStart": 0.17,
+    "voiceOn": 0.225,
+    "burst": 0.18,
+    "vowelOn": 0.225,
+    "voiceOff": 0.975,
+    "vowelEnd": 0.77,
+    "murmurSec": 0.0,
+    "prevoiceMs": 0,
+    "fricSec": 0.04,
+    "offglideBark": 0.51
+   },
+   "frontSec": 0.05,
+   "shapeOk": true,
+   "shapeWhy": "datar: rentang 0.1 st (<= 1,5)",
+   "audioId": "py-r2-z",
+   "path": "py-r2-z.mp3",
+   "ok": true,
+   "transcript": " | x3: 字。字。字。字。",
+   "check": "sound(x3)+f0",
+   "variant": "ronde 2: bingkai 资，资。 -> pertama, nada 1 didatarkan",
+   "ownerApproved": null,
+   "round2": {
+    "base": "bingkai 资，资。 -> pertama",
+    "strength": null,
+    "flat": true,
+    "checks": {
+     "single": true,
+     "noClick": true,
+     "hnr": true,
+     "jitter": true,
+     "smooth": true,
+     "offglide": true,
+     "noPrevoice": true,
+     "duration": true,
+     "affricate": true,
+     "vowel": true,
+     "whisper": true,
+     "tone1": true
+    },
+    "why": "VOT/desis 47 ms, bersuara 0.756 s",
+    "clean": {
+     "before": {
+      "soundStart": 0.17,
+      "voiceOn": 0.195,
+      "burst": 0.26,
+      "vowelOn": 0.305,
+      "voiceOff": 0.505,
+      "vowelEnd": 0.47,
+      "murmurSec": 0.0,
+      "prevoiceMs": 80,
+      "fricSec": 0.04,
+      "offglideBark": 1.29
+     },
+     "cutStart": 0.257,
+     "cutEnd": 0.49,
+     "trimmedHeadSec": 0.087,
+     "trimmedTailSec": 0.015
+    }
+   }
+  },
+  "compare": [
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 1.012,
+    "voicedSec": 0.643,
+    "vot": -0.003,
+    "prevoiced": false,
+    "prevoiceMs": 12.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.181,
+     "end": 0.831,
+     "voicedSec": 0.66,
+     "medianHz": 297.9,
+     "points": [
+      0.19,
+      0.03,
+      -0.02,
+      -0.04,
+      -0.03,
+      0.05,
+      0.03,
+      0.01,
+      0.02,
+      0.05,
+      -0.27
+     ],
+     "span": 0.46,
+     "maxJump": 0.37,
+     "jumps1": 0,
+     "rough": 0.079,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.05,
+     "shimmer": 2.31,
+     "hnr": 21.52
+    },
+    "formants": {
+     "p25": [
+      385,
+      1152
+     ],
+     "p50": [
+      383,
+      2179
+     ],
+     "p80": [
+      591,
+      1589
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.17,
+     "vowelOn": 0.185,
+     "voiceOff": 0.825,
+     "vowelEnd": 0.56,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.99
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.18 st (<= 1,5)",
+    "audioId": "py-r-zh",
+    "path": "py-r-zh.mp3",
+    "ok": true,
+    "transcript": "音乐。 | x3: 音质。音质。音质。",
+    "check": "sound(x3)+f0",
+    "variant": "fonem ㄓ十1, speed 1.0 + metode A (nada 1 didatarkan)",
+    "ownerApproved": null,
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.943,
+    "voicedSec": 0.502,
+    "vot": 0.0897,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.272,
+     "end": 0.772,
+     "voicedSec": 0.51,
+     "medianHz": 286.4,
+     "points": [
+      0.87,
+      0.08,
+      -0.04,
+      -0.08,
+      -0.08,
+      0.07,
+      -0.04,
+      -0.96,
+      -0.77,
+      0.49,
+      -0.37
+     ],
+     "span": 2.34,
+     "maxJump": 0.51,
+     "jumps1": 0,
+     "rough": 0.115,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.53,
+     "shimmer": 2.13,
+     "hnr": 25.09
+    },
+    "formants": {
+     "p25": [
+      550,
+      1702
+     ],
+     "p50": [
+      542,
+      1604
+     ],
+     "p80": [
+      335,
+      1737
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.265,
+     "burst": 0.17,
+     "vowelOn": 0.265,
+     "voiceOff": 0.775,
+     "vowelEnd": 0.66,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.09,
+     "offglideBark": 2.2
+    },
+    "shapeOk": false,
+    "shapeWhy": "datar: rentang 1.96 st (<= 1,5)",
+    "audioId": "py-r-c",
+    "path": "py-r-c.mp3",
+    "ok": true,
+    "transcript": "词。",
+    "check": "sound+f0",
+    "variant": "bingkai fonem 'ㄘㄭ1, ㄘㄭ1, ㄘㄭ1.' -> tengah",
+    "ownerApproved": null,
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 1.278,
+    "voicedSec": 0.772,
+    "vot": 0.0849,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.264,
+     "end": 1.094,
+     "voicedSec": 0.84,
+     "medianHz": 298.0,
+     "points": [
+      0.22,
+      -0.01,
+      -0.01,
+      -0.02,
+      -0.01,
+      -0.01,
+      -0.01,
+      0.01,
+      0.01,
+      0.0,
+      -0.01
+     ],
+     "span": 0.27,
+     "maxJump": 0.22,
+     "jumps1": 0,
+     "rough": 0.05,
+     "breaks": 1
+    },
+    "quality": {
+     "jitter": 1.09,
+     "shimmer": 1.27,
+     "hnr": 25.16
+    },
+    "formants": {
+     "p25": [
+      573,
+      1647
+     ],
+     "p50": [
+      578,
+      1496
+     ],
+     "p80": [
+      450,
+      2594
+     ]
+    },
+    "seg": {
+     "soundStart": 0.18,
+     "voiceOn": 0.255,
+     "burst": 0.17,
+     "vowelOn": 0.265,
+     "voiceOff": 1.095,
+     "vowelEnd": 0.76,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.09,
+     "offglideBark": 0.0
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.1 st (<= 1,5)",
+    "audioId": "py-r-s",
+    "path": "py-r-s.mp3",
+    "ok": true,
+    "transcript": "嘶。",
+    "check": "exact",
+    "variant": "huruf 思, speed 1.0 + metode A (nada 1 didatarkan)",
+    "ownerApproved": null,
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 1.005,
+    "voicedSec": 0.634,
+    "vot": 0.0063,
+    "prevoiced": false,
+    "prevoiceMs": 6.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.182,
+     "end": 0.812,
+     "voicedSec": 0.64,
+     "medianHz": 297.9,
+     "points": [
+      -0.01,
+      0.02,
+      0.08,
+      -0.01,
+      -0.01,
+      -0.01,
+      0.0,
+      0.02,
+      -0.02,
+      0.06,
+      -0.06
+     ],
+     "span": 0.2,
+     "maxJump": 0.12,
+     "jumps1": 0,
+     "rough": 0.051,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.89,
+     "shimmer": 2.53,
+     "hnr": 22.52
+    },
+    "formants": {
+     "p25": [
+      497,
+      956
+     ],
+     "p50": [
+      581,
+      1183
+     ],
+     "p80": [
+      684,
+      1477
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.18,
+     "vowelOn": 0.185,
+     "voiceOff": 0.815,
+     "vowelEnd": 0.64,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.07
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.19 st (<= 1,5)",
+    "audioId": "py-r-b",
+    "path": "py-r-b.mp3",
+    "ok": true,
+    "transcript": "播。",
+    "check": "exact",
+    "variant": "fonem 'ㄅㄛ1.' + metode A (nada 1 didatarkan)",
+    "ownerApproved": null,
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 0.917,
+    "voicedSec": 0.519,
+    "vot": 0.0083,
+    "prevoiced": false,
+    "prevoiceMs": 0.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.203,
+     "end": 0.703,
+     "voicedSec": 0.51,
+     "medianHz": 277.3,
+     "points": [
+      -2.02,
+      -1.3,
+      -0.88,
+      -0.17,
+      0.48,
+      0.79,
+      0.72,
+      0.41,
+      0.11,
+      -0.64,
+      -0.74
+     ],
+     "span": 2.82,
+     "maxJump": 0.43,
+     "jumps1": 0,
+     "rough": 0.111,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.56,
+     "shimmer": 2.04,
+     "hnr": 23.48
+    },
+    "formants": {
+     "p25": [
+      446,
+      3073
+     ],
+     "p50": [
+      489,
+      3181
+     ],
+     "p80": [
+      542,
+      2652
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.17,
+     "vowelOn": 0.195,
+     "voiceOff": 0.705,
+     "vowelEnd": 0.69,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.73
+    },
+    "shapeOk": false,
+    "shapeWhy": "datar: rentang 2.47 st (<= 1,5)",
+    "audioId": "py-r-y",
+    "path": "py-r-y.mp3",
+    "ok": true,
+    "transcript": "词曲 李宗盛 | x3: 唯一唯一唯一",
+    "check": "sound(x3)+f0",
+    "variant": "bingkai 衣，衣。 -> pertama",
+    "ownerApproved": null,
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 1.103,
+    "voicedSec": 0.729,
+    "vot": 0.0005,
+    "prevoiced": false,
+    "prevoiceMs": 25.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.191,
+     "end": 0.911,
+     "voicedSec": 0.73,
+     "medianHz": 298.0,
+     "points": [
+      0.09,
+      -0.0,
+      0.0,
+      -0.0,
+      0.0,
+      0.0,
+      0.03,
+      0.01,
+      -0.01,
+      0.07,
+      -0.07
+     ],
+     "span": 0.16,
+     "maxJump": 0.15,
+     "jumps1": 0,
+     "rough": 0.057,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 1.05,
+     "shimmer": 1.73,
+     "hnr": 22.74
+    },
+    "formants": {
+     "p25": [
+      550,
+      1910
+     ],
+     "p50": [
+      523,
+      2991
+     ],
+     "p80": [
+      449,
+      3025
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.185,
+     "burst": 0.17,
+     "vowelOn": 0.185,
+     "voiceOff": 0.885,
+     "vowelEnd": 0.86,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 0.49
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.15 st (<= 1,5)",
+    "audioId": "py-r-j",
+    "path": "py-r-j.mp3",
+    "ok": false,
+    "transcript": " | x3: 录音。 || prompt 0b: 五声练习。 | x3: 呼吸。呼吸。呼吸。 || tanpa prompt: 明镜需要您的支持 | x3: 喂喂喂",
+    "check": "none",
+    "variant": "huruf 基, speed 1.0 + metode A (nada 1 didatarkan) + desis tengah vokal dimampatkan",
+    "ownerApproved": "2026-12-02",
+    "round2": null
+   },
+   {
+    "syllables": 1,
+    "voicedRuns": 1,
+    "single": true,
+    "fileSec": 1.025,
+    "voicedSec": 0.649,
+    "vot": 0.0175,
+    "prevoiced": false,
+    "prevoiceMs": 2.0,
+    "click": false,
+    "contour": {
+     "ok": true,
+     "start": 0.193,
+     "end": 0.843,
+     "voicedSec": 0.66,
+     "medianHz": 298.1,
+     "points": [
+      -0.06,
+      0.0,
+      -0.01,
+      -0.0,
+      0.0,
+      0.0,
+      0.01,
+      -0.01,
+      0.0,
+      0.04,
+      -0.01
+     ],
+     "span": 0.12,
+     "maxJump": 0.07,
+     "jumps1": 0,
+     "rough": 0.039,
+     "breaks": 0
+    },
+    "quality": {
+     "jitter": 0.91,
+     "shimmer": 2.07,
+     "hnr": 24.16
+    },
+    "formants": {
+     "p25": [
+      364,
+      1362
+     ],
+     "p50": [
+      490,
+      1086
+     ],
+     "p80": [
+      635,
+      1913
+     ]
+    },
+    "seg": {
+     "soundStart": 0.17,
+     "voiceOn": 0.195,
+     "burst": 0.17,
+     "vowelOn": 0.195,
+     "voiceOff": 0.845,
+     "vowelEnd": 0.58,
+     "murmurSec": 0.0,
+     "prevoiceMs": 0,
+     "fricSec": 0.0,
+     "offglideBark": 2.53
+    },
+    "shapeOk": true,
+    "shapeWhy": "datar: rentang 0.1 st (<= 1,5)",
+    "audioId": "py-r-r",
+    "path": "py-r-r.mp3",
+    "ok": false,
+    "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 咦?咦?咦? || tanpa prompt: 耶 | x3: 耶!耶!耶!",
+    "check": "none",
+    "variant": "fonem 'ㄖ十1.' + metode A (nada 1 didatarkan)",
+    "ownerApproved": "2026-12-02",
+    "round2": null
+   }
+  ]
+ }
+}

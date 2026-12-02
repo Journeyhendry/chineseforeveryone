@@ -1,5 +1,6 @@
 // Bahan bank soal (dipakai scripts/build-question-bank.ts dan scripts/check-data.ts).
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { audioFileMap } from '../src/lib/basics-audio-files.ts'
 import type { AudioItem, BasicsData } from '../src/lib/basics.ts'
 import type { LessonIndex, UnitData } from '../src/lib/lesson-types.ts'
 import type { BankInput } from '../src/lib/question-bank.ts'
@@ -29,7 +30,8 @@ export function loadBankInput(): BankInput {
 
 export function loadBasicsBankInput(): { data: BasicsData; hasAudio: (item: AudioItem) => boolean } {
   const data = read<BasicsData>('data/basics/basics.json')
-  // Sama dengan audioFileMap (src/lib/basics-audio.ts): hanya file yang lolos cek otomatis (`ok: true`) yang diputar.
-  const manifest = existsSync(new URL('public/audio/basics/manifest.json', root)) ? read<{ files: Record<string, { ok?: boolean }> }>('public/audio/basics/manifest.json') : { files: {} }
-  return { data, hasAudio: (item) => manifest.files[item.audioId]?.ok === true }
+  // Sama dengan situs (audioFileMap, src/lib/basics-audio.ts): file yang lolos cek otomatis atau disetujui pemilik.
+  const manifest = existsSync(new URL('public/audio/basics/manifest.json', root)) ? read<unknown>('public/audio/basics/manifest.json') : { files: {} }
+  const files = audioFileMap(manifest)
+  return { data, hasAudio: (item) => files.has(item.audioId) }
 }

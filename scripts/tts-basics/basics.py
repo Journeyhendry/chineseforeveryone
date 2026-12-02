@@ -94,6 +94,8 @@ import make_samples as ms  # noqa: E402  (fungsi format & normalisasi task 4a)
 import tonecheck as tc  # noqa: E402
 import pitch as pm  # noqa: E402
 import shape as sh  # noqa: E402
+import quality as qa  # noqa: E402
+import round2 as r2  # noqa: E402
 
 DATA = ROOT / "data" / "basics" / "basics.json"
 ISSUES = ROOT / "data" / "basics" / "audio-issues.json"
@@ -122,6 +124,20 @@ TEACH_SOURCE_PREFIX = "tn-"
 # kekuatan 0,85 / 0,8 / 1,2.
 READ_VERSION = 5
 TEACH_VERSION = 5
+# Task 0b ronde 2 (scripts/tts-basics/round2.py): 12 contoh nada baru `tn3-*` (妈麻马骂 八拔把爸 衣姨椅意) dan bunyi huruf z
+# baru `py-r2-z`. File ronde 1 (`tn2-*`, `py-r-*`) dan yang lebih lama tidak disentuh.
+R2_TONE_PREFIX = "tn3-"
+R2_READ_PREFIX = "py-r2-"
+R2_PREFIXES = (R2_TONE_PREFIX, R2_READ_PREFIX)
+# 2: cek panjang contoh nada (round2.TONE_VOICED; versi 1 memilih 八 0,17 s, 爸 0,19 s, 骂 0,22 s) dan urutan kandidat
+#    mengutamakan vokal yang lebih dekat rekaman asli (i: F1 paling rendah = i lebih sempit, bukan "ie/ye").
+R2_VERSION = 2
+# 2: cek "vokal ~ asli" dilewati bila formant rekaman asli tidak andal (versi 1 menggagalkan 马 dan 椅 karena itu).
+R2_CHECK_VERSION = 2
+ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES
+# Disetujui telinga pemilik walau Whisper gagal (hasil dengar samples-tone.html bagian 5, 2026-12-02): situs memutar
+# file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
+OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02"}
 READ_COMPATIBLE = {2, 3, 4}
 TEACH_COMPATIBLE = {1, 2, 3, 4}
 # Huruf lain bernada 1 (dipakai hanya bila G2P misaki-nya = fonem target).
@@ -520,7 +536,15 @@ def main():
 
     def mode(it):
         aid = it["audioId"]
-        if aid.startswith((READ_PREFIX, TEACH_PREFIX)):
+        if aid.startswith(R2_PREFIXES):
+            f = old_files.get(aid)
+            # File gagal yang dibuat sebelum aturan cek R2_CHECK_VERSION dibuat ulang; yang lolos (atau gagal dengan aturan
+            # yang sama) dipakai lagi.
+            if (not args.force and same_text(it) and f.get("shapeVersion") == R2_VERSION
+                    and (f.get("ok") or f.get("r2Check") == R2_CHECK_VERSION)):
+                return "keep"
+            return "round2"
+        if aid.startswith(ZB_PREFIXES):
             f = old_files.get(aid)
             reading = aid.startswith(READ_PREFIX)
             want = READ_VERSION if reading else TEACH_VERSION
@@ -550,8 +574,8 @@ def main():
         return finalize(args, items, voice, old, merge_parts(Path(args.merge), out, items, old_files))
     # Item 0b dibagi rata ke shard menurut urutannya sendiri (bila ikut urutan semua item, bunyi huruf yang selalu
     # berada di indeks ganjil hanya jatuh ke separuh shard); item lama tetap di shard yang sama seperti sebelumnya.
-    zb = [it for it in items if it["audioId"].startswith((READ_PREFIX, TEACH_PREFIX))]
-    rest = [it for it in items if not it["audioId"].startswith((READ_PREFIX, TEACH_PREFIX))]
+    zb = [it for it in items if it["audioId"].startswith(ZB_PREFIXES)]
+    rest = [it for it in items if not it["audioId"].startswith(ZB_PREFIXES)]
     mine = ({it["audioId"] for k, it in enumerate(rest) if k % args.shards == args.shard}
             | {it["audioId"] for k, it in enumerate(zb) if k % args.shards == args.shard})
     modes = {it["audioId"]: (mode(it) if it["audioId"] in mine else "other") for it in items}
@@ -561,11 +585,11 @@ def main():
     for it in items:
         aid = it["audioId"]
         if (modes[aid] not in ("keep", "checkonly", "extend") or old_files[aid].get("ok")
-                or aid.startswith((READ_PREFIX, TEACH_PREFIX))):
+                or aid.startswith(ZB_PREFIXES)):
             continue
         for other in items:
             o = old_files.get(other["audioId"])
-            if other["audioId"].startswith((READ_PREFIX, TEACH_PREFIX)):
+            if other["audioId"].startswith(ZB_PREFIXES):
                 continue
             if (other["audioId"] != aid and o and o.get("ok")
                     and (o.get("checkVersion") == CHECK_VERSION or o.get("checkVersion") in COMPATIBLE_CHECKS)
@@ -578,7 +602,7 @@ def main():
         log(f"[basics] salin file lolos dari item kembar: {twins}")
     n_re = sum(m in ("recheck", "checkonly", "twin", "extend") for m in modes.values())
     n_pitch = sum(m == "pitch" for m in modes.values())
-    n_0b = sum(m in ("reading", "teach") for m in modes.values())
+    n_0b = sum(m in ("reading", "teach", "round2") for m in modes.values())
     n_mine = len(mine)
     log(f"[basics] shard {args.shard}/{args.shards}: {n_mine} item: {n_keep} tetap, {n_re} dicek ulang, "
         f"{n_pitch} diluruskan nadanya (metode A), {n_0b} task 0b, {n_mine - n_keep - n_re - n_pitch - n_0b} dibuat")
@@ -595,12 +619,12 @@ def main():
         singles = [out / old_files[it["audioId"]]["path"] for it in items
                    if len(HAN.findall(it["hanzi"])) == 1 and same_text(it)
                    and not old_files[it["audioId"]].get("pitchSource")
-                   and not it["audioId"].startswith((READ_PREFIX, TEACH_PREFIX))]
+                   and not it["audioId"].startswith(ZB_PREFIXES)]
         checker.set_speaker_ref(singles)
         # Task 0b: rentang penutur untuk cek nada dipatok ke angka manifest (bila ada), supaya hasil cek item baru
         # tidak bergeser karena file lama pernah disetel ulang (4c) setelah rentang itu dihitung.
         pinned = (old or {}).get("toneCheck", {}).get("refSemitones")
-        if pinned and any(m in ("reading", "teach") for m in modes.values()):
+        if pinned and any(m in ("reading", "teach", "round2") for m in modes.values()):
             checker.ref = (float(pinned[0]), float(pinned[1]))
             log(f"[f0] rentang penutur dipatok ke manifest: {pinned}")
 
@@ -621,6 +645,21 @@ def main():
             traceback.print_exc()
             log(f"[pitch] audio-cmn tidak bisa dipakai ({type(e).__name__}: {e}); semua memakai kontur baku")
             pitch_ref = {**pm.AUDIO_CMN, "commit": None, "error": f"{type(e).__name__}: {e}"}
+
+    # Ronde 2: rekaman asli audio-cmn suku kata yang sama hanya untuk patokan ukur (formant vokal), tidak di-commit.
+    cmn_refs: dict[str, dict] = {}
+    r2_items = [it for it in items if modes[it["audioId"]] == "round2"]
+    if r2_items:
+        try:
+            cmn = pm.AudioCmn(pm.cache_dir(), log=log)
+            keys = sorted({pm.syllable_key(it["pinyin"]) for it in r2_items} - {None})
+            for k, p in cmn.fetch(keys).items():
+                v = r2.vowel_of(next(it["pinyin"] for it in r2_items if pm.syllable_key(it["pinyin"]) == k))
+                cmn_refs[k] = qa.analyse(sh.load_mono(p), vowel=v)
+            log(f"[r2] audio-cmn (patokan ukur): {sorted(cmn_refs)}")
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            log(f"[r2] audio-cmn tidak bisa dipakai ({type(e).__name__}: {e}); cek vokal dilewati")
 
     def entry(res: dict, mp3_rel: str, attempts: int, variant: str, it: dict) -> dict:
         return {
@@ -667,6 +706,19 @@ def main():
                 files[aid] = entry(res, rel, old_files[aid]["attempts"], f"copy of {src}", it)
                 continue
             m = "extend" if old_files[aid].get("attempts", 0) < MAX_ATTEMPTS else "checkonly"
+        if m == "round2":
+            tmp.mkdir(parents=True, exist_ok=True)
+            ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
+            try:
+                e = make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log_res)
+            except Exception as ex:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[r2] {aid} gagal: {type(ex).__name__}: {ex}")
+                e = None
+            if e is not None:
+                files[aid] = e
+            log(f"[basics] {aid}: {time.monotonic() - started:.1f}s")
+            continue
         if m in ("reading", "teach"):
             tmp.mkdir(parents=True, exist_ok=True)
             try:
@@ -886,7 +938,7 @@ def reading_bases(tts, it: dict, out: Path | None = None, old_files: dict | None
     bases.append((f"fonem '{ps}.'", lambda w: tts().synth_ps(f"{ps}.", 1.0, w)))
     # File P3 lama yang sudah lolos dengan suku kata + nada yang sama (mis. 哥 gē, 衣 yī), satu suku kata saja.
     for oid, f in sorted((old_files or {}).items()):
-        if (oid.startswith((READ_PREFIX, TEACH_PREFIX)) or not f.get("ok") or f.get("pinyin") != py
+        if (oid.startswith(ZB_PREFIXES) or not f.get("ok") or f.get("pinyin") != py
                 or len(HAN.findall(f.get("hanzi", ""))) != 1 or not (out / f["path"]).exists()):
             continue
         try:
@@ -1034,7 +1086,7 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
     # Dasar: file tn-* itu sendiri, lalu file P3 lama lain yang lolos dengan huruf tunggal berbunyi + bernada sama.
     sources = [(src_id, x0)]
     for oid, f in sorted(old_files.items()):
-        if (oid == src_id or oid.startswith((READ_PREFIX, TEACH_PREFIX)) or not f.get("ok")
+        if (oid == src_id or oid.startswith(ZB_PREFIXES) or not f.get("ok")
                 or f.get("pinyin") != it["pinyin"] or len(HAN.findall(f.get("hanzi", ""))) != 1
                 or not (out / f["path"]).exists()):
             continue
@@ -1079,6 +1131,166 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
                   "before": before, "after": best["after"], "shapeOk": best["checks"]["shape"], "why": best["why"]},
     })
     return e
+
+
+# --------------------------------------------------------------------------
+# Task 0b ronde 2 (round2.py): tn3-* dan py-r2-z
+# --------------------------------------------------------------------------
+
+R2_MAX_WHISPER = 12  # kandidat paling banyak yang dicek Whisper per item (urut skor ukuran objektif)
+
+
+def r2_bases(it: dict, out: Path, tmp: Path, tts, old_files: dict) -> list[tuple[str, Path]]:
+    """Dasar P3 ronde 2 (mp3 ternormal): file P3 lama yang lolos dengan suku kata + nada sama (tn-* dulu), lalu
+    sintesis baru: huruf apa adanya, bingkai "X，X。" -> pertama, fonem misaki bernada (speed 1,0 dan 0,9),
+    bingkai "X，X，X。" -> tengah, teks + "。" speed 0,85. Untuk z: dasar bunyi huruf ronde 1 (reading_bases)."""
+    aid, py = it["audioId"], it["pinyin"]
+    found: list[tuple[str, Path]] = []
+    if aid.startswith(R2_READ_PREFIX):
+        r1 = {**it, "audioId": READ_PREFIX + aid[len(R2_READ_PREFIX):]}
+        makers = reading_bases(tts, r1, out, old_files)
+    else:
+        src_id = TEACH_SOURCE_PREFIX + aid[len(R2_TONE_PREFIX):]
+        olds = sorted(((oid, f) for oid, f in old_files.items()
+                       if not oid.startswith(ZB_PREFIXES) and f.get("ok") and f.get("pinyin") == py
+                       and len(HAN.findall(f.get("hanzi", ""))) == 1 and (out / f["path"]).exists()),
+                      key=lambda kv: (kv[0] != src_id, kv[0]))
+        for oid, f in olds:
+            found.append((f"file lama {oid} ({f['hanzi']})", out / f["path"]))
+        ps = sh.misaki_phonemes(py)
+        makers = [
+            ("huruf, speed 1.0", lambda w: make_raw(tts(), it, 1, w)),
+            ("bingkai X，X。 -> pertama", lambda w: make_raw(tts(), it, 4, w)),
+            (f"fonem {ps}, speed 1.0", lambda w: tts().synth_ps(ps, 1.0, w)),
+            (f"fonem {ps}, speed 0.9", lambda w: tts().synth_ps(ps, 0.9, w)),
+            ("bingkai X，X，X。 -> tengah", lambda w: make_raw(tts(), it, 2, w)),
+            ("teks + 。, speed 0.85", lambda w: make_raw(tts(), it, 3, w)),
+        ]
+    for n, (label, make) in enumerate(makers, start=1):
+        if label.startswith("file lama"):
+            continue  # reading_bases: file lama disalin lewat ffmpeg (tetap dipakai di bawah)
+        raw, mp3 = tmp / f"r2base{n}.wav", tmp / f"r2base{n}.mp3"
+        try:
+            make(raw)
+            ms.normalize(raw, mp3, tmp)
+            found.append((label, mp3))
+        except Exception as e:  # noqa: BLE001
+            log(f"[r2] {aid} dasar {label} gagal: {type(e).__name__}: {e}")
+    if aid.startswith(R2_READ_PREFIX):
+        for oid, f in sorted(old_files.items()):
+            if (not oid.startswith(ZB_PREFIXES) and f.get("ok") and f.get("pinyin") == py
+                    and len(HAN.findall(f.get("hanzi", ""))) == 1 and (out / f["path"]).exists()):
+                found.append((f"file lama {oid} ({f['hanzi']})", out / f["path"]))
+    return found
+
+
+def r2_measure(x, vowel: str, initial: str) -> dict:
+    a = qa.analyse(x, vowel=vowel)
+    try:
+        a["seg"] = r2.segment(x, initial, vowel)
+    except Exception as e:  # noqa: BLE001
+        a["seg"] = {"error": str(e)}
+    return a
+
+
+def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log_res) -> dict | None:
+    """Satu file ronde 2. Tiap dasar: bersihkan (round2.clean), setel (contoh nada: kontur halus round2.retune dengan
+    kekuatan 1,0 / 0,9 / 0,8 / 1,1; z: regang vokal setelah desis + nada 1 datar bila perlu), ukur objektif dulu, lalu
+    Whisper hanya untuk kandidat terbaik (paling banyak R2_MAX_WHISPER). Dipakai kandidat pertama yang lolos semua;
+    bila tidak ada, yang terbaik disimpan dengan ok: false (alasan dicatat)."""
+    aid, py = it["audioId"], it["pinyin"]
+    reading = aid.startswith(R2_READ_PREFIX)
+    ini, _, _ = sh.split_pinyin(py)
+    vowel = r2.vowel_of(py)
+    tone = target_tone(py)
+    key = pm.syllable_key(py)
+    cmn = cmn_refs.get(key)
+    flat_st = checker.ref[1] - 0.5
+    cands = []
+    for label, path in r2_bases(it, out, tmp, tts, old_files):
+        try:
+            x = sh.load_mono(path)
+            base = r2_measure(x, vowel, ini)
+            y, cinfo = r2.clean(x, ini, vowel)
+        except Exception as e:  # noqa: BLE001
+            log(f"[r2] {aid} {label}: tidak bisa dibersihkan ({type(e).__name__}: {e})")
+            continue
+        variants = ((None, False), (None, True)) if reading else tuple((k, None) for k in r2.STRENGTHS + (1.1,))
+        for strength, flat in variants:
+            tag = f"{len(cands)}"
+            wav, mp3 = tmp / f"c{tag}.wav", tmp / f"c{tag}.mp3"
+            try:
+                if reading:
+                    z, info = sh.stretch_vowel(y, sh.SR, ini, sh.target_sec(ini), flat_st if flat else None)
+                else:
+                    z, info = r2.retune(y, ini, vowel, tone, ref, strength)
+                sh.write_wav(wav, z)
+                ms.normalize(wav, mp3, tmp)
+                zz = sh.load_mono(mp3)
+                a = r2_measure(zz, vowel, ini)
+            except Exception as e:  # noqa: BLE001
+                log(f"[r2] {aid} {label} {strength or flat}: gagal ({type(e).__name__}: {e})")
+                continue
+            checks = r2.natural_checks(a, base, ini)
+            if reading:
+                mm = sh.measure(zz)
+                checks.update({"duration": sh.duration_ok(ini, mm["voicedSec"]),
+                               "affricate": r2.Z_FRIC[0] <= (mm.get("vot") or 0) <= r2.Z_FRIC[1]})
+                shape_why = f"VOT/desis {round(1000 * (mm.get('vot') or 0))} ms, bersuara {mm.get('voicedSec')} s"
+                a["measure"] = mm
+            else:
+                shape_ok, shape_why, _ = r2.tone_shape_ok(tone, sh.contour_st(zz))
+                checks["shape"] = shape_ok
+                checks["duration"] = r2.tone_duration_ok(a.get("voicedSec"))
+            if cmn and cmn.get("formants") and a.get("formants") and base.get("formants"):
+                dn = qa.formant_distance(a["formants"], cmn["formants"])
+                db = qa.formant_distance(base["formants"], cmn["formants"])
+                a["cmnBark"], base["cmnBark"] = dn, db
+                # Rekaman asli yang formant-nya tidak andal (serak/lemah: ma3 F1 ~1400 Hz, yi3 F1 ~2900 Hz) tidak bisa jadi
+                # patokan: cek vokal dilewati (bukan dianggap gagal).
+                if qa.formant_distance(cmn["formants"], cmn["formants"]) is not None:
+                    checks["vowel"] = dn is not None and db is not None and dn <= db + 0.3
+            objective = sum(bool(v) for v in checks.values())
+            hnr = (a.get("quality") or {}).get("hnr") or 0
+            cands.append({"label": label, "strength": strength, "flat": flat, "mp3": mp3, "a": a, "base": base,
+                          "clean": cinfo, "info": info, "checks": checks, "why": shape_why,
+                          "rank": (objective, r2.vowel_rank(vowel, a, cmn), -abs((strength or 1.0) - 1.0), hnr)})
+            log(f"[r2] {aid} {label} {'datar' if flat else strength}: {checks} {shape_why} HNR {hnr} "
+                f"seg {a.get('seg')}")
+    if not cands:
+        log(f"[r2] {aid}: tidak ada kandidat")
+        return None
+    cands.sort(key=lambda c: c["rank"], reverse=True)
+    best = None
+    for c in cands[:R2_MAX_WHISPER]:
+        res = check0b(checker, c["mp3"], it, tmp)
+        c["res"] = res
+        c["checks"]["whisper"] = bool(res["ok"]) if not reading else bool(res["sound"])
+        if reading:
+            c["checks"]["tone1"] = res["toneDetected"] == 1
+        log_res(aid, it, f"r2 {c['label']} {c['strength'] or ('datar' if c['flat'] else '')}", res)
+        score = (all(c["checks"].values()), sum(bool(v) for v in c["checks"].values()), c["rank"])
+        if best is None or score > best[0]:
+            best = (score, c)
+        if all(c["checks"].values()):
+            break
+    c = best[1]
+    rel = f"{aid}.mp3"
+    (out / rel).write_bytes(c["mp3"].read_bytes())
+    ok = all(c["checks"].values())
+    failed = [k for k, v in c["checks"].items() if not v]
+    variant = f"ronde 2: {c['label']}, " + (("nada 1 didatarkan" if c["flat"] else "nada asli") if reading
+                                            else f"kontur halus x{c['strength']}")
+    e = entry(c["res"], rel, len(cands), variant, it)
+    e.update({
+        "ok": ok, "shapeVersion": R2_VERSION, "r2Check": R2_CHECK_VERSION, "pitchSource": "teach2" if not reading else ("standard" if c["flat"] else None),
+        "reason": None if ok else ("; ".join([c["res"]["reason"] or ""] + [f"cek ronde 2 gagal: {', '.join(failed)}"])).strip("; "),
+        "round2": {"base": c["label"], "strength": c["strength"], "flat": c["flat"], "checks": c["checks"], "why": c["why"],
+                   "clean": c["clean"], "after": c["a"], "baseMeasure": c["base"],
+                   "cmn": {"key": key, "measure": cmn} if cmn else None, "candidates": len(cands)},
+    })
+    log(f"[r2] {aid}: dipilih {variant} ({'LOLOS' if ok else 'gagal: ' + ', '.join(failed)})")
+    return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
 def merge_parts(part_dir: Path, out: Path, items: list[dict], old_files: dict):
@@ -1134,6 +1346,9 @@ def finalize(args, items, voice, old, result):
         if p.name not in keep:
             p.unlink()
 
+    for aid, day in OWNER_APPROVED.items():  # persetujuan telinga pemilik (lihat OWNER_APPROVED)
+        if aid in files:
+            files[aid] = {**files[aid], "ownerApproved": day}
     passed = sum(1 for f in files.values() if f["ok"])
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     unchanged = (old is not None and old.get("files") == files and old.get("scriptVersion") == SCRIPT_VERSION

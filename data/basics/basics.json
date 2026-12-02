@@ -1157,7 +1157,7 @@
             "hanzi": "妈",
             "pinyin": "mā",
             "teach": {
-              "audioId": "tn2-ma1",
+              "audioId": "tn3-ma1",
               "hanzi": "妈",
               "pinyin": "mā"
             },
@@ -1171,7 +1171,7 @@
             "hanzi": "麻",
             "pinyin": "má",
             "teach": {
-              "audioId": "tn2-ma2",
+              "audioId": "tn3-ma2",
               "hanzi": "麻",
               "pinyin": "má"
             },
@@ -1185,7 +1185,7 @@
             "hanzi": "马",
             "pinyin": "mǎ",
             "teach": {
-              "audioId": "tn2-ma3",
+              "audioId": "tn3-ma3",
               "hanzi": "马",
               "pinyin": "mǎ"
             },
@@ -1199,7 +1199,7 @@
             "hanzi": "骂",
             "pinyin": "mà",
             "teach": {
-              "audioId": "tn2-ma4",
+              "audioId": "tn3-ma4",
               "hanzi": "骂",
               "pinyin": "mà"
             },
@@ -1218,7 +1218,7 @@
             "hanzi": "八",
             "pinyin": "bā",
             "teach": {
-              "audioId": "tn2-ba1",
+              "audioId": "tn3-ba1",
               "hanzi": "八",
               "pinyin": "bā"
             },
@@ -1232,7 +1232,7 @@
             "hanzi": "拔",
             "pinyin": "bá",
             "teach": {
-              "audioId": "tn2-ba2",
+              "audioId": "tn3-ba2",
               "hanzi": "拔",
               "pinyin": "bá"
             },
@@ -1246,7 +1246,7 @@
             "hanzi": "把",
             "pinyin": "bǎ",
             "teach": {
-              "audioId": "tn2-ba3",
+              "audioId": "tn3-ba3",
               "hanzi": "把",
               "pinyin": "bǎ"
             },
@@ -1260,7 +1260,7 @@
             "hanzi": "爸",
             "pinyin": "bà",
             "teach": {
-              "audioId": "tn2-ba4",
+              "audioId": "tn3-ba4",
               "hanzi": "爸",
               "pinyin": "bà"
             },
@@ -1279,7 +1279,7 @@
             "hanzi": "衣",
             "pinyin": "yī",
             "teach": {
-              "audioId": "tn2-yi1",
+              "audioId": "tn3-yi1",
               "hanzi": "衣",
               "pinyin": "yī"
             },
@@ -1293,7 +1293,7 @@
             "hanzi": "姨",
             "pinyin": "yí",
             "teach": {
-              "audioId": "tn2-yi2",
+              "audioId": "tn3-yi2",
               "hanzi": "姨",
               "pinyin": "yí"
             },
@@ -1307,7 +1307,7 @@
             "hanzi": "椅",
             "pinyin": "yǐ",
             "teach": {
-              "audioId": "tn2-yi3",
+              "audioId": "tn3-yi3",
               "hanzi": "椅",
               "pinyin": "yǐ"
             },
@@ -1321,7 +1321,7 @@
             "hanzi": "意",
             "pinyin": "yì",
             "teach": {
-              "audioId": "tn2-yi4",
+              "audioId": "tn3-yi4",
               "hanzi": "意",
               "pinyin": "yì"
             },
@@ -3082,81 +3082,129 @@
   },
   "review": {
     "note": {
-      "id": "Kandidat uji dengar task 0b ronde 2 (samples-tone.html bagian 6). Belum diputar situs sampai pemilik memilih.",
-      "en": "Task 0b round 2 listening-test candidates (samples-tone.html section 6). Not played on the site until the owner chooses."
+      "id": "Catatan: 12 contoh nada ronde 2 (samples-tone.html bagian 6) dipilih pemilik 2026-12-02 dan dipasang sebagai teach.audioId tn3-* di tones.sets. round1 = file ronde 1 (tn2-*) yang masih dirujuk halaman dengar samples-tone.html; jangan dihapus.",
+      "en": "Note: the 12 round-2 tone examples (samples-tone.html section 6) were chosen by the owner on 2026-12-02 and are wired in as teach.audioId tn3-* in tones.sets. round1 = the round-1 files (tn2-*) still used by the listening page samples-tone.html; keep them."
     },
     "round2": [
       {
-        "audioId": "tn3-ma1",
+        "chosen": "tn3-ma1",
         "hanzi": "妈",
         "pinyin": "mā",
-        "replaces": "tn2-ma1"
+        "round1": {
+          "audioId": "tn2-ma1",
+          "hanzi": "妈",
+          "pinyin": "mā"
+        }
       },
       {
-        "audioId": "tn3-ma2",
+        "chosen": "tn3-ma2",
         "hanzi": "麻",
         "pinyin": "má",
-        "replaces": "tn2-ma2"
+        "round1": {
+          "audioId": "tn2-ma2",
+          "hanzi": "麻",
+          "pinyin": "má"
+        }
       },
       {
-        "audioId": "tn3-ma3",
+        "chosen": "tn3-ma3",
         "hanzi": "马",
         "pinyin": "mǎ",
-        "replaces": "tn2-ma3"
+        "round1": {
+          "audioId": "tn2-ma3",
+          "hanzi": "马",
+          "pinyin": "mǎ"
+        }
       },
       {
-        "audioId": "tn3-ma4",
+        "chosen": "tn3-ma4",
         "hanzi": "骂",
         "pinyin": "mà",
-        "replaces": "tn2-ma4"
+        "round1": {
+          "audioId": "tn2-ma4",
+          "hanzi": "骂",
+          "pinyin": "mà"
+        }
       },
       {
-        "audioId": "tn3-ba1",
+        "chosen": "tn3-ba1",
         "hanzi": "八",
         "pinyin": "bā",
-        "replaces": "tn2-ba1"
+        "round1": {
+          "audioId": "tn2-ba1",
+          "hanzi": "八",
+          "pinyin": "bā"
+        }
       },
       {
-        "audioId": "tn3-ba2",
+        "chosen": "tn3-ba2",
         "hanzi": "拔",
         "pinyin": "bá",
-        "replaces": "tn2-ba2"
+        "round1": {
+          "audioId": "tn2-ba2",
+          "hanzi": "拔",
+          "pinyin": "bá"
+        }
       },
       {
-        "audioId": "tn3-ba3",
+        "chosen": "tn3-ba3",
         "hanzi": "把",
         "pinyin": "bǎ",
-        "replaces": "tn2-ba3"
+        "round1": {
+          "audioId": "tn2-ba3",
+          "hanzi": "把",
+          "pinyin": "bǎ"
+        }
       },
       {
-        "audioId": "tn3-ba4",
+        "chosen": "tn3-ba4",
         "hanzi": "爸",
         "pinyin": "bà",
-        "replaces": "tn2-ba4"
+        "round1": {
+          "audioId": "tn2-ba4",
+          "hanzi": "爸",
+          "pinyin": "bà"
+        }
       },
       {
-        "audioId": "tn3-yi1",
+        "chosen": "tn3-yi1",
         "hanzi": "衣",
         "pinyin": "yī",
-        "replaces": "tn2-yi1"
+        "round1": {
+          "audioId": "tn2-yi1",
+          "hanzi": "衣",
+          "pinyin": "yī"
+        }
       },
       {
-        "audioId": "tn3-yi2",
+        "chosen": "tn3-yi2",
         "hanzi": "姨",
         "pinyin": "yí",
-        "replaces": "tn2-yi2"
+        "round1": {
+          "audioId": "tn2-yi2",
+          "hanzi": "姨",
+          "pinyin": "yí"
+        }
       },
       {
-        "audioId": "tn3-yi3",
+        "chosen": "tn3-yi3",
         "hanzi": "椅",
         "pinyin": "yǐ",
-        "replaces": "tn2-yi3"
+        "round1": {
+          "audioId": "tn2-yi3",
+          "hanzi": "椅",
+          "pinyin": "yǐ"
+        }
       },
       {
-        "audioId": "tn3-yi4",
+        "chosen": "tn3-yi4",
         "hanzi": "意",
         "pinyin": "yì",
-        "replaces": "tn2-yi4"
+        "round1": {
+          "audioId": "tn2-yi4",
+          "hanzi": "意",
+          "pinyin": "yì"
+        }
       },
       {
         "audioId": "py-r2-z",

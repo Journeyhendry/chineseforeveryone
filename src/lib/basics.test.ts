@@ -6,6 +6,7 @@ import words from '../../data/hsk1/words.json'
 import fontChars from '../assets/fonts/lxgw-wenkai-chars.json'
 import { audioItems, basicsChars, BASICS_PARTS, changedSyllables, initialSequence, isBasicsPart, nextPart, readingGapMs, READING_GAP_MS, teachItem, type BasicsData } from './basics'
 import { normalizeNumbered, splitSyllables, syllableTone, toNumbered } from './pinyin'
+import { playable } from './basics-audio-files'
 
 const data = raw as unknown as BasicsData
 const root = new URL('../../', import.meta.url)
@@ -272,15 +273,30 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
     expect(readingGapMs(0.6)).toBe(2500)
     expect(readingGapMs(0.75)).toBe(2000)
     const ma3 = data.tones.sets[0].items[2]
-    expect(teachItem(ma3, () => true).audioId).toBe('tn2-ma3')
+    expect(teachItem(ma3, () => true).audioId).toBe('tn3-ma3')
     expect(teachItem(ma3, (i) => i.audioId.startsWith('tn-')).audioId).toBe('tn-ma3')
   })
-  it('contoh nada punya versi mengajar tn2-* dengan huruf dan pinyin yang sama', () => {
+  it('contoh nada punya versi mengajar dengan huruf dan pinyin yang sama (ma/ba/yi tn3-*, tang tn2-*)', () => {
     for (const set of data.tones.sets)
       for (const it of set.items) {
-        expect(it.teach, it.audioId).toEqual({ audioId: it.audioId.replace(/^tn-/, 'tn2-'), hanzi: it.hanzi, pinyin: it.pinyin })
+        const prefix = /^tn-(ma|ba|yi)/.test(it.audioId) ? 'tn3-' : 'tn2-'
+        expect(it.teach, it.audioId).toEqual({ audioId: it.audioId.replace(/^tn-/, prefix), hanzi: it.hanzi, pinyin: it.pinyin })
       }
   })
+  it.skipIf(!existsSync(new URL('public/audio/basics/manifest.json', root)))(
+    'semua audioId teach di basics.json ada di manifest dan boleh diputar',
+    () => {
+      const manifest = JSON.parse(readFileSync(new URL('public/audio/basics/manifest.json', root), 'utf8')) as {
+        files: Record<string, { ok?: unknown; ownerApproved?: unknown }>
+      }
+      const ids = data.tones.sets.flatMap((s) => s.items.flatMap((it) => (it.teach ? [it.teach.audioId] : [])))
+      expect(ids.length).toBe(16)
+      for (const id of ids) {
+        expect(manifest.files[id], id).toBeDefined()
+        expect(playable(manifest.files[id]), id).toBe(true)
+      }
+    },
+  )
 })
 
 describe('basics · huruf, coretan, font', () => {
@@ -320,6 +336,20 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
       if (!f.ok) expect(listed.has(i.audioId), i.audioId).toBe(true)
     }
     expect(manifest.whisper.total).toBe(items.length)
+  })
+})
+
+describe('halaman dengar public/samples-tone.html', () => {
+  it.skipIf(!existsSync(new URL('public/audio/basics/manifest.json', root)))('semua file audio yang dirujuk ada di manifest dan di disk', () => {
+    const manifest = JSON.parse(readFileSync(new URL('public/audio/basics/manifest.json', root), 'utf8')) as { files: Record<string, { path: string }> }
+    const paths = new Set(Object.values(manifest.files).map((f) => f.path))
+    const html = readFileSync(new URL('public/samples-tone.html', root), 'utf8')
+    const refs = [...new Set([...html.matchAll(/audio\/basics\/([A-Za-z0-9._-]+\.mp3)/g)].map((m) => m[1]))]
+    expect(refs.length).toBeGreaterThan(100)
+    for (const r of refs) {
+      expect(paths.has(r), r).toBe(true)
+      expect(existsSync(new URL(`public/audio/basics/${r}`, root)), r).toBe(true)
+    }
   })
 })
 

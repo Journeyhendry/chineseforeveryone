@@ -17,6 +17,7 @@ Ide baru dari pemilik dicatat di sini. Sesi kerja **tidak** mengerjakan ide dari
 - Tampilan khusus HP dan latihan menulis huruf dengan jari.
 - HSK 2 dan seterusnya.
 - Relawan penutur asli untuk memeriksa materi.
+- **Alat kerja (diminta pemilik 2026-12-02, dicatat, belum dikerjakan):** (1) cari skill terbaik untuk proyek ini; (2) buat agen khusus proyek (perencana, pemeriksa suara, penggambar adegan, dll.); (3) pemilik tidak bisa memasukkan sesi obrolan ini ke Project — cari penyebabnya.
 - **Pelajaran kecil + ujian unit (versi campur, usul pemilik 2026-11-25; dikerjakan SETELAH semua task selesai, hanya bila pemilik bilang "buat task 11")**
   - Satu unit dipecah 4–5 pelajaran kecil (±4 kata, ±5 menit). Isi: kenalan kata, latihan campur (tebak gambar, dengar-pilih, pasang, tulis huruf, susun kalimat, mini dialog), soal salah muncul lagi di akhir, bintang 1–3.
   - Pelajaran terbuka berurutan → ujian unit (soal DIACAK dari bank soal, beda tiap ujian) → lulus 80% buka unit berikut. Belum lulus → lihat yang salah → belajar lagi → ujian ulang. 100% → unit emas.

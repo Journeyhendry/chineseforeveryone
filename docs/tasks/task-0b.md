@@ -65,3 +65,64 @@ angka tanpa perubahan nada (一百 ditulis yī bǎi di video — situs kita teta
 - npm ci, typecheck, lint, build, test, `check:data` lolos; cek browser 375/1920 px, axe 0.
 - Status setelah selesai: "menunggu telinga pemilik" (Butuh pemilik: dengarkan bagian Tahap 0b).
 - Task 10 (rilis v1.0.0) menunggu task ini juga.
+
+---
+
+## Ronde 2 (permintaan pemilik 2026-12-02)
+
+Hasil dengar pemilik (samples-tone.html bagian 5, 2026-12-02):
+- Bunyi huruf: 22/23 "baru lebih baik" (b p m f d t n l g k h **j** q x zh ch sh **r** c s y w). **z dikosongkan** = aneh / belum pas.
+- Contoh nada: hanya 汤 糖 躺 烫 (tāng táng tǎng tàng) "baru". **12 dikosongkan** = aneh / belum pas:
+  妈 麻 马 骂, 八 拔 把 爸, 衣 姨 椅 意 (versi lama juga tidak dipilih).
+- Pemilik: "check kembali" yang belum pas terhadap video; rujukan tambahan menyusul dari pemilik.
+Cakupan (dipilih pemilik): **hanya yang belum pas** (z + 12 contoh nada). Yang sudah disetujui tidak disentuh.
+
+Model: Opus. Cabang: `task-0b2` (dari main). Jalur suara tetap jalur 4c/tts-basics (`scripts/tts-basics`,
+`basics-audio.yml`), tanpa jalur kedua. Suara tetap P3, rekaman asli hanya sebagai patokan ukur.
+
+### Petunjuk dari alat ukur (dugaan, harus dibuktikan dengan angka)
+Lihat transkrip Whisper di `task-0b-hasil.md`:
+- seri 八 拔 把 爸: Whisper mendengar "嘣吧 / 嗯吧 / Bub" = ada bunyi tambahan sebelum b → kemungkinan **dengung
+  (getaran) sebelum letupan b** seperti `py-i-b` lama, atau suku kata ganda. Bunyi huruf b (`py-r-b`, lolos di telinga
+  pemilik) bersih — bandingkan.
+- seri 衣 姨 椅 意: Whisper mendengar "耶 (yē)" dan mengarang teks → **vokal i kemungkinan terdengar seperti "ie/ye"**
+  atau kualitas suara rusak setelah penyetelan nada besar. `py-r-y` (yī, lolos) bisa jadi pembanding vokal.
+- seri 妈 麻 马 骂: 麻 terdengar "妈妈" (dua suku kata?), 骂 "Mario/玛丽" → kemungkinan suku kata terpecah/ganda,
+  atau naik-turun nada yang terlalu besar/kaku terdengar seperti mesin.
+- seri 汤 (lolos) dipakai sebagai contoh "yang benar": cari apa yang beda (dasar file P3, kekuatan penyetelan, panjang).
+- z (zī): Whisper selalu gagal ("叮咚", "音乐"); cek desis z (harus "ts" tanpa hembusan, desis pendek lalu vokal ɿ),
+  vokal, dan dengung.
+
+### Yang dikerjakan
+1. **Diagnosa dulu, per file, dengan angka** (sebelum membuat ulang): untuk 13 file (`py-r-z`, 12 `tn2-*`) dan
+   pembandingnya (`tn2-tang*`, `py-r-b`, `py-r-y`, `py-r-zh`, `py-r-c`, `py-r-s`, file lama `tn-*`, `py-i-z`), ukur:
+   jumlah suku kata (puncak energi), getaran sebelum letupan, panjang, kontur nada (st, titik demi titik),
+   kehalusan kontur (lompatan F0 antar bingkai, retak/patah), formant vokal F1/F2 dibanding rekaman asli audio-cmn
+   suku kata yang sama (ma1–4, ba1–4, yi1–4, zi1; sudah dipakai metode A), jitter/shimmer/HNR sebelum vs sesudah
+   penyetelan (tanda suara "mesin"/kasar). Tulis temuan di `docs/tasks/task-0b2-hasil.md`.
+2. **Buat ulang** 13 file itu dengan **audioId baru** (mis. `tn3-*`, `py-r2-z`); file `py-i-*`, `py-r-*`, `tn-*`,
+   `tn2-*` tidak ditimpa. Cara yang boleh dicoba (pilih berdasar diagnosa): dasar P3 lain (huruf/fonem/bingkai lain
+   yang bunyi suku katanya bersih), buang dengung sebelum letupan, kontur nada yang lebih halus dan mengikuti bentuk
+   guru/rekaman asli (bukan garis patah), penyetelan lebih ringan bila penyetelan besar merusak suara, menyalin cara
+   yang membuat seri 汤 lolos. Patokan bentuk tetap seperti ronde 1 (nada 1 datar; 2 rendah lalu naik tajam;
+   3 turun, tertahan, naik; 4 langsung turun) dan guru ±10–15 st, tetapi **kealamian suara lebih penting** daripada
+   mengejar angka st maksimum.
+3. Cek tiap file baru: Whisper (huruf/suku kata benar), pengecek nada, satu suku kata, tanpa getaran sebelum
+   letupan, tanpa klik, HNR/jitter tidak lebih buruk dari file asli P3 tanpa setelan, vokal dekat rekaman asli.
+4. **Pasang persetujuan pemilik**: j dan r (`py-r-j`, `py-r-r`) disetujui telinga pemilik 2026-12-02 walau Whisper
+   gagal → situs memakai file itu (catat sebagai "disetujui pemilik"). z di situs tetap contoh kata saja sampai
+   file baru disetujui. Contoh nada 汤 糖 躺 烫 tetap `tn2-*`. Contoh nada 12 lainnya di situs tidak diubah dulu
+   (tetap seperti sekarang) sampai pemilik memilih di ronde 2.
+5. Halaman uji dengar: bagian baru **"6. Tahap 0b ronde 2"** di `samples-tone.html`: per butir tiga pilihan untuk
+   didengar (lama `tn-*`/`py-i-z`, ronde 1 `tn2-*`/`py-r-z`, ronde 2 baru) + pilihan "Ronde 2 lebih baik / Ronde 1 /
+   Lama / Masih aneh", tombol salin hasil. Bagian 1–5 tidak berubah.
+6. Rujukan tambahan dari pemilik (bila dikirim selama/ setelah ronde ini) dipakai sebagai patokan ukur tambahan;
+   video/audionya tidak di-commit.
+
+### Penerimaan
+- 13 file baru lolos cek nomor 3 (yang gagal dicatat jujur dengan angka, tetap ditampilkan di halaman uji dengar
+  dengan tanda "mesin pengecek ragu").
+- `task-0b2-hasil.md` berisi diagnosa sebelum dan angka sesudah per file.
+- npm ci, typecheck, lint, build, test, `check:data` lolos; tes Python tts-basics lolos; cek browser 375/1920 px, axe 0
+  pada samples-tone.html dan layar Tahap 0.
+- Status setelah selesai: "menunggu telinga pemilik" (Butuh pemilik: dengarkan bagian 6).

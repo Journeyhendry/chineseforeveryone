@@ -132,6 +132,8 @@ R2_PREFIXES = (R2_TONE_PREFIX, R2_READ_PREFIX)
 # 2: cek panjang contoh nada (round2.TONE_VOICED; versi 1 memilih 八 0,17 s, 爸 0,19 s, 骂 0,22 s) dan urutan kandidat
 #    mengutamakan vokal yang lebih dekat rekaman asli (i: F1 paling rendah = i lebih sempit, bukan "ie/ye").
 R2_VERSION = 2
+# 2: cek "vokal ~ asli" dilewati bila formant rekaman asli tidak andal (versi 1 menggagalkan 马 dan 椅 karena itu).
+R2_CHECK_VERSION = 2
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES
 # Disetujui telinga pemilik walau Whisper gagal (hasil dengar samples-tone.html bagian 5, 2026-12-02): situs memutar
 # file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
@@ -536,7 +538,10 @@ def main():
         aid = it["audioId"]
         if aid.startswith(R2_PREFIXES):
             f = old_files.get(aid)
-            if not args.force and same_text(it) and f.get("shapeVersion") == R2_VERSION:
+            # File gagal yang dibuat sebelum aturan cek R2_CHECK_VERSION dibuat ulang; yang lolos (atau gagal dengan aturan
+            # yang sama) dipakai lagi.
+            if (not args.force and same_text(it) and f.get("shapeVersion") == R2_VERSION
+                    and (f.get("ok") or f.get("r2Check") == R2_CHECK_VERSION)):
                 return "keep"
             return "round2"
         if aid.startswith(ZB_PREFIXES):
@@ -1241,7 +1246,10 @@ def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log
                 dn = qa.formant_distance(a["formants"], cmn["formants"])
                 db = qa.formant_distance(base["formants"], cmn["formants"])
                 a["cmnBark"], base["cmnBark"] = dn, db
-                checks["vowel"] = dn is not None and db is not None and dn <= db + 0.3
+                # Rekaman asli yang formant-nya tidak andal (serak/lemah: ma3 F1 ~1400 Hz, yi3 F1 ~2900 Hz) tidak bisa jadi
+                # patokan: cek vokal dilewati (bukan dianggap gagal).
+                if qa.formant_distance(cmn["formants"], cmn["formants"]) is not None:
+                    checks["vowel"] = dn is not None and db is not None and dn <= db + 0.3
             objective = sum(bool(v) for v in checks.values())
             hnr = (a.get("quality") or {}).get("hnr") or 0
             cands.append({"label": label, "strength": strength, "flat": flat, "mp3": mp3, "a": a, "base": base,
@@ -1275,7 +1283,7 @@ def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log
                                             else f"kontur halus x{c['strength']}")
     e = entry(c["res"], rel, len(cands), variant, it)
     e.update({
-        "ok": ok, "shapeVersion": R2_VERSION, "pitchSource": "teach2" if not reading else ("standard" if c["flat"] else None),
+        "ok": ok, "shapeVersion": R2_VERSION, "r2Check": R2_CHECK_VERSION, "pitchSource": "teach2" if not reading else ("standard" if c["flat"] else None),
         "reason": None if ok else ("; ".join([c["res"]["reason"] or ""] + [f"cek ronde 2 gagal: {', '.join(failed)}"])).strip("; "),
         "round2": {"base": c["label"], "strength": c["strength"], "flat": c["flat"], "checks": c["checks"], "why": c["why"],
                    "clean": c["clean"], "after": c["a"], "baseMeasure": c["base"],

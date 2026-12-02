@@ -326,6 +326,11 @@ def write_md(d: dict) -> str:
         A("")
         if not bad:
             A("Semua file ronde 2 lolos semua cek mesin. Telinga pemilik tetap penentu.")
+        weak = [t for t in new if t["r2"].get("ok") and (t["r2"].get("check") or "") not in ("exact", "")]
+        if weak:
+            A("- Lolos Whisper tetapi **lemah** (hanya dengan bantuan: diulang 3×, kalimat petunjuk, atau tanpa petunjuk saja; "
+              "transkrip pertama salah): " + "; ".join(
+                  f"`{t['r2']['audioId']}` {t['hanzi']} ({t['r2'].get('check')}: {tr(t['r2'])})" for t in weak) + ".")
         for t in bad:
             ch = (t["r2"].get("round2") or {}).get("checks") or {}
             failed = [names.get(k, k) for k, v in ch.items() if not v]

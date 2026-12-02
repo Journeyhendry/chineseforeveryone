@@ -326,11 +326,20 @@ def write_md(d: dict) -> str:
         A("")
         if not bad:
             A("Semua file ronde 2 lolos semua cek mesin. Telinga pemilik tetap penentu.")
-        weak = [t for t in new if t["r2"].get("ok") and (t["r2"].get("check") or "") not in ("exact", "")]
+        weak = [t for t in new if t["r2"].get("ok") and any(w in (t["r2"].get("check") or "") for w in ("x3", "prompt"))]
         if weak:
-            A("- Lolos Whisper tetapi **lemah** (hanya dengan bantuan: diulang 3×, kalimat petunjuk, atau tanpa petunjuk saja; "
-              "transkrip pertama salah): " + "; ".join(
+            A("- Lolos Whisper tetapi **lemah** (suku kata baru terdengar benar setelah diulang 3×, dengan kalimat petunjuk, atau "
+              "tanpa petunjuk saja; transkrip pertama salah). `sound+f0` = huruf yang ditulis Whisper beda (mis. 吧/嘛) tetapi "
+              "suku katanya benar dan nadanya dicek dari F0 — itu tidak dihitung lemah: " + "; ".join(
                   f"`{t['r2']['audioId']}` {t['hanzi']} ({t['r2'].get('check')}: {tr(t['r2'])})" for t in weak) + ".")
+        yi_r2 = [t for t in new if t["set"] == "yi"]
+        if yi_r2:
+            f1 = [(((t["r2"] or {}).get("formants") or {}).get("p50") or [None])[0] for t in yi_r2]
+            f1c = [f for f in [(((cmn.get(t["cmnKey"]) or {}).get("formants") or {}).get("p50") or [None])[0] for t in yi_r2] if f and f < 1000]
+            A(f"- Vokal i (衣 姨 椅 意): F1 tengah ronde 2 {rng(f1, 0, ' Hz')} (lama {rng([(((t['old'] or {}).get('formants') or {}).get('p50') or [None])[0] for t in yi_r2], 0, ' Hz')}, "
+              f"asli {rng(f1c, 0, ' Hz')}). Ekor tidak lagi bergeser ke e (ekor {rng([seg(t['r2'], 'offglideBark') for t in yi_r2], 1, ' Bark')}, lama "
+              f"{rng([seg(t['old'], 'offglideBark') for t in yi_r2], 1, ' Bark')}), tetapi i P3 tetap lebih terbuka dari i asli: tidak ada dasar P3 "
+              "dengan i sesempit rekaman asli; yang paling sempit di antara kandidat yang lolos dipilih.")
         for t in bad:
             ch = (t["r2"].get("round2") or {}).get("checks") or {}
             failed = [names.get(k, k) for k, v in ch.items() if not v]

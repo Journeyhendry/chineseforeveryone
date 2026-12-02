@@ -129,7 +129,9 @@ TEACH_VERSION = 5
 R2_TONE_PREFIX = "tn3-"
 R2_READ_PREFIX = "py-r2-"
 R2_PREFIXES = (R2_TONE_PREFIX, R2_READ_PREFIX)
-R2_VERSION = 1
+# 2: cek panjang contoh nada (round2.TONE_VOICED; versi 1 memilih 八 0,17 s, 爸 0,19 s, 骂 0,22 s) dan urutan kandidat
+#    mengutamakan vokal yang lebih dekat rekaman asli (i: F1 paling rendah = i lebih sempit, bukan "ie/ye").
+R2_VERSION = 2
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES
 # Disetujui telinga pemilik walau Whisper gagal (hasil dengar samples-tone.html bagian 5, 2026-12-02): situs memutar
 # file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
@@ -1130,7 +1132,7 @@ def make_teach(it, out, tmp, checker, old_files, ref, entry, log_res) -> dict | 
 # Task 0b ronde 2 (round2.py): tn3-* dan py-r2-z
 # --------------------------------------------------------------------------
 
-R2_MAX_WHISPER = 10  # kandidat paling banyak yang dicek Whisper per item (urut skor ukuran objektif)
+R2_MAX_WHISPER = 12  # kandidat paling banyak yang dicek Whisper per item (urut skor ukuran objektif)
 
 
 def r2_bases(it: dict, out: Path, tmp: Path, tts, old_files: dict) -> list[tuple[str, Path]]:
@@ -1234,6 +1236,7 @@ def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log
             else:
                 shape_ok, shape_why, _ = r2.tone_shape_ok(tone, sh.contour_st(zz))
                 checks["shape"] = shape_ok
+                checks["duration"] = r2.tone_duration_ok(a.get("voicedSec"))
             if cmn and cmn.get("formants") and a.get("formants") and base.get("formants"):
                 dn = qa.formant_distance(a["formants"], cmn["formants"])
                 db = qa.formant_distance(base["formants"], cmn["formants"])
@@ -1243,7 +1246,7 @@ def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log
             hnr = (a.get("quality") or {}).get("hnr") or 0
             cands.append({"label": label, "strength": strength, "flat": flat, "mp3": mp3, "a": a, "base": base,
                           "clean": cinfo, "info": info, "checks": checks, "why": shape_why,
-                          "rank": (objective, -abs((strength or 1.0) - 1.0), hnr)})
+                          "rank": (objective, r2.vowel_rank(vowel, a, cmn), -abs((strength or 1.0) - 1.0), hnr)})
             log(f"[r2] {aid} {label} {'datar' if flat else strength}: {checks} {shape_why} HNR {hnr} "
                 f"seg {a.get('seg')}")
     if not cands:

@@ -5,6 +5,8 @@
   python3 scripts/tts-hsk1/build_samples_tone.py --round3     (bagian 4 saja)
   python3 scripts/tts-hsk1/build_samples_tone.py --task0b     (bagian 5 Tahap 0b saja; butuh data/basics/task-0b-measure.json
                                                                dari scripts/tts-basics/report_0b.py)
+  python3 scripts/tts-hsk1/build_samples_tone.py --task0b2    (bagian 6 Tahap 0b ronde 2 saja; butuh
+                                                               data/basics/task-0b2-measure.json dari scripts/tts-basics/report_0b2.py)
 
 Isi halaman (mandiri: CSS/SVG/JS inline, hanya memuat file situs sendiri, tanpa jaringan luar):
   1. Sebelum vs sesudah (~30 baris, Tahap 0 DULU): dua tombol putar + grafik kontur (sebelum, sesudah, rata-rata penutur asli)
@@ -739,13 +741,130 @@ B. <strong>Contoh nada</strong> ({len(cards_t)}): 妈麻马骂, 八拔把爸, �
     log(f"[0b] halaman: {len(cards_i)} bunyi huruf, {len(cards_t)} contoh nada")
 
 
+# --------------------------------------------------------------------------
+# Task 0b ronde 2: 12 contoh nada + bunyi huruf z, tiga versi (lama, ronde 1, ronde 2) -- bagian baru 6;
+# bagian 1-5 tidak dibangun ulang. Angka dari data/basics/task-0b2-measure.json (scripts/tts-basics/report_0b2.py).
+# --------------------------------------------------------------------------
+
+B2_START, B2_END = "<!-- tahap0b2:mulai -->", "<!-- tahap0b2:selesai -->"
+B2_MEASURE = BDATA / "task-0b2-measure.json"
+B2_CHECK_NAMES = {"whisper": "Whisper", "shape": "bentuk nada", "single": "1 suku kata", "noClick": "tanpa klik",
+                  "hnr": "kejernihan (HNR)", "jitter": "kehalusan (jitter)", "smooth": "kontur halus", "offglide": "ekor vokal",
+                  "noPrevoice": "tanpa dengung", "vowel": "vokal", "duration": "panjang", "affricate": "desis z",
+                  "tone1": "nada 1"}
+B2_CHOICES = (("r2", "Ronde 2 lebih baik"), ("r1", "Ronde 1"), ("lama", "Lama"), ("aneh", "Masih aneh"))
+
+B2_JS = r"""
+(function(){
+var root=document.getElementById('b2');if(!root){return;}var cur=null;
+function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
+root.querySelectorAll('button.b2play').forEach(function(btn){btn.addEventListener('click',function(){play(btn.getAttribute('data-src'));});});
+var picks={};var ta=document.getElementById('b2-text');var sum=document.getElementById('b2-sum');
+var cards=root.querySelectorAll('.b2card');
+function update(){var s={r2:0,r1:0,lama:0,aneh:0};Object.keys(picks).forEach(function(k){s[picks[k]]++;});var done=Object.keys(picks).length;
+sum.textContent='Sudah dipilih '+done+' dari '+cards.length+'. Ronde 2 lebih baik: '+s.r2+', ronde 1: '+s.r1+', lama: '+s.lama+', masih aneh: '+s.aneh+'.';
+var rinci=[];cards.forEach(function(c){var id=c.getAttribute('data-id');if(picks[id]){rinci.push(id+'='+picks[id]);}});
+ta.value='Uji Tahap 0b ronde 2 (samples-tone.html bagian 6), '+new Date().toISOString().slice(0,10)+'\n'+cards.length+' butir: ronde 2 '+s.r2+', ronde 1 '+s.r1+', lama '+s.lama+', masih aneh '+s.aneh+', belum '+(cards.length-done)+'\nRinci: '+rinci.join(', ');}
+cards.forEach(function(c){var id=c.getAttribute('data-id');c.querySelectorAll('button[data-p]').forEach(function(btn){btn.addEventListener('click',function(){picks[id]=btn.getAttribute('data-p');
+c.querySelectorAll('button[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});update();});});});
+document.getElementById('b2-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
+update();
+})();
+"""
+
+
+def b2_card(key: str, title_html: str, sub: str, srcs: list[tuple[str, str | None]], r2: dict | None, nums: str) -> str:
+    btns = "".join(
+        f'<button type="button" class="b2play{" after" if lab.startswith("Ronde 2") else ""}" data-src="{h(src)}">▶ {h(lab)}</button>'
+        if src else f'<button type="button" disabled>{h(lab)} (tidak ada)</button>' for lab, src in srcs)
+    tag = ""
+    if r2 is None:
+        tag = '<span class="tag bad">file ronde 2 belum ada</span>'
+    elif not r2.get("ok"):
+        failed = [B2_CHECK_NAMES.get(k, k) for k, v in ((r2.get("round2") or {}).get("checks") or {}).items() if not v]
+        tag = f'<span class="tag bad">mesin pengecek ragu: {h(", ".join(failed) or "cek gagal")}</span>'
+    choices = "".join(f'<button type="button" data-p="{k}" aria-pressed="false">{h(v)}</button>' for k, v in B2_CHOICES)
+    return (f'<article class="card b2card" data-id="{h(key)}"><div class="title">{title_html}<span>{h(sub)}</span>{tag}</div>'
+            f'<div class="btns">{btns}</div><p class="small">{h(nums)}</p>'
+            f'<div class="choices" role="group" aria-label="Pilih versi terbaik: {h(key)}">{choices}</div></article>')
+
+
+def b2_src(m: dict | None) -> str | None:
+    return f"audio/basics/{m['path']}" if m and m.get("path") else None
+
+
+def b2_hnr(m: dict | None) -> str:
+    v = ((m or {}).get("quality") or {}).get("hnr")
+    return b0_num(v, 1)
+
+
+def build_task0b2(args):
+    d = load(B2_MEASURE)
+    if not d:
+        sys.exit(f"{B2_MEASURE.relative_to(ROOT)} belum ada: jalankan python3 scripts/tts-basics/report_0b2.py dulu")
+    cards = []
+    n_r2 = n_doubt = 0
+    for t in d["tones"]:
+        if t.get("approved"):
+            continue  # 汤 糖 躺 烫: sudah disetujui pemilik (tetap tn2-*), tidak diuji ulang
+        o, a, b = t.get("old"), t.get("r1"), t.get("r2")
+        n_r2 += b is not None
+        n_doubt += b is not None and not b.get("ok")
+        span = lambda m: b0_num(((m or {}).get("contour") or {}).get("span"), 1)  # noqa: E731
+        syl = lambda m: "-" if not m else str(m.get("syllables"))  # noqa: E731
+        nums = (f"Naik-turun nada: lama {span(o)} st, ronde 1 {span(a)} st, ronde 2 {span(b)} st. "
+                f"Jumlah suku kata terukur: {syl(o)} / {syl(a)} / {syl(b)}. Kejernihan (HNR): {b2_hnr(o)} / {b2_hnr(a)} / {b2_hnr(b)} dB.")
+        if t["set"] == "ba":
+            dg = lambda m: "-" if not m else str(((m.get("seg") or {}).get("prevoiceMs")))  # noqa: E731
+            nums += f" Dengung sebelum b: {dg(o)} / {dg(a)} / {dg(b)} ms."
+        key = f"{t['set']}{t['tone']}"
+        cards.append(b2_card(key, f'<span class="hz" lang="zh-CN">{h(t["hanzi"])}</span>', f"{t['pinyin']} · nada {t['tone']}",
+                             [("Lama", b2_src(o)), ("Ronde 1", b2_src(a)), ("Ronde 2", b2_src(b))], b, nums))
+    z = d["z"]
+    o, a, b = z.get("old"), z.get("r1"), z.get("r2")
+    n_r2 += b is not None
+    n_doubt += b is not None and not b.get("ok")
+    ms_ = lambda m: "-" if not m else str(round(1000 * (m.get("vot") or 0)))  # noqa: E731
+    vs = lambda m: b0_num((m or {}).get("voicedSec"))  # noqa: E731
+    nums = (f"Desis ts (guru/rekaman asli ±100 ms): lama {ms_(o)} ms, ronde 1 {ms_(a)} ms, ronde 2 {ms_(b)} ms. "
+            f"Panjang bagian bersuara: {vs(o)} / {vs(a)} / {vs(b)} s (guru 0,76 s).")
+    cards.append(b2_card("z", '<span class="hz" lang="zh-Latn-pinyin">z</span>', "bunyi huruf zī (资)",
+                         [("Lama (资 zī)", b2_src(o)), ("Ronde 1 (zī)", b2_src(a)), ("Ronde 2 (zī)", b2_src(b))], b, nums))
+    block = f"""{B2_START}
+<h2 id="tahap0b2">6. Tahap 0b ronde 2</h2>
+<div class="box howto"><p><strong>Ini bagian baru (task 0b ronde 2).</strong> Suara tetap P3. Bagian 1-5 di atas tidak berubah.</p>
+<p>Isinya hanya yang Anda kosongkan di bagian 5: 12 contoh nada (妈麻马骂, 八拔把爸, 衣姨椅意) dan bunyi huruf z. 汤糖躺烫 dan 22 bunyi huruf lain sudah Anda setujui, jadi tidak diuji lagi.</p>
+<p>Tiap kotak punya tiga suara: <strong>Lama</strong>, <strong>Ronde 1</strong> (yang Anda dengar di bagian 5) dan <strong>Ronde 2</strong> (baru). Yang diperbaiki di ronde 2: dengung sebelum b dibuang (八 tidak lagi terdengar "m-ba"), bunyi m dipendekkan, ujung vokal yang berubah bunyi dipotong, gerak nada dibuat lebih halus dan sedikit lebih kecil, dan z diberi desis "ts" yang jelas.</p>
+<p>Pilih satu per kotak, lalu salin teks hasil dan kirim ke Claude. Tanda <strong>"mesin pengecek ragu"</strong> berarti pengukur otomatis menemukan masalah; tetap dengarkan, telinga Anda yang memutuskan.</p></div>
+<div id="b2">
+<div class="grid2">{''.join(cards)}</div>
+<div class="box"><p class="res" id="b2-sum" aria-live="polite"></p><label for="b2-text">Teks hasil (salin dan kirim ke Claude):</label>
+<textarea id="b2-text" readonly></textarea><div class="btns"><button type="button" class="primary" id="b2-copy">Salin</button></div></div>
+</div>
+<script>{B2_JS}</script>
+{B2_END}"""
+    doc = OUT.read_text(encoding="utf-8")
+    if B2_START in doc:
+        doc = doc[:doc.index(B2_START)] + block + doc[doc.index(B2_END) + len(B2_END):]
+    else:
+        doc = doc.replace(B0_END, B0_END + "\n" + block, 1)
+    nav_old = '<a href="#tahap0b">5. Tahap 0b (baru)</a></nav>'
+    if nav_old in doc:
+        doc = doc.replace(nav_old, '<a href="#tahap0b">5. Tahap 0b</a><a href="#tahap0b2">6. Tahap 0b ronde 2 (baru)</a></nav>', 1)
+    OUT.write_text(doc, encoding="utf-8")
+    log(f"[0b2] halaman: {len(cards)} butir, {n_r2} file ronde 2, {n_doubt} diragukan mesin")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before-ref", help="commit sebelum penyetelan (mis. 936a6e0)")
     ap.add_argument("--round3", action="store_true", help="hanya bagian Ronde 3 (bagian lama halaman tidak diubah)")
     ap.add_argument("--task0b", action="store_true", help="hanya bagian 5 Tahap 0b (bagian 1-4 tidak diubah)")
+    ap.add_argument("--task0b2", action="store_true", help="hanya bagian 6 Tahap 0b ronde 2 (bagian 1-5 tidak diubah)")
     a = ap.parse_args()
-    if a.task0b:
+    if a.task0b2:
+        build_task0b2(a)
+    elif a.task0b:
         build_task0b(a)
     elif a.round3:
         build_round3(a)

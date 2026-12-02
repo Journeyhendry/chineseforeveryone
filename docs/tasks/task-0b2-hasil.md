@@ -14,7 +14,7 @@ Istilah: **st** = semiton (12 st = satu oktaf). **Dengung** = getaran pita suara
 - **妈 麻 马 骂** (Whisper: 麻 → 妈妈, 骂 → Mario / 玛丽): dua penyebab terukur. (1) **Bunyi m terlalu panjang dan keras**: 0,09–0,13 s selevel vokal (asli audio-cmn 0,07–0,08 s, naik pelan dari −13 dB). (2) **Ekor vokal berubah warna** (a → ə/i: F1 turun ke ~350 Hz, F2 naik) dan pada 骂 ditambah ekor serak/desah ~100 ms: pergeseran ekor 1,2–2,8 Bark dan ekor itu masih keras (−5 dB); pada rekaman asli ekor melemah/serak sehingga angka formant ekornya tidak andal (tidak dipakai sebagai pembanding). Kontur ronde 1 dipasang di seluruh bagian bersuara, jadi puncak nada 2 (+8 st) dan dasar nada 4 (−5,8 st) jatuh tepat di ekor yang berubah warna itu → terdengar seperti suku kata kedua. Suku kata tetap 1 puncak (bukan dua suku kata sungguhan); kontur ronde 1 tidak patah (lompatan antar 10 ms 0,06–0,78 st), tetapi rentangnya 8,3–11,6 st (asli 7,6–8,4 st).
 - **衣 姨 椅 意** (Whisper: 耶 yē): dugaan **terbukti sebagian**. Vokal i P3 lebih terbuka dari i asli (F1 di tengah 417–567 Hz, asli 279–323 Hz) dan di ekor **bergeser ke e**: F2 di 80 % turun ke 2520–2734 Hz (asli tetap 3136–3305 Hz), pergeseran ekor 0,8–2,2 Bark → "i-e" = 耶. Penyetelan besar ronde 1 juga menurunkan kejernihan: HNR 衣 20,8→20,6, 姨 19,4→18,2, 椅 20,6→17,4, 意 18,0→18,1 dB.
 - **汤 糖 躺 烫** (lolos telinga, pembanding): t tanpa dengung, akhiran ng — bagian akhir yang berubah adalah bunyi ng itu sendiri (wajar). HNR ronde 1 tidak turun (22,6→22,9, 20,8→20,2, 14,6→14,2, 18,0→19,6 dB). Metode ronde 1 sama persis untuk 汤; jadi yang membuat 汤 lolos adalah dasar P3-nya (tanpa dengung, tanpa ekor vokal yang terbuka), bukan setelannya.
-- **z (zī)** (Whisper: 叮咚 / 音乐 / 变多): dasar P3 punya **getaran mirip "i/e" sebelum desis ts**, dan ronde 1 meregang vokal mulai dari awal getaran itu, sehingga bagian depan ber-F2 tinggi (mirip i/e) jadi 0,34 s sebelum vokal z yang sebenarnya (asli audio-cmn 0,24 s, `py-i-z` lama 0,15 s). Desis ts praktis hilang: hembusan/desis terukur 8 ms (asli audio-cmn 104 ms, `py-i-z` lama 129 ms). Aturan ronde 1 "z ≤ 30 ms" justru meloloskan file tanpa desis (untuk afrikat, angka ini = panjang desis, bukan hembusan). Ronde 2: desis z disyaratkan 25–110 ms (ada tetapi pendek).
+- **z (zī)** (Whisper: 叮咚 / 音乐 / 变多): dasar P3 punya **getaran mirip "i/e" sebelum desis ts**, dan ronde 1 meregang vokal mulai dari awal getaran itu, sehingga bagian depan ber-F2 tinggi (mirip i/e) jadi 0,34 s sebelum vokal z yang sebenarnya (`py-i-z` lama 0,15 s; rekaman asli: vokal ɿ langsung setelah desis, F2 ±1600 Hz dari awal). Desis ts praktis hilang: hembusan/desis terukur 8 ms (asli audio-cmn 104 ms, `py-i-z` lama 129 ms). Aturan ronde 1 "z ≤ 30 ms" justru meloloskan file tanpa desis (untuk afrikat, angka ini = panjang desis, bukan hembusan). Ronde 2: desis z disyaratkan 25–110 ms (ada tetapi pendek).
 
 ### Angka per file (sebelum)
 
@@ -77,7 +77,7 @@ z dan pembanding (bunyi huruf yang lolos telinga):
 |---|---|---|---|---|---|---|---|---|
 | `py-i-z` (lama) | 2 | 0,22 | 129 | 0,15 | 0,89 | 17,1 | 590/1598 | 字幕由 Amara.org 社群 / x3: 字、字、字 |
 | `py-r-z` (R1) | 1 | 0,76 | 8 | 0,34 | 0,57 | 22,9 | 382/1410 | 音乐。 / x3: 变多变多变多 // prompt 0b: 叮咚。 / x3: 拼音四声练习。 // tanpa prompt: 叮咚 / x3: 叮噹 叮噹 叮噹 |
-| audio-cmn zi1 | 1 | 0,28 | 104 | 0,24 | 1,55 | 20,9 | 348/1641 | - |
+| audio-cmn zi1 | 1 | 0,28 | 104 | - | 1,55 | 20,9 | 348/1641 | - |
 | `py-r-zh` | 1 | 0,64 | -3 | - | 1,05 | 21,5 | 383/2179 | 音乐。 / x3: 音质。音质。音质。 |
 | `py-r-c` | 1 | 0,50 | 90 | - | 0,53 | 25,1 | 542/1604 | 词。 |
 | `py-r-s` | 1 | 0,77 | 85 | - | 1,09 | 25,2 | 578/1496 | 嘶。 |
@@ -99,7 +99,44 @@ Jalur sama (`scripts/tts-basics/basics.py` + `basics-audio.yml`), modul baru `ro
 
 ## 3. Hasil sesudah (file baru)
 
-Belum ada file ronde 2 di manifest (workflow belum selesai).
+| File | 1 suku kata | Tanpa klik | HNR | Jitter | Kontur halus | Ekor vokal | Bentuk nada | Vokal ~ asli | Whisper | Tanpa dengung | Panjang | Desis z | Nada 1 | Lolos semua |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tn3-ma1` 妈 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-ma2` 麻 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-ma3` 马 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-ma4` 骂 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-ba1` 八 | ya | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | ya |
+| `tn3-ba2` 拔 | ya | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | ya |
+| `tn3-ba3` 把 | ya | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | ya |
+| `tn3-ba4` 爸 | ya | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | ya |
+| `tn3-yi1` 衣 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-yi2` 姨 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `tn3-yi3` 椅 | ya | ya | ya | ya | ya | ya | ya | ya | **tidak** | - | - | - | - | **tidak** |
+| `tn3-yi4` 意 | ya | ya | ya | ya | ya | ya | ya | ya | ya | - | - | - | - | ya |
+| `py-r2-z` z | ya | ya | ya | ya | ya | ya | - | ya | ya | ya | ya | ya | ya | ya |
+
+Angka sebelum → sesudah (lama `tn-*`/`py-i-z` → ronde 1 → ronde 2):
+
+| File | Dasar + setelan | Suku kata | Dengung (ms) | m (s) | Bersuara (s) | Kontur R2 (st) | Rentang | Lompatan | Jitter % | HNR dB | Ekor (Bark) | Jarak ke asli (Bark) | Bentuk | Whisper R2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tn3-ma1` 妈 mā | file lama tn-ma1 (妈), x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,13 → 0,13 → 0,07 | 0,32 → 0,32 → 0,32 | +0,0 -0,0 +0,0 +0,0 +0,0 +0,0 | 0,6 → 0,1 → 0,1 | 0,07 | 0,97 → 1,21 → 0,85 | 20,1 → 20,6 → 19,8 | 1,2 → 0,9 → 0,3 | 0,98 → 1,33 → 0,94 | datar: rentang 0.07 st (<= 1,5) | 嘛。 |
+| `tn3-ma2` 麻 má | file lama tn-ma2 (麻), x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,09 → 0,09 → 0,07 | 0,39 → 0,39 → 0,39 | -0,1 -0,2 -0,5 +1,3 +6,2 +9,1 | 5,9 → 10,2 → 9,6 | 0,70 | 0,91 → 1,08 → 0,97 | 17,6 → 16,6 → 17,7 | 2,1 → 2,4 → 1,1 | 2,29 → 2,02 → 1,83 | naik 9.07 st (>= 8), turun awal 0.4 st (<= 1,5) | 吗? |
+| `tn3-ma3` 马 mǎ | file lama tn-ma3 (马), x0.9 | 1 → 1 → 1 | 0 → 0 → 0 | 0,12 → 0,12 → 0,07 | 0,37 → 0,37 → 0,38 | +3,4 +3,0 -0,3 -2,8 -2,0 +0,8 | 6,2 → 8,3 → 6,3 | 0,72 | 0,71 → 1,11 → 0,94 | 17,6 → 15,7 → 16,7 | 1,8 → 0,9 → 0,4 | - → - → - | turun 6.3 st (>= 6), tertahan rendah 42%, naik lagi 3.25 st (>= 2) | 吗? |
+| `tn3-ma4` 骂 mà | bingkai X，X，X。 -> tengah, x0.9 | 1 → 1 → 1 | 0 → 0 → 0 | 0,10 → 0,11 → 0,05 | 0,32 → 0,32 → 0,22 | +2,5 +2,9 +1,6 -1,4 -4,8 -5,9 | 6,1 → 11,6 → 8,8 | 0,99 | 1,56 → 0,99 → 1,38 | 14,5 → 15,1 → 15,3 | 2,8 → 0,0 → 0,9 | 0,41 → 0,28 → 1,14 | turun 8.7 st (>= 8), puncak di 14% awal (<= 15 %) | 嘛。 |
+| `tn3-ba1` 八 bā | bingkai X，X。 -> pertama, x1.0 | 2 → 2 → 1 | 130 → 140 → 0 | 0,00 → 0,00 → 0,00 | 0,39 → 0,40 → 0,17 | -0,0 -0,0 +0,0 -0,0 +0,0 -0,1 | 3,4 → 0,7 → 0,2 | 0,12 | 1,21 → 1,13 → 0,97 | 16,5 → 17,6 → 19,7 | 0,5 → 0,5 → 0,6 | 0,91 → 0,57 → 1,47 | datar: rentang 0.08 st (<= 1,5) | 吧。 |
+| `tn3-ba2` 拔 bá | teks + 。, speed 0.85, x1.0 | 2 → 2 → 1 | 80 → 90 → 0 | 0,00 → 0,00 → 0,00 | 0,33 → 0,31 → 0,38 | -1,7 -1,9 -1,1 +1,8 +5,7 +7,6 | 4,6 → 10,5 → 9,6 | 0,64 | 1,15 → 1,13 → 1,05 | 16,4 → 15,6 → 16,7 | 1,5 → 1,5 → 0,9 | 1,02 → 0,98 → 0,43 | naik 9.55 st (>= 8), turun awal 0.21 st (<= 1,5) | 吧。 |
+| `tn3-ba3` 把 bǎ | teks + 。, speed 0.85, x1.0 | 2 → 2 → 1 | 120 → 120 → 0 | 0,00 → 0,00 → 0,00 | 0,43 → 0,42 → 0,36 | +3,5 +2,6 -1,5 -2,6 -1,2 +1,4 | 5,2 → 9,5 → 6,7 | 0,73 | 1,04 → 1,10 → 1,14 | 14,6 → 14,2 → 15,0 | 1,5 → 0,6 → 0,6 | 0,28 → 0,34 → 0,71 | turun 6.6 st (>= 6), tertahan rendah 46%, naik lagi 3.97 st (>= 2) | 吧。 |
+| `tn3-ba4` 爸 bà | bingkai X，X，X。 -> tengah, x1.0 | 2 → 2 → 1 | 160 → 180 → 0 | 0,00 → 0,00 → 0,00 | 0,42 → 0,42 → 0,19 | +6,2 +4,5 +1,5 -1,7 -3,2 -3,3 | 8,9 → 10,1 → 9,5 | 1,07 | 0,83 → 1,27 → 1,69 | 16,8 → 16,5 → 14,1 | 1,5 → 1,3 → 0,6 | 0,75 → 0,63 → 0,92 | turun 9.42 st (>= 8), puncak di 0% awal (<= 15 %) |  / x3:  // prompt 0b: 请不吝点赞 订� / x3: 八八八 |
+| `tn3-yi1` 衣 yī | file lama tn-yi1 (衣), x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,00 → 0,00 → 0,00 | 0,35 → 0,36 → 0,39 | +0,1 +0,0 +0,0 +0,0 -0,0 -0,1 | 4,8 → 0,1 → 0,2 | 0,13 | 0,61 → 0,81 → 0,92 | 20,8 → 20,6 → 23,2 | 1,9 → 2,4 → 1,0 | 0,98 → 1,07 → 1,03 | datar: rentang 0.09 st (<= 1,5) |  / x3:  // prompt 0b: 咪。 / x3: 咪咪咪 // tanpa prompt: 咿 |
+| `tn3-yi2` 姨 yí | file lama tn-yi2 (姨), x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,00 → 0,00 → 0,00 | 0,41 → 0,41 → 0,42 | -1,7 -1,6 -1,0 +1,8 +5,8 +7,9 | 6,6 → 10,5 → 9,6 | 0,67 | 0,90 → 1,11 → 0,93 | 19,4 → 18,2 → 19,8 | 2,0 → 2,1 → 0,7 | 2,11 → 1,97 → 1,83 | naik 9.47 st (>= 8), turun awal 0.22 st (<= 1,5) | 2、3、4、5、6、7 / x3: 你?你?你? // prompt 0b: 二声练习。 / x3: 一。一。一。 |
+| `tn3-yi3` 椅 yǐ | fonem ㄧ3, speed 0.9, x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,00 → 0,00 → 0,00 | 0,38 → 0,38 → 0,39 | +5,4 +2,6 -1,4 -2,1 -0,7 +1,9 | 2,9 → 10,1 → 7,6 | 0,81 | 0,83 → 1,34 → 0,90 | 20,6 → 17,4 → 18,2 | 0,8 → 0,8 → 0,5 | - → - → - | turun 6.12 st (>= 6), tertahan rendah 49%, naik lagi 3.75 st (>= 2) | V. / x3: VVVVVV // prompt 0b: 练习。 / x3: 不灭。不灭。不灭。 // tanpa prompt: 优优独播 / x3: 物理物理物理 |
+| `tn3-yi4` 意 yì | fonem ㄧ4, speed 1.0, x1.0 | 1 → 1 → 1 | 0 → 0 → 0 | 0,00 → 0,00 → 0,00 | 0,36 → 0,34 → 0,34 | +3,4 +3,5 +1,3 -1,3 -4,2 -5,3 | 8,7 → 10,3 → 9,7 | 0,82 | 1,26 → 0,92 → 0,92 | 18,0 → 18,1 → 20,2 | 2,2 → 2,5 → 0,9 | 1,21 → 1,20 → 1,46 | turun 9.66 st (>= 8), puncak di 1% awal (<= 15 %) |  / x3: 音。音。音。 // prompt 0b: 一。 |
+| `py-r2-z` z zī | bingkai fonem 'ㄗㄭ1, ㄗㄭ1.' -> pertama, datar | 2 → 1 → 1 | 90 → 0 → 0 | 0,00 → 0,00 → 0,00 | 0,22 → 0,76 → 0,75 | -0,1 -0,0 +0,0 +0,0 +0,0 -0,1 | 1,2 → 0,2 → 0,1 | 0,08 | 0,89 → 0,57 → 0,77 | 17,1 → 22,9 → 26,7 | 1,0 → 2,9 → 1,0 | 2,14 → 1,07 → 2,21 | datar: rentang 0.08 st (<= 1,5) | 嘶。 / x3: 字。字。字。字。 |
+
+## 4. Yang gagal atau diragukan mesin
+
+- `tn3-yi3` 椅 yǐ: gagal **Whisper**. Whisper: V. / x3: VVVVVV // prompt 0b: 练习。 / x3: 不灭。不灭。不灭。 // tanpa prompt: 优优独播 / x3: 物理物理物理. Tetap ditampilkan di halaman uji dengar dengan tanda "mesin pengecek ragu".
+
 ## Butuh pemilik
 
 Dengarkan `samples-tone.html` bagian **6. Tahap 0b ronde 2**: per butir tiga versi (lama, ronde 1, ronde 2), pilih "Ronde 2 lebih baik / Ronde 1 / Lama / Masih aneh", lalu salin hasilnya ke Claude. Sampai itu situs tidak berubah (kecuali bunyi huruf j dan r yang sudah disetujui).

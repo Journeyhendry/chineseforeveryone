@@ -270,13 +270,15 @@ def write_md(d: dict) -> str:
       "±9 st (ronde 1: 10–11,5 st), dipasang hanya di vokal (m / letupan memegang nada awal), gerak nada selesai 30 ms sebelum "
       "akhir supaya tidak hilang di fade. Kekuatan 1,0 / 0,9 / 0,8 / 1,1 dicoba; yang lebih ringan dipakai bila suara jadi kasar.")
     A("3. **Banyak dasar P3**: file lama yang lolos + sintesis baru (huruf, bingkai \"X，X。\", fonem misaki bernada speed 1,0 / 0,9, "
-      "bingkai tengah, teks + \"。\" speed 0,85). Semua kandidat diukur objektif dulu; Whisper hanya untuk 10 terbaik.")
+      "bingkai tengah, teks + \"。\" speed 0,85). Semua kandidat diukur objektif dulu (urutan: jumlah cek lolos, lalu vokal paling dekat rekaman asli — untuk i: F1 paling "
+      "rendah = i paling sempit —, lalu setelan paling ringan, lalu HNR); Whisper hanya untuk 12 terbaik.")
     A("4. **z**: getaran sebelum desis dibuang, desis ts disyaratkan 25–110 ms, lalu hanya vokal setelah desis yang diregang ke "
       "0,76 s (target guru), nada 1 didatarkan bila perlu.")
     A("5. **Cek baru per file** (semua harus lolos): Whisper (+ nada F0), bentuk nada (syarat ronde 1), satu suku kata, tanpa "
       "klik, HNR tidak turun > 1,5 dB dan jitter tidak naik > 0,5 poin dibanding dasar P3 tanpa setelan, kontur halus "
       "(lompatan ≤ 1,5 st per 10 ms, tanpa retak), ekor vokal ≤ 1,2 Bark, tanpa dengung (b, z), vokal tidak lebih jauh dari "
-      "rekaman asli dibanding dasar P3 (+0,3 Bark); z: panjang ±0,06 s dari target dan desis 25–110 ms.")
+      "rekaman asli dibanding dasar P3 (+0,3 Bark); contoh nada: bagian bersuara 0,28–0,55 s (versi pertama ronde 2 "
+      "tanpa cek ini sempat memilih 八 0,17 s, 爸 0,19 s, 骂 0,22 s — terlalu terpotong); z: panjang ±0,06 s dari target dan desis 25–110 ms.")
     A("6. Persetujuan pemilik: `py-r-j` dan `py-r-r` diberi `ownerApproved: 2026-12-02` di manifest (cek mesin tetap tercatat "
       "gagal); situs memutar file yang lolos cek ATAU disetujui pemilik. z di situs tetap contoh kata saja. 12 contoh nada di "
       "situs tidak berubah (汤 tetap `tn2-*`).")

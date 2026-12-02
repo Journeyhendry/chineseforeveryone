@@ -314,6 +314,30 @@ def tone_shape_ok(tone: int, st) -> tuple[bool, str, dict]:
     return ok, why, m
 
 
+TONE_VOICED = (0.28, 0.55)  # panjang bagian bersuara contoh nada (detik): guru ~0,42, asli audio-cmn 0,22-0,42, ronde 1 0,31-0,43
+
+
+def tone_duration_ok(voiced_sec) -> bool:
+    """Contoh nada tidak boleh terpotong pendek (versi 1 sempat memilih 八 0,17 s karena ekor vokal ikut terbuang)."""
+    return voiced_sec is not None and TONE_VOICED[0] <= voiced_sec <= TONE_VOICED[1]
+
+
+def vowel_rank(vowel: str, cand: dict, cmn: dict | None = None) -> float:
+    """Skor kedekatan vokal (makin besar makin baik), untuk mengurutkan kandidat yang sama-sama lolos ukuran objektif.
+    i: F1 tengah paling rendah (i sempit seperti rekaman asli ~300 Hz, bukan i terbuka 450-570 Hz yang terdengar "ie/ye"),
+    dibulatkan per 30 Hz supaya beda kecil tidak mengalahkan setelan yang lebih ringan. Vokal lain: jarak Bark ke rekaman
+    asli (dibulatkan 0,25) bila ada; tanpa angka -> 0."""
+    f = ((cand or {}).get("formants") or {}).get("p50")
+    if vowel == "i":
+        if not f or f[0] is None:
+            return -99.0
+        return -float(round(f[0] / 30.0))
+    d = None
+    if cmn and cmn.get("formants") and (cand or {}).get("formants"):
+        d = q.formant_distance(cand["formants"], cmn["formants"])
+    return 0.0 if d is None else -round(d * 4) / 4
+
+
 def natural_checks(cand: dict, base: dict, initial: str) -> dict:
     """Cek kealamian file baru vs dasar P3 tanpa setelan (hasil quality.analyse): satu suku kata, tanpa klik,
     HNR tidak turun > 1,5 dB, jitter tidak naik > 0,5 poin, kontur halus (lompatan antar 10 ms <= 1,5 st, tanpa

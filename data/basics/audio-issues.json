@@ -3,7 +3,7 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 209,
+    "passed": 208,
     "total": 214
   },
   "pending": [],
@@ -61,14 +61,27 @@
       "file": "tn2-yi3.mp3"
     },
     {
+      "audioId": "tn3-ma3",
+      "hanzi": "马",
+      "pinyin": "mǎ",
+      "transcript": "吗?",
+      "sound": true,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "cek ronde 2 gagal: vowel",
+      "attempts": 28,
+      "pitchNote": null,
+      "file": "tn3-ma3.mp3"
+    },
+    {
       "audioId": "tn3-yi3",
       "hanzi": "椅",
       "pinyin": "yǐ",
-      "transcript": "V. | x3: VVVVVV || prompt 0b: 练习。 | x3: 不灭。不灭。不灭。 || tanpa prompt: 优优独播 | x3: 物理物理物理",
-      "sound": false,
+      "transcript": "音乐。 | x3: 你。你。你。 || prompt 0b: 演唱&字幕志愿者 � | x3: 一、一、一。",
+      "sound": true,
       "toneTarget": 3,
       "toneDetected": 3,
-      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 2 gagal: whisper",
+      "reason": "cek ronde 2 gagal: vowel",
       "attempts": 32,
       "pitchNote": null,
       "file": "tn3-yi3.mp3"

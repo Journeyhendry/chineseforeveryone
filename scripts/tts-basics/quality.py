@@ -183,4 +183,6 @@ def formant_distance(a: dict, b: dict, key: str = "p50") -> float | None:
     pa, pb = (a or {}).get(key), (b or {}).get(key)
     if not pa or not pb or None in pa or None in pb:
         return None
+    if max(pa[0], pb[0]) > 1300 or max(pa[1], pb[1]) > 3800:  # pelacak formant kacau (suara serak/lemah): tidak andal
+        return None
     return round(float(np.hypot(bark(pa[0]) - bark(pb[0]), bark(pa[1]) - bark(pb[1]))), 2)

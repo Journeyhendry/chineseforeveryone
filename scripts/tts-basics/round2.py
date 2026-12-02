@@ -186,6 +186,21 @@ def segment(x: np.ndarray, initial: str, vowel: str, sr: int = SR) -> dict:
     }
 
 
+def front_part_sec(x: np.ndarray, sr: int = SR) -> float:
+    """z: panjang bagian bersuara di AWAL yang ber-F2 tinggi (> 2400 Hz, mirip i/e) sebelum vokal apikal ɿ (F2 ~1500-1900 Hz)
+    mulai (3 bingkai berturut F2 < 2100 Hz). Rekaman asli zi1 = 0; py-r-z ronde 1 ~0,4 s (bagian "i/e" sebelum z)."""
+    tr = tracks(x, "i", sr)
+    f2 = _med3(tr["f2"])
+    v = np.where((tr["f0"] > 0) & (tr["env"] > -20))[0]
+    if not len(v):
+        return 0.0
+    i0 = int(v[0])
+    for i in range(i0, len(f2) - 2):
+        if all(np.isfinite(f2[i + k]) and f2[i + k] < 2100 for k in range(3)):
+            return round((i - i0) * HOP, 3)
+    return round((int(v[-1]) - i0) * HOP, 3)
+
+
 def fade(y: np.ndarray, sr: int, start: float | None = None, end: float | None = None,
          fin: float = 0.0, fout: float = 0.0) -> np.ndarray:
     """Potong [start, end] (detik) dengan fade-in/out linear `fin`/`fout` detik."""

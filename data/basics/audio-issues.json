@@ -3,8 +3,8 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 209,
-    "total": 214
+    "passed": 198,
+    "total": 202
   },
   "pending": [],
   "items": [
@@ -46,19 +46,6 @@
       "attempts": 38,
       "pitchNote": null,
       "file": "py-r-z.mp3"
-    },
-    {
-      "audioId": "tn2-yi3",
-      "hanzi": "椅",
-      "pinyin": "yǐ",
-      "transcript": "音乐。 | x3: 普通话录音。 || prompt 0b: 五声练习。 | x3: 普尼斯。普尼斯。普尼斯。 || tanpa prompt: 噗咽 | x3: 不念不念不念",
-      "sound": false,
-      "toneTarget": 3,
-      "toneDetected": 3,
-      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek 0b gagal: whisper",
-      "attempts": 14,
-      "pitchNote": null,
-      "file": "tn2-yi3.mp3"
     },
     {
       "audioId": "tn3-yi3",

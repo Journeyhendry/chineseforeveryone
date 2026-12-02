@@ -335,8 +335,21 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
       expect(statSync(file).size, f.path).toBeGreaterThan(1024)
       if (!f.ok) expect(listed.has(i.audioId), i.audioId).toBe(true)
     }
-    // Manifest boleh masih memuat file lama yang tidak dipakai lagi (tn2-ma/ba/yi, dipensiunkan oleh tn3-*).
-    expect(manifest.whisper.total).toBeGreaterThanOrEqual(items.length)
+    expect(manifest.whisper.total).toBe(items.length)
+  })
+})
+
+describe('halaman dengar public/samples-tone.html', () => {
+  it.skipIf(!existsSync(new URL('public/audio/basics/manifest.json', root)))('semua file audio yang dirujuk ada di manifest dan di disk', () => {
+    const manifest = JSON.parse(readFileSync(new URL('public/audio/basics/manifest.json', root), 'utf8')) as { files: Record<string, { path: string }> }
+    const paths = new Set(Object.values(manifest.files).map((f) => f.path))
+    const html = readFileSync(new URL('public/samples-tone.html', root), 'utf8')
+    const refs = [...new Set([...html.matchAll(/audio\/basics\/([A-Za-z0-9._-]+\.mp3)/g)].map((m) => m[1]))]
+    expect(refs.length).toBeGreaterThan(100)
+    for (const r of refs) {
+      expect(paths.has(r), r).toBe(true)
+      expect(existsSync(new URL(`public/audio/basics/${r}`, root)), r).toBe(true)
+    }
   })
 })
 

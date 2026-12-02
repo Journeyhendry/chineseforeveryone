@@ -21,3 +21,9 @@ ffmpeg (potong, 16 kHz), praat-parselmouth (F0), pyworld/WORLD (analisis–sinte
 
 ## Di luar scope
 Mengubah isi HSK 1; memakai Little Fox; mengganti suara P3/L3; kredit di situs.
+
+## Hubungan dengan 0b (video guru AliMiMi, 1 Des) — ditambahkan 2026-12-02 11:20 WIB
+- 14 video AliMiMi (Claude Docs "Laporan Rujukan Pelafalan Pinyin & Nada", ukuran di `task-0b-rujukan.md`) sudah dipakai task 0b (bunyi huruf bō pō mō fō…, nada 1, panjang 0,5–0,85 dtk, contoh nada tn3). Videonya TIDAK ada di sandbox mana pun sekarang; hanya angka di repo. Izin penggunaan audio AliMiMi: tidak ada → tetap hanya patokan ukur (sudah begitu di 0b).
+- Video AliMiMi berlatar musik → hembusan p/t/k tidak terukur; ChineseFor.Us bersih → bisa mengukur hembusan (VOT) dan panjang bunyi huruf. ChineseFor.Us (ada izin) menjadi rujukan UTAMA angka bunyi huruf/nada; angka AliMiMi hanya pembanding silang. Bila beda besar (panjang bunyi huruf, nada), laporkan, jangan menimpa hasil 0b yang sudah disetujui telinga pemilik tanpa uji dengar baru.
+- **Sisa 0b yang menunggu "rujukan tambahan pemilik" = bunyi huruf `z`** (pemilik 2026-12-02: z masih aneh). Video ChineseFor.Us pelajaran 6 (z c s, kode 3dc24305) adalah rujukan itu → PRIORITAS PERTAMA stage A dan B: ukur z (panjang, desis ts, hembusan) dan buat ulang `py-r2-z` lalu masukkan ke halaman uji dengar.
+- Hasil dengar pemilik: 12 contoh nada `tn3-*` sudah "lebih baik" (terpasang). Stage B hanya membandingkan dengan rujukan ChineseFor.Us dan mengubah bila selisih nyata; kalau tidak, biarkan.

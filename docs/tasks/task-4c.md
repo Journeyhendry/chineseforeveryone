@@ -87,3 +87,12 @@ Keputusan pemilik 2026-11-30: tiga suku kata Tahap 0 yang bandel (五 wǔ, 椅 y
 ### Aturan
 - Jangan bentrok dengan 6c stage 3 (audio kalimat baru): pakai kunci PROGRESS; bila stage 3 sedang jalan, kerjakan langkah 1–3 (pengukuran/kode) dulu, ganti audio setelah stage 3 selesai agar tidak dua kali menyetel file yang sama.
 - Status akhir 4c tetap "menunggu telinga pemilik" sampai uji ronde 3 didengar.
+
+### TAMBAHAN RONDE 3 — izin ChineseFor.Us (pemilik 2026-12-02 10:39 WIB)
+Pemilik menerima izin dari ChineseFor.Us (disampaikan pemilik; bukti email disimpan pemilik): audio mereka BOLEH dipakai **asal suara akhirnya diganti suara P3**. Tidak perlu kredit di situs karena suara mereka tidak dipakai. Artinya: **bentuk nada (kontur), durasi, tempo, dan materi (urutan/isi) boleh diikuti; suara asli TIDAK BOLEH ada di situs/repo.** Buat versi sendiri.
+Aturan:
+- Video/audio asli ChineseFor.Us DILARANG masuk repo, `public/`, artefak Actions publik, atau dikutip. Simpan hanya angka turunan (kontur F0 ternormalisasi, durasi, label) di `data/reference/chinesefor-us.json`.
+- Video Little Fox: izin BELUM ada → tetap tidak dipakai.
+- Kegunaan: (1) rujukan kontur/durasi satu penutur studio bersih sebagai tambahan templat (bobot sendiri, jangan menimpa 19 penutur lama); (2) bentuk nada untuk "pitch transplant" ke suara P3 — mulai dari 五 wǔ, 椅 yǐ, 机/鸡 jī dan suku kata Tahap 0 yang ada di video; (3) urutan mengajar Tahap 0 (final tunggal → b p m f → g k h → j q x → zh ch sh r → z c s → final majemuk/nasal) sebagai bahan perbandingan, bukan salinan teks.
+- Keluaran akhir TETAP suara P3 (dan L3 untuk laki-laki). Whisper ≥ 96,3 %, −16 LUFS tetap.
+- Catatan: video tidak mengajarkan nada ringan; ronde 3 langkah 1–3 jalan terus.

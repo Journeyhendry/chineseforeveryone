@@ -2,7 +2,7 @@
   "version": 11,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-07T08:03:17Z",
+  "generatedAt": "2026-12-07T09:07:06Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 605,
+    "passed": 617,
     "total": 685
   },
   "toneCheck": {
@@ -51,12 +51,23 @@
     },
     "counts": {
       "audio-cmn": 19,
-      "standard": 375
+      "standard": 369
     },
     "notFixed": 0
   },
-  "complete": true,
-  "pending": [],
+  "complete": false,
+  "pending": [
+    "py-s-re",
+    "py-s-rua",
+    "py-s-sa",
+    "py-s-sao",
+    "py-s-sou",
+    "py-s-seng",
+    "py-s-you",
+    "py-s-ying",
+    "py-s-wo",
+    "py-s-wai"
+  ],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -3377,30 +3388,59 @@
       "reason": null
     },
     "py-f-van": {
-      "pitchSource": null,
       "path": "py-f-van.mp3",
-      "durationSec": 0.57,
-      "transcript": "原音。",
+      "durationSec": 1.24,
+      "transcript": "愿。",
       "ok": true,
       "attempts": 2,
       "check": "sound+f0",
-      "variant": "frame X，X，X。 -> middle syllable",
+      "variant": "fonem 元1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "元",
       "pinyin": "yuán",
       "checkVersion": 4,
       "sound": true,
-      "toneTarget": 2,
-      "toneDetected": 2,
+      "toneTarget": 1,
+      "toneDetected": 1,
       "f0": {
-        "s": 1.99,
-        "e": 3.86,
-        "mn": 1.46,
-        "mx": 3.86,
-        "pmn": 0.22,
-        "mean": 2.47,
-        "frames": 27
+        "s": 4.63,
+        "e": 4.62,
+        "mn": 4.6,
+        "mx": 4.63,
+        "pmn": 0.36,
+        "mean": 4.62,
+        "frames": 85
       },
-      "reason": null
+      "reason": null,
+      "pitchSource": "standard",
+      "syllVersion": 1,
+      "syllCheck": 4,
+      "gate": "whisper",
+      "syllable": {
+        "syllable": "yuan",
+        "initial": "y",
+        "final": "üan",
+        "targetVoiced": 0.85,
+        "ref": {
+          "n": 2,
+          "voiced": 0.915,
+          "dur": 0.995
+        },
+        "singleSyllable": true,
+        "voicedSec": 0.853,
+        "baseVoicedSec": 0.301,
+        "durationOk": true,
+        "lufs": -16.0,
+        "checks": {
+          "noClick": true,
+          "tone1": true,
+          "lufs": true,
+          "whisper": true
+        },
+        "peaks": 1,
+        "rangeSt": 0.07,
+        "candidates": 2,
+        "whisperChecks": 1
+      }
     },
     "py-f-ang": {
       "pitchSource": null,
@@ -3673,30 +3713,59 @@
       }
     },
     "py-f-uai": {
-      "pitchSource": null,
       "path": "py-f-uai.mp3",
-      "durationSec": 0.76,
-      "transcript": "会。",
+      "durationSec": 1.3,
+      "transcript": "乖。 | x3: 快。快。快。",
       "ok": true,
-      "attempts": 1,
-      "check": "exact",
-      "variant": "plain, speed 1.0",
+      "attempts": 2,
+      "check": "sound(x3)+f0",
+      "variant": "fonem ㄎ外1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "快",
       "pinyin": "kuài",
       "checkVersion": 4,
       "sound": true,
-      "toneTarget": 4,
-      "toneDetected": 4,
+      "toneTarget": 1,
+      "toneDetected": 1,
       "f0": {
-        "s": 4.87,
-        "e": 0.67,
-        "mn": -0.1,
-        "mx": 5.37,
-        "pmn": 0.69,
-        "mean": 1.84,
-        "frames": 25
+        "s": 4.62,
+        "e": 4.63,
+        "mn": 4.61,
+        "mx": 4.64,
+        "pmn": 0.0,
+        "mean": 4.62,
+        "frames": 84
       },
-      "reason": null
+      "reason": null,
+      "pitchSource": "standard",
+      "syllVersion": 1,
+      "syllCheck": 4,
+      "gate": "whisper",
+      "syllable": {
+        "syllable": "kuai",
+        "initial": "k",
+        "final": "uai",
+        "targetVoiced": 0.83,
+        "ref": {
+          "n": 3,
+          "voiced": 0.83,
+          "dur": 1.0
+        },
+        "singleSyllable": true,
+        "voicedSec": 0.832,
+        "baseVoicedSec": 0.287,
+        "durationOk": true,
+        "lufs": -16.0,
+        "checks": {
+          "noClick": true,
+          "tone1": true,
+          "lufs": true,
+          "whisper": true
+        },
+        "peaks": 1,
+        "rangeSt": 0.09,
+        "candidates": 2,
+        "whisperChecks": 1
+      }
     },
     "py-f-uan": {
       "pitchSource": "standard",
@@ -21120,12 +21189,11 @@
       }
     },
     "py-s-a": {
-      "pitchSource": "standard",
       "path": "py-s-a.mp3",
-      "durationSec": 1.24,
-      "transcript": "来。 | x3: 不来。不来。不来。 || prompt 0b: 晚安。 | x3: 布莱。布莱。布莱。 || tanpa prompt: 晚安 | x3: 來來來 || latin0: like | latin0x3: 不来。不来。不来。 | latin1: Like. | latin1x3: 布萊布萊布萊",
+      "durationSec": 1.25,
+      "transcript": "晚安。 | x3: 来。来。来。 || prompt 0b: 晚安。 | x3: 来来来 || tanpa prompt: 晚安 | x3: 來來來",
       "ok": false,
-      "attempts": 4,
+      "attempts": 14,
       "check": "none",
       "variant": "fonem ㄚ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "啊",
@@ -21135,17 +21203,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
+        "s": 4.62,
         "e": 4.63,
         "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.35,
+        "pmn": 0.24,
         "mean": 4.62,
-        "frames": 87
+        "frames": 85
       },
       "reason": "bunyi: transkrip tidak berbunyi 'a'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "a",
         "initial": "",
@@ -21157,8 +21227,8 @@
           "dur": 0.92
         },
         "singleSyllable": true,
-        "voicedSec": 0.841,
-        "baseVoicedSec": 0.297,
+        "voicedSec": 0.855,
+        "baseVoicedSec": 0.303,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -21168,18 +21238,17 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.09,
+        "candidates": 14,
+        "whisperChecks": 7
       }
     },
     "py-s-o": {
-      "pitchSource": null,
       "path": "py-s-o.mp3",
       "durationSec": 1.21,
-      "transcript": "幼稚。 | x3: UseUseUse || prompt 0b: 六声练习。 | x3: 咻咻咻咻咻咻咻咻 || tanpa prompt: 喲 | x3: yousyousyous || latin0: 鼻翼 鼻鼻鼻鼻 | latin0x3: yus, yus, yus | latin1: 喲! | latin1x3: yus yus yus",
+      "transcript": "幼稚。 | x3: UseUseUse || prompt 0b: 语音语音语音语 | x3: 又是……又是……又是…… || tanpa prompt: 喲 | x3: yousyousyous",
       "ok": false,
-      "attempts": 7,
+      "attempts": 23,
       "check": "none",
       "variant": "bingkai fonem 'ㄛ1, ㄛ1.' -> pertama + panjang bersuara diatur",
       "hanzi": "哦",
@@ -21189,17 +21258,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.81,
-        "e": 3.76,
+        "s": 3.85,
+        "e": 3.79,
         "mn": 3.2,
-        "mx": 4.07,
+        "mx": 4.09,
         "pmn": 0.0,
-        "mean": 3.84,
+        "mean": 3.85,
         "frames": 80
       },
       "reason": "bunyi: transkrip tidak berbunyi 'o'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "o",
         "initial": "",
@@ -21211,10 +21282,10 @@
           "dur": 0.86
         },
         "singleSyllable": true,
-        "voicedSec": 0.806,
-        "baseVoicedSec": 0.299,
+        "voicedSec": 0.802,
+        "baseVoicedSec": 0.292,
         "durationOk": true,
-        "lufs": -15.9,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -21222,9 +21293,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 1.31,
-        "candidates": 7,
-        "whisperChecks": 4
+        "rangeSt": 1.29,
+        "candidates": 23,
+        "whisperChecks": 13
       }
     },
     "py-s-e": {
@@ -21336,12 +21407,11 @@
       }
     },
     "py-s-ei": {
-      "pitchSource": "standard",
       "path": "py-s-ei.mp3",
-      "durationSec": 1.18,
-      "transcript": "卖音。 | x3: PastePastePaste || prompt 0b: 拜拜。 | x3: Paste,Paste,Paste || tanpa prompt: 拜拜 | x3: by bwd6 || latin0: 名字幕由 Amara.org 社区提供 | latin0x3: Paste, paste, paste. | latin1: 拜拜。 | latin1x3: 拜神!拜神!拜神!",
+      "durationSec": 1.2,
+      "transcript": "欢迎订阅我的频道。 | x3: 微信。微信。微信。 || prompt 0b: 喂。 | x3: 卫星卫星卫星 || tanpa prompt: 喂 | x3: BlazeBlazeBlase",
       "ok": false,
-      "attempts": 4,
+      "attempts": 10,
       "check": "none",
       "variant": "fonem ㄟ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -21351,17 +21421,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
+        "s": 4.63,
         "e": 4.6,
         "mn": 4.59,
         "mx": 4.66,
-        "pmn": 0.91,
+        "pmn": 0.76,
         "mean": 4.62,
         "frames": 81
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ei'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ei",
         "initial": "",
@@ -21373,10 +21445,10 @@
           "dur": 0.88
         },
         "singleSyllable": true,
-        "voicedSec": 0.819,
+        "voicedSec": 0.812,
         "baseVoicedSec": 0.269,
         "durationOk": true,
-        "lufs": -16.2,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -21384,9 +21456,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.12,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.14,
+        "candidates": 10,
+        "whisperChecks": 5
       }
     },
     "py-s-ao": {
@@ -21444,12 +21516,11 @@
       }
     },
     "py-s-ou": {
-      "pitchSource": "standard",
       "path": "py-s-ou.mp3",
       "durationSec": 1.24,
-      "transcript": "录音。 | x3: 录音。 || prompt 0b: 喽。 | x3: 咯咯咯咯 || tanpa prompt: 嗷嗷 | x3: 肉肉肉 || latin0: 露露 | latin0x3: 老,老,老。 | latin1: 噢! | latin1x3: 老老老",
+      "transcript": "噢。 | x3: 然后。然后。然后。 || prompt 0b: 二声练习。 | x3: 揉。揉。揉。 || tanpa prompt: 噢 | x3: 柔柔柔",
       "ok": false,
-      "attempts": 6,
+      "attempts": 16,
       "check": "none",
       "variant": "fonem ㄡ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "藕",
@@ -21459,17 +21530,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
+        "s": 4.62,
         "e": 4.63,
         "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.54,
+        "pmn": 0.67,
         "mean": 4.62,
-        "frames": 86
+        "frames": 84
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ou'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ou",
         "initial": "",
@@ -21481,8 +21554,8 @@
           "dur": 0.9299999999999999
         },
         "singleSyllable": true,
-        "voicedSec": 0.853,
-        "baseVoicedSec": 0.293,
+        "voicedSec": 0.852,
+        "baseVoicedSec": 0.292,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -21493,19 +21566,18 @@
         },
         "peaks": 1,
         "rangeSt": 0.09,
-        "candidates": 6,
-        "whisperChecks": 3
+        "candidates": 16,
+        "whisperChecks": 8
       }
     },
     "py-s-er": {
-      "pitchSource": "standard",
       "path": "py-s-er.mp3",
-      "durationSec": 1.14,
-      "transcript": "Blood。 | x3: Blow, blow, blow。 || prompt 0b: Blood。 | x3: 勃勃勃勃 || tanpa prompt: 拜拜。 | x3: Blood, Blood, Blood || latin0: Blurred. | latin0x3: blows, blows, blows. | latin1: ··············· | latin1x3: Bloat, bloat, bloat.",
+      "durationSec": 1.16,
+      "transcript": "录音。 | x3: 模仿。模仿。模仿。 || prompt 0b: 五声练习。 | x3: 摩斯。摩斯。摩斯。 || tanpa prompt: 我是 | x3: 摸摸摸摸",
       "ok": false,
-      "attempts": 4,
+      "attempts": 13,
       "check": "none",
-      "variant": "fonem ㄦ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai fonem 'ㄦ1, ㄦ1.' -> pertama + panjang bersuara diatur",
       "hanzi": "二",
       "pinyin": "ēr",
       "checkVersion": 4,
@@ -21513,17 +21585,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.16,
-        "mean": 4.62,
+        "s": 3.89,
+        "e": 3.76,
+        "mn": 3.71,
+        "mx": 4.07,
+        "pmn": 1.0,
+        "mean": 3.9,
         "frames": 75
       },
       "reason": "bunyi: transkrip tidak berbunyi 'er'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "er",
         "initial": "",
@@ -21535,10 +21609,10 @@
           "dur": 0.835
         },
         "singleSyllable": true,
-        "voicedSec": 0.752,
-        "baseVoicedSec": 0.274,
+        "voicedSec": 0.755,
+        "baseVoicedSec": 0.264,
         "durationOk": true,
-        "lufs": -16.1,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -21546,9 +21620,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.55,
+        "candidates": 13,
+        "whisperChecks": 7
       }
     },
     "py-s-an": {
@@ -21606,14 +21680,13 @@
       }
     },
     "py-s-en": {
-      "pitchSource": null,
       "path": "py-s-en.mp3",
       "durationSec": 1.24,
-      "transcript": "文。 | x3: 文。文。文。 || prompt 0b: 练。 | x3: 温温温 || tanpa prompt: 文 | x3: 文文文",
+      "transcript": "软。 | x3: 文。文。文。 || prompt 0b: 温。 | x3: 温温温 || tanpa prompt: Zither Harp | x3: 文文文",
       "ok": false,
       "attempts": 13,
       "check": "none",
-      "variant": "bingkai fonem 'ㄣ1, ㄣ1.' -> pertama + panjang bersuara diatur",
+      "variant": "bingkai 恩，恩。 -> pertama + panjang bersuara diatur",
       "hanzi": "恩",
       "pinyin": "ēn",
       "checkVersion": 4,
@@ -21622,16 +21695,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 3.96,
-        "e": 3.83,
-        "mn": 3.62,
+        "e": 3.8,
+        "mn": 3.65,
         "mx": 3.98,
         "pmn": 1.0,
         "mean": 3.83,
         "frames": 84
       },
       "reason": "bunyi: transkrip tidak berbunyi 'en'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "en",
         "initial": "",
@@ -21643,8 +21718,8 @@
           "dur": 0.92
         },
         "singleSyllable": true,
-        "voicedSec": 0.849,
-        "baseVoicedSec": 0.307,
+        "voicedSec": 0.851,
+        "baseVoicedSec": 0.306,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -21714,14 +21789,13 @@
       }
     },
     "py-s-eng": {
-      "pitchSource": null,
       "path": "py-s-eng.mp3",
-      "durationSec": 1.23,
-      "transcript": "轮。 | x3: 轮。轮。轮。 || prompt 0b: 练习 | x3: 轮。轮。轮。 || tanpa prompt: 人 | x3: 人人人 || latin0: Zen | latin0x3: 人,人,人。 | latin1: 咱们下期再见。 | latin1x3: ZoomZoomZoom",
+      "durationSec": 1.24,
+      "transcript": "嗯。 | x3: 录音。 || prompt 0b: 嗯。 | x3: 嗯。嗯。嗯。 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
       "ok": false,
-      "attempts": 9,
+      "attempts": 12,
       "check": "none",
-      "variant": "bingkai fonem 'ㄥ1, ㄥ1.' -> pertama + panjang bersuara diatur",
+      "variant": "fonem ㄥ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
       "pinyin": "ēng",
       "checkVersion": 4,
@@ -21729,17 +21803,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.99,
-        "e": 3.97,
-        "mn": 3.63,
-        "mx": 4.03,
-        "pmn": 0.6,
-        "mean": 3.86,
-        "frames": 83
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.63,
+        "pmn": 0.09,
+        "mean": 4.62,
+        "frames": 84
       },
       "reason": "bunyi: transkrip tidak berbunyi 'eng'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "eng",
         "initial": "",
@@ -21751,8 +21827,8 @@
           "dur": 0.92
         },
         "singleSyllable": true,
-        "voicedSec": 0.838,
-        "baseVoicedSec": 0.319,
+        "voicedSec": 0.845,
+        "baseVoicedSec": 0.282,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -21762,18 +21838,17 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.55,
-        "candidates": 9,
+        "rangeSt": 0.09,
+        "candidates": 12,
         "whisperChecks": 6
       }
     },
     "py-s-ba": {
-      "pitchSource": "standard",
       "path": "py-s-ba.mp3",
       "durationSec": 0.95,
-      "transcript": "拜。 | x3: 拜。拜。拜。 || prompt 0b: 拜! | x3: 拜。拜。拜。 || tanpa prompt: bye | x3: 拜拜拜 || latin0: bye | latin0x3: byebyebye | latin1: Bye! | latin1x3: byebyebye",
+      "transcript": "Bye! | x3: 拜。拜。拜。 || prompt 0b: 拜。 | x3: 拜拜拜 || tanpa prompt: Bye | x3: 拜拜拜",
       "ok": false,
-      "attempts": 6,
+      "attempts": 16,
       "check": "none",
       "variant": "fonem ㄅㄚ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "吧",
@@ -21783,17 +21858,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.61,
-        "e": 4.65,
-        "mn": 4.6,
-        "mx": 4.69,
+        "s": 4.62,
+        "e": 4.61,
+        "mn": 4.61,
+        "mx": 4.63,
         "pmn": 0.0,
-        "mean": 4.63,
+        "mean": 4.62,
         "frames": 53
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ba'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ba",
         "initial": "b",
@@ -21805,8 +21882,8 @@
           "dur": 0.59
         },
         "singleSyllable": false,
-        "voicedSec": 0.53,
-        "baseVoicedSec": 0.273,
+        "voicedSec": 0.532,
+        "baseVoicedSec": 0.274,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -21816,9 +21893,9 @@
           "whisper": false
         },
         "peaks": 2,
-        "rangeSt": 0.15,
-        "candidates": 6,
-        "whisperChecks": 2
+        "rangeSt": 0.11,
+        "candidates": 16,
+        "whisperChecks": 7
       }
     },
     "py-s-bo": {
@@ -23658,32 +23735,33 @@
       }
     },
     "py-s-me": {
-      "pitchSource": "standard",
       "path": "py-s-me.mp3",
-      "durationSec": 1.19,
-      "transcript": "抹。 | x3: 母亲母亲母亲 || prompt 0b: 1、2、3、4、5、6 | x3: 母亲母亲母亲 || tanpa prompt: 抹茶 | x3: 媽 媽 媽 || latin0: 麻雀 | latin0x3: 妈妈妈妈 | latin1: 抹! | latin1x3: 妈妈妈",
-      "ok": false,
+      "durationSec": 0.69,
+      "transcript": "抹。 | x3: 抹。抹。抹。 || prompt 0b: 抹。 | x3: 末末末",
+      "ok": true,
       "attempts": 10,
-      "check": "none",
-      "variant": "fonem ㄇㄜ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "fonem ㄇㄜ1, speed 0.95 + metode A (nada 1 didatarkan)",
       "hanzi": "么",
       "pinyin": "mē",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.61,
+        "s": 4.63,
+        "e": 4.62,
+        "mn": 4.6,
         "mx": 4.63,
-        "pmn": 0.14,
+        "pmn": 0.23,
         "mean": 4.62,
-        "frames": 75
+        "frames": 33
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'me'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "me",
         "initial": "m",
@@ -23695,18 +23773,18 @@
           "dur": 0.83
         },
         "singleSyllable": true,
-        "voicedSec": 0.75,
-        "baseVoicedSec": 0.319,
-        "durationOk": true,
+        "voicedSec": 0.323,
+        "baseVoicedSec": 0.332,
+        "durationOk": false,
         "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.08,
+        "rangeSt": 0.12,
         "candidates": 10,
         "whisperChecks": 5
       }
@@ -24036,14 +24114,13 @@
       }
     },
     "py-s-miu": {
-      "pitchSource": "standard",
       "path": "py-s-miu.mp3",
-      "durationSec": 1.3,
-      "transcript": "妞。 | x3: 妙妙妙 || prompt 0b: 妞。 | x3: 渺渺渺渺 || tanpa prompt: 妞 | x3: 妙妙妙 || latin0: 妞 | latin0x3: 牛牛牛 | latin1: 妞 | latin1x3: 妙妙妙",
+      "durationSec": 1.21,
+      "transcript": "喵。 | x3: 妙妙妙 || prompt 0b: 喵。 | x3: 喵喵喵喵 || tanpa prompt: 喵 | x3: 喵喵喵",
       "ok": false,
-      "attempts": 9,
+      "attempts": 19,
       "check": "none",
-      "variant": "fonem ㄇ又1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai fonem 'ㄇ又1, ㄇ又1.' -> pertama + panjang bersuara diatur",
       "hanzi": "谬",
       "pinyin": "miū",
       "checkVersion": 4,
@@ -24051,17 +24128,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.81,
-        "mean": 4.62,
-        "frames": 86
+        "s": 4.35,
+        "e": 3.45,
+        "mn": 3.35,
+        "mx": 4.39,
+        "pmn": 1.0,
+        "mean": 3.91,
+        "frames": 85
       },
       "reason": "bunyi: transkrip tidak berbunyi 'miu'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "miu",
         "initial": "m",
@@ -24073,10 +24152,10 @@
           "dur": 0.95
         },
         "singleSyllable": true,
-        "voicedSec": 0.855,
-        "baseVoicedSec": 0.3,
+        "voicedSec": 0.846,
+        "baseVoicedSec": 0.242,
         "durationOk": true,
-        "lufs": -16.2,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -24084,9 +24163,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 9,
-        "whisperChecks": 5
+        "rangeSt": 1.32,
+        "candidates": 19,
+        "whisperChecks": 11
       }
     },
     "py-s-mie": {
@@ -24792,14 +24871,13 @@
       }
     },
     "py-s-fou": {
-      "pitchSource": "standard",
       "path": "py-s-fou.mp3",
-      "durationSec": 1.18,
-      "transcript": " | x3: 风。风。风。 || prompt 0b: 风。 | x3: 风风风 || tanpa prompt: Fold | x3: phonephonephone || latin0: Fold | latin0x3: phone, phone, phone. | latin1: Fold | latin1x3: phonephonephone",
+      "durationSec": 1.22,
+      "transcript": "Fools。 | x3: FullsFullsFulls || prompt 0b: 福尔斯。 | x3: 四声练习。 || tanpa prompt: FOOLS | x3: FoolsFoolsFools",
       "ok": false,
-      "attempts": 6,
+      "attempts": 14,
       "check": "none",
-      "variant": "fonem ㄈㄡ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai fonem 'ㄈㄡ1, ㄈㄡ1.' -> pertama + panjang bersuara diatur",
       "hanzi": "否",
       "pinyin": "fōu",
       "checkVersion": 4,
@@ -24807,17 +24885,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.65,
-        "pmn": 0.55,
-        "mean": 4.62,
-        "frames": 74
+        "s": 4.06,
+        "e": 3.54,
+        "mn": 3.38,
+        "mx": 4.17,
+        "pmn": 1.0,
+        "mean": 3.67,
+        "frames": 73
       },
       "reason": "bunyi: transkrip tidak berbunyi 'fou'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "fou",
         "initial": "f",
@@ -24829,10 +24909,10 @@
           "dur": 0.81
         },
         "singleSyllable": true,
-        "voicedSec": 0.73,
-        "baseVoicedSec": 0.244,
+        "voicedSec": 0.734,
+        "baseVoicedSec": 0.214,
         "durationOk": true,
-        "lufs": -16.1,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -24840,9 +24920,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 1.0,
+        "candidates": 14,
+        "whisperChecks": 8
       }
     },
     "py-s-fan": {
@@ -25710,12 +25790,11 @@
       }
     },
     "py-s-den": {
-      "pitchSource": "standard",
       "path": "py-s-den.mp3",
       "durationSec": 0.99,
-      "transcript": "叮。 | x3: 订。订。订。 || prompt 0b: 叮。 | x3: 叮 叮 叮 || tanpa prompt: 登 | x3: 叮叮叮 || latin0: 叮! | latin0x3: 叮 叮 叮 | latin1: 登! | latin1x3: 叮,叮,叮。",
+      "transcript": "叮。 | x3: 顶,顶,顶 || prompt 0b: 叮。 | x3: 叮 叮 叮 || tanpa prompt: 登 | x3: 叮叮叮",
       "ok": false,
-      "attempts": 12,
+      "attempts": 38,
       "check": "none",
       "variant": "bingkai fonem 'ㄉㄣ1, ㄉㄣ1.' -> pertama + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -25725,17 +25804,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.62,
-        "mn": 4.61,
+        "s": 4.62,
+        "e": 4.63,
+        "mn": 4.6,
         "mx": 4.63,
-        "pmn": 0.98,
+        "pmn": 0.44,
         "mean": 4.62,
-        "frames": 64
+        "frames": 63
       },
       "reason": "bunyi: transkrip tidak berbunyi 'den'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "den",
         "initial": "d",
@@ -25743,8 +25824,8 @@
         "targetVoiced": 0.62,
         "ref": null,
         "singleSyllable": true,
-        "voicedSec": 0.629,
-        "baseVoicedSec": 0.233,
+        "voicedSec": 0.624,
+        "baseVoicedSec": 0.235,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -25754,9 +25835,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 12,
-        "whisperChecks": 6
+        "rangeSt": 0.12,
+        "candidates": 38,
+        "whisperChecks": 17
       }
     },
     "py-s-dun": {
@@ -26570,12 +26651,11 @@
       }
     },
     "py-s-tei": {
-      "pitchSource": "standard",
       "path": "py-s-tei.mp3",
-      "durationSec": 1.11,
-      "transcript": "配音。 | x3: 听。听。听。 || prompt 0b: 配音。 | x3: 听。听。听。 || tanpa prompt: 呸 | x3: TayTayTay || latin0: 沛 | latin0x3: tay, tay, tay | latin1: 拍! | latin1x3: 听,听,听。",
+      "durationSec": 1.12,
+      "transcript": "配音。 | x3: 看。看。看。 || prompt 0b: 胚。 | x3: 看。看。看。 || tanpa prompt: 嘿 | x3: TayTayTay",
       "ok": false,
-      "attempts": 4,
+      "attempts": 16,
       "check": "none",
       "variant": "fonem ㄊㄟ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -26586,16 +26666,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.63,
-        "e": 4.61,
+        "e": 4.62,
         "mn": 4.6,
         "mx": 4.64,
-        "pmn": 0.77,
+        "pmn": 0.81,
         "mean": 4.62,
-        "frames": 70
+        "frames": 71
       },
       "reason": "bunyi: transkrip tidak berbunyi 'tei'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "tei",
         "initial": "t",
@@ -26607,8 +26689,8 @@
           "dur": 0.87
         },
         "singleSyllable": true,
-        "voicedSec": 0.716,
-        "baseVoicedSec": 0.306,
+        "voicedSec": 0.719,
+        "baseVoicedSec": 0.289,
         "durationOk": true,
         "lufs": -15.8,
         "checks": {
@@ -26618,9 +26700,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.11,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.1,
+        "candidates": 16,
+        "whisperChecks": 8
       }
     },
     "py-s-tui": {
@@ -27542,14 +27624,13 @@
       }
     },
     "py-s-nu": {
-      "pitchSource": null,
       "path": "py-s-nu.mp3",
-      "durationSec": 1.21,
-      "transcript": "录音室 | x3: 新闻,新闻,新闻。 || prompt 0b: NOOB | x3: 诺斯诺斯诺斯诺斯 || tanpa prompt: NOOB | x3: nosenosenose || latin0: 噹噹噹噹噹噹噹噹� | latin0x3: news, news, news. | latin1: NoooooooooooooooOoOoOoOoOo | latin1x3: newsnewsnews",
+      "durationSec": 1.29,
+      "transcript": "录音。 | x3: 诺诺诺 || prompt 0b: 诺! | x3: 诺诺诺 || tanpa prompt: 诺 | x3: NO NO NO",
       "ok": false,
-      "attempts": 10,
+      "attempts": 12,
       "check": "none",
-      "variant": "bingkai fonem 'ㄋㄨ1, ㄋㄨ1.' -> pertama + panjang bersuara diatur",
+      "variant": "fonem ㄋㄨ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "怒",
       "pinyin": "nū",
       "checkVersion": 4,
@@ -27557,17 +27638,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.14,
-        "e": 3.82,
-        "mn": 3.78,
-        "mx": 4.28,
-        "pmn": 0.97,
-        "mean": 4.11,
-        "frames": 85
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.64,
+        "pmn": 0.73,
+        "mean": 4.62,
+        "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'nu'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "nu",
         "initial": "n",
@@ -27579,10 +27662,10 @@
           "dur": 0.91
         },
         "singleSyllable": true,
-        "voicedSec": 0.845,
-        "baseVoicedSec": 0.265,
+        "voicedSec": 0.854,
+        "baseVoicedSec": 0.307,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -27590,8 +27673,8 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.64,
-        "candidates": 10,
+        "rangeSt": 0.09,
+        "candidates": 12,
         "whisperChecks": 6
       }
     },
@@ -27812,12 +27895,11 @@
       }
     },
     "py-s-nou": {
-      "pitchSource": "standard",
       "path": "py-s-nou.mp3",
       "durationSec": 1.31,
-      "transcript": "NOTE. | x3: 录音。 || prompt 0b: 词曲 李宗盛 | x3: 诺诺诺诺 || tanpa prompt: NOTE | x3: NoteNoteNote || latin0: NOTE. | latin0x3: NOTE | latin1: NOTE | latin1x3: NoteNoteNoteNote",
+      "transcript": "No. | x3: 录音。 || prompt 0b: 词曲 李宗盛 | x3: 诺诺诺 || tanpa prompt: NOTE | x3: NodeNodeNode",
       "ok": false,
-      "attempts": 6,
+      "attempts": 10,
       "check": "none",
       "variant": "fonem ㄋㄡ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -27827,17 +27909,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
+        "s": 4.63,
         "e": 4.62,
         "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.09,
-        "mean": 4.62,
+        "mx": 4.64,
+        "pmn": 0.12,
+        "mean": 4.63,
         "frames": 84
       },
       "reason": "bunyi: transkrip tidak berbunyi 'nou'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "nou",
         "initial": "n",
@@ -27849,8 +27933,8 @@
           "dur": 1.0150000000000001
         },
         "singleSyllable": true,
-        "voicedSec": 0.839,
-        "baseVoicedSec": 0.31,
+        "voicedSec": 0.843,
+        "baseVoicedSec": 0.311,
         "durationOk": true,
         "lufs": -16.1,
         "checks": {
@@ -27860,9 +27944,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.07,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.09,
+        "candidates": 10,
+        "whisperChecks": 5
       }
     },
     "py-s-niu": {
@@ -28730,12 +28814,11 @@
       }
     },
     "py-s-lo": {
-      "pitchSource": "standard",
       "path": "py-s-lo.mp3",
       "durationSec": 1.31,
-      "transcript": "录音。 | x3: 录音。 || prompt 0b: 卢尔 | x3: 卢尔特。卢尔特。卢尔特。 || tanpa prompt: LORD | x3: 路啊路啊路啊 || latin0: LORD | latin0x3: 老师!老师!老师! | latin1: LORD | latin1x3: Lord,Lord,Lord.",
+      "transcript": "录音。 | x3: 录音。 || prompt 0b: 诺! | x3: 练习,练习,练习。 || tanpa prompt: 罗欧 | x3: 喽啊!喽啊!喽啊!",
       "ok": false,
-      "attempts": 8,
+      "attempts": 12,
       "check": "none",
       "variant": "fonem ㄌㄛ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -28745,17 +28828,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.83,
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.6,
+        "mx": 4.63,
+        "pmn": 0.91,
         "mean": 4.62,
         "frames": 85
       },
       "reason": "bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "lo",
         "initial": "l",
@@ -28779,8 +28864,8 @@
         },
         "peaks": 1,
         "rangeSt": 0.09,
-        "candidates": 8,
-        "whisperChecks": 4
+        "candidates": 12,
+        "whisperChecks": 6
       }
     },
     "py-s-le": {
@@ -29432,32 +29517,33 @@
       }
     },
     "py-s-len": {
-      "pitchSource": "standard",
       "path": "py-s-len.mp3",
-      "durationSec": 0.73,
-      "transcript": "蓝色。 | x3: LENG LENG LENG || prompt 0b: 练习。 | x3: 练习练习 || tanpa prompt: Lun Sang | x3: 蓝蓝蓝 || latin0: 订阅,点赞,转发,打赏支持 | latin0x3: Lang, lang, lang. | latin1: Lun | latin1x3: 蓝蓝蓝",
-      "ok": false,
-      "attempts": 4,
-      "check": "none",
-      "variant": "fonem ㄌㄣ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "durationSec": 1.02,
+      "transcript": "轮。 | x3: 连连连 || prompt 0b: 练。 | x3: 练习。 || tanpa prompt: Lun | x3: LenLenLen",
+      "ok": true,
+      "attempts": 8,
+      "check": "latin(x3)+f0(tanpa prompt)",
+      "variant": "fonem ㄌㄣ1, speed 0.95 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
       "pinyin": "lēn",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.61,
-        "e": 4.61,
-        "mn": 4.6,
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.13,
+        "pmn": 0.89,
         "mean": 4.62,
-        "frames": 34
+        "frames": 64
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'len'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "len",
         "initial": "l",
@@ -29465,20 +29551,20 @@
         "targetVoiced": 0.62,
         "ref": null,
         "singleSyllable": true,
-        "voicedSec": 0.329,
-        "baseVoicedSec": 0.334,
-        "durationOk": false,
-        "lufs": -16.1,
+        "voicedSec": 0.634,
+        "baseVoicedSec": 0.328,
+        "durationOk": true,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.12,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.1,
+        "candidates": 8,
+        "whisperChecks": 4
       }
     },
     "py-s-lin": {
@@ -31372,12 +31458,11 @@
       }
     },
     "py-s-kei": {
-      "pitchSource": "standard",
       "path": "py-s-kei.mp3",
       "durationSec": 1.08,
-      "transcript": "黑。 | x3: 黑黑黑 || prompt 0b: 黑。 | x3: 黑黑黑 || tanpa prompt: 嘿 | x3: 嘿嘿嘿 || latin0: 黑 | latin0x3: 黑,黑,黑 | latin1: 嘿! | latin1x3: 嘿!嘿!嘿!",
+      "transcript": "嘿。 | x3: 黑黑黑 || prompt 0b: 黑。 | x3: 黑黑黑 || tanpa prompt: 嘿 | x3: 黑黑黑",
       "ok": false,
-      "attempts": 6,
+      "attempts": 28,
       "check": "none",
       "variant": "fonem ㄎㄟ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -31389,15 +31474,17 @@
       "f0": {
         "s": 4.63,
         "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.39,
+        "mn": 4.62,
+        "mx": 4.65,
+        "pmn": 0.76,
         "mean": 4.63,
         "frames": 67
       },
       "reason": "bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "kei",
         "initial": "k",
@@ -31409,10 +31496,10 @@
           "dur": 0.82
         },
         "singleSyllable": true,
-        "voicedSec": 0.659,
-        "baseVoicedSec": 0.294,
+        "voicedSec": 0.664,
+        "baseVoicedSec": 0.292,
         "durationOk": true,
-        "lufs": -16.1,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -31420,9 +31507,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.11,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.1,
+        "candidates": 28,
+        "whisperChecks": 14
       }
     },
     "py-s-kui": {
@@ -31642,12 +31729,11 @@
       }
     },
     "py-s-ken": {
-      "pitchSource": "standard",
       "path": "py-s-ken.mp3",
       "durationSec": 1.05,
-      "transcript": "哼。 | x3: 空。空。空。 || prompt 0b: 哼。 | x3: 坑 坑 坑 || tanpa prompt: 哼 | x3: 坑坑坑 || latin0: 哼! | latin0x3: 坑,坑,坑 | latin1: 哼。 | latin1x3: 坑 坑 坑",
+      "transcript": "哼。 | x3: 空空空 || prompt 0b: 哼。 | x3: 坑 坑 坑 || tanpa prompt: 坑 | x3: 坑坑坑",
       "ok": false,
-      "attempts": 10,
+      "attempts": 20,
       "check": "none",
       "variant": "bingkai fonem 'ㄎㄣ1, ㄎㄣ1.' -> pertama + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "肯",
@@ -31660,14 +31746,16 @@
         "s": 4.62,
         "e": 4.63,
         "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.64,
+        "mx": 4.65,
+        "pmn": 0.67,
         "mean": 4.62,
         "frames": 62
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ken",
         "initial": "k",
@@ -31679,10 +31767,10 @@
           "dur": 0.88
         },
         "singleSyllable": true,
-        "voicedSec": 0.616,
-        "baseVoicedSec": 0.246,
+        "voicedSec": 0.614,
+        "baseVoicedSec": 0.243,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -15.9,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -31691,8 +31779,8 @@
         },
         "peaks": 1,
         "rangeSt": 0.09,
-        "candidates": 10,
-        "whisperChecks": 5
+        "candidates": 20,
+        "whisperChecks": 10
       }
     },
     "py-s-kun": {
@@ -31912,12 +32000,11 @@
       }
     },
     "py-s-kua": {
-      "pitchSource": "standard",
       "path": "py-s-kua.mp3",
-      "durationSec": 1.39,
-      "transcript": "请不吝点赞 订� | x3: 快。快。快。 || prompt 0b: 快。 | x3: 快。快。快。 || tanpa prompt: 乖 | x3: QuadQuadQuad || latin0: What? | latin0x3: 闹闹闹闹闹闹 | latin1: What? | latin1x3: 快,快,快。",
+      "durationSec": 1.41,
+      "transcript": "快。 | x3: 快。快。快。 || prompt 0b: 快。 | x3: 快。快。快。 || tanpa prompt: 乖 | x3: 乖乖乖",
       "ok": false,
-      "attempts": 4,
+      "attempts": 16,
       "check": "none",
       "variant": "fonem ㄎ穵1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "跨",
@@ -31927,17 +32014,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.63,
+        "s": 4.62,
+        "e": 4.62,
         "mn": 4.61,
-        "mx": 4.65,
-        "pmn": 0.56,
+        "mx": 4.63,
+        "pmn": 0.95,
         "mean": 4.62,
-        "frames": 89
+        "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "kua",
         "initial": "k",
@@ -31949,8 +32038,8 @@
           "dur": 1.06
         },
         "singleSyllable": true,
-        "voicedSec": 0.835,
-        "baseVoicedSec": 0.328,
+        "voicedSec": 0.85,
+        "baseVoicedSec": 0.327,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -31960,9 +32049,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.1,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.08,
+        "candidates": 16,
+        "whisperChecks": 8
       }
     },
     "py-s-kuo": {
@@ -32182,32 +32271,33 @@
       }
     },
     "py-s-ha": {
-      "pitchSource": "standard",
       "path": "py-s-ha.mp3",
-      "durationSec": 0.77,
-      "transcript": "嗨。 | x3: 快。快。快。 || prompt 0b: 嗨! | x3: 快。快。快。 || tanpa prompt: 嗨 | x3: 快快快 || latin0: 嗨! | latin0x3: 快,快,快。 | latin1: 嗨! | latin1x3: 快快快",
-      "ok": false,
-      "attempts": 10,
-      "check": "none",
-      "variant": "fonem ㄏㄚ1, speed 1.0 + metode A (nada 1 didatarkan)",
+      "durationSec": 0.72,
+      "transcript": "嗨。 | x3: 录音室。 || prompt 0b: 嗨! | x3: 吓。吓。吓。",
+      "ok": true,
+      "attempts": 23,
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "fonem ㄏㄚ1, speed 0.95 + metode A (nada 1 didatarkan)",
       "hanzi": "哈",
       "pinyin": "hā",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
         "s": 4.62,
-        "e": 4.64,
-        "mn": 4.62,
+        "e": 4.65,
+        "mn": 4.61,
         "mx": 4.65,
-        "pmn": 0.05,
-        "mean": 4.64,
-        "frames": 28
+        "pmn": 0.19,
+        "mean": 4.63,
+        "frames": 24
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ha'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "ha",
         "initial": "h",
@@ -32219,20 +32309,20 @@
           "dur": 0.79
         },
         "singleSyllable": true,
-        "voicedSec": 0.249,
-        "baseVoicedSec": 0.246,
+        "voicedSec": 0.239,
+        "baseVoicedSec": 0.242,
         "durationOk": false,
         "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.2,
-        "candidates": 10,
-        "whisperChecks": 5
+        "rangeSt": 0.13,
+        "candidates": 23,
+        "whisperChecks": 14
       }
     },
     "py-s-he": {
@@ -32776,32 +32866,33 @@
       }
     },
     "py-s-hang": {
-      "pitchSource": "standard",
       "path": "py-s-hang.mp3",
-      "durationSec": 1.25,
-      "transcript": "哼。 | x3: 空。空。空。 || prompt 0b: 哼。 | x3: 哼哼哼哼 || tanpa prompt: 哼 | x3: 哼哼哼 || latin0: 哼! | latin0x3: 哼哼哼 | latin1: 哼! | latin1x3: 哼 哼 哼",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "fonem ㄏㄤ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 0.68,
+      "transcript": "哼。 | x3: 哼。哼。哼。 || prompt 0b: 哼。 | x3: 一行。一行。一行。",
+      "ok": true,
+      "attempts": 14,
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "bingkai 夯，夯。 -> pertama",
       "hanzi": "杭",
       "pinyin": "hāng",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.62,
-        "mx": 4.64,
-        "pmn": 0.06,
-        "mean": 4.62,
-        "frames": 70
+        "s": 4.13,
+        "e": 3.56,
+        "mn": 3.18,
+        "mx": 4.3,
+        "pmn": 1.0,
+        "mean": 3.79,
+        "frames": 25
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'hang'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "hang",
         "initial": "h",
@@ -32813,20 +32904,20 @@
           "dur": 0.89
         },
         "singleSyllable": true,
-        "voicedSec": 0.699,
-        "baseVoicedSec": 0.239,
-        "durationOk": true,
-        "lufs": -16.0,
+        "voicedSec": 0.259,
+        "baseVoicedSec": 0.259,
+        "durationOk": false,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 2.36,
+        "candidates": 14,
+        "whisperChecks": 8
       }
     },
     "py-s-heng": {
@@ -32884,32 +32975,33 @@
       }
     },
     "py-s-hong": {
-      "pitchSource": "standard",
       "path": "py-s-hong.mp3",
-      "durationSec": 1.18,
-      "transcript": "哼。 | x3: 空。空。空。 || prompt 0b: 哼。 | x3: 哼 哼 哼 || tanpa prompt: 哼 | x3: 哼 哼 哼 || latin0: 哼! | latin0x3: 哼哼哼 | latin1: 哼! | latin1x3: 哼 哼 哼",
-      "ok": false,
-      "attempts": 16,
-      "check": "none",
-      "variant": "fonem ㄏ中1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 0.58,
+      "transcript": "通风。 | x3: 风。风。风。 || prompt 0b: 通风。 | x3: 风 风 风 || tanpa prompt: 烘烘",
+      "ok": true,
+      "attempts": 25,
+      "check": "exact(tanpa prompt)",
+      "variant": "bingkai 轰，轰，轰。 -> tengah",
       "hanzi": "红",
       "pinyin": "hōng",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.0,
-        "mean": 4.63,
-        "frames": 72
+        "s": 3.76,
+        "e": 3.72,
+        "mn": 3.57,
+        "mx": 3.96,
+        "pmn": 0.19,
+        "mean": 3.77,
+        "frames": 24
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'hong'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "hong",
         "initial": "h",
@@ -32921,20 +33013,20 @@
           "dur": 0.9199999999999999
         },
         "singleSyllable": true,
-        "voicedSec": 0.733,
-        "baseVoicedSec": 0.291,
-        "durationOk": true,
-        "lufs": -16.0,
+        "voicedSec": 0.252,
+        "baseVoicedSec": 0.252,
+        "durationOk": false,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 16,
-        "whisperChecks": 8
+        "rangeSt": 1.2,
+        "candidates": 25,
+        "whisperChecks": 14
       }
     },
     "py-s-hua": {
@@ -33154,12 +33246,11 @@
       }
     },
     "py-s-huang": {
-      "pitchSource": "standard",
       "path": "py-s-huang.mp3",
       "durationSec": 1.21,
-      "transcript": "欢。 | x3: 欢 欢 欢 || prompt 0b: 欢。 | x3: 欢。欢。欢。 || tanpa prompt: 欢 | x3: 欢欢欢 || latin0: 欢! | latin0x3: 欢 欢 欢 | latin1: 欢! | latin1x3: 欢欢欢",
+      "transcript": "欢。 | x3: 欢欢欢 || prompt 0b: 欢。 | x3: 欢欢欢 || tanpa prompt: 欢 | x3: 欢欢欢",
       "ok": false,
-      "attempts": 6,
+      "attempts": 22,
       "check": "none",
       "variant": "fonem ㄏ王1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "黄",
@@ -33170,16 +33261,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.62,
-        "e": 4.61,
-        "mn": 4.6,
-        "mx": 4.64,
-        "pmn": 1.0,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.63,
+        "pmn": 0.9,
         "mean": 4.62,
         "frames": 75
       },
       "reason": "bunyi: transkrip tidak berbunyi 'huang'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "huang",
         "initial": "h",
@@ -33191,7 +33284,7 @@
           "dur": 0.84
         },
         "singleSyllable": true,
-        "voicedSec": 0.741,
+        "voicedSec": 0.74,
         "baseVoicedSec": 0.257,
         "durationOk": true,
         "lufs": -16.0,
@@ -33202,9 +33295,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.08,
+        "candidates": 22,
+        "whisperChecks": 11
       }
     },
     "py-s-ji": {
@@ -33910,32 +34003,33 @@
       }
     },
     "py-s-jiong": {
-      "pitchSource": null,
       "path": "py-s-jiong.mp3",
-      "durationSec": 1.05,
-      "transcript": "中 | x3: 中。中。中。 || prompt 0b: 中 | x3: 中中中中 || tanpa prompt: 中 | x3: 中中中 || latin0: 中 | latin0x3: 中 中 中 | latin1: 中,中,中,中,中,中,中 | latin1x3: 中 中 中",
-      "ok": false,
-      "attempts": 8,
-      "check": "none",
-      "variant": "bingkai fonem 'ㄐ用1, ㄐ用1.' -> pertama + panjang bersuara diatur",
+      "durationSec": 0.93,
+      "transcript": "响! | x3: 中文字幕提供。 || prompt 0b: 拼音四声练习。 | x3: 俊俊俊 || tanpa prompt: jiong",
+      "ok": true,
+      "attempts": 6,
+      "check": "sound+f0(tanpa prompt)",
+      "variant": "fonem ㄐ用1, speed 1.0 + panjang bersuara setengah jalan + metode A (nada 1 didatarkan)",
       "hanzi": "炯",
       "pinyin": "jiōng",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.97,
-        "e": 3.33,
-        "mn": 2.91,
-        "mx": 4.14,
-        "pmn": 1.0,
-        "mean": 3.63,
-        "frames": 65
+        "s": 4.61,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.64,
+        "pmn": 0.0,
+        "mean": 4.62,
+        "frames": 46
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'jiong'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "jiong",
         "initial": "j",
@@ -33947,20 +34041,20 @@
           "dur": 0.75
         },
         "singleSyllable": true,
-        "voicedSec": 0.644,
-        "baseVoicedSec": 0.246,
-        "durationOk": true,
+        "voicedSec": 0.433,
+        "baseVoicedSec": 0.226,
+        "durationOk": false,
         "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 1.45,
-        "candidates": 8,
-        "whisperChecks": 5
+        "rangeSt": 0.08,
+        "candidates": 6,
+        "whisperChecks": 3
       }
     },
     "py-s-qi": {
@@ -34072,12 +34166,11 @@
       }
     },
     "py-s-qiu": {
-      "pitchSource": "standard",
       "path": "py-s-qiu.mp3",
       "durationSec": 1.28,
-      "transcript": "哟! | x3: 交。交。交。 || prompt 0b: 中文字幕志愿者 杨 | x3: 交,交,交。 || tanpa prompt: 中文字幕志愿 | x3: 嬌 || latin0: 小蜜蜂 | latin0x3: 交 交 交 | latin1: 喲! | latin1x3: 嬌嬌嬌",
+      "transcript": "啾。 | x3: 周。周。周。 || prompt 0b: 五声练习。 | x3: 啾。啾。啾。 || tanpa prompt: 中文字幕提供 | x3: 嬌",
       "ok": false,
-      "attempts": 4,
+      "attempts": 12,
       "check": "none",
       "variant": "fonem ㄑ又1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "求",
@@ -34088,16 +34181,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.62,
-        "e": 4.63,
-        "mn": 4.6,
+        "e": 4.62,
+        "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.45,
-        "mean": 4.63,
-        "frames": 82
+        "pmn": 0.98,
+        "mean": 4.62,
+        "frames": 81
       },
       "reason": "bunyi: transkrip tidak berbunyi 'qiu'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "qiu",
         "initial": "q",
@@ -34109,8 +34204,8 @@
           "dur": 1.02
         },
         "singleSyllable": true,
-        "voicedSec": 0.809,
-        "baseVoicedSec": 0.206,
+        "voicedSec": 0.798,
+        "baseVoicedSec": 0.207,
         "durationOk": true,
         "lufs": -16.2,
         "checks": {
@@ -34120,9 +34215,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.07,
+        "candidates": 12,
+        "whisperChecks": 6
       }
     },
     "py-s-qie": {
@@ -34288,12 +34383,11 @@
       }
     },
     "py-s-qun": {
-      "pitchSource": "standard",
       "path": "py-s-qun.mp3",
       "durationSec": 1.02,
-      "transcript": "圈。 | x3: 圈 圈 圈 || prompt 0b: 圈。 | x3: 圈圈圈 || tanpa prompt: 圈 | x3: 圈圈圈 || latin0: 圈 | latin0x3: 圈 | latin1: 圈 | latin1x3: 圈 圈 圈",
+      "transcript": "圈。 | x3: 春。春。春。 || prompt 0b: 圈。 | x3: 春春春 || tanpa prompt: 圈 | x3: 春春春",
       "ok": false,
-      "attempts": 8,
+      "attempts": 14,
       "check": "none",
       "variant": "fonem ㄑ云1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "群",
@@ -34304,16 +34398,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.62,
-        "e": 4.62,
+        "e": 4.61,
         "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.38,
+        "pmn": 0.19,
         "mean": 4.62,
-        "frames": 54
+        "frames": 55
       },
       "reason": "bunyi: transkrip tidak berbunyi 'qun'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "qun",
         "initial": "q",
@@ -34325,8 +34421,8 @@
           "dur": 0.77
         },
         "singleSyllable": true,
-        "voicedSec": 0.538,
-        "baseVoicedSec": 0.237,
+        "voicedSec": 0.541,
+        "baseVoicedSec": 0.236,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -34336,9 +34432,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.11,
-        "candidates": 8,
-        "whisperChecks": 4
+        "rangeSt": 0.09,
+        "candidates": 14,
+        "whisperChecks": 6
       }
     },
     "py-s-quan": {
@@ -34450,14 +34546,13 @@
       }
     },
     "py-s-qia": {
-      "pitchSource": "standard",
       "path": "py-s-qia.mp3",
-      "durationSec": 1.19,
-      "transcript": "叫。 | x3: 叫。叫。叫。 || prompt 0b: 叫。 | x3: 佳佳佳佳 || tanpa prompt: 加油 | x3: 加油!加油!加油! || latin0: 嬌 | latin0x3: 交,交,交。 | latin1: 嬌。 | latin1x3: 叫。叫。叫。",
+      "durationSec": 1.21,
+      "transcript": "じゃーん。 | x3: 这样。这样。这样。 || prompt 0b: 囡囡囡囡囡� | x3: 战战战战 || tanpa prompt: 將 | x3: 將將將",
       "ok": false,
-      "attempts": 6,
+      "attempts": 15,
       "check": "none",
-      "variant": "fonem ㄑ压1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai 掐，掐。 -> pertama + panjang bersuara diatur",
       "hanzi": "恰",
       "pinyin": "qiā",
       "checkVersion": 4,
@@ -34465,17 +34560,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.92,
-        "mean": 4.62,
-        "frames": 73
+        "s": 4.04,
+        "e": 3.39,
+        "mn": 2.98,
+        "mx": 4.28,
+        "pmn": 1.0,
+        "mean": 3.71,
+        "frames": 72
       },
       "reason": "bunyi: transkrip tidak berbunyi 'qia'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "qia",
         "initial": "q",
@@ -34487,8 +34584,8 @@
           "dur": 0.91
         },
         "singleSyllable": true,
-        "voicedSec": 0.729,
-        "baseVoicedSec": 0.227,
+        "voicedSec": 0.715,
+        "baseVoicedSec": 0.234,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -34498,9 +34595,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 1.45,
+        "candidates": 15,
+        "whisperChecks": 8
       }
     },
     "py-s-qian": {
@@ -35746,12 +35843,11 @@
       }
     },
     "py-s-zhei": {
-      "pitchSource": "standard",
       "path": "py-s-zhei.mp3",
       "durationSec": 0.99,
-      "transcript": "转。 | x3: 嗯哉。嗯哉。嗯哉。 || prompt 0b: 练习。 | x3: 练习练习 || tanpa prompt: 嗯哉 | x3: 嗯哉嗯哉嗯哉 || latin0: NZOE | latin0x3: in re, in re, in re. | latin1: 嗯哉! | latin1x3: 嗯哉。嗯哉。嗯哉。",
+      "transcript": "转。 | x3: 对。对。对。 || prompt 0b: 练习。 | x3: 练习练习 || tanpa prompt: J | x3: 嗯哉嗯哉嗯哉",
       "ok": false,
-      "attempts": 4,
+      "attempts": 18,
       "check": "none",
       "variant": "fonem ㄓㄟ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -35761,17 +35857,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.64,
-        "mn": 4.59,
-        "mx": 4.67,
-        "pmn": 0.16,
-        "mean": 4.62,
+        "s": 4.63,
+        "e": 4.61,
+        "mn": 4.56,
+        "mx": 4.64,
+        "pmn": 0.23,
+        "mean": 4.61,
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zhei'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "zhei",
         "initial": "zh",
@@ -35786,7 +35884,7 @@
         "voicedSec": 0.632,
         "baseVoicedSec": 0.356,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -35794,9 +35892,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.13,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.14,
+        "candidates": 18,
+        "whisperChecks": 8
       }
     },
     "py-s-zhui": {
@@ -36070,14 +36168,13 @@
       }
     },
     "py-s-zhun": {
-      "pitchSource": null,
       "path": "py-s-zhun.mp3",
       "durationSec": 1.09,
-      "transcript": "中文字幕志愿者 杨 | x3: 中文字幕 李宗盛 || prompt 0b: 练。 | x3: 坠音坠音坠音 || tanpa prompt: 尊 | x3: JingJingJing || latin0: 啷啷啷啷啷啷啷啷� | latin0x3: 冰冰冰 | latin1: 尊…… | latin1x3: 尊尊尊",
+      "transcript": "中文字幕——YK | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 练。 | x3: 练习。 || tanpa prompt: 尊 | x3: JingJingJing",
       "ok": false,
-      "attempts": 9,
+      "attempts": 34,
       "check": "none",
-      "variant": "bingkai fonem 'ㄓ文1, ㄓ文1.' -> pertama + panjang bersuara diatur",
+      "variant": "bingkai 谆，谆。 -> pertama + panjang bersuara diatur",
       "hanzi": "准",
       "pinyin": "zhūn",
       "checkVersion": 4,
@@ -36085,17 +36182,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.05,
-        "e": 3.61,
-        "mn": 2.93,
-        "mx": 4.16,
+        "s": 4.03,
+        "e": 3.58,
+        "mn": 2.85,
+        "mx": 4.14,
         "pmn": 1.0,
-        "mean": 3.86,
+        "mean": 3.85,
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zhun'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "zhun",
         "initial": "zh",
@@ -36107,8 +36206,8 @@
           "dur": 0.76
         },
         "singleSyllable": true,
-        "voicedSec": 0.636,
-        "baseVoicedSec": 0.254,
+        "voicedSec": 0.639,
+        "baseVoicedSec": 0.255,
         "durationOk": true,
         "lufs": -16.2,
         "checks": {
@@ -36118,9 +36217,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 1.19,
-        "candidates": 9,
-        "whisperChecks": 4
+        "rangeSt": 1.14,
+        "candidates": 34,
+        "whisperChecks": 16
       }
     },
     "py-s-zhang": {
@@ -36556,12 +36655,11 @@
       }
     },
     "py-s-cha": {
-      "pitchSource": "standard",
       "path": "py-s-cha.mp3",
-      "durationSec": 1.0,
-      "transcript": "超级。 | x3: 超超超 || prompt 0b: 超级 | x3: 超超超 || tanpa prompt: Ciao | x3: 超超超 || latin0: Ciao! | latin0x3: 超,超,超 | latin1: Ciao! | latin1x3: 超。超。超。",
+      "durationSec": 1.02,
+      "transcript": " | x3: 超、超、超 || prompt 0b: 超级。 | x3: 超超超 || tanpa prompt: Ciao | x3: 超超超",
       "ok": false,
-      "attempts": 6,
+      "attempts": 24,
       "check": "none",
       "variant": "fonem ㄔㄚ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "茶",
@@ -36571,17 +36669,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.6,
-        "mx": 4.65,
+        "s": 4.63,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.64,
         "pmn": 0.95,
-        "mean": 4.63,
-        "frames": 54
+        "mean": 4.62,
+        "frames": 55
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cha'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "cha",
         "initial": "ch",
@@ -36593,8 +36693,8 @@
           "dur": 0.765
         },
         "singleSyllable": true,
-        "voicedSec": 0.558,
-        "baseVoicedSec": 0.328,
+        "voicedSec": 0.525,
+        "baseVoicedSec": 0.325,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -36604,9 +36704,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.1,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.09,
+        "candidates": 24,
+        "whisperChecks": 12
       }
     },
     "py-s-che": {
@@ -36988,14 +37088,13 @@
       }
     },
     "py-s-chan": {
-      "pitchSource": "standard",
       "path": "py-s-chan.mp3",
-      "durationSec": 0.96,
-      "transcript": "唱。 | x3: 唱。 || prompt 0b: 唱。 | x3: 唱。唱。唱。 || tanpa prompt: 上 | x3: 唱 唱 唱 || latin0: 上! | latin0x3: 长,长,长。 | latin1: 上。 | latin1x3: 长,长,长。",
+      "durationSec": 1.02,
+      "transcript": "优优独播剧场—— | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 三声练习。 | x3: 三声练习 || tanpa prompt: 优优独播 | x3: 上去上去上去",
       "ok": false,
-      "attempts": 8,
+      "attempts": 17,
       "check": "none",
-      "variant": "fonem ㄔㄢ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai 搀，搀。 -> pertama + panjang bersuara diatur",
       "hanzi": "产",
       "pinyin": "chān",
       "checkVersion": 4,
@@ -37003,17 +37102,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.65,
-        "pmn": 0.63,
-        "mean": 4.62,
+        "s": 4.2,
+        "e": 3.52,
+        "mn": 3.13,
+        "mx": 4.56,
+        "pmn": 1.0,
+        "mean": 3.77,
         "frames": 52
       },
       "reason": "bunyi: transkrip tidak berbunyi 'chan'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "chan",
         "initial": "ch",
@@ -37025,10 +37126,10 @@
           "dur": 0.78
         },
         "singleSyllable": true,
-        "voicedSec": 0.534,
-        "baseVoicedSec": 0.344,
+        "voicedSec": 0.539,
+        "baseVoicedSec": 0.289,
         "durationOk": true,
-        "lufs": -16.1,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -37036,38 +37137,39 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.1,
-        "candidates": 8,
-        "whisperChecks": 4
+        "rangeSt": 1.92,
+        "candidates": 17,
+        "whisperChecks": 10
       }
     },
     "py-s-chen": {
-      "pitchSource": "standard",
       "path": "py-s-chen.mp3",
-      "durationSec": 1.05,
-      "transcript": "传。 | x3: 传。传。传。 || prompt 0b: 转。 | x3: 成。成。成。 || tanpa prompt: 穿 | x3: 川川川 || latin0: 穿 | latin0x3: 春春春春 | latin1: 川。 | latin1x3: 川 川 川",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "fonem ㄔㄣ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 1.07,
+      "transcript": "传。 | x3: 传。传。传。 || prompt 0b: 成。 | x3: 成。成。成。 || tanpa prompt: 晨",
+      "ok": true,
+      "attempts": 13,
+      "check": "sound+f0(tanpa prompt)",
+      "variant": "bingkai 郴，郴。 -> pertama + panjang bersuara diatur",
       "hanzi": "臣",
       "pinyin": "chēn",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.88,
-        "mean": 4.62,
+        "s": 4.2,
+        "e": 3.81,
+        "mn": 3.27,
+        "mx": 4.61,
+        "pmn": 1.0,
+        "mean": 3.9,
         "frames": 60
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'chen'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "chen",
         "initial": "ch",
@@ -37079,20 +37181,20 @@
           "dur": 0.77
         },
         "singleSyllable": true,
-        "voicedSec": 0.607,
+        "voicedSec": 0.611,
         "baseVoicedSec": 0.26,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -15.9,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 1.37,
+        "candidates": 13,
+        "whisperChecks": 7
       }
     },
     "py-s-chun": {
@@ -37312,14 +37414,13 @@
       }
     },
     "py-s-chua": {
-      "pitchSource": "standard",
       "path": "py-s-chua.mp3",
-      "durationSec": 1.18,
-      "transcript": "转。 | x3: 转。转。转。 || prompt 0b: 转。 | x3: 转。转。转。 || tanpa prompt: 说安安 | x3: 穿穿穿 || latin0: 转。 | latin0x3: 穿 穿 穿 | latin1: 转。 | latin1x3: 穿 穿 穿",
+      "durationSec": 1.09,
+      "transcript": "转。 | x3: 传。传。传。 || prompt 0b: 转。 | x3: 三声练习。 || tanpa prompt: 出來! | x3: 出來出來出來",
       "ok": false,
-      "attempts": 6,
+      "attempts": 14,
       "check": "none",
-      "variant": "fonem ㄔ穵1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai fonem 'ㄔ穵1, ㄔ穵1.' -> pertama + panjang bersuara diatur",
       "hanzi": "",
       "pinyin": "chuā",
       "checkVersion": 4,
@@ -37327,17 +37428,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.15,
-        "mean": 4.62,
-        "frames": 59
+        "s": 4.31,
+        "e": 3.54,
+        "mn": 3.54,
+        "mx": 4.54,
+        "pmn": 0.88,
+        "mean": 3.81,
+        "frames": 58
       },
       "reason": "bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "chua",
         "initial": "ch",
@@ -37349,8 +37452,8 @@
           "dur": 0.78
         },
         "singleSyllable": true,
-        "voicedSec": 0.592,
-        "baseVoicedSec": 0.263,
+        "voicedSec": 0.581,
+        "baseVoicedSec": 0.238,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -37360,9 +37463,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 1.34,
+        "candidates": 14,
+        "whisperChecks": 8
       }
     },
     "py-s-chuo": {
@@ -37420,12 +37523,11 @@
       }
     },
     "py-s-chuai": {
-      "pitchSource": "standard",
       "path": "py-s-chuai.mp3",
-      "durationSec": 1.16,
-      "transcript": "吹。 | x3: 追。追。追。 || prompt 0b: 吹。 | x3: 追。追。追。 || tanpa prompt: 衰 | x3: 衰衰衰 || latin0: Joy! | latin0x3: 追,追,追。 | latin1: 吹。 | latin1x3: 追,追,追。",
+      "durationSec": 1.18,
+      "transcript": "Joy. | x3: 衰。衰。衰。 || prompt 0b: 吹。 | x3: 追。追。追。 || tanpa prompt: 坠 | x3: 衰衰衰",
       "ok": false,
-      "attempts": 10,
+      "attempts": 26,
       "check": "none",
       "variant": "fonem ㄔ外1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "揣",
@@ -37436,16 +37538,18 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.62,
-        "e": 4.63,
+        "e": 4.64,
         "mn": 4.61,
         "mx": 4.65,
-        "pmn": 0.02,
+        "pmn": 1.0,
         "mean": 4.63,
-        "frames": 66
+        "frames": 68
       },
       "reason": "bunyi: transkrip tidak berbunyi 'chuai'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "chuai",
         "initial": "ch",
@@ -37457,10 +37561,10 @@
           "dur": 0.875
         },
         "singleSyllable": true,
-        "voicedSec": 0.649,
-        "baseVoicedSec": 0.278,
+        "voicedSec": 0.606,
+        "baseVoicedSec": 0.277,
         "durationOk": true,
-        "lufs": -16.1,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -37468,9 +37572,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 10,
-        "whisperChecks": 5
+        "rangeSt": 0.08,
+        "candidates": 26,
+        "whisperChecks": 13
       }
     },
     "py-s-chuan": {
@@ -37636,12 +37740,11 @@
       }
     },
     "py-s-she": {
-      "pitchSource": "standard",
       "path": "py-s-she.mp3",
       "durationSec": 1.15,
-      "transcript": "热。 | x3: 热热热热 || prompt 0b: 热。 | x3: 热。热。热。 || tanpa prompt: 熱 | x3: 熱 熱 熱 || latin0: 热 | latin0x3: 熱,熱,熱。 | latin1: 熱 | latin1x3: 熱。熱。熱。",
+      "transcript": "热。 | x3: 热热热 || prompt 0b: 热。 | x3: 热。热。热。 || tanpa prompt: 熱 | x3: 熱!熱!熱!",
       "ok": false,
-      "attempts": 8,
+      "attempts": 20,
       "check": "none",
       "variant": "fonem ㄕㄜ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "设",
@@ -37651,17 +37754,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.61,
+        "s": 4.62,
         "e": 4.62,
         "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.13,
+        "mx": 4.64,
+        "pmn": 0.66,
         "mean": 4.62,
         "frames": 68
       },
       "reason": "bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "she",
         "initial": "sh",
@@ -37685,8 +37790,8 @@
         },
         "peaks": 1,
         "rangeSt": 0.09,
-        "candidates": 8,
-        "whisperChecks": 4
+        "candidates": 20,
+        "whisperChecks": 10
       }
     },
     "py-s-shi": {
@@ -37852,12 +37957,11 @@
       }
     },
     "py-s-shei": {
-      "pitchSource": "standard",
       "path": "py-s-shei.mp3",
       "durationSec": 1.06,
-      "transcript": "声音。 | x3: 声音声音声音 || prompt 0b: 声音。 | x3: 声音声音声音 || tanpa prompt: 聲音 | x3: 聲音聲音聲音 || latin0: 聲音 | latin0x3: 声音声音声音 | latin1: 正! | latin1x3: Sing Sing Sing",
+      "transcript": "声音。 | x3: 声音声音声音 || prompt 0b: 声音。 | x3: 声音声音声音 || tanpa prompt: 聲音 | x3: 聲音聲音聲音",
       "ok": false,
-      "attempts": 4,
+      "attempts": 22,
       "check": "none",
       "variant": "fonem ㄕㄟ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "",
@@ -37867,17 +37971,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
+        "s": 4.63,
         "e": 4.62,
         "mn": 4.61,
         "mx": 4.64,
-        "pmn": 0.98,
+        "pmn": 0.79,
         "mean": 4.62,
-        "frames": 64
+        "frames": 63
       },
       "reason": "bunyi: transkrip tidak berbunyi 'shei'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "shei",
         "initial": "sh",
@@ -37889,10 +37995,10 @@
           "dur": 0.9099999999999999
         },
         "singleSyllable": true,
-        "voicedSec": 0.633,
-        "baseVoicedSec": 0.181,
+        "voicedSec": 0.628,
+        "baseVoicedSec": 0.188,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -37900,16 +38006,15 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.1,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.09,
+        "candidates": 22,
+        "whisperChecks": 11
       }
     },
     "py-s-shui": {
-      "pitchSource": "standard",
       "path": "py-s-shui.mp3",
       "durationSec": 1.11,
-      "transcript": "飞。 | x3: 飞 飞 飞 || prompt 0b: 飞。 | x3: 飞 飞 飞 || tanpa prompt: 醉 | x3: 飞飞飞 || latin0: 灰 | latin0x3: 飞飞飞 | latin1: 飞。 | latin1x3: 飞。飞。飞。",
+      "transcript": "飞。 | x3: 飞 飞 飞 || prompt 0b: 飞。 | x3: 飞 飞 飞 || tanpa prompt: 醉 | x3: 飞飞飞",
       "ok": false,
       "attempts": 12,
       "check": "none",
@@ -37921,17 +38026,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.62,
+        "s": 4.62,
+        "e": 4.63,
         "mn": 4.61,
         "mx": 4.63,
-        "pmn": 0.0,
+        "pmn": 0.09,
         "mean": 4.62,
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'shui'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "shui",
         "initial": "sh",
@@ -37943,10 +38050,10 @@
           "dur": 0.88
         },
         "singleSyllable": true,
-        "voicedSec": 0.637,
+        "voicedSec": 0.636,
         "baseVoicedSec": 0.238,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -37954,7 +38061,7 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
+        "rangeSt": 0.1,
         "candidates": 12,
         "whisperChecks": 6
       }
@@ -38662,32 +38769,33 @@
       }
     },
     "py-s-ri": {
-      "pitchSource": null,
       "path": "py-s-ri.mp3",
-      "durationSec": 1.2,
-      "transcript": "录音。 | x3: 录音。 || prompt 0b: 三声练习 | x3: 三声练习。 || tanpa prompt: 嗯 | x3: 明镜及点点栏目 || latin0: 明镜及点点栏目 | latin0x3: 明镜与点点栏目 | latin1: BlooOoOoOoO | latin1x3: 唔!唔!唔!",
-      "ok": false,
-      "attempts": 7,
-      "check": "none",
-      "variant": "bingkai fonem 'ㄖ十1, ㄖ十1.' -> pertama + panjang bersuara diatur",
+      "durationSec": 0.93,
+      "transcript": " | x3: 音量。音量。音量。 || prompt 0b: 三声练习 | x3: 练习练习练习 || tanpa prompt: 嗯 | x3: 明日明日明日",
+      "ok": true,
+      "attempts": 16,
+      "check": "sound(x3)+f0(tanpa prompt)",
+      "variant": "bingkai fonem 'ㄖ十1, ㄖ十1.' -> pertama + panjang bersuara setengah jalan",
       "hanzi": "日",
       "pinyin": "rī",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.52,
-        "e": 3.6,
-        "mn": 3.4,
+        "s": 4.16,
+        "e": 3.59,
+        "mn": 3.39,
         "mx": 4.81,
         "pmn": 1.0,
-        "mean": 4.28,
-        "frames": 85
+        "mean": 4.24,
+        "frames": 58
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "ri",
         "initial": "r",
@@ -38699,20 +38807,20 @@
           "dur": 1.0550000000000002
         },
         "singleSyllable": true,
-        "voicedSec": 0.851,
-        "baseVoicedSec": 0.294,
-        "durationOk": true,
+        "voicedSec": 0.572,
+        "baseVoicedSec": 0.293,
+        "durationOk": false,
         "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 1.72,
-        "candidates": 7,
-        "whisperChecks": 4
+        "rangeSt": 1.84,
+        "candidates": 16,
+        "whisperChecks": 9
       }
     },
     "py-s-ru": {
@@ -39568,14 +39676,13 @@
       }
     },
     "py-s-zu": {
-      "pitchSource": "standard",
       "path": "py-s-zu.mp3",
-      "durationSec": 1.25,
-      "transcript": "Zoom。 | x3: ZOZOZO || prompt 0b: Zoom。 | x3: 走。走。走。 || tanpa prompt: Zoom! | x3: 走走走 || latin0: Zoom! | latin0x3: zozozozo | latin1: Zoom! | latin1x3: zozozozo",
+      "durationSec": 1.15,
+      "transcript": "Zoom。 | x3: Zoom。 || prompt 0b: 作词曲 李宗盛 | x3: 三声练习。 || tanpa prompt: Zoom! | x3: Zoom !Zoom !Zoom !",
       "ok": false,
-      "attempts": 12,
+      "attempts": 17,
       "check": "none",
-      "variant": "fonem ㄗㄨ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai 租，租。 -> pertama + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "租",
       "pinyin": "zū",
       "checkVersion": 4,
@@ -39586,14 +39693,16 @@
         "s": 4.62,
         "e": 4.61,
         "mn": 4.6,
-        "mx": 4.63,
-        "pmn": 0.93,
+        "mx": 4.65,
+        "pmn": 0.92,
         "mean": 4.62,
-        "frames": 85
+        "frames": 74
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zu'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "zu",
         "initial": "z",
@@ -39604,9 +39713,9 @@
           "voiced": 0.745,
           "dur": 0.875
         },
-        "singleSyllable": false,
-        "voicedSec": 0.742,
-        "baseVoicedSec": 0.203,
+        "singleSyllable": true,
+        "voicedSec": 0.739,
+        "baseVoicedSec": 0.241,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -39615,10 +39724,10 @@
           "lufs": true,
           "whisper": false
         },
-        "peaks": 2,
-        "rangeSt": 0.08,
-        "candidates": 12,
-        "whisperChecks": 4
+        "peaks": 1,
+        "rangeSt": 0.1,
+        "candidates": 17,
+        "whisperChecks": 8
       }
     },
     "py-s-zai": {
@@ -39892,6 +40001,7 @@
       }
     },
     "py-s-zan": {
+      "pitchSource": "standard",
       "path": "py-s-zan.mp3",
       "durationSec": 1.21,
       "transcript": "赞!",
@@ -39915,7 +40025,6 @@
         "frames": 65
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {
@@ -40324,12 +40433,11 @@
       }
     },
     "py-s-ca": {
-      "pitchSource": "standard",
       "path": "py-s-ca.mp3",
-      "durationSec": 1.05,
-      "transcript": "3,4,5,6,7,8 | x3: 三。三。三。 || prompt 0b: 三声练习。 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三 || latin0: 3,2,1 | latin0x3: 三,三,三, | latin1: 三二一 | latin1x3: 散散散",
+      "durationSec": 1.04,
+      "transcript": "4、5、6、7、8、9 | x3: 三、四、三、四。 || prompt 0b: 三声练习。 | x3: 三声练习。 || tanpa prompt: 4 | x3: 散散散",
       "ok": false,
-      "attempts": 6,
+      "attempts": 14,
       "check": "none",
       "variant": "fonem ㄘㄚ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "擦",
@@ -40341,15 +40449,17 @@
       "f0": {
         "s": 4.63,
         "e": 4.63,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.49,
-        "mean": 4.62,
+        "mn": 4.6,
+        "mx": 4.65,
+        "pmn": 0.19,
+        "mean": 4.63,
         "frames": 54
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ca'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ca",
         "initial": "c",
@@ -40361,10 +40471,10 @@
           "dur": 0.72
         },
         "singleSyllable": false,
-        "voicedSec": 0.541,
+        "voicedSec": 0.542,
         "baseVoicedSec": 0.281,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -40373,8 +40483,8 @@
         },
         "peaks": 2,
         "rangeSt": 0.1,
-        "candidates": 6,
-        "whisperChecks": 3
+        "candidates": 14,
+        "whisperChecks": 7
       }
     },
     "py-s-ce": {
@@ -40432,32 +40542,33 @@
       }
     },
     "py-s-ci": {
-      "pitchSource": "standard",
       "path": "py-s-ci.mp3",
-      "durationSec": 1.25,
-      "transcript": "飞。 | x3: 在。在。在。 || prompt 0b: 醉。 | x3: 三声练习 || tanpa prompt: 醉 | x3: 醉醉醉 || latin0: 灰 | latin0x3: zai, zai, zai | latin1: 醉。 | latin1x3: 再。再。再。",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "fonem ㄘㄭ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 1.28,
+      "transcript": "通。 | x3: 通通通 || prompt 0b: 四声练习 | x3: 四声练习。 || tanpa prompt: 字幕志愿者 | x3: 刺刺刺",
+      "ok": true,
+      "attempts": 19,
+      "check": "exact(x3)(tanpa prompt)",
+      "variant": "bingkai 疵，疵，疵。 -> tengah + panjang bersuara diatur",
       "hanzi": "此",
       "pinyin": "cī",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 1.0,
-        "mean": 4.62,
-        "frames": 84
+        "s": 4.07,
+        "e": 3.57,
+        "mn": 2.85,
+        "mx": 4.18,
+        "pmn": 0.79,
+        "mean": 3.85,
+        "frames": 85
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ci'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "ci",
         "initial": "c",
@@ -40469,20 +40580,20 @@
           "dur": 1.02
         },
         "singleSyllable": true,
-        "voicedSec": 0.834,
-        "baseVoicedSec": 0.205,
+        "voicedSec": 0.839,
+        "baseVoicedSec": 0.191,
         "durationOk": true,
-        "lufs": -16.0,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.07,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 1.71,
+        "candidates": 19,
+        "whisperChecks": 10
       }
     },
     "py-s-cu": {
@@ -40540,6 +40651,7 @@
       }
     },
     "py-s-cai": {
+      "pitchSource": "standard",
       "path": "py-s-cai.mp3",
       "durationSec": 1.14,
       "transcript": "彩。",
@@ -40563,7 +40675,6 @@
         "frames": 61
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {
@@ -40702,12 +40813,11 @@
       }
     },
     "py-s-cou": {
-      "pitchSource": null,
       "path": "py-s-cou.mp3",
       "durationSec": 1.14,
-      "transcript": "掌声。 | x3: 中文字幕——YK || prompt 0b: 掌声。 | x3: 措,措,措。 || tanpa prompt: 操 | x3: toestoestoes || latin0: CZOZOZOZOZO | latin0x3: toes, toes, toes | latin1: 呲呲呲呲呲呲呲� | latin1x3: toestoestoes",
+      "transcript": "头。 | x3: toestoestoes || prompt 0b: 筹子。 | x3: 头发、头颊、头颊、头颊。 || tanpa prompt: 醋 | x3: toestoestoes",
       "ok": false,
-      "attempts": 7,
+      "attempts": 15,
       "check": "none",
       "variant": "bingkai fonem 'ㄘㄡ1, ㄘㄡ1.' -> pertama + panjang bersuara diatur",
       "hanzi": "凑",
@@ -40717,17 +40827,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.17,
-        "e": 3.55,
-        "mn": 3.38,
-        "mx": 4.36,
-        "pmn": 0.98,
-        "mean": 3.75,
+        "s": 4.14,
+        "e": 3.49,
+        "mn": 3.33,
+        "mx": 4.31,
+        "pmn": 0.96,
+        "mean": 3.72,
         "frames": 66
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "cou",
         "initial": "c",
@@ -40739,10 +40851,10 @@
           "dur": 0.825
         },
         "singleSyllable": true,
-        "voicedSec": 0.663,
-        "baseVoicedSec": 0.251,
+        "voicedSec": 0.664,
+        "baseVoicedSec": 0.253,
         "durationOk": true,
-        "lufs": -16.2,
+        "lufs": -16.0,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -40750,9 +40862,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 1.34,
-        "candidates": 7,
-        "whisperChecks": 4
+        "rangeSt": 1.36,
+        "candidates": 15,
+        "whisperChecks": 9
       }
     },
     "py-s-can": {
@@ -40918,12 +41030,11 @@
       }
     },
     "py-s-cang": {
-      "pitchSource": "standard",
       "path": "py-s-cang.mp3",
-      "durationSec": 1.11,
-      "transcript": "声音。 | x3: 上。上。上。 || prompt 0b: 三声练习。 | x3: 三声练习 || tanpa prompt: 桑 | x3: 上上上 || latin0: 3,2,1, | latin0x3: 上,上,上 | latin1: 桑 | latin1x3: 上上上",
+      "durationSec": 1.12,
+      "transcript": " | x3: 上。上。上。 || prompt 0b: 三声练习。 | x3: 三声练习 || tanpa prompt: 桑 | x3: 上上上",
       "ok": false,
-      "attempts": 6,
+      "attempts": 18,
       "check": "none",
       "variant": "fonem ㄘㄤ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "藏",
@@ -40933,17 +41044,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
-        "e": 4.61,
-        "mn": 4.6,
-        "mx": 4.63,
-        "pmn": 1.0,
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.59,
+        "mx": 4.65,
+        "pmn": 0.97,
         "mean": 4.62,
-        "frames": 56
+        "frames": 57
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cang'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "cang",
         "initial": "c",
@@ -40955,7 +41068,7 @@
           "dur": 0.8
         },
         "singleSyllable": true,
-        "voicedSec": 0.578,
+        "voicedSec": 0.565,
         "baseVoicedSec": 0.264,
         "durationOk": true,
         "lufs": -15.8,
@@ -40966,20 +41079,19 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.11,
+        "candidates": 18,
+        "whisperChecks": 9
       }
     },
     "py-s-ceng": {
-      "pitchSource": "standard",
       "path": "py-s-ceng.mp3",
-      "durationSec": 1.2,
-      "transcript": "声音。 | x3:  || prompt 0b: 三声练习。 | x3: 三声练习 || tanpa prompt: 鬆 | x3: 上上上 || latin0: Song... | latin0x3: 桑 桑桑 | latin1: 桑 | latin1x3: 桑桑桑",
+      "durationSec": 1.1,
+      "transcript": "声。 | x3:  || prompt 0b: 三声练习。 | x3: 三声练习 || tanpa prompt: 3 | x3: 三三三",
       "ok": false,
-      "attempts": 4,
+      "attempts": 14,
       "check": "none",
-      "variant": "fonem ㄘㄥ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "bingkai fonem 'ㄘㄥ1, ㄘㄥ1.' -> pertama + panjang bersuara diatur",
       "hanzi": "曾",
       "pinyin": "cēng",
       "checkVersion": 4,
@@ -40987,17 +41099,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.69,
-        "mean": 4.62,
+        "s": 4.1,
+        "e": 3.66,
+        "mn": 3.34,
+        "mx": 4.24,
+        "pmn": 1.0,
+        "mean": 3.81,
         "frames": 66
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ceng'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "ceng",
         "initial": "c",
@@ -41009,8 +41123,8 @@
           "dur": 0.83
         },
         "singleSyllable": true,
-        "voicedSec": 0.676,
-        "baseVoicedSec": 0.232,
+        "voicedSec": 0.661,
+        "baseVoicedSec": 0.224,
         "durationOk": true,
         "lufs": -16.1,
         "checks": {
@@ -41020,20 +41134,19 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 4,
-        "whisperChecks": 2
+        "rangeSt": 0.93,
+        "candidates": 14,
+        "whisperChecks": 8
       }
     },
     "py-s-cong": {
-      "pitchSource": "standard",
       "path": "py-s-cong.mp3",
-      "durationSec": 1.11,
-      "transcript": "松。 | x3: 松松松松 || prompt 0b: 松。 | x3: 松松松松 || tanpa prompt: 松 | x3: 送送送 || latin0: 松 | latin0x3: 松,松,松。 | latin1: 松 | latin1x3: 松 松 松",
+      "durationSec": 1.16,
+      "transcript": "松。 | x3: 松。松。松。 || prompt 0b: 松。 | x3: 松松松松 || tanpa prompt: 送 | x3: 松松松",
       "ok": false,
       "attempts": 12,
       "check": "none",
-      "variant": "fonem ㄘ中1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "variant": "huruf 葱, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "从",
       "pinyin": "cōng",
       "checkVersion": 4,
@@ -41041,17 +41154,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.64,
+        "s": 4.63,
+        "e": 4.62,
         "mn": 4.61,
-        "mx": 4.65,
+        "mx": 4.63,
         "pmn": 0.11,
-        "mean": 4.63,
+        "mean": 4.62,
         "frames": 67
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cong'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "cong",
         "initial": "c",
@@ -41063,10 +41178,10 @@
           "dur": 0.85
         },
         "singleSyllable": true,
-        "voicedSec": 0.673,
-        "baseVoicedSec": 0.314,
+        "voicedSec": 0.68,
+        "baseVoicedSec": 0.27,
         "durationOk": true,
-        "lufs": -15.9,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
@@ -41074,7 +41189,7 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.1,
+        "rangeSt": 0.09,
         "candidates": 12,
         "whisperChecks": 6
       }
@@ -41134,14 +41249,13 @@
       }
     },
     "py-s-cuan": {
-      "pitchSource": null,
       "path": "py-s-cuan.mp3",
-      "durationSec": 1.13,
-      "transcript": "从 | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 五声练习。 | x3: 三声练习。 || tanpa prompt: 欢迎订阅我的 | x3: 算 算 算",
+      "durationSec": 1.12,
+      "transcript": "中文字幕——YK | x3: 欢迎订阅我的频道。 || prompt 0b: 五声练习。 | x3: 五声练习。 || tanpa prompt: 分 | x3: 分分分",
       "ok": false,
-      "attempts": 14,
+      "attempts": 13,
       "check": "none",
-      "variant": "bingkai fonem 'ㄘ万1, ㄘ万1.' -> pertama + panjang bersuara diatur",
+      "variant": "bingkai 蹿，蹿。 -> pertama + panjang bersuara diatur",
       "hanzi": "窜",
       "pinyin": "cuān",
       "checkVersion": 4,
@@ -41149,17 +41263,19 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.06,
-        "e": 3.35,
-        "mn": 3.28,
-        "mx": 4.26,
-        "pmn": 0.89,
-        "mean": 3.75,
-        "frames": 64
+        "s": 4.16,
+        "e": 3.46,
+        "mn": 3.3,
+        "mx": 4.33,
+        "pmn": 0.9,
+        "mean": 3.78,
+        "frames": 62
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
+      "pitchSource": null,
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "cuan",
         "initial": "c",
@@ -41171,8 +41287,8 @@
           "dur": 0.875
         },
         "singleSyllable": true,
-        "voicedSec": 0.643,
-        "baseVoicedSec": 0.271,
+        "voicedSec": 0.618,
+        "baseVoicedSec": 0.282,
         "durationOk": true,
         "lufs": -16.0,
         "checks": {
@@ -41182,9 +41298,9 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 1.36,
-        "candidates": 14,
-        "whisperChecks": 8
+        "rangeSt": 1.48,
+        "candidates": 13,
+        "whisperChecks": 7
       }
     },
     "py-s-sa": {
@@ -41346,18 +41462,17 @@
       }
     },
     "py-s-su": {
-      "pitchSource": "standard",
       "path": "py-s-su.mp3",
-      "durationSec": 1.17,
-      "transcript": "Zoom。 | x3: 手。手。手。 || prompt 0b: 走。 | x3: 三声练习。 || tanpa prompt: 走 | x3: 走走走 || latin0: ZOZO | latin0x3: zo, zo, zo | latin1: Zoom! | latin1x3: zozozozo",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "fonem ㄙㄨ1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 0.72,
+      "transcript": " | x3:  || prompt 0b: 奏。 | x3: 嗖。嗖。嗖。",
+      "ok": true,
+      "attempts": 10,
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "huruf 苏, speed 1.0 + metode A (nada 1 didatarkan)",
       "hanzi": "素",
       "pinyin": "sū",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
@@ -41365,13 +41480,15 @@
         "e": 4.62,
         "mn": 4.61,
         "mx": 4.63,
-        "pmn": 0.87,
+        "pmn": 0.64,
         "mean": 4.62,
-        "frames": 66
+        "frames": 22
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'su'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "su",
         "initial": "s",
@@ -41383,20 +41500,20 @@
           "dur": 0.95
         },
         "singleSyllable": false,
-        "voicedSec": 0.661,
+        "voicedSec": 0.211,
         "baseVoicedSec": 0.209,
-        "durationOk": true,
-        "lufs": -16.2,
+        "durationOk": false,
+        "lufs": -16.1,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 2,
-        "rangeSt": 0.08,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.1,
+        "candidates": 10,
+        "whisperChecks": 5
       }
     },
     "py-s-sai": {
@@ -41670,10 +41787,9 @@
       }
     },
     "py-s-sen": {
-      "pitchSource": "standard",
       "path": "py-s-sen.mp3",
-      "durationSec": 1.11,
-      "transcript": "3 | x3: 声声声 || prompt 0b: 三声。 | x3: 三声练习 || tanpa prompt: 三 | x3: 三三三 || latin0: 三 | latin0x3: seng seng seng | latin1: 三 | latin1x3: Sing Sing Sing",
+      "durationSec": 1.1,
+      "transcript": "3 | x3: 生。生。生。 || prompt 0b: 三声。 | x3: 三声三声 || tanpa prompt: 三 | x3: 三三三",
       "ok": false,
       "attempts": 13,
       "check": "none",
@@ -41688,14 +41804,16 @@
         "s": 4.62,
         "e": 4.63,
         "mn": 4.61,
-        "mx": 4.65,
-        "pmn": 0.57,
+        "mx": 4.67,
+        "pmn": 0.43,
         "mean": 4.63,
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "sen",
         "initial": "s",
@@ -41707,8 +41825,8 @@
           "dur": 0.91
         },
         "singleSyllable": true,
-        "voicedSec": 0.639,
-        "baseVoicedSec": 0.274,
+        "voicedSec": 0.633,
+        "baseVoicedSec": 0.275,
         "durationOk": true,
         "lufs": -15.9,
         "checks": {
@@ -41718,38 +41836,39 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.09,
+        "rangeSt": 0.13,
         "candidates": 13,
         "whisperChecks": 7
       }
     },
     "py-s-sun": {
-      "pitchSource": "standard",
       "path": "py-s-sun.mp3",
-      "durationSec": 1.15,
-      "transcript": "Swing。 | x3: swing, swing, swing。 || prompt 0b: 三声。 | x3: 三声练习。 || tanpa prompt: 雖 | x3: swing swing swing || latin0: 雖 | latin0x3: swing, swing, swing | latin1: 水! | latin1x3: swing swing swing",
-      "ok": false,
-      "attempts": 4,
-      "check": "none",
-      "variant": "fonem ㄙ文1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 0.72,
+      "transcript": "酸。 | x3: 孙 孙 孙",
+      "ok": true,
+      "attempts": 10,
+      "check": "exact(x3)",
+      "variant": "huruf 孙, speed 1.0 + metode A (nada 1 didatarkan)",
       "hanzi": "孙",
       "pinyin": "sūn",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
+        "s": 4.61,
+        "e": 4.63,
         "mn": 4.61,
         "mx": 4.63,
-        "pmn": 0.36,
+        "pmn": 0.0,
         "mean": 4.62,
-        "frames": 66
+        "frames": 25
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'sun'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "sun",
         "initial": "s",
@@ -41761,20 +41880,20 @@
           "dur": 0.835
         },
         "singleSyllable": true,
-        "voicedSec": 0.625,
+        "voicedSec": 0.247,
         "baseVoicedSec": 0.245,
-        "durationOk": true,
-        "lufs": -16.1,
+        "durationOk": false,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
         "rangeSt": 0.08,
-        "candidates": 4,
-        "whisperChecks": 2
+        "candidates": 10,
+        "whisperChecks": 5
       }
     },
     "py-s-sang": {
@@ -42206,6 +42325,7 @@
       }
     },
     "py-s-ye": {
+      "pitchSource": "standard",
       "path": "py-s-ye.mp3",
       "durationSec": 1.16,
       "transcript": "耶。",
@@ -42229,7 +42349,6 @@
         "frames": 80
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {
@@ -42368,32 +42487,33 @@
       }
     },
     "py-s-yun": {
-      "pitchSource": "standard",
       "path": "py-s-yun.mp3",
-      "durationSec": 1.12,
-      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 愿。 | x3: 圆。圆。圆。 || tanpa prompt: 嗯。 | x3: 圆圆圆 || latin0: 明镜需要您的支持 欢迎订阅明镜 | latin0x3: 远远远 | latin1: 嗯。 | latin1x3: 圆圆圆圆",
-      "ok": false,
-      "attempts": 6,
-      "check": "none",
-      "variant": "fonem 云1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
+      "durationSec": 0.68,
+      "transcript": "圆。 | x3: 喂。喂。喂。 || prompt 0b: 愿。 | x3: 温。温。温。",
+      "ok": true,
+      "attempts": 4,
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "fonem 云1, speed 1.0 + metode A (nada 1 didatarkan)",
       "hanzi": "云",
       "pinyin": "yūn",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.6,
-        "mx": 4.63,
-        "pmn": 0.57,
+        "s": 4.63,
+        "e": 4.61,
+        "mn": 4.59,
+        "mx": 4.64,
+        "pmn": 0.5,
         "mean": 4.62,
-        "frames": 75
+        "frames": 31
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek suku kata gagal: whisper",
+      "reason": null,
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": "whisper",
       "syllable": {
         "syllable": "yun",
         "initial": "y",
@@ -42405,20 +42525,20 @@
           "dur": 0.78
         },
         "singleSyllable": true,
-        "voicedSec": 0.747,
-        "baseVoicedSec": 0.302,
-        "durationOk": true,
-        "lufs": -16.0,
+        "voicedSec": 0.32,
+        "baseVoicedSec": 0.318,
+        "durationOk": false,
+        "lufs": -16.2,
         "checks": {
           "noClick": true,
           "tone1": true,
           "lufs": true,
-          "whisper": false
+          "whisper": true
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 6,
-        "whisperChecks": 3
+        "rangeSt": 0.1,
+        "candidates": 4,
+        "whisperChecks": 2
       }
     },
     "py-s-yuan": {
@@ -42796,6 +42916,7 @@
       }
     },
     "py-s-wu": {
+      "pitchSource": "standard",
       "path": "py-s-wu.mp3",
       "durationSec": 1.18,
       "transcript": "Word. | x3: 博士博士博士 || prompt 0b: 五声练习。 | x3: 五声。五声。五声。",
@@ -42819,7 +42940,6 @@
         "frames": 73
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {
@@ -42850,6 +42970,7 @@
       }
     },
     "py-s-wei": {
+      "pitchSource": "standard",
       "path": "py-s-wei.mp3",
       "durationSec": 1.23,
       "transcript": "喂。",
@@ -42873,7 +42994,6 @@
         "frames": 84
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {
@@ -42958,12 +43078,11 @@
       }
     },
     "py-s-weng": {
-      "pitchSource": "standard",
       "path": "py-s-weng.mp3",
       "durationSec": 1.16,
-      "transcript": "晚安。 | x3: 录音。 || prompt 0b: 晚安。 | x3: 晚安。晚安。晚安。 || tanpa prompt: 晚安 | x3: 111 || latin0: 嗡嗡嗡嗡嗡嗡嗡嗡� | latin0x3: 一,一,一 | latin1: 晚安。 | latin1x3: 望望望",
+      "transcript": "晚安。 | x3: 录音。录音。 || prompt 0b: 晚安。 | x3: 不忘。不忘。不忘。 || tanpa prompt: 晚安 | x3: 哇哇哇",
       "ok": false,
-      "attempts": 12,
+      "attempts": 14,
       "check": "none",
       "variant": "fonem 瓮1, speed 1.0 + panjang bersuara diatur + metode A (nada 1 didatarkan)",
       "hanzi": "翁",
@@ -42975,15 +43094,17 @@
       "f0": {
         "s": 4.62,
         "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.4,
+        "mn": 4.6,
+        "mx": 4.64,
+        "pmn": 0.73,
         "mean": 4.62,
-        "frames": 77
+        "frames": 80
       },
       "reason": "bunyi: transkrip tidak berbunyi 'weng'; cek suku kata gagal: whisper",
+      "pitchSource": "standard",
       "syllVersion": 1,
-      "syllCheck": 3,
+      "syllCheck": 4,
+      "gate": null,
       "syllable": {
         "syllable": "weng",
         "initial": "w",
@@ -42995,7 +43116,7 @@
           "dur": 0.91
         },
         "singleSyllable": true,
-        "voicedSec": 0.782,
+        "voicedSec": 0.789,
         "baseVoicedSec": 0.325,
         "durationOk": true,
         "lufs": -16.0,
@@ -43006,12 +43127,13 @@
           "whisper": false
         },
         "peaks": 1,
-        "rangeSt": 0.08,
-        "candidates": 12,
-        "whisperChecks": 6
+        "rangeSt": 0.1,
+        "candidates": 14,
+        "whisperChecks": 7
       }
     },
     "py-s-wa": {
+      "pitchSource": "standard",
       "path": "py-s-wa.mp3",
       "durationSec": 0.69,
       "transcript": "What? | x3: 卧。卧。卧。 || prompt 0b: 晚安。 | x3: 卧。卧。卧。 || tanpa prompt: What? | x3: 喂喂喂 || latin0: What? | latin0x3: wa, wa, wa.",
@@ -43035,7 +43157,6 @@
         "frames": 31
       },
       "reason": null,
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 3,
       "syllable": {

@@ -77,6 +77,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import itertools
 import json
 import re
 import subprocess
@@ -96,6 +97,7 @@ import pitch as pm  # noqa: E402
 import shape as sh  # noqa: E402
 import quality as qa  # noqa: E402
 import round2 as r2  # noqa: E402
+import round3 as r3  # noqa: E402
 
 DATA = ROOT / "data" / "basics" / "basics.json"
 ISSUES = ROOT / "data" / "basics" / "audio-issues.json"
@@ -134,7 +136,16 @@ R2_PREFIXES = (R2_TONE_PREFIX, R2_READ_PREFIX)
 R2_VERSION = 2
 # 2: cek "vokal ~ asli" dilewati bila formant rekaman asli tidak andal (versi 1 menggagalkan 马 dan 椅 karena itu).
 R2_CHECK_VERSION = 2
-ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES
+# Task 0c stage B (scripts/tts-basics/round3.py): file baru yang mengikuti angka rujukan ChineseFor.Us: `py-r3-*` (bunyi huruf,
+# `py-r3-f-*` bunyi akhir) dan `tn4-*` (contoh nada, 五 wǔ, 机 jī). Hanya muncul di halaman uji dengar (review.round3 di
+# basics.json) sampai pemilik mendengar; file yang disetujui (py-r-*, py-r2-*, tn-*, tn2-*, tn3-*) tidak ditimpa.
+R3_PREFIXES = r3.R3_PREFIXES
+R3_VERSION = 1
+R3_CHECK_VERSION = 1
+R3_VOICED_TOL = 0.07  # detik: panjang bersuara jadi sasaran +-
+R3_MAX_WHISPER = 8   # kandidat paling banyak yang dicek Whisper per item
+R3_VARIANTS = ((1.0, 1.0), (0.94, 0.85), (1.06, 1.15))  # (faktor panjang bersuara, faktor panjang derau)
+ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
 OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02",
@@ -537,6 +548,12 @@ def main():
 
     def mode(it):
         aid = it["audioId"]
+        if aid.startswith(R3_PREFIXES):
+            f = old_files.get(aid)
+            if (not args.force and same_text(it) and f.get("shapeVersion") == R3_VERSION
+                    and (f.get("ok") or f.get("r3Check") == R3_CHECK_VERSION)):
+                return "keep"
+            return "round3"
         if aid.startswith(R2_PREFIXES):
             f = old_files.get(aid)
             # File gagal yang dibuat sebelum aturan cek R2_CHECK_VERSION dibuat ulang; yang lolos (atau gagal dengan aturan
@@ -603,7 +620,7 @@ def main():
         log(f"[basics] salin file lolos dari item kembar: {twins}")
     n_re = sum(m in ("recheck", "checkonly", "twin", "extend") for m in modes.values())
     n_pitch = sum(m == "pitch" for m in modes.values())
-    n_0b = sum(m in ("reading", "teach", "round2") for m in modes.values())
+    n_0b = sum(m in ("reading", "teach", "round2", "round3") for m in modes.values())
     n_mine = len(mine)
     log(f"[basics] shard {args.shard}/{args.shards}: {n_mine} item: {n_keep} tetap, {n_re} dicek ulang, "
         f"{n_pitch} diluruskan nadanya (metode A), {n_0b} task 0b, {n_mine - n_keep - n_re - n_pitch - n_0b} dibuat")
@@ -625,7 +642,7 @@ def main():
         # Task 0b: rentang penutur untuk cek nada dipatok ke angka manifest (bila ada), supaya hasil cek item baru
         # tidak bergeser karena file lama pernah disetel ulang (4c) setelah rentang itu dihitung.
         pinned = (old or {}).get("toneCheck", {}).get("refSemitones")
-        if pinned and any(m in ("reading", "teach", "round2") for m in modes.values()):
+        if pinned and any(m in ("reading", "teach", "round2", "round3") for m in modes.values()):
             checker.ref = (float(pinned[0]), float(pinned[1]))
             log(f"[f0] rentang penutur dipatok ke manifest: {pinned}")
 
@@ -707,6 +724,19 @@ def main():
                 files[aid] = entry(res, rel, old_files[aid]["attempts"], f"copy of {src}", it)
                 continue
             m = "extend" if old_files[aid].get("attempts", 0) < MAX_ATTEMPTS else "checkonly"
+        if m == "round3":
+            tmp.mkdir(parents=True, exist_ok=True)
+            ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
+            try:
+                e = make_round3(it, out, tmp, checker, tts, old_files, ref, entry, log_res)
+            except Exception as ex:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[r3] {aid} gagal: {type(ex).__name__}: {ex}")
+                e = None
+            if e is not None:
+                files[aid] = e
+            log(f"[basics] {aid}: {time.monotonic() - started:.1f}s")
+            continue
         if m == "round2":
             tmp.mkdir(parents=True, exist_ok=True)
             ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
@@ -1294,6 +1324,147 @@ def make_round2(it, out, tmp, checker, tts, old_files, ref, cmn_refs, entry, log
     return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
+# --------------------------------------------------------------------------
+# Task 0c stage B (round3.py): py-r3-*, py-r3-f-*, tn4-*
+# --------------------------------------------------------------------------
+
+def r3_bases(it: dict, plan: dict, out: Path, tmp: Path, tts, old_files: dict) -> list[tuple[str, Path, bool]]:
+    """Dasar P3 ronde 4: file yang sudah ada (plan["bases"], suara P3 yang sama) dan, khusus z, sintesis baru ala ronde 2
+    (perlu dibersihkan dulu). Hasil: (keterangan, mp3, baru)."""
+    found: list[tuple[str, Path, bool]] = []
+    for bid in plan["bases"]:
+        f = old_files.get(bid)
+        if f and (out / f["path"]).exists():
+            found.append((f"file {bid}", out / f["path"], False))
+    if it["audioId"] == "py-r3-z" and tts is not None:
+        for label, path in r2_bases({**it, "audioId": "py-r2-z"}, out, tmp, tts, old_files):
+            found.append((label, path, True))
+    return found
+
+
+def r3_pitch_options(plan: dict) -> list[tuple[str, float]]:
+    """Pilihan nada kandidat (mode, kekuatan): keep = nada dasar; flat = nada 1 didatarkan (bunyi huruf/akhiran);
+    teach = kontur mengajar ronde 2 lebih ringan (contoh nada 2-4 yang rentangnya melewati batas 1,3x);
+    refshape = bentuk kontur rujukan (五, 椅)."""
+    if plan["kind"] in ("letter", "final"):
+        return [("keep", 1.0), ("flat", 1.0)]
+    if plan.get("bandel") and plan.get("shape"):
+        return [("refshape", 1.0), ("refshape", 0.85)]
+    if plan["tone"] in (2, 3, 4):
+        return [("keep", 1.0), ("teach", 0.8), ("teach", 0.7)]
+    return [("keep", 1.0)]
+
+
+def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) -> dict | None:
+    """Satu file ronde 4: dasar P3 -> (z: dibersihkan) -> panjang bersuara + derau (hembusan/desis) ke angka rujukan
+    (round3.retime_syllable; 五/椅: lalu kontur nada rujukan lewat round2.retune) -> ukur -> Whisper pada kandidat terbaik.
+    Gerbang: satu suku kata, tanpa klik, rentang nada <= 1,3x rujukan, -16 LUFS +-1, panjang bersuara +-0,06 s dari sasaran,
+    tanpa beda nyata lagi terhadap rujukan, (z: desis 74-117 ms; huruf b d g j z zh: tanpa dengung), Whisper."""
+    aid, py = it["audioId"], it["pinyin"]
+    spec = r3.load_ref()
+    plan = r3.plan_item(aid, it["hanzi"], py, spec, old_files)
+    kind, ini, tone, summ = plan["kind"], plan["initial"], plan["tone"], plan["ref"]
+    if not summ or not plan["targetVoiced"]:
+        log(f"[r3] {aid}: tidak ada angka rujukan")
+        return None
+    vowel = r2.vowel_of(py)
+    cands = []
+    bases = r3_bases(it, plan, out, tmp, tts, old_files)
+    if not bases:
+        log(f"[r3] {aid}: tidak ada dasar ({plan['bases']})")
+        return None
+    for label, path, fresh in bases:
+        try:
+            x = sh.load_mono(path)
+            base = r3.measure3(x)
+            y, _ = r2.clean(x, ini, vowel) if fresh else (x, None)
+        except Exception as e:  # noqa: BLE001
+            log(f"[r3] {aid} {label}: tidak bisa dibaca/dibersihkan ({type(e).__name__}: {e})")
+            continue
+        for (kv, kn), (pmode, pstr), squeeze in itertools.product(R3_VARIANTS, r3_pitch_options(plan), (False, True) if plan.get("squeeze") else (False,)):
+            tag = f"{len(cands)}"
+            wav, mp3 = tmp / f"r3c{tag}.wav", tmp / f"r3c{tag}.mp3"
+            tv = plan["targetVoiced"] * kv
+            tn = plan["targetNoise"] * kn if plan["targetNoise"] else None
+            popt = f"{pmode}{pstr}" + ("+squeeze" if squeeze else "")
+            try:
+                z, info = r3.retime_syllable(y, ini, vowel, tv, tn, flat_st=(spk_ref[1] - 0.5) if pmode == "flat" else None,
+                                             squeeze=squeeze)
+                if pmode in ("teach", "refshape"):
+                    # target_voiced=0: retune hanya memasang kontur, panjang sudah diatur retime_syllable
+                    if pmode == "refshape":
+                        with r3.shape_override(tone, plan["shape"]):
+                            z, cinfo = r2.retune(z, ini, vowel, tone, spk_ref, pstr, target_voiced=0.0)
+                    else:
+                        z, cinfo = r2.retune(z, ini, vowel, tone, spk_ref, pstr, target_voiced=0.0)
+                    info["contour"] = cinfo
+                sh.write_wav(wav, z)
+                ms.normalize(wav, mp3, tmp)
+                m = r3.measure3(sh.load_mono(mp3))
+                lufs = ms.file_lufs(mp3)
+            except Exception as e:  # noqa: BLE001
+                log(f"[r3] {aid} {label} x{kv}/{kn} {popt}: gagal ({type(e).__name__}: {e})")
+                continue
+            diff = r3.real_difference(m, summ, ini if kind == "letter" else None, tone if kind == "tone" else None,
+                                      m.get("contourSt") if kind == "tone" else None)
+            checks = {
+                "single": bool(m.get("single")), "noClick": not m.get("click"),
+                "range": r3.range_ok(m.get("rangeSt"), plan.get("rangeRef") if plan.get("rangeRef") is not None else summ.get("range_st")),
+                "lufs": r3.lufs_ok(lufs),
+                "voiced": abs((m.get("voicedSec") or 0) - plan["targetVoiced"]) <= R3_VOICED_TOL,
+                "refMatch": not diff["real"],
+            }
+            if aid == "py-r3-z":
+                checks["fric"] = r3.Z_BAND[0] <= (m.get("vot") or 0) <= r3.Z_BAND[1]
+            if kind == "letter" and ini in sh.UNASPIRATED:
+                checks["noPrevoice"] = not m.get("prevoiced")
+            objective = sum(bool(v) for v in checks.values())
+            cands.append({"label": label, "kv": kv, "kn": kn, "popt": popt, "mp3": mp3, "m": m, "base": base, "info": info,
+                          "diff": diff, "checks": checks, "lufs": lufs,
+                          "rank": (objective, -abs((m.get("voicedSec") or 0) - plan["targetVoiced"]),
+                                   -abs(kv - 1) - (0.5 if pmode != "keep" else 0) - (0.3 if squeeze else 0))})
+            log(f"[r3] {aid} {label} x{kv}/{kn} {popt}: {checks} bersuara {m.get('voicedSec')} total {m.get('total')} "
+                f"vot {m.get('vot')} rentang {m.get('rangeSt')} LUFS {lufs}")
+    if not cands:
+        log(f"[r3] {aid}: tidak ada kandidat")
+        return None
+    cands.sort(key=lambda c: c["rank"], reverse=True)
+    best = None
+    for c in cands[:R3_MAX_WHISPER]:
+        res = check0b(checker, c["mp3"], it, tmp)
+        c["res"] = res
+        if kind == "tone":
+            c["checks"]["whisper"] = bool(res["ok"])
+        else:
+            c["checks"]["whisper"] = bool(res["sound"])
+            c["checks"]["tone1"] = res["toneDetected"] == res["toneTarget"]
+        log_res(aid, it, f"r3 {c['label']} x{c['kv']}/{c['kn']} {c['popt']}", res)
+        score = (all(c["checks"].values()), sum(bool(v) for v in c["checks"].values()), c["rank"])
+        if best is None or score > best[0]:
+            best = (score, c)
+        if all(c["checks"].values()):
+            break
+    c = best[1]
+    rel = f"{aid}.mp3"
+    (out / rel).write_bytes(c["mp3"].read_bytes())
+    ok = all(c["checks"].values())
+    failed = [k for k, v in c["checks"].items() if not v]
+    variant = f"ronde 4 (ChineseFor.Us): {c['label']}, bersuara x{c['kv']}, derau x{c['kn']}, nada {c['popt']}"
+    e = entry(c["res"], rel, len(cands), variant, it)
+    e.update({
+        "ok": ok, "shapeVersion": R3_VERSION, "r3Check": R3_CHECK_VERSION, "pitchSource": None,
+        "reason": None if ok else ("; ".join([c["res"]["reason"] or ""] + [f"cek ronde 4 gagal: {', '.join(failed)}"])).strip("; "),
+        "round3": {"kind": kind, "base": c["label"], "checks": c["checks"], "info": c["info"], "diff": c["diff"],
+                   "lufs": round(c["lufs"], 2) if c["lufs"] is not None else None,
+                   "targets": {"voiced": plan["targetVoiced"], "noise": plan["targetNoise"], "tone": tone},
+                   "ref": {k: summ.get(k) for k in ("n", "dur", "voiced", "vot", "range_st", "videos")},
+                   "after": {k: v for k, v in c["m"].items() if k != "contourSt"}, "contourSt": c["m"].get("contourSt"),
+                   "before": {k: v for k, v in c["base"].items() if k != "contourSt"}, "candidates": len(cands)},
+    })
+    log(f"[r3] {aid}: dipilih {variant} ({'LOLOS' if ok else 'gagal: ' + ', '.join(failed)})")
+    return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
 def merge_parts(part_dir: Path, out: Path, items: list[dict], old_files: dict):
     """Gabungkan part-*.json dari semua shard; mp3 shard disalin ke folder keluaran."""
     files: dict[str, dict] = {}
@@ -1359,8 +1530,10 @@ def finalize(args, items, voice, old, result):
     extra = {k: v for k, v in (old or {}).items() if k not in (
         "version", "scriptVersion", "checkVersion", "generatedAt", "voice", "format", "whisper", "toneCheck",
         "pitch", "complete", "pending", "files")}
+    # Versi manifest naik bila ada file ronde 4 (task 0c) yang baru masuk (cache-busting klien).
+    new_r3 = any(a.startswith(R3_PREFIXES) and a not in (old or {}).get("files", {}) for a in files)
     manifest = {
-        "version": (old or {}).get("version", 1),
+        "version": (old or {}).get("version", 1) + (1 if new_r3 else 0),
         "scriptVersion": SCRIPT_VERSION,
         "checkVersion": CHECK_VERSION,
         "generatedAt": old["generatedAt"] if unchanged else now,

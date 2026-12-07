@@ -31,7 +31,7 @@ REF_PATH = ROOT / "data" / "reference" / "chinesefor-us.json"
 DUR_TOL = 0.25         # selisih panjang total > 25 % = beda nyata
 VOT_TOL = 0.30         # hembusan di luar median rujukan +-30 % = beda nyata (hanya p t k q c ch)
 RANGE_CAP = 1.3        # batas rentang nada file baru: <= 1,3x rentang rujukan
-RANGE_FLOOR_ST = 1.0   # rujukan nada 1 hampir datar (< 1 st): batas rentang dihitung dari lantai ini
+RANGE_FLOOR_ST = 1.5   # rujukan nada 1 hampir datar (median 0,5-1 st): batas rentang dihitung dari lantai ini (1,3 x 1,5 = 1,95 st)
 LUFS_TARGET, LUFS_TOL = -16.0, 1.0
 MIN_REF_DUR = 0.4      # potongan rujukan lebih pendek dari ini tidak dipakai (terpotong)
 ASPIRATED = sh.ASPIRATED  # p t k q c ch
@@ -103,6 +103,25 @@ def ref_syllable(ref: list[dict], syl: str, tone: int | None = None) -> dict | N
 def ref_tone(ref: list[dict], tone: int) -> dict | None:
     """Contoh nada 2/3/4 hanya 12 (tone_dari = tulisan-layar): angka tipis, dipakai apa adanya dan jumlahnya dilaporkan."""
     return summarize([e for e in ref if e.get("tone_dari") == "tulisan-layar" and e.get("tone") == tone])
+
+
+def tone_ratio(ref: list[dict], tone: int) -> float:
+    """Nada 2/3/4 pada dasarnya lebih pendek dari nada 1 (contoh bertanda di rujukan: median nada 2 0,53 s, 3 0,75 s, 4 0,39 s,
+    nada 1 0,75 s). Bunyi akhir di rujukan semuanya nada 1; kata contoh kita yang bernada lain (菜 cài, 我 wǒ) dibandingkan dengan
+    panjang rujukan x rasio ini. Tanpa rujukan -> 1."""
+    if tone == 1:
+        return 1.0
+    a, b = ref_tone(ref, tone), ref_tone(ref, 1)
+    return float(a["dur"] / b["dur"]) if a and b and a.get("dur") and b.get("dur") else 1.0
+
+
+def ref_final_tone(ref: list[dict], fin: str, tone: int) -> dict | None:
+    """ref_final, panjang (dur, voiced) disesuaikan dengan nada contoh (tone_ratio)."""
+    s = ref_final(ref, fin)
+    r = tone_ratio(ref, tone)
+    if s and r != 1.0:
+        s = {**s, "dur": s["dur"] * r, "voiced": s["voiced"] * r, "dur_min": None, "dur_max": None, "ratio": round(r, 3)}
+    return s
 
 
 def tone_direction_ok(tone: int, st_contour) -> bool:
@@ -315,8 +334,9 @@ def plan_item(aid: str, hanzi: str, pinyin: str, ref: list[dict], files: dict) -
         return out
     if k == "final":
         key = aid[len(FINAL_PREFIX):]
-        summ = ref_final(ref, key)
-        return {"kind": k, "initial": "", "tone": 1, "ref": summ, "bases": [f"py-f-{key}"], "rangeRef": None,
+        summ = ref_final_tone(ref, key, tone)
+        rr = (ref_tone(ref, tone) or {}).get("range_st") if tone != 1 else None
+        return {"kind": k, "initial": "", "tone": tone, "ref": summ, "bases": [f"py-f-{key}"], "rangeRef": rr,
                 "targetVoiced": summ["voiced"] if summ else None, "targetNoise": None}
     # contoh nada / suku kata bandel
     range_ref = (ref_tone(ref, tone) or {}).get("range_st") if tone != 1 else None

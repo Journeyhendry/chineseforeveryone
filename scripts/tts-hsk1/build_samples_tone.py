@@ -864,7 +864,7 @@ def build_task0b2(args):
 C0_START, C0_END = "<!-- tahap0c:mulai -->", "<!-- tahap0c:selesai -->"
 C0_GROUPS = (("huruf", "A. Bunyi huruf awal"), ("akhiran", "B. Bunyi akhir"), ("nada", "C. Contoh nada"), ("bandel", "D. Suku kata bandel (五 机)"))
 C0_CHECK_NAMES = {"whisper": "Whisper", "single": "1 suku kata", "noClick": "tanpa klik", "range": "rentang nada", "lufs": "volume",
-                  "voiced": "panjang bersuara", "refMatch": "cocok rujukan", "fric": "desis z", "noPrevoice": "tanpa dengung", "tone1": "nada 1"}
+                  "voiced": "panjang bersuara", "refMatch": "cocok rujukan", "fric": "desis z", "noPrevoice": "tanpa dengung", "tone": "nada", "tone1": "nada 1"}
 
 C0_JS = r"""
 (function(){

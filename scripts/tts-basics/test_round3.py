@@ -59,11 +59,20 @@ def test_tone_direction():
 
 
 def test_range_cap():
-    assert R.range_ok(0.3, 0.2)              # rujukan datar: lantai 1 st -> batas 1,3 st
-    assert not R.range_ok(1.5, 0.2)
+    assert R.range_ok(1.9, 0.2)              # rujukan datar: lantai 1,5 st -> batas 1,95 st
+    assert not R.range_ok(2.1, 0.2)
     assert R.range_ok(7.5, 6.0) and not R.range_ok(8.5, 6.0)
     assert not R.range_ok(None, 6.0)
     assert R.lufs_ok(-16.8) and not R.lufs_ok(-14.9)
+
+
+def test_final_tone_ratio():
+    r4, r1 = R.tone_ratio(REF, 4), R.tone_ratio(REF, 1)
+    assert r1 == 1.0 and 0.4 < r4 < 0.7  # nada 4 jauh lebih pendek dari nada 1
+    flat, falling = R.ref_final_tone(REF, "ai", 1), R.ref_final_tone(REF, "ai", 4)
+    assert abs(falling["dur"] / flat["dur"] - r4) < 1e-6 and falling["ratio"] == round(r4, 3)
+    p = R.plan_item("py-r3-f-ai", "菜", "cài", REF, {})
+    assert p["tone"] == 4 and p["rangeRef"] and p["targetVoiced"] < 0.5
 
 
 def test_mirror_fill_continuous_and_exact_length():

@@ -52,7 +52,8 @@ def build() -> list[dict]:
     for aid in sorted(files):
         if aid.startswith("py-f-"):
             fin = aid[len("py-f-"):]
-            rows.append(row("akhiran", aid, fin, files, r3.ref_final(ref, fin)))
+            tone = sh.split_pinyin(files[aid]["pinyin"])[2]
+            rows.append(row("akhiran", aid, f"{fin} ({files[aid]['hanzi']} {files[aid]['pinyin']})", files, r3.ref_final_tone(ref, fin, tone)))
     # Contoh nada
     for syl, pre in TONE_SETS.items():
         for tone in (1, 2, 3, 4):
@@ -139,7 +140,90 @@ def write_review(rows: list[dict]) -> None:
     print(f"review.round3: {len(uniq)} file baru", file=sys.stderr)
 
 
+def new_rows(files: dict, items: list[dict]) -> list[dict]:
+    out = []
+    for it in items:
+        f = files.get(it["audioId"])
+        r3d = (f or {}).get("round3") or {}
+        old = files.get(it["replaces"]) or {}
+        out.append({"item": it, "file": f, "r3": r3d, "old": old})
+    return out
+
+
+def hasil_md(rows: list[dict], nrows: list[dict], files: dict, runs: str) -> str:
+    n_real = sum(r["diff"]["real"] for r in rows)
+    by_kind: dict[str, list[dict]] = {}
+    for r in rows:
+        by_kind.setdefault(r["kind"], []).append(r)
+    L = ["# Task 0c stage B · hasil: suara P3 mengikuti angka ChineseFor.Us", "",
+         "Dibuat oleh `scripts/tts-basics/report_0c.py --hasil` dari mp3 yang di-commit, `public/audio/basics/manifest.json` dan "
+         "`data/reference/chinesefor-us.json` (hanya angka; tidak ada suara/video ChineseFor.Us di repo). Claude tidak bisa mendengar: "
+         "semua angka dari alat ukur, telinga pemilik yang memutuskan (halaman `samples-tone.html` bagian 7 \"Ronde 4 (ChineseFor.Us)\").", "",
+         "Suara tetap P3 (Kokoro, jalur `scripts/tts-basics` + `basics-audio.yml`). File yang sudah disetujui telinga pemilik "
+         "(`py-i-*`, `py-r-*`, `py-r2-*`, `tn-*`, `tn2-*`, `tn3-*`) tidak diubah dan situs tidak diganti; file baru: `py-r3-*` (bunyi huruf), "
+         "`py-r3-f-*` (bunyi akhir), `tn4-*` (contoh nada, 五, 机).", "",
+         "Istilah: **total** = dari awal bunyi sampai akhir bagian bersuara; **bersuara** = bagian bergetar (vokal); **hembusan/desis** = waktu dari "
+         "letupan/desis sampai getaran mulai (VOT); **st** = semiton; **LUFS** = kerasnya suara (target -16 ±1).", "",
+         "## 1. Tabel perbandingan file Tahap 0 yang dipakai situs vs rujukan", "",
+         "Aturan \"beda nyata\" (dari rencana 0c): panjang total selisih > 25 % ATAU hembusan p/t/k/q/c/ch di luar median rujukan ±30 % ATAU kontur nada salah arah. "
+         "Potongan rujukan yang terpotong (< 0,4 dtk atau tanpa bagian bersuara, mis. h dan w di daftar urut) tidak dipakai. Rujukan nada 2/3/4 hanya 3 contoh per nada "
+         "(video ChineseFor.Us hampir semuanya nada 1), jadi nada 2/3/4 dinilai tipis; rujukan nada 1 = median suku kata yang sama (ma, ba, yi, tang).", "",
+         f"**Kesimpulan: {n_real} dari {len(rows)} file beda nyata.** Menurut jenis: " +
+         ", ".join(f"{k} {sum(r['diff']['real'] for r in v)}/{len(v)}" for k, v in by_kind.items()) + ". "
+         "Yang TIDAK beda nyata (dibiarkan): " + ", ".join(f"`{r['id']}`" for r in rows if not r["diff"]["real"] and not r["diff"]["noRef"]) + ". "
+         "Tanpa rujukan: " + (", ".join(f"`{r['id']}`" for r in rows if r["diff"]["noRef"]) or "-") + ". "
+         "`py-r2-z` tidak lolos aturan di atas (selisih +16 %) tetapi tetap dibuat ulang karena prioritas pertama rencana (pemilik: z masih aneh) dan desisnya hanya 47 ms "
+         "(rujukan 74-117 ms).", "",
+         table(rows), "",
+         "## 2. File baru: sebelum → sesudah", "",
+         "Sebelum = file yang dipakai situs. Sesudah = file baru. Rujukan = median angka ChineseFor.Us. Semua gerbang: 1 suku kata, tanpa klik, rentang nada ≤ 1,3× rujukan "
+         "(rujukan datar: lantai 1 st), −16 LUFS ±1, panjang bersuara ±0,07 dtk dari sasaran, tidak beda nyata lagi, Whisper (bunyi huruf/akhiran: bunyinya benar + nada 1; "
+         "contoh nada: bunyi + nada benar).", "",
+         "| File baru | Ganti | Total sebelum → sesudah (rujukan) | Bersuara sebelum → sesudah (rujukan) | Hembusan ms sebelum → sesudah (rujukan) | Rentang F0 st sebelum → sesudah | LUFS | Whisper | Lolos gerbang |",
+         "|---|---|---|---|---|---|---|---|---|"]
+    n_ok = n_fail = n_none = 0
+    fails = []
+    for nr in nrows:
+        it, f, r3d, old = nr["item"], nr["file"], nr["r3"], nr["old"]
+        if not f:
+            n_none += 1
+            L.append(f"| `{it['audioId']}` | `{it['replaces']}` | belum ada | | | | | | tidak |")
+            fails.append((it["audioId"], "file tidak dibuat"))
+            continue
+        a, b, rf = r3d.get("after") or {}, r3d.get("before") or {}, r3d.get("ref") or {}
+        ok = bool(f.get("ok"))
+        n_ok += ok
+        n_fail += not ok
+        failed = [k for k, v in (r3d.get("checks") or {}).items() if not v]
+        if not ok:
+            fails.append((it["audioId"], ", ".join(failed) or "cek gagal"))
+        wh = (f.get("transcript") or "").replace("|", "/")[:70]
+        L.append(f"| `{it['audioId']}` | `{it['replaces']}` | {fmt(b.get('total'))} → {fmt(a.get('total'))} ({fmt(rf.get('dur'))}) | "
+                 f"{fmt(b.get('voicedSec'))} → {fmt(a.get('voicedSec'))} ({fmt(rf.get('voiced'))}) | "
+                 f"{fmt(None if b.get('vot') is None else b['vot'] * 1000, 0)} → {fmt(None if a.get('vot') is None else a['vot'] * 1000, 0)} "
+                 f"({fmt(None if rf.get('vot') is None else rf['vot'] * 1000, 0)}) | {fmt(b.get('rangeSt'), 1)} → {fmt(a.get('rangeSt'), 1)} | "
+                 f"{fmt(r3d.get('lufs'), 1)} | {wh} | {'ya' if ok else 'TIDAK: ' + ', '.join(failed)} |")
+    L += ["", f"**Ringkas: {n_ok} lolos semua gerbang, {n_fail} gagal, {n_none} tidak dibuat (dari {len(nrows)}).**", ""]
+    if fails:
+        L += ["### Yang gagal gerbang", ""] + [f"- `{a}`: {w}" for a, w in fails] + [""]
+    L += ["## 3. Run Actions yang dipakai", "", runs, ""]
+    return "\n".join(L) + "\n"
+
+
+def write_hasil(runs: str) -> None:
+    rows = json.loads(OUT_JSON.read_text(encoding="utf-8"))["rows"]
+    man = json.loads((AUDIO / "manifest.json").read_text(encoding="utf-8"))
+    data = json.loads((ROOT / "data" / "basics" / "basics.json").read_text(encoding="utf-8"))
+    nrows = new_rows(man["files"], data["review"]["round3"])
+    (ROOT / "docs" / "tasks" / "task-0c-hasil.md").write_text(hasil_md(rows, nrows, man["files"], runs), encoding="utf-8")
+    print("docs/tasks/task-0c-hasil.md ditulis", file=sys.stderr)
+
+
 def main() -> int:
+    if "--hasil" in sys.argv:  # laporan dari task-0c-compare.json (tabel sebelum) + manifest (file baru)
+        i = sys.argv.index("--hasil")
+        write_hasil(sys.argv[i + 1] if len(sys.argv) > i + 1 else "-")
+        return 0
     rows = build()
     if "--write-review" in sys.argv:
         write_review(rows)

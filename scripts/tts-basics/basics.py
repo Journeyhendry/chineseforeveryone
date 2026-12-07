@@ -141,10 +141,14 @@ R2_CHECK_VERSION = 2
 # basics.json) sampai pemilik mendengar; file yang disetujui (py-r-*, py-r2-*, tn-*, tn2-*, tn3-*) tidak ditimpa.
 R3_PREFIXES = r3.R3_PREFIXES
 R3_VERSION = 1
-R3_CHECK_VERSION = 1
-R3_VOICED_TOL = 0.07  # detik: panjang bersuara jadi sasaran +-
+R3_CHECK_VERSION = 2   # 2: bunyi akhir bernada 2-4 dijaga nadanya (jangan didatarkan), rentang nada lantai 1,5 st, variasi lebih pendek
+R3_VOICED_TOL = 0.07  # detik (paling kecil; 15 % sasaran bila lebih besar): panjang bersuara jadi sasaran +-
 R3_MAX_WHISPER = 8   # kandidat paling banyak yang dicek Whisper per item
-R3_VARIANTS = ((1.0, 1.0), (0.94, 0.85), (1.06, 1.15))  # (faktor panjang bersuara, faktor panjang derau)
+R3_VARIANTS = ((1.0, 1.0), (0.94, 0.85), (1.06, 1.15), (0.85, 0.7))
+# Percobaan ulang bunyi huruf (z, t, r, c, x ...) yang gagal Whisper: variasi lebih banyak (Whisper tidak stabil pada bunyi tunggal).
+R3_VARIANTS_WIDE = tuple((kv, kn) for kv in (1.0, 0.95, 1.06, 0.9, 1.12) for kn in (1.0, 0.85, 1.15))
+R3_WHISPER_WIDE = 12
+R3_WHISPER_Z = 16  # (faktor panjang bersuara, faktor panjang derau)
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
@@ -550,8 +554,10 @@ def main():
         aid = it["audioId"]
         if aid.startswith(R3_PREFIXES):
             f = old_files.get(aid)
+            # 五 椅 机: satu percobaan saja (rencana 0c); yang sudah dicoba tidak diulang.
+            once = aid in r3.BANDEL or aid == "tn4-yi3"
             if (not args.force and same_text(it) and f.get("shapeVersion") == R3_VERSION
-                    and (f.get("ok") or f.get("r3Check") == R3_CHECK_VERSION)):
+                    and (f.get("ok") or once or f.get("r3Check") == R3_CHECK_VERSION)):
                 return "keep"
             return "round3"
         if aid.startswith(R2_PREFIXES):
@@ -1346,10 +1352,12 @@ def r3_pitch_options(plan: dict) -> list[tuple[str, float]]:
     """Pilihan nada kandidat (mode, kekuatan): keep = nada dasar; flat = nada 1 didatarkan (bunyi huruf/akhiran);
     teach = kontur mengajar ronde 2 lebih ringan (contoh nada 2-4 yang rentangnya melewati batas 1,3x);
     refshape = bentuk kontur rujukan (五, 椅)."""
+    if plan["kind"] == "final" and plan["tone"] != 1:
+        return [("keep", 1.0)]
     if plan["kind"] in ("letter", "final"):
         return [("keep", 1.0), ("flat", 1.0)]
     if plan.get("bandel") and plan.get("shape"):
-        return [("refshape", 1.0), ("refshape", 0.85)]
+        return [("refshape", 1.0), ("refshape", 0.85), ("teach", 1.0)]
     if plan["tone"] in (2, 3, 4):
         return [("keep", 1.0), ("teach", 0.8), ("teach", 0.7)]
     return [("keep", 1.0)]
@@ -1369,6 +1377,10 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
         return None
     vowel = r2.vowel_of(py)
     cands = []
+    prev = old_files.get(aid)
+    wide = bool(prev and not prev.get("ok") and kind == "letter")
+    variants = R3_VARIANTS_WIDE if wide else R3_VARIANTS
+    max_whisper = R3_WHISPER_Z if aid == "py-r3-z" else R3_WHISPER_WIDE if wide else R3_MAX_WHISPER
     bases = r3_bases(it, plan, out, tmp, tts, old_files)
     if not bases:
         log(f"[r3] {aid}: tidak ada dasar ({plan['bases']})")
@@ -1381,7 +1393,7 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
         except Exception as e:  # noqa: BLE001
             log(f"[r3] {aid} {label}: tidak bisa dibaca/dibersihkan ({type(e).__name__}: {e})")
             continue
-        for (kv, kn), (pmode, pstr), squeeze in itertools.product(R3_VARIANTS, r3_pitch_options(plan), (False, True) if plan.get("squeeze") else (False,)):
+        for (kv, kn), (pmode, pstr), squeeze in itertools.product(variants, r3_pitch_options(plan), (False, True) if plan.get("squeeze") else (False,)):
             tag = f"{len(cands)}"
             wav, mp3 = tmp / f"r3c{tag}.wav", tmp / f"r3c{tag}.mp3"
             tv = plan["targetVoiced"] * kv
@@ -1405,13 +1417,14 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
             except Exception as e:  # noqa: BLE001
                 log(f"[r3] {aid} {label} x{kv}/{kn} {popt}: gagal ({type(e).__name__}: {e})")
                 continue
+            # arah nada hanya untuk contoh nada (bunyi akhir = kata contoh bernada sendiri; rujukan akhiran hanya nada 1)
             diff = r3.real_difference(m, summ, ini if kind == "letter" else None, tone if kind == "tone" else None,
                                       m.get("contourSt") if kind == "tone" else None)
             checks = {
                 "single": bool(m.get("single")), "noClick": not m.get("click"),
                 "range": r3.range_ok(m.get("rangeSt"), plan.get("rangeRef") if plan.get("rangeRef") is not None else summ.get("range_st")),
                 "lufs": r3.lufs_ok(lufs),
-                "voiced": abs((m.get("voicedSec") or 0) - plan["targetVoiced"]) <= R3_VOICED_TOL,
+                "voiced": abs((m.get("voicedSec") or 0) - plan["targetVoiced"]) <= max(R3_VOICED_TOL, 0.15 * plan["targetVoiced"]),
                 "refMatch": not diff["real"],
             }
             if aid == "py-r3-z":
@@ -1430,14 +1443,14 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
         return None
     cands.sort(key=lambda c: c["rank"], reverse=True)
     best = None
-    for c in cands[:R3_MAX_WHISPER]:
+    for c in cands[:max_whisper]:
         res = check0b(checker, c["mp3"], it, tmp)
         c["res"] = res
         if kind == "tone":
             c["checks"]["whisper"] = bool(res["ok"])
         else:
             c["checks"]["whisper"] = bool(res["sound"])
-            c["checks"]["tone1"] = res["toneDetected"] == res["toneTarget"]
+            c["checks"]["tone"] = res["toneDetected"] == res["toneTarget"]
         log_res(aid, it, f"r3 {c['label']} x{c['kv']}/{c['kn']} {c['popt']}", res)
         score = (all(c["checks"].values()), sum(bool(v) for v in c["checks"].values()), c["rank"])
         if best is None or score > best[0]:

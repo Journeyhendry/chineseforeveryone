@@ -6,9 +6,7 @@
     "passed": 249,
     "total": 267
   },
-  "pending": [
-    "tn4-tang3"
-  ],
+  "pending": [],
   "items": [
     {
       "audioId": "py-r-j",
@@ -204,6 +202,19 @@
       "attempts": 12,
       "pitchNote": null,
       "file": "tn4-yi3.mp3"
+    },
+    {
+      "audioId": "tn4-tang3",
+      "hanzi": "躺",
+      "pinyin": "tǎng",
+      "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾声。 || tanpa prompt: 啪啪啪� | x3: 1、2、3、4",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek ronde 4 gagal: whisper",
+      "attempts": 90,
+      "pitchNote": null,
+      "file": "tn4-tang3.mp3"
     },
     {
       "audioId": "tn4-wu3",

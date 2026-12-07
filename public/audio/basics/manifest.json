@@ -2,7 +2,7 @@
   "version": 7,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-07T03:28:44Z",
+  "generatedAt": "2026-12-07T03:50:59Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -55,10 +55,8 @@
     },
     "notFixed": 0
   },
-  "complete": false,
-  "pending": [
-    "tn4-tang3"
-  ],
+  "complete": true,
+  "pending": [],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -14555,6 +14553,7 @@
       }
     },
     "py-r3-r": {
+      "pitchSource": null,
       "path": "py-r3-r.mp3",
       "durationSec": 1.25,
       "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 咦?咦?咦? || tanpa prompt: i know you | x3: ㄎㄧㄚㄎㄧㄚㄎ",
@@ -14578,7 +14577,6 @@
         "frames": 89
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -15239,6 +15237,7 @@
       }
     },
     "py-r3-z": {
+      "pitchSource": null,
       "path": "py-r3-z.mp3",
       "durationSec": 1.07,
       "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
@@ -15262,7 +15261,6 @@
         "frames": 62
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -15654,6 +15652,7 @@
       }
     },
     "py-r3-f-ang": {
+      "pitchSource": null,
       "path": "py-r3-f-ang.mp3",
       "durationSec": 1.05,
       "transcript": "吗? | x3: 慢。慢。慢。 || prompt 0b: 忙。",
@@ -15677,7 +15676,6 @@
         "frames": 57
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -16219,6 +16217,7 @@
       }
     },
     "py-r3-f-en": {
+      "pitchSource": null,
       "path": "py-r3-f-en.mp3",
       "durationSec": 1.41,
       "transcript": "不寒。 | x3: 武汉。 || prompt 0b: 不寒。 | x3: 武汉。武汉。 || tanpa prompt: 嗨 | x3: 武漢 武漢武漢",
@@ -16242,7 +16241,6 @@
         "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'hen'; cek ronde 4 gagal: single, whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -16766,6 +16764,7 @@
       }
     },
     "py-r3-f-ia": {
+      "pitchSource": null,
       "path": "py-r3-f-ia.mp3",
       "durationSec": 1.44,
       "transcript": "佳佳",
@@ -16789,7 +16788,6 @@
         "frames": 70
       },
       "reason": "cek ronde 4 gagal: single",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -17171,6 +17169,7 @@
       }
     },
     "py-r3-f-ie": {
+      "pitchSource": null,
       "path": "py-r3-f-ie.mp3",
       "durationSec": 1.27,
       "transcript": "写。",
@@ -17194,7 +17193,6 @@
         "frames": 77
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -17322,6 +17320,7 @@
       }
     },
     "py-r3-f-in": {
+      "pitchSource": null,
       "path": "py-r3-f-in.mp3",
       "durationSec": 1.37,
       "transcript": "不信。",
@@ -17345,7 +17344,6 @@
         "frames": 78
       },
       "reason": "cek ronde 4 gagal: single",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -18406,6 +18404,7 @@
       }
     },
     "py-r3-f-un": {
+      "pitchSource": null,
       "path": "py-r3-f-un.mp3",
       "durationSec": 1.29,
       "transcript": "声音。 | x3: swing swing swing || prompt 0b: 三声练习 | x3: 三声练习。 || tanpa prompt: 醉 | x3: Swing Swing Swing",
@@ -18429,7 +18428,6 @@
         "frames": 81
       },
       "reason": "bunyi: transkrip tidak berbunyi 'sun'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -18676,6 +18674,7 @@
       }
     },
     "py-r3-f-v": {
+      "pitchSource": null,
       "path": "py-r3-f-v.mp3",
       "durationSec": 1.45,
       "transcript": "嗯。 | x3: 录音室。 || prompt 0b: 词曲 李宗盛 | x3: 四声练习。 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
@@ -18699,7 +18698,6 @@
         "frames": 103
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yu'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -18826,6 +18824,7 @@
       }
     },
     "py-r3-f-vn": {
+      "pitchSource": null,
       "path": "py-r3-f-vn.mp3",
       "durationSec": 1.13,
       "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
@@ -18849,7 +18848,6 @@
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -19813,6 +19811,7 @@
       }
     },
     "tn4-yi1": {
+      "pitchSource": null,
       "path": "tn4-yi1.mp3",
       "durationSec": 1.35,
       "transcript": "嗯。 | x3: 嗯。嗯。嗯。 || prompt 0b: 嗯。 | x3: 三声练习。 || tanpa prompt: 优优独播 | x3: 嗯嗯嗯",
@@ -19836,7 +19835,6 @@
         "frames": 83
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {
@@ -20383,9 +20381,9 @@
     "tn4-tang3": {
       "path": "tn4-tang3.mp3",
       "durationSec": 1.07,
-      "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾。 || tanpa prompt: 一航 | x3: 1、2、3、4、5",
+      "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾声。 || tanpa prompt: 啪啪啪� | x3: 1、2、3、4",
       "ok": false,
-      "attempts": 12,
+      "attempts": 90,
       "check": "none",
       "variant": "ronde 4 (ChineseFor.Us): file tn2-tang3, bersuara x1.0, derau x1.0, nada keep1.0",
       "hanzi": "躺",
@@ -20406,7 +20404,7 @@
       "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek ronde 4 gagal: whisper",
       "pitchSource": null,
       "shapeVersion": 1,
-      "r3Check": 2,
+      "r3Check": 3,
       "round3": {
         "kind": "tone",
         "base": "file tn2-tang3",
@@ -20510,7 +20508,7 @@
           "single": false,
           "click": false
         },
-        "candidates": 12
+        "candidates": 90
       }
     },
     "tn4-wu3": {

@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../../data/basics/basics.json'
+import syllables from '../../data/basics/syllables.json'
 import words from '../../data/hsk1/words.json'
 import fontChars from '../assets/fonts/lxgw-wenkai-chars.json'
 import { audioItems, basicsChars, BASICS_PARTS, changedSyllables, initialSequence, isBasicsPart, nextPart, readingGapMs, READING_GAP_MS, teachItem, type BasicsData } from './basics'
@@ -356,7 +357,8 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
       expect(statSync(file).size, f.path).toBeGreaterThan(1024)
       if (!f.ok) expect(listed.has(i.audioId), i.audioId).toBe(true)
     }
-    expect(manifest.whisper.total).toBe(items.length)
+    // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
+    expect(manifest.whisper.total).toBe(items.length + syllables.syllables.length)
   })
 })
 

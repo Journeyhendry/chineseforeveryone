@@ -174,3 +174,81 @@ Sebelum = file yang dipakai situs. Sesudah = file baru. Rujukan = median angka C
 - 47736333732 (push bc21082): percobaan ulang: z desis surut berangsur, kontur ringan, squeeze (40 lolos).
 - 47742664924 (dispatch): lanjutan tn4-tang3. Hasil akhir 40 lolos, 13 gagal dari 53.
 
+
+
+# Stage C · data baru (+7 akhiran, tabel suku kata) + audio P3 nada 1
+
+Dikerjakan 2026-12-07 (sesi terjadwal, Sonnet) di cabang `task-0c`. Hanya data + audio; tampilan tabel/latihan = stage D.
+
+## 1. Tujuh bunyi akhir baru (35 akhiran)
+
+`data/basics/basics.json` -> `pinyin.finals` kini 35 butir (28 lama + 7 baru), urutan: `üan` setelah `ün`; `ua uo uai uan uang` setelah `ong`; `ia ian iang iao iong`.
+
+| akhiran | audioId | contoh | nada audio |
+|---|---|---|---|
+| ua | `py-f-ua` | 花 huā | 1 |
+| uai | `py-f-uai` | 快 kuài | 4 (jalur biasa; huruf nada 1 untuk uai tidak ada di subset font) |
+| uan | `py-f-uan` | 关 guān | 1 |
+| üan | `py-f-van` | 元 yuán | 2 (jalur biasa; idem) |
+| iang | `py-f-iang` | 香 xiāng | 1 |
+| uang | `py-f-uang` | 光 guāng | 1 |
+| iong | `py-f-iong` | 兄 xiōng | 1 |
+
+Huruf contoh dipilih dari subset font WenKai yang sudah ada (tes font di `basics.test.ts` tetap hijau); data coretan 5 huruf baru (`public/hanzi/`) dibuat `npm run build:strokes`. Tes `basics.test.ts`: tepat 35 akhiran; `question-bank.json` Tahap 0 dibangun ulang (283 soal).
+
+## 2. Tabel suku kata
+
+- Skrip yang bisa diulang: `python scripts/tts-basics/syllables.py` (`--check` membandingkan dengan file di repo). pypinyin 0.53.0 + jieba 0.42.1 (dipatok di `requirements.txt`). Dijalankan dua kali = byte sama (dicek `test_syllables.py`, ikut di workflow).
+- Sumber: semua bacaan semua huruf di `pypinyin.pinyin_dict` (420 bacaan tanpa nada), diurai jadi awalan (23 + tanpa awalan) x akhiran (35) dengan aturan ejaan (yi, wu, yu, you = y+iu, wen = w+un, ju = j+ü, weng = w+ong, ...). Pengurai ditulis dua kali terpisah (Python `syllables.py`, TypeScript `src/lib/syllables.ts`) supaya ejaan diperiksa silang; fonem suara dicocokkan dengan `misaki.zh_frontend` (395/395 suku kata ber-huruf sama).
+- **Jumlah: 411 suku kata** (batas 395-415), tiap entri: `syllable`, `initial`, `final`, `audioId` (`py-s-<suku kata, ü -> v>`), `hanzi` (huruf paling umum menurut kamus jieba, GB 2312 tingkat 1, huruf HSK 1 diutamakan; kosong untuk 16 suku kata tanpa huruf umum: ei, eng, fo, dei, den, dia, tei, nou, lo, len, kei, zhei, chua, shei, rua, cen), `tone` 1.
+- Keputusan ejaan yang perlu dilihat Opus: `weng` = w + `ong` (akhiran baku tidak punya `ueng`); `y` dan `w` dihitung sebagai awalan (yi = y+i, wu = w+u); `er` = tanpa awalan + er.
+- **Dibuang (9 bacaan):**
+- `fiao`: bacaan tak baku di pypinyin (tidak ada di tabel suku kata baku)
+- `hm`: seruan (suku kata konsonan tanpa vokal)
+- `hng`: seruan (suku kata konsonan tanpa vokal)
+- `m`: seruan (suku kata konsonan tanpa vokal)
+- `n`: seruan (suku kata konsonan tanpa vokal)
+- `ng`: seruan (suku kata konsonan tanpa vokal)
+- `nun`: bacaan tak baku di pypinyin (tidak ada di tabel suku kata baku)
+- `yo`: tidak terurai ke 35 akhiran baku (yo = i+o, hanya seruan 哟)
+- `ê`: seruan (akhiran ê berdiri sendiri, bukan salah satu dari 35 akhiran)
+- `check:data` (+ `src/lib/syllables.test.ts`): jumlah 395-415, suku kata unik, awalan/akhiran sah, ejaan awalan+akhiran = suku kata, audioId benar dan unik, nada 1, hanzi kosong/satu huruf Han, tiap audioId ada di manifest atau di `audio-issues.json`.
+
+## 3. Audio P3 (nada 1)
+
+Jalur yang ada: `scripts/tts-basics/basics.py` + `.github/workflows/basics-audio.yml` (tanpa jalur kedua). Perubahan: `syllables.json` dibaca ke daftar item, ditambahkan ke `paths` pemicu, 12 shard (dulu 6), `test_syllables.py` di langkah tes. Jalur baru `make_syllable` (awalan `py-s-` dan 5 akhiran nada 1):
+
+1. Dasar P3 nada 1 dari fonem misaki langsung (`synth_ps`, seperti bunyi huruf 0b), huruf bernada 1 bila G2P-nya sama dengan fonem, bingkai "X, X." dan beberapa kecepatan.
+2. Panjang bagian bersuara = median rujukan `data/reference/chinesefor-us.json` (suku kata nada 1, 408 dari 416 suku kata punya rujukan; batas 0,50-0,85 dtk), selain itu 0,62 dtk; vokal diregang (`shape.stretch_vowel`), lalu panjang alami dan setengah jalan sebagai cadangan; nada 1 didatarkan (metode A) bila perlu.
+3. Gerbang keras: Whisper large-v3 (cek `check0b`: 3 prompt + 3x ulang, ditambah pencocokan huruf Latin dengan prompt pinyin lain), nada 1 datar menurut `tonecheck.py`, -16 LUFS +-1, tanpa klik; mp3 mono 64 kbps 24 kHz. "Satu suku kata" (satu puncak kenyaringan) hanya penentu urutan kandidat karena letupan b p d t g k terhitung dua puncak.
+4. File lama tidak ditimpa; versi manifest naik (7 -> 11); yang gagal tetap disimpan dan tercatat di `data/basics/audio-issues.json` (situs tidak memutarnya).
+
+**Hasil (manifest versi 11):**
+
+- File baru: **418** (411 suku kata + 7 akhiran). 7/7 akhiran baru lolos; suku kata lolos 349/411.
+- **Whisper lolos: 356/418 = 85,2 % (target 96,3 % TIDAK tercapai).** Semua 62 yang gagal hanya gagal Whisper (nada 1, -16 LUFS, tanpa klik lolos semua).
+- LUFS 418 file: -16,3 s.d. -15,8 (rata-rata -16,05; 0 di luar -16 +-1). Mono 64 kbps 24 kHz. Total 4,1 MB.
+- Nada: semua file lolos terdeteksi nada 1 datar (kecuali `py-f-uai` nada 4 dan `py-f-van` nada 2 yang memang mengikuti hurufnya).
+- Panjang: bagian bersuara rata-rata 0,68 dtk (0,19-0,86), 388/416 dalam +-0,06 dtk dari sasaran rujukan; panjang file rata-rata 1,13 dtk karena jeda 0,15 dtk di awal dan akhir (sama dengan semua file Tahap 0).
+- Penyebab gagal: Whisper menulis kata lain yang bunyinya dekat (mis. cha -> 超, ken -> 看, hang -> 哼, kua -> 快, shui -> 飞, cong -> 松) atau teks acak untuk bunyi tanpa kata umum (ei, eng, nou, den, tei, ...). Pencocokan Latin dengan prompt pinyin lain tidak menolong (Whisper menulis ejaan Inggris, mis. "tay"). Cek manual dengan telinga belum dilakukan.
+
+**Gagal Whisper (62):** `a`, `o`, `ei`, `ou`, `er`, `en`, `eng`, `ba`, `me`, `miu`, `fou`, `den`, `tei`, `nu`, `nou`, `lo`, `len`, `kei`, `ken`, `kua`, `ha`, `hang`, `hong`, `huang`, `jiong`, `qiu`, `qun`, `qia`, `zhei`, `zhun`, `cha`, `chan`, `chen`, `chua`, `chuai`, `she`, `shei`, `shui`, `re`, `ri`, `rua`, `zu`, `ca`, `ci`, `cou`, `cang`, `ceng`, `cong`, `cuan`, `sa`, `su`, `sao`, `sou`, `sen`, `sun`, `seng`, `you`, `yun`, `ying`, `weng`, `wo`, `wai`.
+
+## 4. Run Actions
+
+| run | pemicu | hasil |
+|---|---|---|
+| 47752294397 | push 849dd2e (data + skrip) | success: 347 dari 418 file dibuat (sisa tertunda batas waktu), 293 lolos |
+| 47757902336 | dispatch otomatis (lanjutan) | cancelled (saya batalkan: masih memakai skrip lama dengan galat prompt) |
+| 47758571765 | push f98368b (cek "satu suku kata" jadi lunak, variasi panjang) | success |
+| 47764937936 | dispatch otomatis | cancelled (skrip lama) |
+| 47765225105 | push 0c39636 (pencocokan Latin, kecepatan tambahan) | success |
+| 47773300905 | dispatch otomatis (lanjutan) | success; manifest `complete: true`, 0 tertunda |
+
+## 5. Belum selesai / meragukan
+
+- **Whisper 85,2 % < 96,3 %.** Tiap kandidat yang lolos ukuran tetapi gagal Whisper sudah dicoba sampai 12 kandidat per suku kata; Whisper sendiri tidak andal untuk bunyi tunggal tanpa kata (juga pada 0b: 249/267). Jalan keluar yang perlu keputusan pemilik: dengar langsung 62 file yang gagal (file ada di `public/audio/basics/py-s-*.mp3`) dan setujui yang benar lewat `ownerApproved` (cara j/r di 0b), atau mengganti pengecek (mis. pengecek kedua paraformer), atau menerima persentase ini.
+- Stage D harus menandai/menyembunyikan tombol suara untuk 62 butir itu (`audio-issues.json`); `playable()` sudah tidak memutarnya.
+- 16 suku kata tidak punya huruf contoh (`hanzi` kosong) dan puluhan suku kata langka (dei, den, kei, nou, zhei, shei, rua, ...) sulit dikenali Whisper walau sah di tabel baku.
+- Subset font WenKai belum memuat huruf contoh `syllables.json` (build font hanya membaca `basics.json` dan `data/hsk1`): stage D perlu menambah `data/basics/syllables.json` ke `scripts/font/build_font.py` dan menjalankan workflow font.
+- `uai` dan `üan` memakai huruf bernada 4/2 (tidak ada huruf nada 1 di subset font), jadi audionya bukan nada 1.

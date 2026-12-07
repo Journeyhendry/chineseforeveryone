@@ -156,13 +156,14 @@ R3_Z_DECAYS = (0, 6, 10)  # dB desis z dilemahkan berangsur (round3.decay_noise)
 # bernada 4/2 lewat jalur biasa). Panjang bersuara = angka rujukan ChineseFor.Us (suku kata nada 1) bila ada, selain itu 0,62 s.
 SYLL_PREFIX = "py-s-"
 SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
-SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong"}
+# Putaran perbaikan: uai dan üan juga dibaca nada 1 (hurufnya 快 kuài / 元 yuán tetap tampil; yang dicek dan disintesis kuai1 / yuan1).
+SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong", "py-f-uai", "py-f-van"}
 SYLL_VERSION = 1
-SYLL_CHECK = 3         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 4         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
-SYLL_MAX_WHISPER = 12  # kandidat paling banyak yang dicek Whisper per item
-SYLL_ITEM_SEC = 330    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
-SYLL_ALT_CHARS = 3     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
+SYLL_MAX_WHISPER = 20  # kandidat paling banyak yang dicek Whisper per item
+SYLL_ITEM_SEC = 480    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
+SYLL_ALT_CHARS = 8     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
@@ -1549,7 +1550,7 @@ def syll_examples() -> "syl.Examples":
 
 
 LATIN_PROMPT_SYLLABLES = ["ma", "ba", "na", "la", "ga", "pa", "ta", "fa"]
-SYLL_LATIN_MAX = 4  # pencocokan huruf Latin paling banyak untuk berapa kandidat per item
+SYLL_LATIN_MAX = 0  # pencocokan huruf Latin paling banyak untuk berapa kandidat per item
 
 
 def latin_syllable_ok(checker, mp3: Path, item: dict, tmp: Path) -> tuple[bool, str]:
@@ -1575,10 +1576,72 @@ def latin_syllable_ok(checker, mp3: Path, item: dict, tmp: Path) -> tuple[bool, 
     return False, " | ".join(notes)
 
 
+class Paraformer:
+    """Pengecek kedua (sherpa-onnx paraformer-zh-small, hanya untuk keputusan tambahan; lihat check_syllable)."""
+
+    def __init__(self, model_dir: str):
+        import sherpa_onnx
+
+        d = Path(model_dir)
+        self.rec = sherpa_onnx.OfflineRecognizer.from_paraformer(
+            paraformer=str(d / "model.int8.onnx"), tokens=str(d / "tokens.txt"), num_threads=2, sample_rate=16000,
+            feature_dim=80, decoding_method="greedy_search")
+
+    def text(self, mp3: Path, tmp: Path) -> str:
+        import soundfile as sf
+
+        wav = tmp / "pf.wav"
+        ms.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ar", "16000", "-ac", "1", str(wav)])
+        x, sr = sf.read(str(wav), dtype="float32")
+        s = self.rec.create_stream()
+        s.accept_waveform(sr, x)
+        self.rec.decode_stream(s)
+        return s.result.text.strip()
+
+
+_PF: list = []
+
+
+def paraformer():
+    """Satu pengecek per proses; None bila model tidak ada (env PARAFORMER_DIR) atau tidak bisa dimuat."""
+    if not _PF:
+        import os
+
+        d = os.environ.get("PARAFORMER_DIR")
+        try:
+            _PF.append(Paraformer(d) if d and (Path(d) / "model.int8.onnx").exists() else None)
+        except Exception as e:  # noqa: BLE001
+            log(f"[paraformer] tidak bisa dimuat: {type(e).__name__}: {e}")
+            _PF.append(None)
+    return _PF[0]
+
+
 def check_syllable(checker, mp3: Path, item: dict, tmp: Path, allow_latin: bool) -> dict:
     """check0b, lalu (bila bunyi belum terdengar benar dan allow_latin) pencocokan huruf Latin (latin_syllable_ok)."""
     res = check0b(checker, mp3, item, tmp)
-    if res["sound"] or not allow_latin:
+    if res["sound"]:
+        res["gate"] = "whisper"
+        return res
+    # Pengecek kedua: hanya bila semua transkrip Whisper tanpa satu pun huruf Han (kosong / huruf Latin), mis. bunyi langka
+    # tanpa kata umum. Lolos bila ADA huruf keluaran paraformer yang bacaan tanpa nada-nya (pypinyin, heteronim) = suku kata target.
+    pf = paraformer()
+    if pf is not None and not HAN.search(res["transcript"]):
+        try:
+            txt = pf.text(mp3, tmp)
+        except Exception as e:  # noqa: BLE001
+            log(f"[paraformer] gagal: {type(e).__name__}: {e}")
+            txt = None
+        if txt is not None:
+            res["transcript"] = f"{res['transcript']} || paraformer: {txt}"
+            if checker.sound_hits(txt, item["pinyin"]) >= 1:
+                res["sound"] = True
+                res["ok"] = res["toneDetected"] == res["toneTarget"]
+                res["check"] = "paraformer+f0"
+                res["reason"] = None if res["ok"] else res["reason"]
+                res["gate"] = "paraformer"
+                return res
+    res["gate"] = None
+    if not allow_latin:
         return res
     ok, notes = latin_syllable_ok(checker, mp3, item, tmp)
     res["transcript"] = f"{res['transcript']} || {notes}"
@@ -1635,7 +1698,21 @@ def syll_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
         log(f"[syll] {it['audioId']}: huruf {ch} -> {g!r} ({'dipakai' if g == ps else 'tidak dipakai'}; fonem {ps})")
         if g == ps:
             bases.append((f"huruf {ch}, speed 1.0", lambda w, ch=ch: tts().synth(ch, 1.0, w)))
-    bases += [(f"bingkai fonem '{ps}, {ps}.' -> pertama", frame_ps),
+    for ch in chars:  # bingkai huruf bernada 1 (G2P sama dengan fonem): "X，X。" -> pertama, "X，X，X。" -> tengah
+        if (f"huruf {ch}, speed 1.0", None) and any(b[0] == f"huruf {ch}, speed 1.0" for b in bases):
+            def frame_h(wav: Path, ch=ch):
+                f = wav.with_suffix(".frame.wav")
+                tts().synth(f"{ch}，{ch}。", 1.0, f)
+                first_segment(f, wav)
+
+            def mid_h(wav: Path, ch=ch):
+                f = wav.with_suffix(".frame.wav")
+                tts().synth(f"{ch}，{ch}，{ch}。", 1.0, f)
+                middle_by_valleys(f, wav)
+
+            bases += [(f"bingkai {ch}，{ch}。 -> pertama", frame_h), (f"bingkai {ch}，{ch}，{ch}。 -> tengah", mid_h)]
+    bases += [(f"fonem {ps}, speed 0.95", lambda w: tts().synth_ps(ps, 0.95, w)),
+              (f"bingkai fonem '{ps}, {ps}.' -> pertama", frame_ps),
               (f"fonem {ps}, speed 0.85", lambda w: tts().synth_ps(ps, 0.85, w)),
               (f"bingkai fonem '{ps}, {ps}, {ps}.' -> tengah", middle_ps),
               (f"fonem {ps}, speed 1.1", lambda w: tts().synth_ps(ps, 1.1, w)),
@@ -1655,7 +1732,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     ini = it.get("initial") if it.get("initial") is not None else (syl.decompose(base_syllable) or ("", ""))[0]
     fin = it.get("final") or (syl.decompose(base_syllable) or ("", ""))[1]
     target, ref = syll_target(base_syllable, fin, 1)
-    check_item = {"audioId": aid, "hanzi": it["hanzi"] or "字", "pinyin": it["pinyin"]}
+    check_item = {"audioId": aid, "hanzi": it["hanzi"] or "字", "pinyin": syl.with_tone(base_syllable, 1)}
     flat_st = spk_ref[1] - 0.5
     t0 = time.monotonic()
     best, n_cands, n_whisper = None, 0, 0
@@ -1763,8 +1840,9 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     e = entry(best["res"], rel, n_cands, best["label"], check_item)
     mm, m0 = best["m"], best["m0"]
     e.update({
-        "hanzi": it["hanzi"], "ok": ok, "syllVersion": SYLL_VERSION, "syllCheck": SYLL_CHECK,
+        "hanzi": it["hanzi"], "pinyin": it["pinyin"], "ok": ok, "syllVersion": SYLL_VERSION, "syllCheck": SYLL_CHECK,
         "pitchSource": "standard" if best["flat"] else None, "toneTarget": 1,
+        "gate": best["res"].get("gate") or ("latin" if "latin(" in str(best["res"].get("check")) else None),
         "reason": None if ok else ("; ".join([best["res"]["reason"] or ""] + [f"cek suku kata gagal: {', '.join(failed)}"])).strip("; "),
         "syllable": {
             "syllable": base_syllable, "initial": ini, "final": fin, "targetVoiced": round(target, 3), "ref": ref,

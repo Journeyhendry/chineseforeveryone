@@ -91,6 +91,15 @@ jobs:
           "$RUNNER_TEMP/venv/bin/pip" install -r scripts/tts/requirements.txt -r scripts/tts-basics/requirements.txt
           "$RUNNER_TEMP/venv/bin/pip" freeze | grep -i -E "^(torch|kokoro|misaki|faster|opencc|numpy|pypinyin|jieba|huggingface|praat)" || true
 
+      - name: Install second recognizer (sherpa-onnx paraformer, task 0c stage C fix round)
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/venv/bin/pip" install sherpa-onnx==2.0.3
+          mkdir -p "$RUNNER_TEMP/pf"
+          curl -sSL --retry 3 -o "$RUNNER_TEMP/pf/m.tar.bz2" https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-paraformer-zh-small-2024-03-09.tar.bz2
+          tar xjf "$RUNNER_TEMP/pf/m.tar.bz2" -C "$RUNNER_TEMP/pf"
+          ls "$RUNNER_TEMP/pf/sherpa-onnx-paraformer-zh-small-2024-03-09"
+
       - name: Test tone classifier (synthetic sweeps)
         run: |
           set -euo pipefail
@@ -106,6 +115,7 @@ jobs:
         env:
           FORCE: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
           # push: selalu --recheck; workflow_dispatch: ikut input (bawaan true, juga untuk lanjutan).
+          PARAFORMER_DIR: ${{ runner.temp }}/pf/sherpa-onnx-paraformer-zh-small-2024-03-09
           RECHECK: ${{ github.event.inputs.recheck != 'false' && '--recheck' || '' }}
         run: |
           set -euo pipefail

@@ -20379,7 +20379,6 @@
       }
     },
     "tn4-tang3": {
-      "pitchSource": null,
       "path": "tn4-tang3.mp3",
       "durationSec": 1.07,
       "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾声。 || tanpa prompt: 啪啪啪� | x3: 1、2、3、4",
@@ -20403,6 +20402,7 @@
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek ronde 4 gagal: whisper",
+      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 3,
       "round3": {

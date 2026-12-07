@@ -365,3 +365,15 @@ def shape_override(tone: int, points: list[tuple[float, float]]):
         yield
     finally:
         r2.TEACH2_SHAPES[tone] = old
+
+
+def decay_noise(y: np.ndarray, db: float, sr: int = SR) -> np.ndarray:
+    """Desis/hembusan (letupan -> awal getaran) dilemahkan berangsur sebesar `db` dB dari awal ke akhir, seperti afrikat
+    sungguhan (ts: letupan keras lalu desis surut). Tanpa ini desis yang diperpanjang datar dan terdengar seperti s."""
+    m = sh.measure(y, sr)
+    a, b = int((m["burst"] + NOISE_EDGE[0]) * sr), int((m["voicedStart"] - 0.010) * sr)
+    if db <= 0 or b - a < int(0.03 * sr):
+        return y
+    z = np.array(y, dtype=float)
+    z[a:b] *= 10 ** (-db * np.linspace(0, 1, b - a) / 20)
+    return z

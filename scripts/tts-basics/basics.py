@@ -141,14 +141,15 @@ R2_CHECK_VERSION = 2
 # basics.json) sampai pemilik mendengar; file yang disetujui (py-r-*, py-r2-*, tn-*, tn2-*, tn3-*) tidak ditimpa.
 R3_PREFIXES = r3.R3_PREFIXES
 R3_VERSION = 1
-R3_CHECK_VERSION = 2   # 2: bunyi akhir bernada 2-4 dijaga nadanya (jangan didatarkan), rentang nada lantai 1,5 st, variasi lebih pendek
+R3_CHECK_VERSION = 3   # 2: bunyi akhir bernada 2-4 dijaga nadanya (jangan didatarkan), rentang nada lantai 1,5 st, variasi lebih pendek
 R3_VOICED_TOL = 0.07  # detik (paling kecil; 15 % sasaran bila lebih besar): panjang bersuara jadi sasaran +-
 R3_MAX_WHISPER = 8   # kandidat paling banyak yang dicek Whisper per item
 R3_VARIANTS = ((1.0, 1.0), (0.94, 0.85), (1.06, 1.15), (0.85, 0.7))
 # Percobaan ulang bunyi huruf (z, t, r, c, x ...) yang gagal Whisper: variasi lebih banyak (Whisper tidak stabil pada bunyi tunggal).
 R3_VARIANTS_WIDE = tuple((kv, kn) for kv in (1.0, 0.95, 1.06, 0.9, 1.12) for kn in (1.0, 0.85, 1.15))
 R3_WHISPER_WIDE = 12
-R3_WHISPER_Z = 16  # (faktor panjang bersuara, faktor panjang derau)
+R3_WHISPER_Z = 18      # z: 6 kandidat terbaik per tingkat pelemahan desis (R3_Z_DECAYS)
+R3_Z_DECAYS = (0, 6, 10)  # dB desis z dilemahkan berangsur (round3.decay_noise); desis datar terdengar seperti s/sh di Whisper  # (faktor panjang bersuara, faktor panjang derau)
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
@@ -1353,7 +1354,7 @@ def r3_pitch_options(plan: dict) -> list[tuple[str, float]]:
     teach = kontur mengajar ronde 2 lebih ringan (contoh nada 2-4 yang rentangnya melewati batas 1,3x);
     refshape = bentuk kontur rujukan (五, 椅)."""
     if plan["kind"] == "final" and plan["tone"] != 1:
-        return [("keep", 1.0)]
+        return [("keep", 1.0), ("teach", 0.8)]
     if plan["kind"] in ("letter", "final"):
         return [("keep", 1.0), ("flat", 1.0)]
     if plan.get("bandel") and plan.get("shape"):
@@ -1378,8 +1379,12 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
     vowel = r2.vowel_of(py)
     cands = []
     prev = old_files.get(aid)
-    wide = bool(prev and not prev.get("ok") and kind == "letter")
+    once = aid in r3.BANDEL or aid == "tn4-yi3"
+    wide = bool(prev and not prev.get("ok") and not once)
     variants = R3_VARIANTS_WIDE if wide else R3_VARIANTS
+    decays = R3_Z_DECAYS if aid == "py-r3-z" else (0,)
+    if aid == "py-r3-z":
+        variants = tuple((kv, kn) for kv in (1.0, 0.95) for kn in (1.0, 0.85, 1.15))
     max_whisper = R3_WHISPER_Z if aid == "py-r3-z" else R3_WHISPER_WIDE if wide else R3_MAX_WHISPER
     bases = r3_bases(it, plan, out, tmp, tts, old_files)
     if not bases:
@@ -1393,15 +1398,19 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
         except Exception as e:  # noqa: BLE001
             log(f"[r3] {aid} {label}: tidak bisa dibaca/dibersihkan ({type(e).__name__}: {e})")
             continue
-        for (kv, kn), (pmode, pstr), squeeze in itertools.product(variants, r3_pitch_options(plan), (False, True) if plan.get("squeeze") else (False,)):
+        squeezes = (False, True) if (plan.get("squeeze") or not base.get("single")) else (False,)
+        for (kv, kn), (pmode, pstr), squeeze, decay in itertools.product(variants, r3_pitch_options(plan), squeezes, decays):
             tag = f"{len(cands)}"
             wav, mp3 = tmp / f"r3c{tag}.wav", tmp / f"r3c{tag}.mp3"
             tv = plan["targetVoiced"] * kv
             tn = plan["targetNoise"] * kn if plan["targetNoise"] else None
-            popt = f"{pmode}{pstr}" + ("+squeeze" if squeeze else "")
+            popt = f"{pmode}{pstr}" + ("+squeeze" if squeeze else "") + (f"+susut{decay}dB" if decay else "")
             try:
                 z, info = r3.retime_syllable(y, ini, vowel, tv, tn, flat_st=(spk_ref[1] - 0.5) if pmode == "flat" else None,
                                              squeeze=squeeze)
+                if decay:
+                    z = r3.decay_noise(z, decay)
+                    info["decayDb"] = decay
                 if pmode in ("teach", "refshape"):
                     # target_voiced=0: retune hanya memasang kontur, panjang sudah diatur retime_syllable
                     if pmode == "refshape":
@@ -1432,7 +1441,7 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
             if kind == "letter" and ini in sh.UNASPIRATED:
                 checks["noPrevoice"] = not m.get("prevoiced")
             objective = sum(bool(v) for v in checks.values())
-            cands.append({"label": label, "kv": kv, "kn": kn, "popt": popt, "mp3": mp3, "m": m, "base": base, "info": info,
+            cands.append({"label": label, "kv": kv, "kn": kn, "popt": popt, "decay": decay, "mp3": mp3, "m": m, "base": base, "info": info,
                           "diff": diff, "checks": checks, "lufs": lufs,
                           "rank": (objective, -abs((m.get("voicedSec") or 0) - plan["targetVoiced"]),
                                    -abs(kv - 1) - (0.5 if pmode != "keep" else 0) - (0.3 if squeeze else 0))})
@@ -1442,8 +1451,13 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
         log(f"[r3] {aid}: tidak ada kandidat")
         return None
     cands.sort(key=lambda c: c["rank"], reverse=True)
+    if aid == "py-r3-z":  # beragam: 6 terbaik per tingkat pelemahan desis
+        picked = [c for d in decays for c in [x for x in cands if x["decay"] == d][:max_whisper // len(decays)]]
+        picked.sort(key=lambda c: c["rank"], reverse=True)
+    else:
+        picked = cands[:max_whisper]
     best = None
-    for c in cands[:max_whisper]:
+    for c in picked:
         res = check0b(checker, c["mp3"], it, tmp)
         c["res"] = res
         if kind == "tone":

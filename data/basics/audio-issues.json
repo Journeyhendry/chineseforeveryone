@@ -3,12 +3,10 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 233,
+    "passed": 234,
     "total": 269
   },
-  "pending": [
-    "tn4-tang2"
-  ],
+  "pending": [],
   "items": [
     {
       "audioId": "py-r-j",

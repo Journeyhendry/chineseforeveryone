@@ -1,8 +1,8 @@
 {
-  "version": 6,
+  "version": 7,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-07T01:49:47Z",
+  "generatedAt": "2026-12-07T01:52:52Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 233,
+    "passed": 234,
     "total": 269
   },
   "toneCheck": {
@@ -55,10 +55,8 @@
     },
     "notFixed": 0
   },
-  "complete": false,
-  "pending": [
-    "tn4-tang2"
-  ],
+  "complete": true,
+  "pending": [],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -13444,6 +13442,7 @@
       }
     },
     "py-r3-c": {
+      "pitchSource": null,
       "path": "py-r3-c.mp3",
       "durationSec": 1.22,
       "transcript": "丝。 | x3: 丝丝丝 || prompt 0b: 四声练习。 | x3: 四。四。四。 || tanpa prompt: 四 | x3: 思思思",
@@ -13467,7 +13466,6 @@
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ci'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -13585,6 +13583,7 @@
       }
     },
     "py-r3-ch": {
+      "pitchSource": null,
       "path": "py-r3-ch.mp3",
       "durationSec": 1.58,
       "transcript": "车。 | x3: 吃啊。吃啊。吃啊。",
@@ -13608,7 +13607,6 @@
         "frames": 88
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -13727,6 +13725,7 @@
       }
     },
     "py-r3-f": {
+      "pitchSource": null,
       "path": "py-r3-f.mp3",
       "durationSec": 1.14,
       "transcript": "4 | x3: 4、4、4 || prompt 0b: 四声练习。 | x3: 四声练习。 || tanpa prompt: Fall | x3: 佛佛佛",
@@ -13750,7 +13749,6 @@
         "frames": 70
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -13862,6 +13860,7 @@
       }
     },
     "py-r3-g": {
+      "pitchSource": null,
       "path": "py-r3-g.mp3",
       "durationSec": 1.2,
       "transcript": "Good. | x3: 歌。歌。歌。",
@@ -13885,7 +13884,6 @@
         "frames": 68
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -13998,6 +13996,7 @@
       }
     },
     "py-r3-k": {
+      "pitchSource": null,
       "path": "py-r3-k.mp3",
       "durationSec": 1.23,
       "transcript": "好。 | x3: 好。好。好。 || prompt 0b: 喝。 | x3: 可。可。可。",
@@ -14021,7 +14020,6 @@
         "frames": 74
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14139,6 +14137,7 @@
       }
     },
     "py-r3-l": {
+      "pitchSource": null,
       "path": "py-r3-l.mp3",
       "durationSec": 1.43,
       "transcript": "录音。 | x3: 录音。 || prompt 0b: 练习。 | x3: 练习。 || tanpa prompt: 了",
@@ -14162,7 +14161,6 @@
         "frames": 91
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14273,6 +14271,7 @@
       }
     },
     "py-r3-p": {
+      "pitchSource": null,
       "path": "py-r3-p.mp3",
       "durationSec": 1.24,
       "transcript": "普通话录音。 | x3: 普通话录音。 || prompt 0b: 呼。 | x3: 普洱 普洱 普洱 || tanpa prompt: 破!",
@@ -14296,7 +14295,6 @@
         "frames": 72
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14414,6 +14412,7 @@
       }
     },
     "py-r3-q": {
+      "pitchSource": null,
       "path": "py-r3-q.mp3",
       "durationSec": 1.48,
       "transcript": "指定。 | x3: 字幕由 Amara.org 社群提供 || prompt 0b: 吱吱。",
@@ -14437,7 +14436,6 @@
         "frames": 71
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14555,6 +14553,7 @@
       }
     },
     "py-r3-r": {
+      "pitchSource": null,
       "path": "py-r3-r.mp3",
       "durationSec": 1.25,
       "transcript": " | x3:  || prompt 0b: 三声练习 | x3: 三声练习。 || tanpa prompt: 耶 | x3: 爺爺爺爺",
@@ -14578,7 +14577,6 @@
         "frames": 89
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14691,6 +14689,7 @@
       }
     },
     "py-r3-t": {
+      "pitchSource": null,
       "path": "py-r3-t.mp3",
       "durationSec": 1.4,
       "transcript": "歌。 | x3: 不。不。不。 || prompt 0b: 优优独播剧场—— | x3: 三声练习 || tanpa prompt: 可…… | x3: 噗噗噗",
@@ -14714,7 +14713,6 @@
         "frames": 77
       },
       "reason": "bunyi: transkrip tidak berbunyi 'te'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14831,6 +14829,7 @@
       }
     },
     "py-r3-x": {
+      "pitchSource": null,
       "path": "py-r3-x.mp3",
       "durationSec": 1.58,
       "transcript": "嘶嘶嘶嘶嘶� | x3: 低音。低音。低音。 || prompt 0b: 四声练习。 | x3: 四声练习。 || tanpa prompt: 嘶嘶嘶� | x3: 嘶嘶嘶嘶",
@@ -14854,7 +14853,6 @@
         "frames": 80
       },
       "reason": "bunyi: transkrip tidak berbunyi 'xi'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -14968,6 +14966,7 @@
       }
     },
     "py-r3-y": {
+      "pitchSource": null,
       "path": "py-r3-y.mp3",
       "durationSec": 1.18,
       "transcript": "妮依。",
@@ -14991,7 +14990,6 @@
         "frames": 78
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15102,6 +15100,7 @@
       }
     },
     "py-r3-zh": {
+      "pitchSource": null,
       "path": "py-r3-zh.mp3",
       "durationSec": 1.24,
       "transcript": "音乐。 | x3: 音质。音质。音质。",
@@ -15125,7 +15124,6 @@
         "frames": 75
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15239,6 +15237,7 @@
       }
     },
     "py-r3-z": {
+      "pitchSource": null,
       "path": "py-r3-z.mp3",
       "durationSec": 1.07,
       "transcript": "随。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 字幕by 蜜 | x3: 三三三",
@@ -15262,7 +15261,6 @@
         "frames": 62
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15378,6 +15376,7 @@
       }
     },
     "py-r3-f-a": {
+      "pitchSource": null,
       "path": "py-r3-f-a.mp3",
       "durationSec": 1.28,
       "transcript": "嗯啊。",
@@ -15401,7 +15400,6 @@
         "frames": 86
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15516,6 +15514,7 @@
       }
     },
     "py-r3-f-ai": {
+      "pitchSource": null,
       "path": "py-r3-f-ai.mp3",
       "durationSec": 1.21,
       "transcript": "彩。 | x3: 彩彩彩彩",
@@ -15539,7 +15538,6 @@
         "frames": 73
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 4; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15653,6 +15651,7 @@
       }
     },
     "py-r3-f-an": {
+      "pitchSource": null,
       "path": "py-r3-f-an.mp3",
       "durationSec": 1.3,
       "transcript": "3、2、1",
@@ -15676,7 +15675,6 @@
         "frames": 76
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15791,6 +15789,7 @@
       }
     },
     "py-r3-f-ang": {
+      "pitchSource": null,
       "path": "py-r3-f-ang.mp3",
       "durationSec": 1.25,
       "transcript": "梦。 | x3: 梦。梦。梦。 || prompt 0b: 梦。 | x3: 梦,梦,梦。 || tanpa prompt: 梦 | x3: 忙 忙 忙",
@@ -15814,7 +15813,6 @@
         "frames": 80
       },
       "reason": "cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -15929,6 +15927,7 @@
       }
     },
     "py-r3-f-ao": {
+      "pitchSource": null,
       "path": "py-r3-f-ao.mp3",
       "durationSec": 1.35,
       "transcript": "好。",
@@ -15952,7 +15951,6 @@
         "frames": 79
       },
       "reason": "cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16067,6 +16065,7 @@
       }
     },
     "py-r3-f-e": {
+      "pitchSource": null,
       "path": "py-r3-f-e.mp3",
       "durationSec": 1.36,
       "transcript": "录音。 | x3: 录音。 || prompt 0b: 五声练习。 | x3: 不安。不安。不安。 || tanpa prompt: 噗噗噗� | x3: 噗啊噗啊噗啊",
@@ -16090,7 +16089,6 @@
         "frames": 90
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 2; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16204,6 +16202,7 @@
       }
     },
     "py-r3-f-ei": {
+      "pitchSource": null,
       "path": "py-r3-f-ei.mp3",
       "durationSec": 1.26,
       "transcript": "拜拜。 | x3: 喂。喂。喂。 || prompt 0b: 拜拜。 | x3: 背背背",
@@ -16227,7 +16226,6 @@
         "frames": 82
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16340,6 +16338,7 @@
       }
     },
     "py-r3-f-en": {
+      "pitchSource": null,
       "path": "py-r3-f-en.mp3",
       "durationSec": 1.38,
       "transcript": "无痕。 | x3: 录音。",
@@ -16363,7 +16362,6 @@
         "frames": 84
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 3; cek ronde 4 gagal: single, tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16478,6 +16476,7 @@
       }
     },
     "py-r3-f-eng": {
+      "pitchSource": null,
       "path": "py-r3-f-eng.mp3",
       "durationSec": 1.23,
       "transcript": "一棱。",
@@ -16501,7 +16500,6 @@
         "frames": 87
       },
       "reason": "cek ronde 4 gagal: range",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16616,6 +16614,7 @@
       }
     },
     "py-r3-f-er": {
+      "pitchSource": null,
       "path": "py-r3-f-er.mp3",
       "durationSec": 1.14,
       "transcript": " | x3: 字幕由 Amara.org 社群提供 || prompt 0b: 二声练习。 | x3: 儿子。儿子。儿子。",
@@ -16639,7 +16638,6 @@
         "frames": 75
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 4; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16752,6 +16750,7 @@
       }
     },
     "py-r3-f-i": {
+      "pitchSource": null,
       "path": "py-r3-f-i.mp3",
       "durationSec": 1.18,
       "transcript": "音乐。 | x3: 音乐。 || prompt 0b: 音乐。 | x3: 一一一一",
@@ -16775,7 +16774,6 @@
         "frames": 80
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -16887,6 +16885,7 @@
       }
     },
     "py-r3-f-ia": {
+      "pitchSource": null,
       "path": "py-r3-f-ia.mp3",
       "durationSec": 1.44,
       "transcript": "佳佳",
@@ -16910,7 +16909,6 @@
         "frames": 70
       },
       "reason": "cek ronde 4 gagal: single",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17022,6 +17020,7 @@
       }
     },
     "py-r3-f-ian": {
+      "pitchSource": null,
       "path": "py-r3-f-ian.mp3",
       "durationSec": 1.34,
       "transcript": "天。",
@@ -17045,7 +17044,6 @@
         "frames": 81
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17157,6 +17155,7 @@
       }
     },
     "py-r3-f-iao": {
+      "pitchSource": null,
       "path": "py-r3-f-iao.mp3",
       "durationSec": 1.24,
       "transcript": "啸。 | x3: 小。小。小。",
@@ -17180,7 +17179,6 @@
         "frames": 71
       },
       "reason": "cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17292,6 +17290,7 @@
       }
     },
     "py-r3-f-ie": {
+      "pitchSource": null,
       "path": "py-r3-f-ie.mp3",
       "durationSec": 1.27,
       "transcript": "先。 | x3: 先。先。先。 || prompt 0b: 见。 | x3: 先。先。先。 || tanpa prompt: 見 | x3: 先先先",
@@ -17315,7 +17314,6 @@
         "frames": 78
       },
       "reason": "bunyi: transkrip tidak berbunyi 'xie'; nada: F0 terdeteksi nada 1, target nada 3; cek ronde 4 gagal: whisper, tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17427,6 +17425,7 @@
       }
     },
     "py-r3-f-in": {
+      "pitchSource": null,
       "path": "py-r3-f-in.mp3",
       "durationSec": 1.36,
       "transcript": "不信。",
@@ -17450,7 +17449,6 @@
         "frames": 78
       },
       "reason": "cek ronde 4 gagal: single",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17562,6 +17560,7 @@
       }
     },
     "py-r3-f-ing": {
+      "pitchSource": null,
       "path": "py-r3-f-ing.mp3",
       "durationSec": 1.42,
       "transcript": "声音。 | x3: 声音。声音。声音。 || prompt 0b: 练习 | x3: 四声练习。 || tanpa prompt: 熊熊 | x3: 星星星星星",
@@ -17585,7 +17584,6 @@
         "frames": 92
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17697,6 +17695,7 @@
       }
     },
     "py-r3-f-iu": {
+      "pitchSource": null,
       "path": "py-r3-f-iu.mp3",
       "durationSec": 1.31,
       "transcript": "流。 | x3: 旅游。",
@@ -17720,7 +17719,6 @@
         "frames": 94
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 4; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17831,6 +17829,7 @@
       }
     },
     "py-r3-f-o": {
+      "pitchSource": null,
       "path": "py-r3-f-o.mp3",
       "durationSec": 1.14,
       "transcript": "不。 | x3: 录音。录音。 || prompt 0b: 四声练习。 | x3: 砰砰砰 || tanpa prompt: BOOM! | x3: 波波波",
@@ -17854,7 +17853,6 @@
         "frames": 77
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -17968,6 +17966,7 @@
       }
     },
     "py-r3-f-ong": {
+      "pitchSource": null,
       "path": "py-r3-f-ong.mp3",
       "durationSec": 1.55,
       "transcript": "中。",
@@ -17991,7 +17990,6 @@
         "frames": 109
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18104,6 +18102,7 @@
       }
     },
     "py-r3-f-ou": {
+      "pitchSource": null,
       "path": "py-r3-f-ou.mp3",
       "durationSec": 1.19,
       "transcript": "Goal. | x3: ghost ghost ghost || prompt 0b: 狗屎。 | x3: Ghost Ghost Ghost",
@@ -18127,7 +18126,6 @@
         "frames": 79
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 3; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18242,6 +18240,7 @@
       }
     },
     "py-r3-f-u": {
+      "pitchSource": null,
       "path": "py-r3-f-u.mp3",
       "durationSec": 1.11,
       "transcript": "录音。 | x3: 拨。拨。拨。 || prompt 0b: 拼音四声练习。 | x3: 拼音四声练习 || tanpa prompt:  | x3: 嗚嗚嗚嗚",
@@ -18265,7 +18264,6 @@
         "frames": 71
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 3; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18377,6 +18375,7 @@
       }
     },
     "py-r3-f-ui": {
+      "pitchSource": null,
       "path": "py-r3-f-ui.mp3",
       "durationSec": 1.36,
       "transcript": "对。",
@@ -18400,7 +18399,6 @@
         "frames": 91
       },
       "reason": "cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18511,6 +18509,7 @@
       }
     },
     "py-r3-f-un": {
+      "pitchSource": null,
       "path": "py-r3-f-un.mp3",
       "durationSec": 1.27,
       "transcript": "声音。 | x3: 声音声音声音 || prompt 0b: 三声。 | x3: 三声练习。 || tanpa prompt: 雖 | x3: SwingSwingSwing",
@@ -18534,7 +18533,6 @@
         "frames": 80
       },
       "reason": "bunyi: transkrip tidak berbunyi 'sun'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18646,6 +18644,7 @@
       }
     },
     "py-r3-f-uo": {
+      "pitchSource": null,
       "path": "py-r3-f-uo.mp3",
       "durationSec": 1.22,
       "transcript": "哇! | x3: 我。我。我。",
@@ -18669,7 +18668,6 @@
         "frames": 82
       },
       "reason": "cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18781,6 +18779,7 @@
       }
     },
     "py-r3-f-v": {
+      "pitchSource": null,
       "path": "py-r3-f-v.mp3",
       "durationSec": 1.52,
       "transcript": "音乐。 | x3: 录音室。 || prompt 0b: 练习 | x3: 五声练习。 || tanpa prompt: 请不吝点赞 | x3: 於是於是於是",
@@ -18804,7 +18803,6 @@
         "frames": 110
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 3; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -18915,6 +18913,7 @@
       }
     },
     "py-r3-f-ve": {
+      "pitchSource": null,
       "path": "py-r3-f-ve.mp3",
       "durationSec": 1.19,
       "transcript": "语言。 | x3: 音乐。音乐。音乐。",
@@ -18938,7 +18937,6 @@
         "frames": 83
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 4; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19049,6 +19047,7 @@
       }
     },
     "py-r3-f-vn": {
+      "pitchSource": null,
       "path": "py-r3-f-vn.mp3",
       "durationSec": 1.4,
       "transcript": "音乐。 | x3: 语言语言语言 || prompt 0b: 愿。 | x3: 鼻孕鼻孕鼻孕",
@@ -19072,7 +19071,6 @@
         "frames": 92
       },
       "reason": "nada: F0 terdeteksi nada 1, target nada 2; cek ronde 4 gagal: tone1",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19183,6 +19181,7 @@
       }
     },
     "tn4-ma1": {
+      "pitchSource": null,
       "path": "tn4-ma1.mp3",
       "durationSec": 1.05,
       "transcript": "吗?",
@@ -19206,7 +19205,6 @@
         "frames": 71
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19319,6 +19317,7 @@
       }
     },
     "tn4-ma2": {
+      "pitchSource": null,
       "path": "tn4-ma2.mp3",
       "durationSec": 0.98,
       "transcript": "吗?",
@@ -19342,7 +19341,6 @@
         "frames": 42
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19468,6 +19466,7 @@
       }
     },
     "tn4-ma3": {
+      "pitchSource": null,
       "path": "tn4-ma3.mp3",
       "durationSec": 1.05,
       "transcript": "吗?",
@@ -19491,7 +19490,6 @@
         "frames": 71
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19601,6 +19599,7 @@
       }
     },
     "tn4-ba1": {
+      "pitchSource": null,
       "path": "tn4-ba1.mp3",
       "durationSec": 0.89,
       "transcript": "吧。",
@@ -19624,7 +19623,6 @@
         "frames": 50
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19738,6 +19736,7 @@
       }
     },
     "tn4-ba2": {
+      "pitchSource": null,
       "path": "tn4-ba2.mp3",
       "durationSec": 0.98,
       "transcript": "吧。",
@@ -19761,7 +19760,6 @@
         "frames": 45
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -19887,6 +19885,7 @@
       }
     },
     "tn4-ba3": {
+      "pitchSource": null,
       "path": "tn4-ba3.mp3",
       "durationSec": 1.05,
       "transcript": "吧。",
@@ -19910,7 +19909,6 @@
         "frames": 71
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20020,6 +20018,7 @@
       }
     },
     "tn4-yi1": {
+      "pitchSource": null,
       "path": "tn4-yi1.mp3",
       "durationSec": 1.36,
       "transcript": "嗯。 | x3: 录音。 || prompt 0b: 嗯。 | x3: 嗯。嗯。嗯。 || tanpa prompt: 优优独播 | x3: 嗯嗯嗯",
@@ -20043,7 +20042,6 @@
         "frames": 83
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20155,6 +20153,7 @@
       }
     },
     "tn4-yi3": {
+      "pitchSource": null,
       "path": "tn4-yi3.mp3",
       "durationSec": 1.07,
       "transcript": "误音。 | x3: VVVV || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 蜜蜂 | x3: 喂喂喂",
@@ -20178,7 +20177,6 @@
         "frames": 69
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yi'; nada: F0 terdeteksi nada 2, target nada 3; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20304,6 +20302,7 @@
       }
     },
     "tn4-tang1": {
+      "pitchSource": null,
       "path": "tn4-tang1.mp3",
       "durationSec": 1.07,
       "transcript": "汤。",
@@ -20327,7 +20326,6 @@
         "frames": 62
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20438,7 +20436,157 @@
         "candidates": 3
       }
     },
+    "tn4-tang2": {
+      "path": "tn4-tang2.mp3",
+      "durationSec": 1.06,
+      "transcript": "疼。 | x3: 糖 糖 糖",
+      "ok": true,
+      "attempts": 9,
+      "check": "exact(x3)",
+      "variant": "ronde 4 (ChineseFor.Us): file tn2-tang2, bersuara x1.0, derau x1.0, nada teach0.8",
+      "hanzi": "糖",
+      "pinyin": "táng",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 4.95,
+        "e": 7.24,
+        "mn": 4.02,
+        "mx": 7.24,
+        "pmn": 0.0,
+        "mean": 6.65,
+        "frames": 35
+      },
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "r3Check": 1,
+      "round3": {
+        "kind": "tone",
+        "base": "file tn2-tang2",
+        "checks": {
+          "single": true,
+          "noClick": true,
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "whisper": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 1.593,
+            "voicedBefore": 0.318,
+            "dipFillDb": 1.7,
+            "consonantSec": 0.0771,
+            "squeezedSec": 0
+          },
+          "contour": {
+            "stretch": 1.0,
+            "contourOn": 0.275,
+            "contourOff": 0.57,
+            "targetSt": [
+              -1.76,
+              -1.93,
+              -2.06,
+              -1.93,
+              -1.28,
+              0.12,
+              2.14,
+              3.9,
+              5.6
+            ]
+          }
+        },
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": false,
+          "real": false,
+          "noRef": false,
+          "durPct": 5.1
+        },
+        "lufs": -15.9,
+        "targets": {
+          "voiced": 0.48,
+          "noise": null,
+          "tone": 2
+        },
+        "ref": {
+          "n": 3,
+          "dur": 0.53,
+          "voiced": 0.48,
+          "vot": 0.097,
+          "range_st": 5.9155,
+          "videos": [
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.478,
+          "voicedStart": 0.2557,
+          "voicedEnd": 0.7337,
+          "soundStart": 0.177,
+          "burst": 0.179,
+          "vot": 0.0767,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 331.9,
+          "rangeSt": 7.68,
+          "fileSec": 1.055,
+          "total": 0.557,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          94.41,
+          94.58,
+          94.49,
+          94.42,
+          94.52,
+          94.92,
+          95.48,
+          96.57,
+          97.99,
+          99.33,
+          100.59,
+          101.65,
+          102.1,
+          102.08,
+          102.09,
+          102.07,
+          102.12,
+          102.08,
+          102.08,
+          102.07,
+          102.16
+        ],
+        "before": {
+          "voicedSec": 0.318,
+          "voicedStart": 0.2561,
+          "voicedEnd": 0.5741,
+          "soundStart": 0.177,
+          "burst": 0.179,
+          "vot": 0.0771,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 257.4,
+          "rangeSt": 9.2,
+          "fileSec": 0.746,
+          "total": 0.397,
+          "single": true,
+          "click": false
+        },
+        "candidates": 9
+      }
+    },
     "tn4-tang3": {
+      "pitchSource": null,
       "path": "tn4-tang3.mp3",
       "durationSec": 1.07,
       "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾声。 || tanpa prompt: 蜜蜂 | x3: 1、2、3、4、5",
@@ -20462,7 +20610,6 @@
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20572,6 +20719,7 @@
       }
     },
     "tn4-wu3": {
+      "pitchSource": null,
       "path": "tn4-wu3.mp3",
       "durationSec": 1.29,
       "transcript": "嗯? | x3: 录音。 || prompt 0b: 嗯? | x3: 温柔。温柔。温柔。 || tanpa prompt: 嗯? | x3: 嗯嗯嗯嗯嗯",
@@ -20595,7 +20743,6 @@
         "frames": 89
       },
       "reason": "bunyi: transkrip tidak berbunyi 'wu'; nada: F0 terdeteksi nada 2, target nada 3; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {
@@ -20723,6 +20870,7 @@
       }
     },
     "tn4-ji1": {
+      "pitchSource": null,
       "path": "tn4-ji1.mp3",
       "durationSec": 1.11,
       "transcript": " | x3: 录音。 || prompt 0b: 练习。 | x3: 五音。五音。五音。 || tanpa prompt: 咪 | x3: WiiWiiWii",
@@ -20746,7 +20894,6 @@
         "frames": 74
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek ronde 4 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "r3Check": 1,
       "round3": {

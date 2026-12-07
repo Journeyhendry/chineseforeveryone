@@ -3,23 +3,10 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 599,
+    "passed": 605,
     "total": 685
   },
-  "pending": [
-    "py-s-zan",
-    "py-s-cai",
-    "py-s-sa",
-    "py-s-sou",
-    "py-s-seng",
-    "py-s-you",
-    "py-s-ye",
-    "py-s-ying",
-    "py-s-wu",
-    "py-s-wei",
-    "py-s-wa",
-    "py-s-wai"
-  ],
+  "pending": [],
   "items": [
     {
       "audioId": "py-r-j",
@@ -893,6 +880,19 @@
       "file": "py-s-cuan.mp3"
     },
     {
+      "audioId": "py-s-sa",
+      "hanzi": "撒",
+      "pinyin": "sā",
+      "transcript": " | x3: 在。在。在。 || prompt 0b: 三声练习。 | x3: 三声练习。 || tanpa prompt: 讚! | x3: ZaZaZa || latin0: za | latin0x3: za, za, za | latin1: za | latin1x3: za za za",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'sa'; cek suku kata gagal: whisper",
+      "attempts": 12,
+      "pitchNote": null,
+      "file": "py-s-sa.mp3"
+    },
+    {
       "audioId": "py-s-su",
       "hanzi": "素",
       "pinyin": "sū",
@@ -917,6 +917,19 @@
       "attempts": 8,
       "pitchNote": null,
       "file": "py-s-sao.mp3"
+    },
+    {
+      "audioId": "py-s-sou",
+      "hanzi": "艘",
+      "pinyin": "sōu",
+      "transcript": "ZOZO | x3: ZOZOZO || prompt 0b: 走。 | x3: 走走走 || tanpa prompt: 走 | x3: 走走走 || latin0: Zou | latin0x3: zo, zo, zo | latin1: 走! | latin1x3: 走走走",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'sou'; cek suku kata gagal: whisper",
+      "attempts": 8,
+      "pitchNote": null,
+      "file": "py-s-sou.mp3"
     },
     {
       "audioId": "py-s-sen",
@@ -945,6 +958,32 @@
       "file": "py-s-sun.mp3"
     },
     {
+      "audioId": "py-s-seng",
+      "hanzi": "僧",
+      "pinyin": "sēng",
+      "transcript": "Song. | x3: 三。三。三。 || prompt 0b: 三声。 | x3: 三声练习 || tanpa prompt: 桑 | x3: 三三三 || latin0: 桑 | latin0x3: 桑 桑桑 | latin1: 桑 | latin1x3: 桑桑桑",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'seng'; cek suku kata gagal: whisper",
+      "attempts": 15,
+      "pitchNote": null,
+      "file": "py-s-seng.mp3"
+    },
+    {
+      "audioId": "py-s-you",
+      "hanzi": "有",
+      "pinyin": "yōu",
+      "transcript": "腰。 | x3: EoEoEo || prompt 0b: 腰。 | x3: 咿哟咿哟咿哟 || tanpa prompt: YO | x3: EOEOEO || latin0: 咿咿咿咿咿咿咿咿� | latin0x3: iou, iou, iou. | latin1: 咿呦! | latin1x3: EO,EO,EO.",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'you'; cek suku kata gagal: whisper",
+      "attempts": 6,
+      "pitchNote": null,
+      "file": "py-s-you.mp3"
+    },
+    {
       "audioId": "py-s-yun",
       "hanzi": "云",
       "pinyin": "yūn",
@@ -956,6 +995,19 @@
       "attempts": 6,
       "pitchNote": null,
       "file": "py-s-yun.mp3"
+    },
+    {
+      "audioId": "py-s-ying",
+      "hanzi": "影",
+      "pinyin": "yīng",
+      "transcript": "一样。 | x3: 一样。一样。一样。 || prompt 0b: 咿哟。 | x3: 一样。一样。一样。 || tanpa prompt: 羊 | x3: 羊羊羊 || latin0: 咿咿咿咿咿咿咿咿� | latin0x3: 一样,一样,一样 | latin1: 咿呦! | latin1x3: 羊羊羊",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ying'; cek suku kata gagal: whisper",
+      "attempts": 14,
+      "pitchNote": null,
+      "file": "py-s-ying.mp3"
     },
     {
       "audioId": "py-s-weng",
@@ -982,6 +1034,19 @@
       "attempts": 18,
       "pitchNote": null,
       "file": "py-s-wo.mp3"
+    },
+    {
+      "audioId": "py-s-wai",
+      "hanzi": "外",
+      "pinyin": "wāi",
+      "transcript": "Wave。 | x3: WaveWaveWave || prompt 0b: 词、曲、编曲、母� | x3: 为。为。为。 || tanpa prompt: Wave | x3: 喂喂喂",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'wai'; cek suku kata gagal: whisper",
+      "attempts": 19,
+      "pitchNote": null,
+      "file": "py-s-wai.mp3"
     }
   ]
 }

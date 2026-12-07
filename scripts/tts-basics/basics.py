@@ -159,10 +159,22 @@ SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 # Putaran perbaikan: uai dan üan juga dibaca nada 1 (hurufnya 快 kuài / 元 yuán tetap tampil; yang dicek dan disintesis kuai1 / yuan1).
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong", "py-f-uai", "py-f-van"}
 SYLL_VERSION = 1
-SYLL_CHECK = 4         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 5         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+# 5: variasi kandidat baru (ekor vokal dipotong / tidak diregang, konsonan desis dikeraskan) + pilihan paksa Whisper (gate "forced")
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
 SYLL_MAX_WHISPER = 20  # kandidat paling banyak yang dicek Whisper per item
-SYLL_ITEM_SEC = 480    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
+SYLL_ITEM_SEC = 420    # batas waktu per item (detik) untuk transkripsi bebas; setelah itu kandidat terbaik dipakai
+# Variasi kandidat versi 5 (dicoba lebih dulu daripada regangan lama):
+SYLL_MONO_END = {"a", "o", "e", "i", "u", "ü", "er", "ia", "ua", "uo", "ie", "üe"}  # vokal akhir tunggal: ekor luncuran dipotong
+SYLL_FRIC = {"c", "ch", "q", "s", "sh", "x", "z", "zh", "j"}  # konsonan desis/afrikat: dikeraskan SYLL_BOOST_DB
+SYLL_BOOST_DB = 6.0
+SYLL_HOLD = 0.06        # detik ekor bagian bersuara yang tidak diregang (sh.stretch_vowel hold)
+SYLL_HOLD_NASAL = 0.09  # untuk akhiran -n / -ng (bunyi sengau akhir + peralihannya tetap sepanjang aslinya)
+SYLL_TRIM_KEEP = 0.8    # fraksi bagian bersuara yang disimpan bila sh.drift_keep tidak menemukan luncuran
+# Pilihan paksa Whisper (ForcedChoice): hanya setelah transkripsi bebas semua kandidat gagal.
+SYLL_FORCED_MAX = 4     # kandidat (lolos ukur, gagal transkripsi bebas) paling banyak yang dinilai
+SYLL_FORCED_SEC = 210   # batas waktu tahap pilihan paksa per item (detik)
+SYLL_FORCED_CHARS = 3   # huruf wakil per suku kata (paling umum menurut jieba)
 SYLL_ALT_CHARS = 8     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
@@ -638,6 +650,11 @@ def main():
     rest = [it for it in items if not it["audioId"].startswith(ZB_PREFIXES)]
     mine = ({it["audioId"] for k, it in enumerate(rest) if k % args.shards == args.shard}
             | {it["audioId"] for k, it in enumerate(zb) if k % args.shards == args.shard})
+    # Suku kata tabel yang perlu dibuat (ulang) dibagi rata sendiri (urutan tetap, sama di semua shard karena hanya bergantung
+    # pada manifest lama): putaran perbaikan hanya berisi puluhan item gagal yang menumpuk di beberapa shard.
+    syll_todo = [it["audioId"] for it in zb if (it["audioId"].startswith(SYLL_PREFIX) or it["audioId"] in SYLL_FINALS)
+                 and mode(it) == "syll"]
+    mine = (mine - set(syll_todo)) | {a for j, a in enumerate(syll_todo) if j % args.shards == args.shard}
     modes = {it["audioId"]: (mode(it) if it["audioId"] in mine else "other") for it in items}
     # Item gagal yang teksnya (hanzi + pinyin) sama dengan item lain yang sudah lolos: file yang lolos
     # itu disalin lalu dicek lagi (tidak dihitung sebagai percobaan sintesis baru).
@@ -1616,6 +1633,170 @@ def paraformer():
     return _PF[0]
 
 
+def char_syllables(ch: str) -> set[str]:
+    """Semua bacaan tanpa nada huruf `ch` menurut pypinyin.pinyin_dict (sumber yang sama dengan syllables.py)."""
+    from pypinyin.pinyin_dict import pinyin_dict
+
+    return {syl.split_tone(r)[0] for r in pinyin_dict.get(ord(ch), "").split(",") if r}
+
+
+class ForcedChoice:
+    """Pilihan paksa Whisper large-v3 (model yang sama dengan Checker; task 0c stage C, gate "forced").
+
+    Dipakai HANYA setelah transkripsi bebas (check0b, dan paraformer bila berlaku) gagal pada semua kandidat. Tiap suku kata
+    dari 411 suku kata tabel diwakili SYLL_FORCED_CHARS huruf (paling umum, aturan sama untuk semua). Untuk tiap huruf
+    dihitung log-probabilitas Whisper bahwa transkripsi file = huruf itu saja (jumlah log-prob token, decoder dipaksa
+    mengikuti token huruf; tanpa initial_prompt; softmax atas token teks). Lolos hanya bila skor terbaik huruf yang
+    bacaannya HANYA suku kata target lebih tinggi dari skor SEMUA huruf lain (termasuk huruf yang bacaannya target dan suku
+    kata lain: seri = gagal). Pencarian cabang-batas: awalan token yang log-prob-nya sudah <= skor target tidak dilanjutkan
+    (log-prob tidak bisa naik), jadi keputusannya sama dengan menilai semua huruf."""
+
+    MAX_CALLS = 100
+
+    def __init__(self, checker, syllables: list[str]):
+        import ctranslate2
+        from faster_whisper.audio import pad_or_trim
+        from faster_whisper.tokenizer import Tokenizer
+
+        wm = checker.model
+        self.wm, self.pad_or_trim = wm, pad_or_trim
+        self.tok = Tokenizer(wm.hf_tokenizer, wm.model.is_multilingual, task="transcribe", language="zh")
+        self.start = list(self.tok.sot_sequence) + [self.tok.no_timestamps]
+        self.eot = self.tok.eot
+        ex = syll_examples()
+        allsyl = set(syllables)
+        sylls_of = {c: char_syllables(c) & allsyl for s_ in syllables for c in ex.readings.get(s_, [])}
+
+        def top(cs: list[str]) -> list[str]:
+            cs = list(dict.fromkeys(cs))
+            pool = [c for c in cs if syl.common_char(c)] or [c for c in cs if ex.freq.get(c, 0) > 0] or cs
+            return sorted(pool, key=lambda c: (-ex.freq.get(c, 0), ord(c)))[:SYLL_FORCED_CHARS]
+
+        # Wakil tiap suku kata (aturan sama untuk semua): huruf paling umum yang berbunyi suku kata itu (boleh juga berbunyi
+        # suku kata lain) + huruf paling umum yang bacaannya HANYA suku kata itu.
+        self.reps: dict[str, list[str]] = {}
+        for s_ in syllables:
+            cs = ex.readings.get(s_, [])
+            self.reps[s_] = list(dict.fromkeys(top(cs) + top([c for c in cs if sylls_of[c] == {s_}])))
+        chars = sorted({c for v in self.reps.values() for c in v})
+        self.syls = {c: sylls_of[c] for c in chars}
+        self.seq = {c: self.tok.encode(c) for c in chars}
+        log(f"[forced] ctranslate2 {ctranslate2.__version__}: {len(chars)} huruf wakil untuk {len(syllables)} suku kata")
+
+    def decide(self, mp3: Path, target: str) -> tuple[bool, str]:
+        import numpy as np
+
+        own = [c for c in self.reps.get(target, []) if self.syls[c] == {target}]
+        if not own:
+            return False, f"tidak ada huruf wakil yang bacaannya hanya '{target}' ({''.join(self.reps.get(target, []))})"
+        import soundfile as sf
+
+        wav = mp3.with_suffix(".fc16k.wav")
+        ms.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-ar", str(self.wm.feature_extractor.sampling_rate), "-ac", "1",
+                str(wav)])
+        audio, _ = sf.read(str(wav), dtype="float32")
+        feats = self.pad_or_trim(self.wm.feature_extractor(audio))
+        enc = self.wm.encode(feats)
+        cache: dict[tuple, np.ndarray] = {}
+        calls = [0]
+
+        def fill(prefix: tuple):
+            """Satu panggilan decoder dengan awalan dipaksa: distribusi token berikut di SETIAP posisi awalan."""
+            if prefix in cache:
+                return
+            calls[0] += 1
+            if calls[0] > self.MAX_CALLS:
+                raise RuntimeError("terlalu banyak panggilan decoder")
+            p_ = self.start + list(prefix)
+            # logits[0] = distribusi tiap langkah dekode, termasuk langkah awalan yang dipaksa (langkah i = setelah
+            # start + prefix[:i]). Jumlah langkah yang dikembalikan tidak persis max_length - len(prompt) (ctranslate2 4.x),
+            # jadi max_length dibuat longgar lalu dicek.
+            r = self.wm.model.generate(enc, [p_], max_length=min(448, 2 * len(p_) + 2), beam_size=1,
+                                       return_logits_vocab=True, suppress_blank=False, suppress_tokens=[])
+            steps = r[0].logits[0]
+            if len(steps) <= len(prefix):
+                raise RuntimeError(f"logits {len(steps)} langkah < {len(prefix) + 1}")
+            for i in range(len(prefix) + 1):
+                a = np.asarray(steps[i], dtype=np.float64)[: self.eot]
+                mx = a.max()
+                cache.setdefault(tuple(prefix[:i]), a - (mx + np.log(np.exp(a - mx).sum())))
+
+        def score(c: str, bound: float | None = None) -> float:
+            seq = self.seq[c]
+            if not seq or any(t >= self.eot for t in seq):
+                return float("-inf")
+            s_, i = 0.0, 0
+            while i < len(seq):
+                pre = tuple(seq[:i])
+                if pre not in cache:
+                    fill(tuple(seq[:-1]))
+                s_ += float(cache[pre][seq[i]])
+                i += 1
+                if bound is not None and s_ <= bound:
+                    return s_  # batas atas sudah <= skor target: tidak mungkin menang
+            return s_
+
+        try:
+            fill(())
+            t_scores = {c: score(c) for c in own}
+            best_t = max(t_scores, key=t_scores.get)
+            tb = t_scores[best_t]
+            first = cache[()]
+            others = sorted((c for c in self.syls if c not in own and self.seq[c] and all(t < self.eot for t in self.seq[c])),
+                            key=lambda c: -first[self.seq[c][0]])
+            beaten, top_other = None, (others[0], float(first[self.seq[others[0]][0]]))  # (huruf, skor / batas atas)
+            for c in others:
+                if first[self.seq[c][0]] <= tb:
+                    break  # urut menurun: semua huruf sisanya sudah <= target
+                v = score(c, bound=tb)
+                if v > tb:
+                    beaten = (c, v)
+                    break
+                if v >= tb:  # seri = gagal
+                    beaten = (c, v)
+                    break
+        except Exception as e:  # noqa: BLE001
+            return False, f"galat: {type(e).__name__}: {e}"
+        if beaten:
+            oc, ov = beaten
+            return False, (f"target {best_t} ({target}) {tb:.2f} kalah/seri: {oc} ({'/'.join(sorted(self.syls[oc]))}) {ov:.2f}; "
+                           f"{calls[0]} panggilan decoder")
+        oc, ov = top_other
+        return True, (f"target {best_t} ({target}) {tb:.2f} nomor 1 dari {len(self.syls)} huruf wakil; lawan terdekat {oc} "
+                      f"({'/'.join(sorted(self.syls[oc]))}) <= {ov:.2f}; {calls[0]} panggilan decoder")
+
+
+_FC: list = []
+
+
+def forced_choice(checker):
+    """Satu ForcedChoice per proses (None bila tidak bisa dibuat; dicatat di log)."""
+    if not _FC:
+        try:
+            _FC.append(ForcedChoice(checker, [r["syllable"] for r in json.loads(SYLLABLES.read_text(encoding="utf-8"))["syllables"]]))
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            log(f"[forced] tidak bisa dibuat: {type(e).__name__}: {e}")
+            _FC.append(None)
+    return _FC[0]
+
+
+def forced_check(checker, mp3: Path, res: dict, target: str) -> dict:
+    """Pilihan paksa (ForcedChoice) untuk kandidat yang gagal transkripsi bebas; `res` = hasil check_syllable kandidat itu.
+    Lolos -> sound True, gate "forced" (nada tetap harus nada 1 menurut F0)."""
+    fc = forced_choice(checker)
+    if fc is None:
+        return res
+    ok, note = fc.decide(mp3, target)
+    log(f"[forced] {mp3.name} {target}: {'LOLOS' if ok else 'gagal'}: {note}")
+    out = {**res, "transcript": f"{res['transcript']} || pilihan paksa: {note}"}
+    if ok:
+        out.update({"sound": True, "ok": res["toneDetected"] == res["toneTarget"], "check": "forced-choice+f0",
+                    "gate": "forced"})
+        out["reason"] = None if out["ok"] else res["reason"]
+    return out
+
+
 def check_syllable(checker, mp3: Path, item: dict, tmp: Path, allow_latin: bool) -> dict:
     """check0b, lalu (bila bunyi belum terdengar benar dan allow_latin) pencocokan huruf Latin (latin_syllable_ok)."""
     res = check0b(checker, mp3, item, tmp)
@@ -1736,6 +1917,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     flat_st = spk_ref[1] - 0.5
     t0 = time.monotonic()
     best, n_cands, n_whisper = None, 0, 0
+    all_cands: list[dict] = []
 
     def evaluate(label: str, mp3: Path, flat: bool, stretched: bool, info: dict | None, m0: dict) -> dict | None:
         nonlocal n_whisper, n_cands
@@ -1761,6 +1943,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
             cand["res"] = res
             cand["checks"] = {**checks, "whisper": bool(res["sound"])}
             log_res(aid, check_item, label, res)
+        all_cands.append(cand)
         return cand
 
     def rank(c: dict) -> tuple:
@@ -1787,13 +1970,35 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         if m0.get("voicedSec", 0) < MIN_BASE_VOICED:
             log(f"[syll] {aid} dasar {label}: bagian bersuara {m0.get('voicedSec')} s terlalu pendek")
             continue
-        # Panjang bersuara berurutan: sasaran penuh, lalu alami (tanpa diregang), lalu setengah jalan (regangan besar bisa
-        # membuat Whisper salah dengar, mis. n -> ng); tiap panjang: nada asli dulu, nada 1 didatarkan (metode A) bila bukan nada 1.
-        lengths = [("s", target), ("n", None), ("h", (m0["voicedSec"] + target) / 2)]
-        for kind, tgt in lengths:
-            if kind != "s" and tgt is not None and abs(tgt - target) <= 0.03:
+        # Variasi (versi 5, dicoba lebih dulu): vokal akhir tunggal -> ekor luncuran dipotong (sh.drift_keep / trim_tail);
+        # konsonan desis/afrikat -> dikeraskan; semua -> regangan tanpa ekor (hold). Lalu cara lama: panjang bersuara
+        # sasaran penuh, alami (tanpa diregang), setengah jalan (regangan besar bisa membuat Whisper salah dengar, mis.
+        # n -> ng). Tiap variasi: nada asli dulu, nada 1 didatarkan (metode A) bila bukan nada 1.
+        mono, fric = fin in SYLL_MONO_END, ini in SYLL_FRIC
+        hold = SYLL_HOLD_NASAL if fin.endswith(("n", "ng")) else SYLL_HOLD
+        keep = None
+        if mono:
+            try:
+                keep = sh.drift_keep(x, sh.SR)
+            except Exception as e:  # noqa: BLE001
+                log(f"[syll] {aid} {label}: drift_keep gagal: {type(e).__name__}: {e}")
+            keep = round(keep or SYLL_TRIM_KEEP, 2)
+        # (jenis, panjang bersuara sasaran | None = alami, fraksi simpan, hold, keraskan konsonan, keterangan)
+        variants: list[tuple] = []
+        if mono:
+            variants.append(("t", target, keep, SYLL_HOLD, False, f" + ekor vokal dipotong ({keep}) + vokal diregang tanpa ekor"))
+        if mono and fric:
+            variants.append(("tb", target, keep, SYLL_HOLD, True,
+                             f" + konsonan dikeraskan {SYLL_BOOST_DB:g} dB + ekor vokal dipotong ({keep}) + vokal diregang tanpa ekor"))
+        if fric:
+            variants.append(("b", target, None, hold, True, f" + konsonan dikeraskan {SYLL_BOOST_DB:g} dB + vokal diregang tanpa ekor"))
+        variants.append(("g", target, None, hold, False, " + vokal diregang tanpa ekor"))
+        variants += [("s", target, None, 0.0, False, " + panjang bersuara diatur"), ("n", None, None, 0.0, False, ""),
+                     ("h", (m0["voicedSec"] + target) / 2, None, 0.0, False, " + panjang bersuara setengah jalan")]
+        for kind, tgt, vkeep, vhold, boost, suffix in variants:
+            if kind == "h" and (abs(tgt - target) <= 0.03 or abs(tgt - m0["voicedSec"]) <= 0.05):
                 continue
-            if kind == "h" and abs(tgt - m0["voicedSec"]) <= 0.05:
+            if kind == "n" and abs(m0["voicedSec"] - target) <= 0.03:
                 continue
             tone_ok_plain = None
             for flat in (False, True):
@@ -1806,15 +2011,20 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
                 if kind != "n" or flat:
                     wav, mp3 = tmp / f"s{n}{tag}.wav", tmp / f"s{n}{tag}.mp3"
                     try:
-                        y, info = sh.stretch_vowel(x, sh.SR, ini, tgt if tgt is not None else m0["voicedSec"], flat_st if flat else None)
+                        y0 = x
+                        if vkeep is not None:
+                            y0 = sh.trim_tail(y0, sh.SR, vkeep)
+                        if boost:
+                            y0 = sh.boost_consonant(y0, sh.SR, SYLL_BOOST_DB)
+                        want = tgt if tgt is not None else m0["voicedSec"]
+                        y, info = sh.stretch_vowel(y0, sh.SR, ini, want, flat_st if flat else None, hold=vhold)
                         sh.write_wav(wav, y)
                         ms.normalize(wav, mp3, tmp)
                     except Exception as e:  # noqa: BLE001
                         log(f"[syll] {aid} {label} ({tag}) gagal diatur: {type(e).__name__}: {e}")
                         tone_ok_plain = tone_ok_plain if flat else None
                         continue
-                v = (f"{label}{' + panjang bersuara ' + ('diatur' if kind == 's' else 'setengah jalan') if kind != 'n' else ''}"
-                     f"{' + metode A (nada 1 didatarkan)' if flat else ''}")
+                v = f"{label}{suffix}{' + metode A (nada 1 didatarkan)' if flat else ''}"
                 try:
                     cand = evaluate(v, mp3, flat, kind != "n", info, m0)
                 except Exception as e:  # noqa: BLE001
@@ -1825,6 +2035,28 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
                     tone_ok_plain = cand["checks"]["tone1"]
                 if best is None or rank(cand) > rank(best):
                     best = cand
+    # Pilihan paksa Whisper (gate "forced"): hanya bila transkripsi bebas gagal pada SEMUA kandidat; dinilai kandidat yang
+    # lolos ukur (nada 1, LUFS, tanpa klik) dan sudah gagal transkripsi bebas, urut seperti dibuat.
+    if not done():
+        pool = [c for c in all_cands if c["res"] is not None and not c["res"]["sound"]
+                and all(v for k, v in c["checks"].items() if k != "whisper")]
+        t1 = time.monotonic()
+        for c in pool[:SYLL_FORCED_MAX]:
+            if time.monotonic() - t1 > SYLL_FORCED_SEC:
+                log(f"[forced] {aid}: batas waktu tahap pilihan paksa")
+                break
+            try:
+                r = forced_check(checker, c["mp3"], c["res"], base_syllable)
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[forced] {aid} {c['label']} gagal: {type(e).__name__}: {e}")
+                continue
+            c["res"] = r
+            if r.get("gate") == "forced":
+                c["checks"] = {**c["checks"], "whisper": True}
+                log_res(aid, check_item, c["label"] + " (pilihan paksa)", r)
+                best = c
+                break
     if best is None:
         log(f"[syll] {aid}: tidak ada dasar yang bisa dibuat")
         return None
@@ -1900,6 +2132,23 @@ def pitch_summary(files: dict, pitch_ref: dict | None, old: dict | None) -> dict
             "notFixed": sum(1 for f in files.values() if f.get("pitchVersion") and not f.get("ok"))}
 
 
+def syll_gate_summary(files: dict) -> dict:
+    """Stage C: file baru (py-s-* + 7 bunyi akhir) per cara lolos. freeWhisper = transkripsi bebas Whisper (check0b);
+    paraformer = pengecek kedua (hanya bila transkrip Whisper tanpa huruf Han); forced = pilihan paksa Whisper
+    (ForcedChoice, hanya setelah transkripsi bebas gagal)."""
+    new = {a: f for a, f in files.items() if a.startswith(SYLL_PREFIX) or a in SYLL_FINALS}
+    ok = [f for f in new.values() if f.get("ok")]
+    for f in ok:  # file lolos dari putaran sebelum ada kolom gate: cara lolos dari kolom check
+        if not f.get("gate"):
+            c = str(f.get("check"))
+            f["gate"] = ("paraformer" if "paraformer" in c else "forced" if "forced" in c else "latin" if "latin(" in c
+                         else "whisper")
+    by = {g: sum(1 for f in ok if f.get("gate") == g) for g in ("whisper", "paraformer", "forced")}
+    by["other"] = len(ok) - sum(by.values())
+    return {"total": len(new), "passed": len(ok), "freeWhisper": by["whisper"], "byGate": by,
+            "failed": sorted(a for a, f in new.items() if not f.get("ok"))}
+
+
 def finalize(args, items, voice, old, result):
     files, pending, ref, pitch_ref = result
     out = Path(args.out)
@@ -1923,7 +2172,10 @@ def finalize(args, items, voice, old, result):
         "pitch", "complete", "pending", "files")}
     # Versi manifest naik bila ada file ronde 4 (task 0c) yang baru masuk (cache-busting klien).
     new_r3 = any(a.startswith(R3_PREFIXES) and a not in (old or {}).get("files", {}) for a in files)
-    new_syll = any((a.startswith(SYLL_PREFIX) or a in SYLL_FINALS) and a not in (old or {}).get("files", {}) for a in files)
+    syll_summary = syll_gate_summary(files)  # juga mengisi kolom gate file lama yang lolos
+    # stage C: file suku kata yang dibuat ulang (putaran perbaikan) juga menaikkan versi
+    new_syll = any((a.startswith(SYLL_PREFIX) or a in SYLL_FINALS) and (old or {}).get("files", {}).get(a) != f
+                   for a, f in files.items())
     manifest = {
         "version": (old or {}).get("version", 1) + (1 if (new_r3 or new_syll) else 0),
         "scriptVersion": SCRIPT_VERSION,
@@ -1934,7 +2186,8 @@ def finalize(args, items, voice, old, result):
                   "license": voice["license"]},
         "format": {"codec": "mp3", "channels": 1, "bitrate": ms.BITRATE, "sampleRate": ms.SAMPLE_RATE,
                    "loudnessLUFS": ms.LUFS},
-        "whisper": {"model": f"faster-whisper {WHISPER_MODEL}", "passed": passed, "total": len(items)},
+        "whisper": {"model": f"faster-whisper {WHISPER_MODEL}", "passed": passed, "total": len(items),
+                    "syllables": syll_summary},
         "toneCheck": {"method": "praat-parselmouth F0, aturan di scripts/tts-basics/tonecheck.py",
                       "refSemitones": [round(lo, 2), round(hi, 2)],
                       "refHz": [round(2 ** (lo / 12)), round(2 ** (hi / 12))]},

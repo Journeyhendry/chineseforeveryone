@@ -115,6 +115,18 @@ def test_retime_syllable_sets_voiced_and_noise():
     assert len(z2) == len(y)
 
 
+def test_decay_noise_fades_fricative_only():
+    y = _asp_syllable(0.10, 0.30)
+    z = R.decay_noise(y, 10.0)
+    m = S.measure(y)
+    a, b = int((m["burst"] + 0.012) * SR), int((m["voicedStart"] - 0.010) * SR)
+    first, last = np.abs(z[a:a + 480]).mean(), np.abs(z[b - 480:b]).mean()
+    assert last < 0.5 * first, (first, last)
+    vs = int((m["voicedStart"] + 0.05) * SR)
+    assert np.allclose(z[vs:], y[vs:])           # vokal tidak berubah
+    assert np.allclose(R.decay_noise(y, 0.0), y)
+
+
 def test_plan_items():
     z = R.plan_item("py-r3-z", "资", "zī", REF, {})
     assert z["kind"] == "letter" and z["bases"][0] == "py-r2-z" and 0.58 <= z["targetVoiced"] <= 0.66

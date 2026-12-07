@@ -761,3 +761,37 @@ def trim_head(x: np.ndarray, sr: int, cut: float = 0.04, fade: float = 0.015) ->
     tail = x[b:].copy()
     tail[:f] *= 0.5 * (1 - np.cos(np.linspace(0, np.pi, f)))
     return np.concatenate([np.zeros(a), tail])
+
+
+def sonorant_boundary(x: np.ndarray, sr: int = SR, span: float = 0.16) -> float:
+    """Batas bunyi sengau/samping/r awal (m n l r) -> vokal: kenaikan tercepat perbandingan energi 500-3000 Hz terhadap
+    < 500 Hz (bingkai 10 ms, langkah 5 ms; vokal punya F1/F2 di pita atas, bunyi sengau tidak) di antara 20 ms dan `span`
+    detik setelah awal bersuara; bila kenaikan < 3 dB: awal bersuara + 60 ms."""
+    m = measure(x, sr)
+    if not m.get("voicedSec"):
+        raise RuntimeError("tidak ada bagian bersuara")
+    t_on = m["voicedStart"]
+    x = np.asarray(x, dtype=float)
+    hi, lo = lowpass(highpass(x, sr, 500.0), sr, 3000.0), lowpass(x, sr, 500.0)
+    hop, win = int(0.005 * sr), int(0.01 * sr)
+    ts = np.arange(t_on + 0.02, min(m["voicedEnd"] - 0.05, t_on + span), hop / sr)
+    if len(ts) < 6:
+        return t_on + 0.06
+    r = np.array([10 * np.log10((np.mean(hi[int(t * sr):int(t * sr) + win] ** 2) + 1e-12)
+                                / (np.mean(lo[int(t * sr):int(t * sr) + win] ** 2) + 1e-12)) for t in ts])
+    rise = r[3:] - r[:-3]
+    k = int(np.argmax(rise))
+    if rise[k] < 3.0:
+        return t_on + 0.06
+    return float(ts[k] + 1.5 * hop / sr + win / (2 * sr))
+
+
+def splice_at(cons_src: np.ndarray, t_cons: float, vowel_src: np.ndarray, t_vowel: float, sr: int = SR,
+              fade: float = 0.01) -> np.ndarray:
+    """cons_src sampai t_cons (detik) lalu vowel_src mulai t_vowel, silang `fade` detik (untuk awalan bersuara m n l r)."""
+    c, v, f = int(t_cons * sr), int(t_vowel * sr), int(fade * sr)
+    if c < 2 * f or len(vowel_src) - v < 2 * f:
+        raise ValueError("bagian terlalu pendek untuk digabung")
+    head, tail = np.asarray(cons_src[:c], dtype=float), np.asarray(vowel_src[v:], dtype=float)
+    w = np.linspace(0.0, 1.0, f)
+    return np.concatenate([head[:-f], head[-f:] * (1 - w) + tail[:f] * w, tail[f:]])

@@ -1897,6 +1897,8 @@ def syll_new_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]
 SYLL_OBSTRUENT = {"b", "p", "f", "d", "t", "g", "k", "h", "j", "q", "x", "zh", "ch", "sh", "z", "c", "s"}
 SYLL_PLACE = [{"b", "p", "f"}, {"d", "t"}, {"g", "k", "h"}, {"j", "q", "x"}, {"zh", "ch", "sh"}, {"z", "c", "s"}]
 SYLL_SPLICE_DONORS = 2  # donor paling banyak per jenis sambungan
+SYLL_SONORANT = {"m", "n", "l", "r"}
+SYLL_SONORANT_DONORS = {"m": {"n", "l"}, "n": {"m", "l"}, "l": {"n", "m"}, "r": {"zh", "sh", "ch"}}
 _OLD_MANIFEST: list = []
 
 
@@ -1924,7 +1926,7 @@ def syll_splice_bases(tts, it: dict, base_syllable: str, ini: str, fin: str, out
         (mis. huang = h + "uang" dari guang) yang lolos transkripsi bebas Whisper;
     (2) konsonan dari suku kata lain berawalan sama yang lolos (mis. c dari cuo) + bagian bersuara P3 suku kata ini.
     Semua bagian suara P3 (Kokoro) yang sama; dasar P3 = fonem misaki nada 1, dinormalkan dulu supaya kenyaringan setara."""
-    if ini not in SYLL_OBSTRUENT:
+    if ini not in SYLL_OBSTRUENT and ini not in SYLL_SONORANT:
         return []
     donors = syll_free_passed(out)
     ps = syl.misaki_phonemes(base_syllable, 1)
@@ -1937,6 +1939,21 @@ def syll_splice_bases(tts, it: dict, base_syllable: str, ini: str, fin: str, out
             ms.normalize(raw, mp3, tmp)
         return sh.load_mono(mp3)
 
+    if ini in SYLL_SONORANT:
+        # m n l r: bunyi awal bersuara -> batas ke vokal dicari (sh.sonorant_boundary); hanya akhiran yang diganti
+        pool = SYLL_SONORANT_DONORS[ini]
+        rh = sorted(d for d, f in donors.items() if f["syllable"].get("final") == fin and d != base_syllable
+                    and f["syllable"].get("initial") in pool)[:SYLL_SPLICE_DONORS]
+        outs: list[tuple[str, object]] = []
+        for d in rh:
+            def mk(w: Path, d=d):
+                own = own_base()
+                dx = sh.load_mono(out / donors[d]["path"])
+                tv = (sh.sonorant_boundary(dx) if donors[d]["syllable"]["initial"] in SYLL_SONORANT
+                      else sh.measure(dx)["voicedStart"] + 0.02)
+                sh.write_wav(w, sh.splice_at(own, sh.sonorant_boundary(own), dx, tv))
+            outs.append((f"sambungan: awal {ini} P3 ({ps}) + akhiran dari {d} (lolos Whisper)", mk))
+        return outs
     rounded = lambda f: f[0] in "uoü" or f in ("ong", "iong")  # noqa: E731
     rhyme = sorted((d for d, f in donors.items() if f["syllable"].get("final") == fin and d != base_syllable
                     and f["syllable"].get("initial") in place - {ini}), key=lambda d: (d,))
@@ -2125,7 +2142,9 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         variants.append(("g", target, None, hold, False, " + vokal diregang tanpa ekor"))
         variants += [("s", target, None, 0.0, False, " + panjang bersuara diatur"), ("n", None, None, 0.0, False, ""),
                      ("h", (m0["voicedSec"] + target) / 2, None, 0.0, False, " + panjang bersuara setengah jalan")]
-        if n <= n_new:  # dasar tambahan: variasi utama (pertama) + regangan biasa + alami saja (waktu Whisper terbatas)
+        if label.startswith("sambungan"):  # akhiran/konsonan dari file yang lolos: sambungan apa adanya dulu
+            variants = [v for v in variants if v[0] == "n"] + [v for v in variants if v[0] in ("s", "g")]
+        elif n <= n_new:  # dasar tambahan: variasi utama (pertama) + regangan biasa + alami saja (waktu Whisper terbatas)
             variants = [variants[0]] + [v for v in variants[1:] if v[0] in ("s", "n")]
         for kind, tgt, vkeep, vhold, boost, suffix in variants:
             if kind == "h" and (abs(tgt - target) <= 0.03 or abs(tgt - m0["voicedSec"]) <= 0.05):

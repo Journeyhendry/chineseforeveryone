@@ -159,7 +159,8 @@ SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 # Putaran perbaikan: uai dan üan juga dibaca nada 1 (hurufnya 快 kuài / 元 yuán tetap tampil; yang dicek dan disintesis kuai1 / yuan1).
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong", "py-f-uai", "py-f-van"}
 SYLL_VERSION = 1
-SYLL_CHECK = 6         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 7         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+# 7: dasar sambungan (syll_splice_bases: konsonan / akhiran dari suku kata P3 lain yang lolos) + awal vokal dipotong (tanpa awalan)
 # 6: dasar tambahan (syll_new_bases: nada 2/4 lalu didatarkan, akhiran gabungan terurai), waktu per item lebih panjang
 # 5: variasi kandidat baru (ekor vokal dipotong / tidak diregang, konsonan desis dikeraskan) + pilihan paksa Whisper (gate "forced")
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
@@ -1893,6 +1894,84 @@ def syll_new_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]
     return out
 
 
+SYLL_OBSTRUENT = {"b", "p", "f", "d", "t", "g", "k", "h", "j", "q", "x", "zh", "ch", "sh", "z", "c", "s"}
+SYLL_PLACE = [{"b", "p", "f"}, {"d", "t"}, {"g", "k", "h"}, {"j", "q", "x"}, {"zh", "ch", "sh"}, {"z", "c", "s"}]
+SYLL_SPLICE_DONORS = 2  # donor paling banyak per jenis sambungan
+_OLD_MANIFEST: list = []
+
+
+def syll_free_passed(out: Path) -> dict[str, dict]:
+    """Suku kata tabel di manifest LAMA (folder keluaran) yang lolos transkripsi bebas Whisper (bukan paraformer/pilihan
+    paksa) dan filenya ada: suku kata -> entri. Dipakai sebagai donor sambungan (syll_splice_bases)."""
+    if not _OLD_MANIFEST:
+        try:
+            files = json.loads((out / "manifest.json").read_text(encoding="utf-8")).get("files", {})
+        except Exception:  # noqa: BLE001
+            files = {}
+        donors = {}
+        for a, f in files.items():
+            c = str(f.get("check"))
+            if (a.startswith(SYLL_PREFIX) and f.get("ok") and "paraformer" not in c and "forced" not in c
+                    and (out / f["path"]).exists() and f.get("syllable", {}).get("syllable")):
+                donors[f["syllable"]["syllable"]] = f
+        _OLD_MANIFEST.append(donors)
+    return _OLD_MANIFEST[0]
+
+
+def syll_splice_bases(tts, it: dict, base_syllable: str, ini: str, fin: str, out: Path, tmp: Path) -> list[tuple[str, object]]:
+    """Dasar sambungan (SYLL_CHECK 7), hanya untuk awalan letupan/desis (bagian konsonan terpisah dari bagian bersuara):
+    (1) konsonan P3 suku kata ini + bagian bersuara (akhiran) suku kata lain berakhiran sama dan awalan setempat
+        (mis. huang = h + "uang" dari guang) yang lolos transkripsi bebas Whisper;
+    (2) konsonan dari suku kata lain berawalan sama yang lolos (mis. c dari cuo) + bagian bersuara P3 suku kata ini.
+    Semua bagian suara P3 (Kokoro) yang sama; dasar P3 = fonem misaki nada 1, dinormalkan dulu supaya kenyaringan setara."""
+    if ini not in SYLL_OBSTRUENT:
+        return []
+    donors = syll_free_passed(out)
+    ps = syl.misaki_phonemes(base_syllable, 1)
+    place = next((g for g in SYLL_PLACE if ini in g), {ini})
+
+    def own_base():
+        raw, mp3 = tmp / "splice-own.wav", tmp / "splice-own.mp3"
+        if not mp3.exists():
+            tts().synth_ps(ps, 1.0, raw)
+            ms.normalize(raw, mp3, tmp)
+        return sh.load_mono(mp3)
+
+    rounded = lambda f: f[0] in "uoü" or f in ("ong", "iong")  # noqa: E731
+    rhyme = sorted((d for d, f in donors.items() if f["syllable"].get("final") == fin and d != base_syllable
+                    and f["syllable"].get("initial") in place - {ini}), key=lambda d: (d,))
+    rhyme = rhyme[:SYLL_SPLICE_DONORS]
+    onset = [d for d, f in donors.items() if f["syllable"].get("initial") == ini and d != base_syllable]
+    onset.sort(key=lambda d: (donors[d]["syllable"]["final"][:1] != fin[:1], rounded(donors[d]["syllable"]["final"]) != rounded(fin), d))
+    onset = onset[:SYLL_SPLICE_DONORS]
+    outl: list[tuple[str, object]] = []
+    for d in rhyme:
+        def mk(w: Path, d=d):
+            sh.write_wav(w, sh.splice_cv(own_base(), sh.load_mono(out / donors[d]["path"])))
+        outl.append((f"sambungan: konsonan {ini} P3 ({ps}) + akhiran dari {d} (lolos Whisper)", mk))
+    for d in onset:
+        def mk(w: Path, d=d):
+            sh.write_wav(w, sh.splice_cv(sh.load_mono(out / donors[d]["path"]), own_base()))
+        outl.append((f"sambungan: konsonan {ini} dari {d} (lolos Whisper) + akhiran P3 ({ps})", mk))
+    return outl
+
+
+def syll_head_bases(tts, it: dict, base_syllable: str, ini: str) -> list[tuple[str, object]]:
+    """Suku kata tanpa awalan (a, o, e, en, ...): awal bagian bersuara (40 ms) dibuang (sh.trim_head), karena P3 kadang
+    memulai vokal dengan luncuran yang terdengar seperti w/l (a -> lai, en -> wen)."""
+    if ini != "":
+        return []
+    ps = syl.misaki_phonemes(base_syllable, 1)
+    outl: list[tuple[str, object]] = []
+    for p_ in (ps, ps[:-1] + "4"):
+        def mk(w: Path, p_=p_):
+            r = w.with_suffix(".head.wav")
+            tts().synth_ps(p_, 1.0, r)
+            sh.write_wav(w, sh.trim_head(sh.load_mono(r), sh.SR))
+        outl.append((f"fonem {p_}, speed 1.0 + awal vokal dipotong 40 ms", mk))
+    return outl
+
+
 def syll_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
     """Dasar P3 nada 1 untuk satu suku kata: fonem misaki langsung, huruf bernada 1 (G2P = fonem), bingkai, kecepatan lain."""
     ps = syl.misaki_phonemes(base_syllable, 1)
@@ -1996,12 +2075,14 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     def done() -> bool:
         return bool(best and best["checks"].get("whisper") and all(best["checks"].values()))
 
-    try:
-        new_bases = syll_new_bases(tts, it, base_syllable)
-    except Exception as e:  # noqa: BLE001
-        traceback.print_exc()
-        log(f"[syll] {aid}: dasar tambahan gagal: {type(e).__name__}: {e}")
-        new_bases = []
+    new_bases = []
+    for fn in (lambda: syll_splice_bases(tts, it, base_syllable, ini, fin, out, tmp),
+               lambda: syll_head_bases(tts, it, base_syllable, ini), lambda: syll_new_bases(tts, it, base_syllable)):
+        try:
+            new_bases += fn()
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            log(f"[syll] {aid}: dasar tambahan gagal: {type(e).__name__}: {e}")
     n_new = len(new_bases)
     for n, (label, make) in enumerate(new_bases + syll_bases(tts, it, base_syllable), start=1):
         if done() or n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:

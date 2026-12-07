@@ -252,3 +252,10 @@ Jalur yang ada: `scripts/tts-basics/basics.py` + `.github/workflows/basics-audio
 - 16 suku kata tidak punya huruf contoh (`hanzi` kosong) dan puluhan suku kata langka (dei, den, kei, nou, zhei, shei, rua, ...) sulit dikenali Whisper walau sah di tabel baku.
 - Subset font WenKai belum memuat huruf contoh `syllables.json` (build font hanya membaca `basics.json` dan `data/hsk1`): stage D perlu menambah `data/basics/syllables.json` ke `scripts/font/build_font.py` dan menjalankan workflow font.
 - `uai` dan `üan` memakai huruf bernada 4/2 (tidak ada huruf nada 1 di subset font), jadi audionya bukan nada 1.
+
+## 6. Status 2026-12-07 15:50 UTC (sesi terjadwal; diperiksa Opus) — DIHENTIKAN, butuh pemilik
+
+Setelah putaran perbaikan 1–6 oleh Opus (manifest versi 15): suku kata lolos **394/418 = 94,3 %** (gerbang: whisper 385, latin 6, paraformer 1, forced 2), naik 356 → 375 → 386 → 388 → 394 tetapi tetap di bawah 96,3 % (perlu 403). Semua cek lain hijau di ujung cabang `task-0c` (7fcb294): typecheck, lint, 1.788 tes, `check:data`; tidak ada audio ChineseFor.Us di `git ls-files`.
+Sesuai BUILD_PLAN §2.6 (Opus gagal lebih dari 2×) stage C dihentikan dan **belum digabung ke main**.
+Masih gagal Whisper (24): ca, cang, chua, cou, cuan, den, ei, en, eng, huang, kei, ken, kua, lo, miu, nou, o, qia, qun, rua, sen, seng, she, tei — kebanyakan suku kata tanpa kata umum yang memang sulit dikenali Whisper bila diucapkan sendiri.
+Pilihan untuk pemilik: (1) terima 94,3 % (24 tombol suara itu disembunyikan, stage D lanjut); (2) pemilik mendengar 24 file itu dan menyetujui yang benar (cara j/r di 0b); (3) coba lagi dengan cara lain.

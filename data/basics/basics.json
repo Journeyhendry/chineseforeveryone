@@ -920,6 +920,26 @@
         }
       },
       {
+        "sound": "üan",
+        "group": "nasal",
+        "audioId": "py-f-van",
+        "hanzi": "元",
+        "pinyin": "yuán",
+        "meaning": {
+          "id": "yuan (mata uang), pertama",
+          "en": "yuan (currency), first"
+        },
+        "distractors": [
+          "yán",
+          "yún",
+          "wán"
+        ],
+        "note": {
+          "id": "ü + an. Setelah j q x y ditulis uan: yuán, juān, quán, xuán.",
+          "en": "ü + an. After j q x y it is written uan: yuán, juān, quán, xuán."
+        }
+      },
+      {
         "sound": "ang",
         "group": "nasal",
         "audioId": "py-f-ang",
@@ -996,6 +1016,22 @@
         ]
       },
       {
+        "sound": "ua",
+        "group": "compound",
+        "audioId": "py-f-ua",
+        "hanzi": "花",
+        "pinyin": "huā",
+        "meaning": {
+          "id": "bunga",
+          "en": "flower"
+        },
+        "distractors": [
+          "hā",
+          "guā",
+          "huān"
+        ]
+      },
+      {
         "sound": "uo",
         "group": "compound",
         "audioId": "py-f-uo",
@@ -1009,6 +1045,54 @@
           "wǔ",
           "wǎ",
           "wěi"
+        ]
+      },
+      {
+        "sound": "uai",
+        "group": "compound",
+        "audioId": "py-f-uai",
+        "hanzi": "快",
+        "pinyin": "kuài",
+        "meaning": {
+          "id": "cepat",
+          "en": "fast, quick"
+        },
+        "distractors": [
+          "kuàn",
+          "guài",
+          "kuì"
+        ]
+      },
+      {
+        "sound": "uan",
+        "group": "nasal",
+        "audioId": "py-f-uan",
+        "hanzi": "关",
+        "pinyin": "guān",
+        "meaning": {
+          "id": "menutup",
+          "en": "to close"
+        },
+        "distractors": [
+          "guāng",
+          "gān",
+          "guā"
+        ]
+      },
+      {
+        "sound": "uang",
+        "group": "nasal",
+        "audioId": "py-f-uang",
+        "hanzi": "光",
+        "pinyin": "guāng",
+        "meaning": {
+          "id": "cahaya",
+          "en": "light"
+        },
+        "distractors": [
+          "guān",
+          "gāng",
+          "kuāng"
         ]
       },
       {
@@ -1044,6 +1128,22 @@
         ]
       },
       {
+        "sound": "iang",
+        "group": "nasal",
+        "audioId": "py-f-iang",
+        "hanzi": "香",
+        "pinyin": "xiāng",
+        "meaning": {
+          "id": "harum, wangi",
+          "en": "fragrant"
+        },
+        "distractors": [
+          "xiān",
+          "xīng",
+          "xiāo"
+        ]
+      },
+      {
         "sound": "iao",
         "group": "compound",
         "audioId": "py-f-iao",
@@ -1057,6 +1157,22 @@
           "xiǔ",
           "xǔ",
           "shǎo"
+        ]
+      },
+      {
+        "sound": "iong",
+        "group": "nasal",
+        "audioId": "py-f-iong",
+        "hanzi": "兄",
+        "pinyin": "xiōng",
+        "meaning": {
+          "id": "kakak laki-laki",
+          "en": "elder brother"
+        },
+        "distractors": [
+          "xīng",
+          "xīn",
+          "xiāng"
         ]
       }
     ]

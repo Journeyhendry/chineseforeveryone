@@ -64,10 +64,10 @@ describe('basics.json · struktur', () => {
     )
   })
 
-  it('minimal 24 bunyi akhir, termasuk yang wajib', () => {
+  it('35 bunyi akhir, termasuk 28 lama dan 7 baru (task 0c)', () => {
     const finals = data.pinyin.finals.map((f) => f.sound)
-    expect(finals.length).toBeGreaterThanOrEqual(24)
-    for (const f of 'a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong'.split(' ')) expect(finals).toContain(f)
+    expect(finals.length).toBe(35)
+    for (const f of 'a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong uo ia ian iao ua uai uan üan iang uang iong'.split(' ')) expect(finals).toContain(f)
     expect(new Set(finals).size).toBe(finals.length)
   })
 

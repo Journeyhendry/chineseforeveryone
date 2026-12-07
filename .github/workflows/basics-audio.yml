@@ -4,6 +4,7 @@ name: Basics audio (P3)
 # Ronde 3 (metode A): suku kata tunggal yang gagal diluruskan nadanya dengan kontur rekaman asli
 # hugolpz/audio-cmn (CC BY-SA). audio-cmn hanya diunduh ke cache runner sebagai contoh nada; tidak
 # pernah di-commit dan tidak diputar di website.
+# Task 0c stage C: tabel suku kata (data/basics/syllables.json) + 5 bunyi akhir baru nada 1 (make_syllable di basics.py), 12 shard.
 # Jalan otomatis di cabang selain main bila data/skrip/workflow ini berubah, atau manual.
 on:
   workflow_dispatch:
@@ -21,6 +22,7 @@ on:
       - main
     paths:
       - data/basics/basics.json
+      - data/basics/syllables.json
       - scripts/tts-basics/**
       - .github/workflows/basics-audio.yml
 
@@ -41,7 +43,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     env:
       HF_HUB_DISABLE_TELEMETRY: "1"
       AUDIO_CMN_DIR: ${{ github.workspace }}/../audio-cmn
@@ -97,6 +99,7 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_shape.py
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_round2.py
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_round3.py
+          "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_syllables.py
 
       - name: Synthesize, check, write manifest
         id: synth
@@ -107,7 +110,7 @@ jobs:
         run: |
           set -euo pipefail
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/basics.py $FORCE $RECHECK --budget-min 40 \
-            --shard ${{ matrix.shard }} --shards 6 --part-dir "$RUNNER_TEMP/part" --work "$RUNNER_TEMP/basics-work"
+            --shard ${{ matrix.shard }} --shards 12 --part-dir "$RUNNER_TEMP/part" --work "$RUNNER_TEMP/basics-work"
 
       - name: Upload shard result
         uses: actions/upload-artifact@v4

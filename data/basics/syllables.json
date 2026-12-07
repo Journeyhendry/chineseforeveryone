@@ -1,0 +1,3337 @@
+{
+  "version": 1,
+  "note": "Dibuat oleh scripts/tts-basics/syllables.py (jangan diubah tangan; jalankan ulang skrip). Tabel suku kata baku dari pypinyin: initial x final dari data/basics/basics.json; hanzi = huruf contoh paling umum (nada apa pun, boleh kosong); audio (audioId) selalu dibaca nada 1.",
+  "source": {
+    "pypinyin": "0.53.0",
+    "jieba": "0.42.1",
+    "readings": 420
+  },
+  "excluded": [
+    {
+      "reading": "fiao",
+      "reason": "bacaan tak baku di pypinyin (tidak ada di tabel suku kata baku)"
+    },
+    {
+      "reading": "hm",
+      "reason": "seruan (suku kata konsonan tanpa vokal)"
+    },
+    {
+      "reading": "hng",
+      "reason": "seruan (suku kata konsonan tanpa vokal)"
+    },
+    {
+      "reading": "m",
+      "reason": "seruan (suku kata konsonan tanpa vokal)"
+    },
+    {
+      "reading": "n",
+      "reason": "seruan (suku kata konsonan tanpa vokal)"
+    },
+    {
+      "reading": "ng",
+      "reason": "seruan (suku kata konsonan tanpa vokal)"
+    },
+    {
+      "reading": "nun",
+      "reason": "bacaan tak baku di pypinyin (tidak ada di tabel suku kata baku)"
+    },
+    {
+      "reading": "yo",
+      "reason": "tidak terurai ke 35 akhiran baku (yo = i+o, hanya seruan 哟)"
+    },
+    {
+      "reading": "ê",
+      "reason": "seruan (akhiran ê berdiri sendiri, bukan salah satu dari 35 akhiran)"
+    }
+  ],
+  "syllables": [
+    {
+      "syllable": "a",
+      "initial": "",
+      "final": "a",
+      "audioId": "py-s-a",
+      "hanzi": "啊",
+      "tone": 1
+    },
+    {
+      "syllable": "o",
+      "initial": "",
+      "final": "o",
+      "audioId": "py-s-o",
+      "hanzi": "哦",
+      "tone": 1
+    },
+    {
+      "syllable": "e",
+      "initial": "",
+      "final": "e",
+      "audioId": "py-s-e",
+      "hanzi": "鄂",
+      "tone": 1
+    },
+    {
+      "syllable": "ai",
+      "initial": "",
+      "final": "ai",
+      "audioId": "py-s-ai",
+      "hanzi": "爱",
+      "tone": 1
+    },
+    {
+      "syllable": "ei",
+      "initial": "",
+      "final": "ei",
+      "audioId": "py-s-ei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "ao",
+      "initial": "",
+      "final": "ao",
+      "audioId": "py-s-ao",
+      "hanzi": "奥",
+      "tone": 1
+    },
+    {
+      "syllable": "ou",
+      "initial": "",
+      "final": "ou",
+      "audioId": "py-s-ou",
+      "hanzi": "藕",
+      "tone": 1
+    },
+    {
+      "syllable": "er",
+      "initial": "",
+      "final": "er",
+      "audioId": "py-s-er",
+      "hanzi": "二",
+      "tone": 1
+    },
+    {
+      "syllable": "an",
+      "initial": "",
+      "final": "an",
+      "audioId": "py-s-an",
+      "hanzi": "按",
+      "tone": 1
+    },
+    {
+      "syllable": "en",
+      "initial": "",
+      "final": "en",
+      "audioId": "py-s-en",
+      "hanzi": "恩",
+      "tone": 1
+    },
+    {
+      "syllable": "ang",
+      "initial": "",
+      "final": "ang",
+      "audioId": "py-s-ang",
+      "hanzi": "昂",
+      "tone": 1
+    },
+    {
+      "syllable": "eng",
+      "initial": "",
+      "final": "eng",
+      "audioId": "py-s-eng",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "ba",
+      "initial": "b",
+      "final": "a",
+      "audioId": "py-s-ba",
+      "hanzi": "吧",
+      "tone": 1
+    },
+    {
+      "syllable": "bo",
+      "initial": "b",
+      "final": "o",
+      "audioId": "py-s-bo",
+      "hanzi": "波",
+      "tone": 1
+    },
+    {
+      "syllable": "bi",
+      "initial": "b",
+      "final": "i",
+      "audioId": "py-s-bi",
+      "hanzi": "比",
+      "tone": 1
+    },
+    {
+      "syllable": "bu",
+      "initial": "b",
+      "final": "u",
+      "audioId": "py-s-bu",
+      "hanzi": "不",
+      "tone": 1
+    },
+    {
+      "syllable": "bai",
+      "initial": "b",
+      "final": "ai",
+      "audioId": "py-s-bai",
+      "hanzi": "白",
+      "tone": 1
+    },
+    {
+      "syllable": "bei",
+      "initial": "b",
+      "final": "ei",
+      "audioId": "py-s-bei",
+      "hanzi": "杯",
+      "tone": 1
+    },
+    {
+      "syllable": "bao",
+      "initial": "b",
+      "final": "ao",
+      "audioId": "py-s-bao",
+      "hanzi": "包",
+      "tone": 1
+    },
+    {
+      "syllable": "bie",
+      "initial": "b",
+      "final": "ie",
+      "audioId": "py-s-bie",
+      "hanzi": "别",
+      "tone": 1
+    },
+    {
+      "syllable": "ban",
+      "initial": "b",
+      "final": "an",
+      "audioId": "py-s-ban",
+      "hanzi": "半",
+      "tone": 1
+    },
+    {
+      "syllable": "ben",
+      "initial": "b",
+      "final": "en",
+      "audioId": "py-s-ben",
+      "hanzi": "本",
+      "tone": 1
+    },
+    {
+      "syllable": "bin",
+      "initial": "b",
+      "final": "in",
+      "audioId": "py-s-bin",
+      "hanzi": "滨",
+      "tone": 1
+    },
+    {
+      "syllable": "bang",
+      "initial": "b",
+      "final": "ang",
+      "audioId": "py-s-bang",
+      "hanzi": "帮",
+      "tone": 1
+    },
+    {
+      "syllable": "beng",
+      "initial": "b",
+      "final": "eng",
+      "audioId": "py-s-beng",
+      "hanzi": "甭",
+      "tone": 1
+    },
+    {
+      "syllable": "bing",
+      "initial": "b",
+      "final": "ing",
+      "audioId": "py-s-bing",
+      "hanzi": "病",
+      "tone": 1
+    },
+    {
+      "syllable": "bian",
+      "initial": "b",
+      "final": "ian",
+      "audioId": "py-s-bian",
+      "hanzi": "便",
+      "tone": 1
+    },
+    {
+      "syllable": "biao",
+      "initial": "b",
+      "final": "iao",
+      "audioId": "py-s-biao",
+      "hanzi": "表",
+      "tone": 1
+    },
+    {
+      "syllable": "pa",
+      "initial": "p",
+      "final": "a",
+      "audioId": "py-s-pa",
+      "hanzi": "怕",
+      "tone": 1
+    },
+    {
+      "syllable": "po",
+      "initial": "p",
+      "final": "o",
+      "audioId": "py-s-po",
+      "hanzi": "破",
+      "tone": 1
+    },
+    {
+      "syllable": "pi",
+      "initial": "p",
+      "final": "i",
+      "audioId": "py-s-pi",
+      "hanzi": "皮",
+      "tone": 1
+    },
+    {
+      "syllable": "pu",
+      "initial": "p",
+      "final": "u",
+      "audioId": "py-s-pu",
+      "hanzi": "铺",
+      "tone": 1
+    },
+    {
+      "syllable": "pai",
+      "initial": "p",
+      "final": "ai",
+      "audioId": "py-s-pai",
+      "hanzi": "派",
+      "tone": 1
+    },
+    {
+      "syllable": "pei",
+      "initial": "p",
+      "final": "ei",
+      "audioId": "py-s-pei",
+      "hanzi": "陪",
+      "tone": 1
+    },
+    {
+      "syllable": "pao",
+      "initial": "p",
+      "final": "ao",
+      "audioId": "py-s-pao",
+      "hanzi": "跑",
+      "tone": 1
+    },
+    {
+      "syllable": "pou",
+      "initial": "p",
+      "final": "ou",
+      "audioId": "py-s-pou",
+      "hanzi": "剖",
+      "tone": 1
+    },
+    {
+      "syllable": "pie",
+      "initial": "p",
+      "final": "ie",
+      "audioId": "py-s-pie",
+      "hanzi": "瞥",
+      "tone": 1
+    },
+    {
+      "syllable": "pan",
+      "initial": "p",
+      "final": "an",
+      "audioId": "py-s-pan",
+      "hanzi": "盘",
+      "tone": 1
+    },
+    {
+      "syllable": "pen",
+      "initial": "p",
+      "final": "en",
+      "audioId": "py-s-pen",
+      "hanzi": "喷",
+      "tone": 1
+    },
+    {
+      "syllable": "pin",
+      "initial": "p",
+      "final": "in",
+      "audioId": "py-s-pin",
+      "hanzi": "品",
+      "tone": 1
+    },
+    {
+      "syllable": "pang",
+      "initial": "p",
+      "final": "ang",
+      "audioId": "py-s-pang",
+      "hanzi": "旁",
+      "tone": 1
+    },
+    {
+      "syllable": "peng",
+      "initial": "p",
+      "final": "eng",
+      "audioId": "py-s-peng",
+      "hanzi": "朋",
+      "tone": 1
+    },
+    {
+      "syllable": "ping",
+      "initial": "p",
+      "final": "ing",
+      "audioId": "py-s-ping",
+      "hanzi": "苹",
+      "tone": 1
+    },
+    {
+      "syllable": "pian",
+      "initial": "p",
+      "final": "ian",
+      "audioId": "py-s-pian",
+      "hanzi": "片",
+      "tone": 1
+    },
+    {
+      "syllable": "piao",
+      "initial": "p",
+      "final": "iao",
+      "audioId": "py-s-piao",
+      "hanzi": "漂",
+      "tone": 1
+    },
+    {
+      "syllable": "ma",
+      "initial": "m",
+      "final": "a",
+      "audioId": "py-s-ma",
+      "hanzi": "吗",
+      "tone": 1
+    },
+    {
+      "syllable": "mo",
+      "initial": "m",
+      "final": "o",
+      "audioId": "py-s-mo",
+      "hanzi": "末",
+      "tone": 1
+    },
+    {
+      "syllable": "me",
+      "initial": "m",
+      "final": "e",
+      "audioId": "py-s-me",
+      "hanzi": "么",
+      "tone": 1
+    },
+    {
+      "syllable": "mi",
+      "initial": "m",
+      "final": "i",
+      "audioId": "py-s-mi",
+      "hanzi": "米",
+      "tone": 1
+    },
+    {
+      "syllable": "mu",
+      "initial": "m",
+      "final": "u",
+      "audioId": "py-s-mu",
+      "hanzi": "墓",
+      "tone": 1
+    },
+    {
+      "syllable": "mai",
+      "initial": "m",
+      "final": "ai",
+      "audioId": "py-s-mai",
+      "hanzi": "买",
+      "tone": 1
+    },
+    {
+      "syllable": "mei",
+      "initial": "m",
+      "final": "ei",
+      "audioId": "py-s-mei",
+      "hanzi": "没",
+      "tone": 1
+    },
+    {
+      "syllable": "mao",
+      "initial": "m",
+      "final": "ao",
+      "audioId": "py-s-mao",
+      "hanzi": "猫",
+      "tone": 1
+    },
+    {
+      "syllable": "mou",
+      "initial": "m",
+      "final": "ou",
+      "audioId": "py-s-mou",
+      "hanzi": "某",
+      "tone": 1
+    },
+    {
+      "syllable": "miu",
+      "initial": "m",
+      "final": "iu",
+      "audioId": "py-s-miu",
+      "hanzi": "谬",
+      "tone": 1
+    },
+    {
+      "syllable": "mie",
+      "initial": "m",
+      "final": "ie",
+      "audioId": "py-s-mie",
+      "hanzi": "灭",
+      "tone": 1
+    },
+    {
+      "syllable": "man",
+      "initial": "m",
+      "final": "an",
+      "audioId": "py-s-man",
+      "hanzi": "满",
+      "tone": 1
+    },
+    {
+      "syllable": "men",
+      "initial": "m",
+      "final": "en",
+      "audioId": "py-s-men",
+      "hanzi": "们",
+      "tone": 1
+    },
+    {
+      "syllable": "min",
+      "initial": "m",
+      "final": "in",
+      "audioId": "py-s-min",
+      "hanzi": "民",
+      "tone": 1
+    },
+    {
+      "syllable": "mang",
+      "initial": "m",
+      "final": "ang",
+      "audioId": "py-s-mang",
+      "hanzi": "忙",
+      "tone": 1
+    },
+    {
+      "syllable": "meng",
+      "initial": "m",
+      "final": "eng",
+      "audioId": "py-s-meng",
+      "hanzi": "梦",
+      "tone": 1
+    },
+    {
+      "syllable": "ming",
+      "initial": "m",
+      "final": "ing",
+      "audioId": "py-s-ming",
+      "hanzi": "名",
+      "tone": 1
+    },
+    {
+      "syllable": "mian",
+      "initial": "m",
+      "final": "ian",
+      "audioId": "py-s-mian",
+      "hanzi": "面",
+      "tone": 1
+    },
+    {
+      "syllable": "miao",
+      "initial": "m",
+      "final": "iao",
+      "audioId": "py-s-miao",
+      "hanzi": "庙",
+      "tone": 1
+    },
+    {
+      "syllable": "fa",
+      "initial": "f",
+      "final": "a",
+      "audioId": "py-s-fa",
+      "hanzi": "法",
+      "tone": 1
+    },
+    {
+      "syllable": "fo",
+      "initial": "f",
+      "final": "o",
+      "audioId": "py-s-fo",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "fu",
+      "initial": "f",
+      "final": "u",
+      "audioId": "py-s-fu",
+      "hanzi": "服",
+      "tone": 1
+    },
+    {
+      "syllable": "fei",
+      "initial": "f",
+      "final": "ei",
+      "audioId": "py-s-fei",
+      "hanzi": "非",
+      "tone": 1
+    },
+    {
+      "syllable": "fou",
+      "initial": "f",
+      "final": "ou",
+      "audioId": "py-s-fou",
+      "hanzi": "否",
+      "tone": 1
+    },
+    {
+      "syllable": "fan",
+      "initial": "f",
+      "final": "an",
+      "audioId": "py-s-fan",
+      "hanzi": "饭",
+      "tone": 1
+    },
+    {
+      "syllable": "fen",
+      "initial": "f",
+      "final": "en",
+      "audioId": "py-s-fen",
+      "hanzi": "分",
+      "tone": 1
+    },
+    {
+      "syllable": "fang",
+      "initial": "f",
+      "final": "ang",
+      "audioId": "py-s-fang",
+      "hanzi": "房",
+      "tone": 1
+    },
+    {
+      "syllable": "feng",
+      "initial": "f",
+      "final": "eng",
+      "audioId": "py-s-feng",
+      "hanzi": "风",
+      "tone": 1
+    },
+    {
+      "syllable": "da",
+      "initial": "d",
+      "final": "a",
+      "audioId": "py-s-da",
+      "hanzi": "大",
+      "tone": 1
+    },
+    {
+      "syllable": "de",
+      "initial": "d",
+      "final": "e",
+      "audioId": "py-s-de",
+      "hanzi": "的",
+      "tone": 1
+    },
+    {
+      "syllable": "di",
+      "initial": "d",
+      "final": "i",
+      "audioId": "py-s-di",
+      "hanzi": "第",
+      "tone": 1
+    },
+    {
+      "syllable": "du",
+      "initial": "d",
+      "final": "u",
+      "audioId": "py-s-du",
+      "hanzi": "读",
+      "tone": 1
+    },
+    {
+      "syllable": "dai",
+      "initial": "d",
+      "final": "ai",
+      "audioId": "py-s-dai",
+      "hanzi": "带",
+      "tone": 1
+    },
+    {
+      "syllable": "dei",
+      "initial": "d",
+      "final": "ei",
+      "audioId": "py-s-dei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "dui",
+      "initial": "d",
+      "final": "ui",
+      "audioId": "py-s-dui",
+      "hanzi": "对",
+      "tone": 1
+    },
+    {
+      "syllable": "dao",
+      "initial": "d",
+      "final": "ao",
+      "audioId": "py-s-dao",
+      "hanzi": "到",
+      "tone": 1
+    },
+    {
+      "syllable": "dou",
+      "initial": "d",
+      "final": "ou",
+      "audioId": "py-s-dou",
+      "hanzi": "都",
+      "tone": 1
+    },
+    {
+      "syllable": "diu",
+      "initial": "d",
+      "final": "iu",
+      "audioId": "py-s-diu",
+      "hanzi": "丢",
+      "tone": 1
+    },
+    {
+      "syllable": "die",
+      "initial": "d",
+      "final": "ie",
+      "audioId": "py-s-die",
+      "hanzi": "爹",
+      "tone": 1
+    },
+    {
+      "syllable": "dan",
+      "initial": "d",
+      "final": "an",
+      "audioId": "py-s-dan",
+      "hanzi": "蛋",
+      "tone": 1
+    },
+    {
+      "syllable": "den",
+      "initial": "d",
+      "final": "en",
+      "audioId": "py-s-den",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "dun",
+      "initial": "d",
+      "final": "un",
+      "audioId": "py-s-dun",
+      "hanzi": "吨",
+      "tone": 1
+    },
+    {
+      "syllable": "dang",
+      "initial": "d",
+      "final": "ang",
+      "audioId": "py-s-dang",
+      "hanzi": "当",
+      "tone": 1
+    },
+    {
+      "syllable": "deng",
+      "initial": "d",
+      "final": "eng",
+      "audioId": "py-s-deng",
+      "hanzi": "等",
+      "tone": 1
+    },
+    {
+      "syllable": "ding",
+      "initial": "d",
+      "final": "ing",
+      "audioId": "py-s-ding",
+      "hanzi": "定",
+      "tone": 1
+    },
+    {
+      "syllable": "dong",
+      "initial": "d",
+      "final": "ong",
+      "audioId": "py-s-dong",
+      "hanzi": "东",
+      "tone": 1
+    },
+    {
+      "syllable": "duo",
+      "initial": "d",
+      "final": "uo",
+      "audioId": "py-s-duo",
+      "hanzi": "多",
+      "tone": 1
+    },
+    {
+      "syllable": "duan",
+      "initial": "d",
+      "final": "uan",
+      "audioId": "py-s-duan",
+      "hanzi": "段",
+      "tone": 1
+    },
+    {
+      "syllable": "dia",
+      "initial": "d",
+      "final": "ia",
+      "audioId": "py-s-dia",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "dian",
+      "initial": "d",
+      "final": "ian",
+      "audioId": "py-s-dian",
+      "hanzi": "点",
+      "tone": 1
+    },
+    {
+      "syllable": "diao",
+      "initial": "d",
+      "final": "iao",
+      "audioId": "py-s-diao",
+      "hanzi": "掉",
+      "tone": 1
+    },
+    {
+      "syllable": "ta",
+      "initial": "t",
+      "final": "a",
+      "audioId": "py-s-ta",
+      "hanzi": "他",
+      "tone": 1
+    },
+    {
+      "syllable": "te",
+      "initial": "t",
+      "final": "e",
+      "audioId": "py-s-te",
+      "hanzi": "特",
+      "tone": 1
+    },
+    {
+      "syllable": "ti",
+      "initial": "t",
+      "final": "i",
+      "audioId": "py-s-ti",
+      "hanzi": "题",
+      "tone": 1
+    },
+    {
+      "syllable": "tu",
+      "initial": "t",
+      "final": "u",
+      "audioId": "py-s-tu",
+      "hanzi": "图",
+      "tone": 1
+    },
+    {
+      "syllable": "tai",
+      "initial": "t",
+      "final": "ai",
+      "audioId": "py-s-tai",
+      "hanzi": "太",
+      "tone": 1
+    },
+    {
+      "syllable": "tei",
+      "initial": "t",
+      "final": "ei",
+      "audioId": "py-s-tei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "tui",
+      "initial": "t",
+      "final": "ui",
+      "audioId": "py-s-tui",
+      "hanzi": "退",
+      "tone": 1
+    },
+    {
+      "syllable": "tao",
+      "initial": "t",
+      "final": "ao",
+      "audioId": "py-s-tao",
+      "hanzi": "逃",
+      "tone": 1
+    },
+    {
+      "syllable": "tou",
+      "initial": "t",
+      "final": "ou",
+      "audioId": "py-s-tou",
+      "hanzi": "头",
+      "tone": 1
+    },
+    {
+      "syllable": "tie",
+      "initial": "t",
+      "final": "ie",
+      "audioId": "py-s-tie",
+      "hanzi": "铁",
+      "tone": 1
+    },
+    {
+      "syllable": "tan",
+      "initial": "t",
+      "final": "an",
+      "audioId": "py-s-tan",
+      "hanzi": "谈",
+      "tone": 1
+    },
+    {
+      "syllable": "tun",
+      "initial": "t",
+      "final": "un",
+      "audioId": "py-s-tun",
+      "hanzi": "吞",
+      "tone": 1
+    },
+    {
+      "syllable": "tang",
+      "initial": "t",
+      "final": "ang",
+      "audioId": "py-s-tang",
+      "hanzi": "唐",
+      "tone": 1
+    },
+    {
+      "syllable": "teng",
+      "initial": "t",
+      "final": "eng",
+      "audioId": "py-s-teng",
+      "hanzi": "疼",
+      "tone": 1
+    },
+    {
+      "syllable": "ting",
+      "initial": "t",
+      "final": "ing",
+      "audioId": "py-s-ting",
+      "hanzi": "听",
+      "tone": 1
+    },
+    {
+      "syllable": "tong",
+      "initial": "t",
+      "final": "ong",
+      "audioId": "py-s-tong",
+      "hanzi": "同",
+      "tone": 1
+    },
+    {
+      "syllable": "tuo",
+      "initial": "t",
+      "final": "uo",
+      "audioId": "py-s-tuo",
+      "hanzi": "脱",
+      "tone": 1
+    },
+    {
+      "syllable": "tuan",
+      "initial": "t",
+      "final": "uan",
+      "audioId": "py-s-tuan",
+      "hanzi": "团",
+      "tone": 1
+    },
+    {
+      "syllable": "tian",
+      "initial": "t",
+      "final": "ian",
+      "audioId": "py-s-tian",
+      "hanzi": "天",
+      "tone": 1
+    },
+    {
+      "syllable": "tiao",
+      "initial": "t",
+      "final": "iao",
+      "audioId": "py-s-tiao",
+      "hanzi": "条",
+      "tone": 1
+    },
+    {
+      "syllable": "na",
+      "initial": "n",
+      "final": "a",
+      "audioId": "py-s-na",
+      "hanzi": "那",
+      "tone": 1
+    },
+    {
+      "syllable": "ne",
+      "initial": "n",
+      "final": "e",
+      "audioId": "py-s-ne",
+      "hanzi": "呢",
+      "tone": 1
+    },
+    {
+      "syllable": "ni",
+      "initial": "n",
+      "final": "i",
+      "audioId": "py-s-ni",
+      "hanzi": "你",
+      "tone": 1
+    },
+    {
+      "syllable": "nu",
+      "initial": "n",
+      "final": "u",
+      "audioId": "py-s-nu",
+      "hanzi": "怒",
+      "tone": 1
+    },
+    {
+      "syllable": "nü",
+      "initial": "n",
+      "final": "ü",
+      "audioId": "py-s-nv",
+      "hanzi": "女",
+      "tone": 1
+    },
+    {
+      "syllable": "nai",
+      "initial": "n",
+      "final": "ai",
+      "audioId": "py-s-nai",
+      "hanzi": "奶",
+      "tone": 1
+    },
+    {
+      "syllable": "nei",
+      "initial": "n",
+      "final": "ei",
+      "audioId": "py-s-nei",
+      "hanzi": "内",
+      "tone": 1
+    },
+    {
+      "syllable": "nao",
+      "initial": "n",
+      "final": "ao",
+      "audioId": "py-s-nao",
+      "hanzi": "脑",
+      "tone": 1
+    },
+    {
+      "syllable": "nou",
+      "initial": "n",
+      "final": "ou",
+      "audioId": "py-s-nou",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "niu",
+      "initial": "n",
+      "final": "iu",
+      "audioId": "py-s-niu",
+      "hanzi": "牛",
+      "tone": 1
+    },
+    {
+      "syllable": "nie",
+      "initial": "n",
+      "final": "ie",
+      "audioId": "py-s-nie",
+      "hanzi": "捏",
+      "tone": 1
+    },
+    {
+      "syllable": "nüe",
+      "initial": "n",
+      "final": "üe",
+      "audioId": "py-s-nve",
+      "hanzi": "虐",
+      "tone": 1
+    },
+    {
+      "syllable": "nan",
+      "initial": "n",
+      "final": "an",
+      "audioId": "py-s-nan",
+      "hanzi": "男",
+      "tone": 1
+    },
+    {
+      "syllable": "nen",
+      "initial": "n",
+      "final": "en",
+      "audioId": "py-s-nen",
+      "hanzi": "嫩",
+      "tone": 1
+    },
+    {
+      "syllable": "nin",
+      "initial": "n",
+      "final": "in",
+      "audioId": "py-s-nin",
+      "hanzi": "您",
+      "tone": 1
+    },
+    {
+      "syllable": "nang",
+      "initial": "n",
+      "final": "ang",
+      "audioId": "py-s-nang",
+      "hanzi": "囊",
+      "tone": 1
+    },
+    {
+      "syllable": "neng",
+      "initial": "n",
+      "final": "eng",
+      "audioId": "py-s-neng",
+      "hanzi": "能",
+      "tone": 1
+    },
+    {
+      "syllable": "ning",
+      "initial": "n",
+      "final": "ing",
+      "audioId": "py-s-ning",
+      "hanzi": "宁",
+      "tone": 1
+    },
+    {
+      "syllable": "nong",
+      "initial": "n",
+      "final": "ong",
+      "audioId": "py-s-nong",
+      "hanzi": "弄",
+      "tone": 1
+    },
+    {
+      "syllable": "nuo",
+      "initial": "n",
+      "final": "uo",
+      "audioId": "py-s-nuo",
+      "hanzi": "诺",
+      "tone": 1
+    },
+    {
+      "syllable": "nuan",
+      "initial": "n",
+      "final": "uan",
+      "audioId": "py-s-nuan",
+      "hanzi": "暖",
+      "tone": 1
+    },
+    {
+      "syllable": "nian",
+      "initial": "n",
+      "final": "ian",
+      "audioId": "py-s-nian",
+      "hanzi": "年",
+      "tone": 1
+    },
+    {
+      "syllable": "niang",
+      "initial": "n",
+      "final": "iang",
+      "audioId": "py-s-niang",
+      "hanzi": "娘",
+      "tone": 1
+    },
+    {
+      "syllable": "niao",
+      "initial": "n",
+      "final": "iao",
+      "audioId": "py-s-niao",
+      "hanzi": "鸟",
+      "tone": 1
+    },
+    {
+      "syllable": "la",
+      "initial": "l",
+      "final": "a",
+      "audioId": "py-s-la",
+      "hanzi": "拉",
+      "tone": 1
+    },
+    {
+      "syllable": "lo",
+      "initial": "l",
+      "final": "o",
+      "audioId": "py-s-lo",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "le",
+      "initial": "l",
+      "final": "e",
+      "audioId": "py-s-le",
+      "hanzi": "了",
+      "tone": 1
+    },
+    {
+      "syllable": "li",
+      "initial": "l",
+      "final": "i",
+      "audioId": "py-s-li",
+      "hanzi": "里",
+      "tone": 1
+    },
+    {
+      "syllable": "lu",
+      "initial": "l",
+      "final": "u",
+      "audioId": "py-s-lu",
+      "hanzi": "路",
+      "tone": 1
+    },
+    {
+      "syllable": "lü",
+      "initial": "l",
+      "final": "ü",
+      "audioId": "py-s-lv",
+      "hanzi": "率",
+      "tone": 1
+    },
+    {
+      "syllable": "lai",
+      "initial": "l",
+      "final": "ai",
+      "audioId": "py-s-lai",
+      "hanzi": "来",
+      "tone": 1
+    },
+    {
+      "syllable": "lei",
+      "initial": "l",
+      "final": "ei",
+      "audioId": "py-s-lei",
+      "hanzi": "类",
+      "tone": 1
+    },
+    {
+      "syllable": "lao",
+      "initial": "l",
+      "final": "ao",
+      "audioId": "py-s-lao",
+      "hanzi": "老",
+      "tone": 1
+    },
+    {
+      "syllable": "lou",
+      "initial": "l",
+      "final": "ou",
+      "audioId": "py-s-lou",
+      "hanzi": "楼",
+      "tone": 1
+    },
+    {
+      "syllable": "liu",
+      "initial": "l",
+      "final": "iu",
+      "audioId": "py-s-liu",
+      "hanzi": "六",
+      "tone": 1
+    },
+    {
+      "syllable": "lie",
+      "initial": "l",
+      "final": "ie",
+      "audioId": "py-s-lie",
+      "hanzi": "列",
+      "tone": 1
+    },
+    {
+      "syllable": "lüe",
+      "initial": "l",
+      "final": "üe",
+      "audioId": "py-s-lve",
+      "hanzi": "略",
+      "tone": 1
+    },
+    {
+      "syllable": "lan",
+      "initial": "l",
+      "final": "an",
+      "audioId": "py-s-lan",
+      "hanzi": "蓝",
+      "tone": 1
+    },
+    {
+      "syllable": "len",
+      "initial": "l",
+      "final": "en",
+      "audioId": "py-s-len",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "lin",
+      "initial": "l",
+      "final": "in",
+      "audioId": "py-s-lin",
+      "hanzi": "林",
+      "tone": 1
+    },
+    {
+      "syllable": "lun",
+      "initial": "l",
+      "final": "un",
+      "audioId": "py-s-lun",
+      "hanzi": "论",
+      "tone": 1
+    },
+    {
+      "syllable": "lang",
+      "initial": "l",
+      "final": "ang",
+      "audioId": "py-s-lang",
+      "hanzi": "廊",
+      "tone": 1
+    },
+    {
+      "syllable": "leng",
+      "initial": "l",
+      "final": "eng",
+      "audioId": "py-s-leng",
+      "hanzi": "冷",
+      "tone": 1
+    },
+    {
+      "syllable": "ling",
+      "initial": "l",
+      "final": "ing",
+      "audioId": "py-s-ling",
+      "hanzi": "零",
+      "tone": 1
+    },
+    {
+      "syllable": "long",
+      "initial": "l",
+      "final": "ong",
+      "audioId": "py-s-long",
+      "hanzi": "龙",
+      "tone": 1
+    },
+    {
+      "syllable": "luo",
+      "initial": "l",
+      "final": "uo",
+      "audioId": "py-s-luo",
+      "hanzi": "落",
+      "tone": 1
+    },
+    {
+      "syllable": "luan",
+      "initial": "l",
+      "final": "uan",
+      "audioId": "py-s-luan",
+      "hanzi": "乱",
+      "tone": 1
+    },
+    {
+      "syllable": "lia",
+      "initial": "l",
+      "final": "ia",
+      "audioId": "py-s-lia",
+      "hanzi": "俩",
+      "tone": 1
+    },
+    {
+      "syllable": "lian",
+      "initial": "l",
+      "final": "ian",
+      "audioId": "py-s-lian",
+      "hanzi": "连",
+      "tone": 1
+    },
+    {
+      "syllable": "liang",
+      "initial": "l",
+      "final": "iang",
+      "audioId": "py-s-liang",
+      "hanzi": "两",
+      "tone": 1
+    },
+    {
+      "syllable": "liao",
+      "initial": "l",
+      "final": "iao",
+      "audioId": "py-s-liao",
+      "hanzi": "辽",
+      "tone": 1
+    },
+    {
+      "syllable": "ga",
+      "initial": "g",
+      "final": "a",
+      "audioId": "py-s-ga",
+      "hanzi": "嘎",
+      "tone": 1
+    },
+    {
+      "syllable": "ge",
+      "initial": "g",
+      "final": "e",
+      "audioId": "py-s-ge",
+      "hanzi": "个",
+      "tone": 1
+    },
+    {
+      "syllable": "gu",
+      "initial": "g",
+      "final": "u",
+      "audioId": "py-s-gu",
+      "hanzi": "故",
+      "tone": 1
+    },
+    {
+      "syllable": "gai",
+      "initial": "g",
+      "final": "ai",
+      "audioId": "py-s-gai",
+      "hanzi": "该",
+      "tone": 1
+    },
+    {
+      "syllable": "gei",
+      "initial": "g",
+      "final": "ei",
+      "audioId": "py-s-gei",
+      "hanzi": "给",
+      "tone": 1
+    },
+    {
+      "syllable": "gui",
+      "initial": "g",
+      "final": "ui",
+      "audioId": "py-s-gui",
+      "hanzi": "贵",
+      "tone": 1
+    },
+    {
+      "syllable": "gao",
+      "initial": "g",
+      "final": "ao",
+      "audioId": "py-s-gao",
+      "hanzi": "高",
+      "tone": 1
+    },
+    {
+      "syllable": "gou",
+      "initial": "g",
+      "final": "ou",
+      "audioId": "py-s-gou",
+      "hanzi": "狗",
+      "tone": 1
+    },
+    {
+      "syllable": "gan",
+      "initial": "g",
+      "final": "an",
+      "audioId": "py-s-gan",
+      "hanzi": "干",
+      "tone": 1
+    },
+    {
+      "syllable": "gen",
+      "initial": "g",
+      "final": "en",
+      "audioId": "py-s-gen",
+      "hanzi": "跟",
+      "tone": 1
+    },
+    {
+      "syllable": "gun",
+      "initial": "g",
+      "final": "un",
+      "audioId": "py-s-gun",
+      "hanzi": "滚",
+      "tone": 1
+    },
+    {
+      "syllable": "gang",
+      "initial": "g",
+      "final": "ang",
+      "audioId": "py-s-gang",
+      "hanzi": "刚",
+      "tone": 1
+    },
+    {
+      "syllable": "geng",
+      "initial": "g",
+      "final": "eng",
+      "audioId": "py-s-geng",
+      "hanzi": "更",
+      "tone": 1
+    },
+    {
+      "syllable": "gong",
+      "initial": "g",
+      "final": "ong",
+      "audioId": "py-s-gong",
+      "hanzi": "公",
+      "tone": 1
+    },
+    {
+      "syllable": "gua",
+      "initial": "g",
+      "final": "ua",
+      "audioId": "py-s-gua",
+      "hanzi": "挂",
+      "tone": 1
+    },
+    {
+      "syllable": "guo",
+      "initial": "g",
+      "final": "uo",
+      "audioId": "py-s-guo",
+      "hanzi": "国",
+      "tone": 1
+    },
+    {
+      "syllable": "guai",
+      "initial": "g",
+      "final": "uai",
+      "audioId": "py-s-guai",
+      "hanzi": "怪",
+      "tone": 1
+    },
+    {
+      "syllable": "guan",
+      "initial": "g",
+      "final": "uan",
+      "audioId": "py-s-guan",
+      "hanzi": "关",
+      "tone": 1
+    },
+    {
+      "syllable": "guang",
+      "initial": "g",
+      "final": "uang",
+      "audioId": "py-s-guang",
+      "hanzi": "光",
+      "tone": 1
+    },
+    {
+      "syllable": "ka",
+      "initial": "k",
+      "final": "a",
+      "audioId": "py-s-ka",
+      "hanzi": "卡",
+      "tone": 1
+    },
+    {
+      "syllable": "ke",
+      "initial": "k",
+      "final": "e",
+      "audioId": "py-s-ke",
+      "hanzi": "可",
+      "tone": 1
+    },
+    {
+      "syllable": "ku",
+      "initial": "k",
+      "final": "u",
+      "audioId": "py-s-ku",
+      "hanzi": "哭",
+      "tone": 1
+    },
+    {
+      "syllable": "kai",
+      "initial": "k",
+      "final": "ai",
+      "audioId": "py-s-kai",
+      "hanzi": "开",
+      "tone": 1
+    },
+    {
+      "syllable": "kei",
+      "initial": "k",
+      "final": "ei",
+      "audioId": "py-s-kei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "kui",
+      "initial": "k",
+      "final": "ui",
+      "audioId": "py-s-kui",
+      "hanzi": "亏",
+      "tone": 1
+    },
+    {
+      "syllable": "kao",
+      "initial": "k",
+      "final": "ao",
+      "audioId": "py-s-kao",
+      "hanzi": "靠",
+      "tone": 1
+    },
+    {
+      "syllable": "kou",
+      "initial": "k",
+      "final": "ou",
+      "audioId": "py-s-kou",
+      "hanzi": "口",
+      "tone": 1
+    },
+    {
+      "syllable": "kan",
+      "initial": "k",
+      "final": "an",
+      "audioId": "py-s-kan",
+      "hanzi": "看",
+      "tone": 1
+    },
+    {
+      "syllable": "ken",
+      "initial": "k",
+      "final": "en",
+      "audioId": "py-s-ken",
+      "hanzi": "肯",
+      "tone": 1
+    },
+    {
+      "syllable": "kun",
+      "initial": "k",
+      "final": "un",
+      "audioId": "py-s-kun",
+      "hanzi": "坤",
+      "tone": 1
+    },
+    {
+      "syllable": "kang",
+      "initial": "k",
+      "final": "ang",
+      "audioId": "py-s-kang",
+      "hanzi": "抗",
+      "tone": 1
+    },
+    {
+      "syllable": "keng",
+      "initial": "k",
+      "final": "eng",
+      "audioId": "py-s-keng",
+      "hanzi": "坑",
+      "tone": 1
+    },
+    {
+      "syllable": "kong",
+      "initial": "k",
+      "final": "ong",
+      "audioId": "py-s-kong",
+      "hanzi": "空",
+      "tone": 1
+    },
+    {
+      "syllable": "kua",
+      "initial": "k",
+      "final": "ua",
+      "audioId": "py-s-kua",
+      "hanzi": "跨",
+      "tone": 1
+    },
+    {
+      "syllable": "kuo",
+      "initial": "k",
+      "final": "uo",
+      "audioId": "py-s-kuo",
+      "hanzi": "阔",
+      "tone": 1
+    },
+    {
+      "syllable": "kuai",
+      "initial": "k",
+      "final": "uai",
+      "audioId": "py-s-kuai",
+      "hanzi": "块",
+      "tone": 1
+    },
+    {
+      "syllable": "kuan",
+      "initial": "k",
+      "final": "uan",
+      "audioId": "py-s-kuan",
+      "hanzi": "宽",
+      "tone": 1
+    },
+    {
+      "syllable": "kuang",
+      "initial": "k",
+      "final": "uang",
+      "audioId": "py-s-kuang",
+      "hanzi": "矿",
+      "tone": 1
+    },
+    {
+      "syllable": "ha",
+      "initial": "h",
+      "final": "a",
+      "audioId": "py-s-ha",
+      "hanzi": "哈",
+      "tone": 1
+    },
+    {
+      "syllable": "he",
+      "initial": "h",
+      "final": "e",
+      "audioId": "py-s-he",
+      "hanzi": "和",
+      "tone": 1
+    },
+    {
+      "syllable": "hu",
+      "initial": "h",
+      "final": "u",
+      "audioId": "py-s-hu",
+      "hanzi": "湖",
+      "tone": 1
+    },
+    {
+      "syllable": "hai",
+      "initial": "h",
+      "final": "ai",
+      "audioId": "py-s-hai",
+      "hanzi": "还",
+      "tone": 1
+    },
+    {
+      "syllable": "hei",
+      "initial": "h",
+      "final": "ei",
+      "audioId": "py-s-hei",
+      "hanzi": "黑",
+      "tone": 1
+    },
+    {
+      "syllable": "hui",
+      "initial": "h",
+      "final": "ui",
+      "audioId": "py-s-hui",
+      "hanzi": "会",
+      "tone": 1
+    },
+    {
+      "syllable": "hao",
+      "initial": "h",
+      "final": "ao",
+      "audioId": "py-s-hao",
+      "hanzi": "好",
+      "tone": 1
+    },
+    {
+      "syllable": "hou",
+      "initial": "h",
+      "final": "ou",
+      "audioId": "py-s-hou",
+      "hanzi": "后",
+      "tone": 1
+    },
+    {
+      "syllable": "han",
+      "initial": "h",
+      "final": "an",
+      "audioId": "py-s-han",
+      "hanzi": "汉",
+      "tone": 1
+    },
+    {
+      "syllable": "hen",
+      "initial": "h",
+      "final": "en",
+      "audioId": "py-s-hen",
+      "hanzi": "很",
+      "tone": 1
+    },
+    {
+      "syllable": "hun",
+      "initial": "h",
+      "final": "un",
+      "audioId": "py-s-hun",
+      "hanzi": "婚",
+      "tone": 1
+    },
+    {
+      "syllable": "hang",
+      "initial": "h",
+      "final": "ang",
+      "audioId": "py-s-hang",
+      "hanzi": "杭",
+      "tone": 1
+    },
+    {
+      "syllable": "heng",
+      "initial": "h",
+      "final": "eng",
+      "audioId": "py-s-heng",
+      "hanzi": "横",
+      "tone": 1
+    },
+    {
+      "syllable": "hong",
+      "initial": "h",
+      "final": "ong",
+      "audioId": "py-s-hong",
+      "hanzi": "红",
+      "tone": 1
+    },
+    {
+      "syllable": "hua",
+      "initial": "h",
+      "final": "ua",
+      "audioId": "py-s-hua",
+      "hanzi": "话",
+      "tone": 1
+    },
+    {
+      "syllable": "huo",
+      "initial": "h",
+      "final": "uo",
+      "audioId": "py-s-huo",
+      "hanzi": "火",
+      "tone": 1
+    },
+    {
+      "syllable": "huai",
+      "initial": "h",
+      "final": "uai",
+      "audioId": "py-s-huai",
+      "hanzi": "坏",
+      "tone": 1
+    },
+    {
+      "syllable": "huan",
+      "initial": "h",
+      "final": "uan",
+      "audioId": "py-s-huan",
+      "hanzi": "欢",
+      "tone": 1
+    },
+    {
+      "syllable": "huang",
+      "initial": "h",
+      "final": "uang",
+      "audioId": "py-s-huang",
+      "hanzi": "黄",
+      "tone": 1
+    },
+    {
+      "syllable": "ji",
+      "initial": "j",
+      "final": "i",
+      "audioId": "py-s-ji",
+      "hanzi": "几",
+      "tone": 1
+    },
+    {
+      "syllable": "ju",
+      "initial": "j",
+      "final": "ü",
+      "audioId": "py-s-ju",
+      "hanzi": "据",
+      "tone": 1
+    },
+    {
+      "syllable": "jiu",
+      "initial": "j",
+      "final": "iu",
+      "audioId": "py-s-jiu",
+      "hanzi": "九",
+      "tone": 1
+    },
+    {
+      "syllable": "jie",
+      "initial": "j",
+      "final": "ie",
+      "audioId": "py-s-jie",
+      "hanzi": "姐",
+      "tone": 1
+    },
+    {
+      "syllable": "jue",
+      "initial": "j",
+      "final": "üe",
+      "audioId": "py-s-jue",
+      "hanzi": "觉",
+      "tone": 1
+    },
+    {
+      "syllable": "jin",
+      "initial": "j",
+      "final": "in",
+      "audioId": "py-s-jin",
+      "hanzi": "今",
+      "tone": 1
+    },
+    {
+      "syllable": "jun",
+      "initial": "j",
+      "final": "ün",
+      "audioId": "py-s-jun",
+      "hanzi": "军",
+      "tone": 1
+    },
+    {
+      "syllable": "juan",
+      "initial": "j",
+      "final": "üan",
+      "audioId": "py-s-juan",
+      "hanzi": "卷",
+      "tone": 1
+    },
+    {
+      "syllable": "jing",
+      "initial": "j",
+      "final": "ing",
+      "audioId": "py-s-jing",
+      "hanzi": "经",
+      "tone": 1
+    },
+    {
+      "syllable": "jia",
+      "initial": "j",
+      "final": "ia",
+      "audioId": "py-s-jia",
+      "hanzi": "家",
+      "tone": 1
+    },
+    {
+      "syllable": "jian",
+      "initial": "j",
+      "final": "ian",
+      "audioId": "py-s-jian",
+      "hanzi": "见",
+      "tone": 1
+    },
+    {
+      "syllable": "jiang",
+      "initial": "j",
+      "final": "iang",
+      "audioId": "py-s-jiang",
+      "hanzi": "将",
+      "tone": 1
+    },
+    {
+      "syllable": "jiao",
+      "initial": "j",
+      "final": "iao",
+      "audioId": "py-s-jiao",
+      "hanzi": "叫",
+      "tone": 1
+    },
+    {
+      "syllable": "jiong",
+      "initial": "j",
+      "final": "iong",
+      "audioId": "py-s-jiong",
+      "hanzi": "炯",
+      "tone": 1
+    },
+    {
+      "syllable": "qi",
+      "initial": "q",
+      "final": "i",
+      "audioId": "py-s-qi",
+      "hanzi": "起",
+      "tone": 1
+    },
+    {
+      "syllable": "qu",
+      "initial": "q",
+      "final": "ü",
+      "audioId": "py-s-qu",
+      "hanzi": "去",
+      "tone": 1
+    },
+    {
+      "syllable": "qiu",
+      "initial": "q",
+      "final": "iu",
+      "audioId": "py-s-qiu",
+      "hanzi": "求",
+      "tone": 1
+    },
+    {
+      "syllable": "qie",
+      "initial": "q",
+      "final": "ie",
+      "audioId": "py-s-qie",
+      "hanzi": "且",
+      "tone": 1
+    },
+    {
+      "syllable": "que",
+      "initial": "q",
+      "final": "üe",
+      "audioId": "py-s-que",
+      "hanzi": "却",
+      "tone": 1
+    },
+    {
+      "syllable": "qin",
+      "initial": "q",
+      "final": "in",
+      "audioId": "py-s-qin",
+      "hanzi": "亲",
+      "tone": 1
+    },
+    {
+      "syllable": "qun",
+      "initial": "q",
+      "final": "ün",
+      "audioId": "py-s-qun",
+      "hanzi": "群",
+      "tone": 1
+    },
+    {
+      "syllable": "quan",
+      "initial": "q",
+      "final": "üan",
+      "audioId": "py-s-quan",
+      "hanzi": "全",
+      "tone": 1
+    },
+    {
+      "syllable": "qing",
+      "initial": "q",
+      "final": "ing",
+      "audioId": "py-s-qing",
+      "hanzi": "请",
+      "tone": 1
+    },
+    {
+      "syllable": "qia",
+      "initial": "q",
+      "final": "ia",
+      "audioId": "py-s-qia",
+      "hanzi": "恰",
+      "tone": 1
+    },
+    {
+      "syllable": "qian",
+      "initial": "q",
+      "final": "ian",
+      "audioId": "py-s-qian",
+      "hanzi": "前",
+      "tone": 1
+    },
+    {
+      "syllable": "qiang",
+      "initial": "q",
+      "final": "iang",
+      "audioId": "py-s-qiang",
+      "hanzi": "强",
+      "tone": 1
+    },
+    {
+      "syllable": "qiao",
+      "initial": "q",
+      "final": "iao",
+      "audioId": "py-s-qiao",
+      "hanzi": "瞧",
+      "tone": 1
+    },
+    {
+      "syllable": "qiong",
+      "initial": "q",
+      "final": "iong",
+      "audioId": "py-s-qiong",
+      "hanzi": "穷",
+      "tone": 1
+    },
+    {
+      "syllable": "xi",
+      "initial": "x",
+      "final": "i",
+      "audioId": "py-s-xi",
+      "hanzi": "西",
+      "tone": 1
+    },
+    {
+      "syllable": "xu",
+      "initial": "x",
+      "final": "ü",
+      "audioId": "py-s-xu",
+      "hanzi": "需",
+      "tone": 1
+    },
+    {
+      "syllable": "xiu",
+      "initial": "x",
+      "final": "iu",
+      "audioId": "py-s-xiu",
+      "hanzi": "休",
+      "tone": 1
+    },
+    {
+      "syllable": "xie",
+      "initial": "x",
+      "final": "ie",
+      "audioId": "py-s-xie",
+      "hanzi": "些",
+      "tone": 1
+    },
+    {
+      "syllable": "xue",
+      "initial": "x",
+      "final": "üe",
+      "audioId": "py-s-xue",
+      "hanzi": "学",
+      "tone": 1
+    },
+    {
+      "syllable": "xin",
+      "initial": "x",
+      "final": "in",
+      "audioId": "py-s-xin",
+      "hanzi": "新",
+      "tone": 1
+    },
+    {
+      "syllable": "xun",
+      "initial": "x",
+      "final": "ün",
+      "audioId": "py-s-xun",
+      "hanzi": "讯",
+      "tone": 1
+    },
+    {
+      "syllable": "xuan",
+      "initial": "x",
+      "final": "üan",
+      "audioId": "py-s-xuan",
+      "hanzi": "选",
+      "tone": 1
+    },
+    {
+      "syllable": "xing",
+      "initial": "x",
+      "final": "ing",
+      "audioId": "py-s-xing",
+      "hanzi": "星",
+      "tone": 1
+    },
+    {
+      "syllable": "xia",
+      "initial": "x",
+      "final": "ia",
+      "audioId": "py-s-xia",
+      "hanzi": "下",
+      "tone": 1
+    },
+    {
+      "syllable": "xian",
+      "initial": "x",
+      "final": "ian",
+      "audioId": "py-s-xian",
+      "hanzi": "先",
+      "tone": 1
+    },
+    {
+      "syllable": "xiang",
+      "initial": "x",
+      "final": "iang",
+      "audioId": "py-s-xiang",
+      "hanzi": "想",
+      "tone": 1
+    },
+    {
+      "syllable": "xiao",
+      "initial": "x",
+      "final": "iao",
+      "audioId": "py-s-xiao",
+      "hanzi": "小",
+      "tone": 1
+    },
+    {
+      "syllable": "xiong",
+      "initial": "x",
+      "final": "iong",
+      "audioId": "py-s-xiong",
+      "hanzi": "兄",
+      "tone": 1
+    },
+    {
+      "syllable": "zha",
+      "initial": "zh",
+      "final": "a",
+      "audioId": "py-s-zha",
+      "hanzi": "扎",
+      "tone": 1
+    },
+    {
+      "syllable": "zhe",
+      "initial": "zh",
+      "final": "e",
+      "audioId": "py-s-zhe",
+      "hanzi": "这",
+      "tone": 1
+    },
+    {
+      "syllable": "zhi",
+      "initial": "zh",
+      "final": "i",
+      "audioId": "py-s-zhi",
+      "hanzi": "只",
+      "tone": 1
+    },
+    {
+      "syllable": "zhu",
+      "initial": "zh",
+      "final": "u",
+      "audioId": "py-s-zhu",
+      "hanzi": "住",
+      "tone": 1
+    },
+    {
+      "syllable": "zhai",
+      "initial": "zh",
+      "final": "ai",
+      "audioId": "py-s-zhai",
+      "hanzi": "寨",
+      "tone": 1
+    },
+    {
+      "syllable": "zhei",
+      "initial": "zh",
+      "final": "ei",
+      "audioId": "py-s-zhei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "zhui",
+      "initial": "zh",
+      "final": "ui",
+      "audioId": "py-s-zhui",
+      "hanzi": "追",
+      "tone": 1
+    },
+    {
+      "syllable": "zhao",
+      "initial": "zh",
+      "final": "ao",
+      "audioId": "py-s-zhao",
+      "hanzi": "找",
+      "tone": 1
+    },
+    {
+      "syllable": "zhou",
+      "initial": "zh",
+      "final": "ou",
+      "audioId": "py-s-zhou",
+      "hanzi": "州",
+      "tone": 1
+    },
+    {
+      "syllable": "zhan",
+      "initial": "zh",
+      "final": "an",
+      "audioId": "py-s-zhan",
+      "hanzi": "占",
+      "tone": 1
+    },
+    {
+      "syllable": "zhen",
+      "initial": "zh",
+      "final": "en",
+      "audioId": "py-s-zhen",
+      "hanzi": "真",
+      "tone": 1
+    },
+    {
+      "syllable": "zhun",
+      "initial": "zh",
+      "final": "un",
+      "audioId": "py-s-zhun",
+      "hanzi": "准",
+      "tone": 1
+    },
+    {
+      "syllable": "zhang",
+      "initial": "zh",
+      "final": "ang",
+      "audioId": "py-s-zhang",
+      "hanzi": "长",
+      "tone": 1
+    },
+    {
+      "syllable": "zheng",
+      "initial": "zh",
+      "final": "eng",
+      "audioId": "py-s-zheng",
+      "hanzi": "正",
+      "tone": 1
+    },
+    {
+      "syllable": "zhong",
+      "initial": "zh",
+      "final": "ong",
+      "audioId": "py-s-zhong",
+      "hanzi": "中",
+      "tone": 1
+    },
+    {
+      "syllable": "zhua",
+      "initial": "zh",
+      "final": "ua",
+      "audioId": "py-s-zhua",
+      "hanzi": "抓",
+      "tone": 1
+    },
+    {
+      "syllable": "zhuo",
+      "initial": "zh",
+      "final": "uo",
+      "audioId": "py-s-zhuo",
+      "hanzi": "桌",
+      "tone": 1
+    },
+    {
+      "syllable": "zhuai",
+      "initial": "zh",
+      "final": "uai",
+      "audioId": "py-s-zhuai",
+      "hanzi": "拽",
+      "tone": 1
+    },
+    {
+      "syllable": "zhuan",
+      "initial": "zh",
+      "final": "uan",
+      "audioId": "py-s-zhuan",
+      "hanzi": "转",
+      "tone": 1
+    },
+    {
+      "syllable": "zhuang",
+      "initial": "zh",
+      "final": "uang",
+      "audioId": "py-s-zhuang",
+      "hanzi": "装",
+      "tone": 1
+    },
+    {
+      "syllable": "cha",
+      "initial": "ch",
+      "final": "a",
+      "audioId": "py-s-cha",
+      "hanzi": "茶",
+      "tone": 1
+    },
+    {
+      "syllable": "che",
+      "initial": "ch",
+      "final": "e",
+      "audioId": "py-s-che",
+      "hanzi": "车",
+      "tone": 1
+    },
+    {
+      "syllable": "chi",
+      "initial": "ch",
+      "final": "i",
+      "audioId": "py-s-chi",
+      "hanzi": "吃",
+      "tone": 1
+    },
+    {
+      "syllable": "chu",
+      "initial": "ch",
+      "final": "u",
+      "audioId": "py-s-chu",
+      "hanzi": "出",
+      "tone": 1
+    },
+    {
+      "syllable": "chai",
+      "initial": "ch",
+      "final": "ai",
+      "audioId": "py-s-chai",
+      "hanzi": "拆",
+      "tone": 1
+    },
+    {
+      "syllable": "chui",
+      "initial": "ch",
+      "final": "ui",
+      "audioId": "py-s-chui",
+      "hanzi": "吹",
+      "tone": 1
+    },
+    {
+      "syllable": "chao",
+      "initial": "ch",
+      "final": "ao",
+      "audioId": "py-s-chao",
+      "hanzi": "超",
+      "tone": 1
+    },
+    {
+      "syllable": "chou",
+      "initial": "ch",
+      "final": "ou",
+      "audioId": "py-s-chou",
+      "hanzi": "抽",
+      "tone": 1
+    },
+    {
+      "syllable": "chan",
+      "initial": "ch",
+      "final": "an",
+      "audioId": "py-s-chan",
+      "hanzi": "产",
+      "tone": 1
+    },
+    {
+      "syllable": "chen",
+      "initial": "ch",
+      "final": "en",
+      "audioId": "py-s-chen",
+      "hanzi": "臣",
+      "tone": 1
+    },
+    {
+      "syllable": "chun",
+      "initial": "ch",
+      "final": "un",
+      "audioId": "py-s-chun",
+      "hanzi": "春",
+      "tone": 1
+    },
+    {
+      "syllable": "chang",
+      "initial": "ch",
+      "final": "ang",
+      "audioId": "py-s-chang",
+      "hanzi": "常",
+      "tone": 1
+    },
+    {
+      "syllable": "cheng",
+      "initial": "ch",
+      "final": "eng",
+      "audioId": "py-s-cheng",
+      "hanzi": "成",
+      "tone": 1
+    },
+    {
+      "syllable": "chong",
+      "initial": "ch",
+      "final": "ong",
+      "audioId": "py-s-chong",
+      "hanzi": "冲",
+      "tone": 1
+    },
+    {
+      "syllable": "chua",
+      "initial": "ch",
+      "final": "ua",
+      "audioId": "py-s-chua",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "chuo",
+      "initial": "ch",
+      "final": "uo",
+      "audioId": "py-s-chuo",
+      "hanzi": "戳",
+      "tone": 1
+    },
+    {
+      "syllable": "chuai",
+      "initial": "ch",
+      "final": "uai",
+      "audioId": "py-s-chuai",
+      "hanzi": "揣",
+      "tone": 1
+    },
+    {
+      "syllable": "chuan",
+      "initial": "ch",
+      "final": "uan",
+      "audioId": "py-s-chuan",
+      "hanzi": "穿",
+      "tone": 1
+    },
+    {
+      "syllable": "chuang",
+      "initial": "ch",
+      "final": "uang",
+      "audioId": "py-s-chuang",
+      "hanzi": "床",
+      "tone": 1
+    },
+    {
+      "syllable": "sha",
+      "initial": "sh",
+      "final": "a",
+      "audioId": "py-s-sha",
+      "hanzi": "杀",
+      "tone": 1
+    },
+    {
+      "syllable": "she",
+      "initial": "sh",
+      "final": "e",
+      "audioId": "py-s-she",
+      "hanzi": "设",
+      "tone": 1
+    },
+    {
+      "syllable": "shi",
+      "initial": "sh",
+      "final": "i",
+      "audioId": "py-s-shi",
+      "hanzi": "是",
+      "tone": 1
+    },
+    {
+      "syllable": "shu",
+      "initial": "sh",
+      "final": "u",
+      "audioId": "py-s-shu",
+      "hanzi": "书",
+      "tone": 1
+    },
+    {
+      "syllable": "shai",
+      "initial": "sh",
+      "final": "ai",
+      "audioId": "py-s-shai",
+      "hanzi": "晒",
+      "tone": 1
+    },
+    {
+      "syllable": "shei",
+      "initial": "sh",
+      "final": "ei",
+      "audioId": "py-s-shei",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "shui",
+      "initial": "sh",
+      "final": "ui",
+      "audioId": "py-s-shui",
+      "hanzi": "谁",
+      "tone": 1
+    },
+    {
+      "syllable": "shao",
+      "initial": "sh",
+      "final": "ao",
+      "audioId": "py-s-shao",
+      "hanzi": "少",
+      "tone": 1
+    },
+    {
+      "syllable": "shou",
+      "initial": "sh",
+      "final": "ou",
+      "audioId": "py-s-shou",
+      "hanzi": "手",
+      "tone": 1
+    },
+    {
+      "syllable": "shan",
+      "initial": "sh",
+      "final": "an",
+      "audioId": "py-s-shan",
+      "hanzi": "山",
+      "tone": 1
+    },
+    {
+      "syllable": "shen",
+      "initial": "sh",
+      "final": "en",
+      "audioId": "py-s-shen",
+      "hanzi": "什",
+      "tone": 1
+    },
+    {
+      "syllable": "shun",
+      "initial": "sh",
+      "final": "un",
+      "audioId": "py-s-shun",
+      "hanzi": "顺",
+      "tone": 1
+    },
+    {
+      "syllable": "shang",
+      "initial": "sh",
+      "final": "ang",
+      "audioId": "py-s-shang",
+      "hanzi": "上",
+      "tone": 1
+    },
+    {
+      "syllable": "sheng",
+      "initial": "sh",
+      "final": "eng",
+      "audioId": "py-s-sheng",
+      "hanzi": "生",
+      "tone": 1
+    },
+    {
+      "syllable": "shua",
+      "initial": "sh",
+      "final": "ua",
+      "audioId": "py-s-shua",
+      "hanzi": "刷",
+      "tone": 1
+    },
+    {
+      "syllable": "shuo",
+      "initial": "sh",
+      "final": "uo",
+      "audioId": "py-s-shuo",
+      "hanzi": "说",
+      "tone": 1
+    },
+    {
+      "syllable": "shuai",
+      "initial": "sh",
+      "final": "uai",
+      "audioId": "py-s-shuai",
+      "hanzi": "摔",
+      "tone": 1
+    },
+    {
+      "syllable": "shuan",
+      "initial": "sh",
+      "final": "uan",
+      "audioId": "py-s-shuan",
+      "hanzi": "拴",
+      "tone": 1
+    },
+    {
+      "syllable": "shuang",
+      "initial": "sh",
+      "final": "uang",
+      "audioId": "py-s-shuang",
+      "hanzi": "双",
+      "tone": 1
+    },
+    {
+      "syllable": "re",
+      "initial": "r",
+      "final": "e",
+      "audioId": "py-s-re",
+      "hanzi": "热",
+      "tone": 1
+    },
+    {
+      "syllable": "ri",
+      "initial": "r",
+      "final": "i",
+      "audioId": "py-s-ri",
+      "hanzi": "日",
+      "tone": 1
+    },
+    {
+      "syllable": "ru",
+      "initial": "r",
+      "final": "u",
+      "audioId": "py-s-ru",
+      "hanzi": "如",
+      "tone": 1
+    },
+    {
+      "syllable": "rui",
+      "initial": "r",
+      "final": "ui",
+      "audioId": "py-s-rui",
+      "hanzi": "瑞",
+      "tone": 1
+    },
+    {
+      "syllable": "rao",
+      "initial": "r",
+      "final": "ao",
+      "audioId": "py-s-rao",
+      "hanzi": "绕",
+      "tone": 1
+    },
+    {
+      "syllable": "rou",
+      "initial": "r",
+      "final": "ou",
+      "audioId": "py-s-rou",
+      "hanzi": "肉",
+      "tone": 1
+    },
+    {
+      "syllable": "ran",
+      "initial": "r",
+      "final": "an",
+      "audioId": "py-s-ran",
+      "hanzi": "然",
+      "tone": 1
+    },
+    {
+      "syllable": "ren",
+      "initial": "r",
+      "final": "en",
+      "audioId": "py-s-ren",
+      "hanzi": "人",
+      "tone": 1
+    },
+    {
+      "syllable": "run",
+      "initial": "r",
+      "final": "un",
+      "audioId": "py-s-run",
+      "hanzi": "润",
+      "tone": 1
+    },
+    {
+      "syllable": "rang",
+      "initial": "r",
+      "final": "ang",
+      "audioId": "py-s-rang",
+      "hanzi": "让",
+      "tone": 1
+    },
+    {
+      "syllable": "reng",
+      "initial": "r",
+      "final": "eng",
+      "audioId": "py-s-reng",
+      "hanzi": "仍",
+      "tone": 1
+    },
+    {
+      "syllable": "rong",
+      "initial": "r",
+      "final": "ong",
+      "audioId": "py-s-rong",
+      "hanzi": "容",
+      "tone": 1
+    },
+    {
+      "syllable": "rua",
+      "initial": "r",
+      "final": "ua",
+      "audioId": "py-s-rua",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "ruo",
+      "initial": "r",
+      "final": "uo",
+      "audioId": "py-s-ruo",
+      "hanzi": "若",
+      "tone": 1
+    },
+    {
+      "syllable": "ruan",
+      "initial": "r",
+      "final": "uan",
+      "audioId": "py-s-ruan",
+      "hanzi": "软",
+      "tone": 1
+    },
+    {
+      "syllable": "za",
+      "initial": "z",
+      "final": "a",
+      "audioId": "py-s-za",
+      "hanzi": "砸",
+      "tone": 1
+    },
+    {
+      "syllable": "ze",
+      "initial": "z",
+      "final": "e",
+      "audioId": "py-s-ze",
+      "hanzi": "则",
+      "tone": 1
+    },
+    {
+      "syllable": "zi",
+      "initial": "z",
+      "final": "i",
+      "audioId": "py-s-zi",
+      "hanzi": "字",
+      "tone": 1
+    },
+    {
+      "syllable": "zu",
+      "initial": "z",
+      "final": "u",
+      "audioId": "py-s-zu",
+      "hanzi": "租",
+      "tone": 1
+    },
+    {
+      "syllable": "zai",
+      "initial": "z",
+      "final": "ai",
+      "audioId": "py-s-zai",
+      "hanzi": "在",
+      "tone": 1
+    },
+    {
+      "syllable": "zei",
+      "initial": "z",
+      "final": "ei",
+      "audioId": "py-s-zei",
+      "hanzi": "贼",
+      "tone": 1
+    },
+    {
+      "syllable": "zui",
+      "initial": "z",
+      "final": "ui",
+      "audioId": "py-s-zui",
+      "hanzi": "最",
+      "tone": 1
+    },
+    {
+      "syllable": "zao",
+      "initial": "z",
+      "final": "ao",
+      "audioId": "py-s-zao",
+      "hanzi": "早",
+      "tone": 1
+    },
+    {
+      "syllable": "zou",
+      "initial": "z",
+      "final": "ou",
+      "audioId": "py-s-zou",
+      "hanzi": "走",
+      "tone": 1
+    },
+    {
+      "syllable": "zan",
+      "initial": "z",
+      "final": "an",
+      "audioId": "py-s-zan",
+      "hanzi": "咱",
+      "tone": 1
+    },
+    {
+      "syllable": "zen",
+      "initial": "z",
+      "final": "en",
+      "audioId": "py-s-zen",
+      "hanzi": "怎",
+      "tone": 1
+    },
+    {
+      "syllable": "zun",
+      "initial": "z",
+      "final": "un",
+      "audioId": "py-s-zun",
+      "hanzi": "尊",
+      "tone": 1
+    },
+    {
+      "syllable": "zang",
+      "initial": "z",
+      "final": "ang",
+      "audioId": "py-s-zang",
+      "hanzi": "葬",
+      "tone": 1
+    },
+    {
+      "syllable": "zeng",
+      "initial": "z",
+      "final": "eng",
+      "audioId": "py-s-zeng",
+      "hanzi": "增",
+      "tone": 1
+    },
+    {
+      "syllable": "zong",
+      "initial": "z",
+      "final": "ong",
+      "audioId": "py-s-zong",
+      "hanzi": "总",
+      "tone": 1
+    },
+    {
+      "syllable": "zuo",
+      "initial": "z",
+      "final": "uo",
+      "audioId": "py-s-zuo",
+      "hanzi": "做",
+      "tone": 1
+    },
+    {
+      "syllable": "zuan",
+      "initial": "z",
+      "final": "uan",
+      "audioId": "py-s-zuan",
+      "hanzi": "钻",
+      "tone": 1
+    },
+    {
+      "syllable": "ca",
+      "initial": "c",
+      "final": "a",
+      "audioId": "py-s-ca",
+      "hanzi": "擦",
+      "tone": 1
+    },
+    {
+      "syllable": "ce",
+      "initial": "c",
+      "final": "e",
+      "audioId": "py-s-ce",
+      "hanzi": "侧",
+      "tone": 1
+    },
+    {
+      "syllable": "ci",
+      "initial": "c",
+      "final": "i",
+      "audioId": "py-s-ci",
+      "hanzi": "此",
+      "tone": 1
+    },
+    {
+      "syllable": "cu",
+      "initial": "c",
+      "final": "u",
+      "audioId": "py-s-cu",
+      "hanzi": "粗",
+      "tone": 1
+    },
+    {
+      "syllable": "cai",
+      "initial": "c",
+      "final": "ai",
+      "audioId": "py-s-cai",
+      "hanzi": "菜",
+      "tone": 1
+    },
+    {
+      "syllable": "cui",
+      "initial": "c",
+      "final": "ui",
+      "audioId": "py-s-cui",
+      "hanzi": "催",
+      "tone": 1
+    },
+    {
+      "syllable": "cao",
+      "initial": "c",
+      "final": "ao",
+      "audioId": "py-s-cao",
+      "hanzi": "草",
+      "tone": 1
+    },
+    {
+      "syllable": "cou",
+      "initial": "c",
+      "final": "ou",
+      "audioId": "py-s-cou",
+      "hanzi": "凑",
+      "tone": 1
+    },
+    {
+      "syllable": "can",
+      "initial": "c",
+      "final": "an",
+      "audioId": "py-s-can",
+      "hanzi": "参",
+      "tone": 1
+    },
+    {
+      "syllable": "cen",
+      "initial": "c",
+      "final": "en",
+      "audioId": "py-s-cen",
+      "hanzi": "",
+      "tone": 1
+    },
+    {
+      "syllable": "cun",
+      "initial": "c",
+      "final": "un",
+      "audioId": "py-s-cun",
+      "hanzi": "村",
+      "tone": 1
+    },
+    {
+      "syllable": "cang",
+      "initial": "c",
+      "final": "ang",
+      "audioId": "py-s-cang",
+      "hanzi": "藏",
+      "tone": 1
+    },
+    {
+      "syllable": "ceng",
+      "initial": "c",
+      "final": "eng",
+      "audioId": "py-s-ceng",
+      "hanzi": "曾",
+      "tone": 1
+    },
+    {
+      "syllable": "cong",
+      "initial": "c",
+      "final": "ong",
+      "audioId": "py-s-cong",
+      "hanzi": "从",
+      "tone": 1
+    },
+    {
+      "syllable": "cuo",
+      "initial": "c",
+      "final": "uo",
+      "audioId": "py-s-cuo",
+      "hanzi": "错",
+      "tone": 1
+    },
+    {
+      "syllable": "cuan",
+      "initial": "c",
+      "final": "uan",
+      "audioId": "py-s-cuan",
+      "hanzi": "窜",
+      "tone": 1
+    },
+    {
+      "syllable": "sa",
+      "initial": "s",
+      "final": "a",
+      "audioId": "py-s-sa",
+      "hanzi": "撒",
+      "tone": 1
+    },
+    {
+      "syllable": "se",
+      "initial": "s",
+      "final": "e",
+      "audioId": "py-s-se",
+      "hanzi": "色",
+      "tone": 1
+    },
+    {
+      "syllable": "si",
+      "initial": "s",
+      "final": "i",
+      "audioId": "py-s-si",
+      "hanzi": "四",
+      "tone": 1
+    },
+    {
+      "syllable": "su",
+      "initial": "s",
+      "final": "u",
+      "audioId": "py-s-su",
+      "hanzi": "素",
+      "tone": 1
+    },
+    {
+      "syllable": "sai",
+      "initial": "s",
+      "final": "ai",
+      "audioId": "py-s-sai",
+      "hanzi": "塞",
+      "tone": 1
+    },
+    {
+      "syllable": "sui",
+      "initial": "s",
+      "final": "ui",
+      "audioId": "py-s-sui",
+      "hanzi": "岁",
+      "tone": 1
+    },
+    {
+      "syllable": "sao",
+      "initial": "s",
+      "final": "ao",
+      "audioId": "py-s-sao",
+      "hanzi": "扫",
+      "tone": 1
+    },
+    {
+      "syllable": "sou",
+      "initial": "s",
+      "final": "ou",
+      "audioId": "py-s-sou",
+      "hanzi": "艘",
+      "tone": 1
+    },
+    {
+      "syllable": "san",
+      "initial": "s",
+      "final": "an",
+      "audioId": "py-s-san",
+      "hanzi": "三",
+      "tone": 1
+    },
+    {
+      "syllable": "sen",
+      "initial": "s",
+      "final": "en",
+      "audioId": "py-s-sen",
+      "hanzi": "森",
+      "tone": 1
+    },
+    {
+      "syllable": "sun",
+      "initial": "s",
+      "final": "un",
+      "audioId": "py-s-sun",
+      "hanzi": "孙",
+      "tone": 1
+    },
+    {
+      "syllable": "sang",
+      "initial": "s",
+      "final": "ang",
+      "audioId": "py-s-sang",
+      "hanzi": "丧",
+      "tone": 1
+    },
+    {
+      "syllable": "seng",
+      "initial": "s",
+      "final": "eng",
+      "audioId": "py-s-seng",
+      "hanzi": "僧",
+      "tone": 1
+    },
+    {
+      "syllable": "song",
+      "initial": "s",
+      "final": "ong",
+      "audioId": "py-s-song",
+      "hanzi": "送",
+      "tone": 1
+    },
+    {
+      "syllable": "suo",
+      "initial": "s",
+      "final": "uo",
+      "audioId": "py-s-suo",
+      "hanzi": "所",
+      "tone": 1
+    },
+    {
+      "syllable": "suan",
+      "initial": "s",
+      "final": "uan",
+      "audioId": "py-s-suan",
+      "hanzi": "算",
+      "tone": 1
+    },
+    {
+      "syllable": "yi",
+      "initial": "y",
+      "final": "i",
+      "audioId": "py-s-yi",
+      "hanzi": "一",
+      "tone": 1
+    },
+    {
+      "syllable": "yu",
+      "initial": "y",
+      "final": "ü",
+      "audioId": "py-s-yu",
+      "hanzi": "语",
+      "tone": 1
+    },
+    {
+      "syllable": "you",
+      "initial": "y",
+      "final": "iu",
+      "audioId": "py-s-you",
+      "hanzi": "有",
+      "tone": 1
+    },
+    {
+      "syllable": "ye",
+      "initial": "y",
+      "final": "ie",
+      "audioId": "py-s-ye",
+      "hanzi": "也",
+      "tone": 1
+    },
+    {
+      "syllable": "yue",
+      "initial": "y",
+      "final": "üe",
+      "audioId": "py-s-yue",
+      "hanzi": "月",
+      "tone": 1
+    },
+    {
+      "syllable": "yin",
+      "initial": "y",
+      "final": "in",
+      "audioId": "py-s-yin",
+      "hanzi": "因",
+      "tone": 1
+    },
+    {
+      "syllable": "yun",
+      "initial": "y",
+      "final": "ün",
+      "audioId": "py-s-yun",
+      "hanzi": "云",
+      "tone": 1
+    },
+    {
+      "syllable": "yuan",
+      "initial": "y",
+      "final": "üan",
+      "audioId": "py-s-yuan",
+      "hanzi": "元",
+      "tone": 1
+    },
+    {
+      "syllable": "ying",
+      "initial": "y",
+      "final": "ing",
+      "audioId": "py-s-ying",
+      "hanzi": "影",
+      "tone": 1
+    },
+    {
+      "syllable": "ya",
+      "initial": "y",
+      "final": "ia",
+      "audioId": "py-s-ya",
+      "hanzi": "呀",
+      "tone": 1
+    },
+    {
+      "syllable": "yan",
+      "initial": "y",
+      "final": "ian",
+      "audioId": "py-s-yan",
+      "hanzi": "言",
+      "tone": 1
+    },
+    {
+      "syllable": "yang",
+      "initial": "y",
+      "final": "iang",
+      "audioId": "py-s-yang",
+      "hanzi": "样",
+      "tone": 1
+    },
+    {
+      "syllable": "yao",
+      "initial": "y",
+      "final": "iao",
+      "audioId": "py-s-yao",
+      "hanzi": "要",
+      "tone": 1
+    },
+    {
+      "syllable": "yong",
+      "initial": "y",
+      "final": "iong",
+      "audioId": "py-s-yong",
+      "hanzi": "用",
+      "tone": 1
+    },
+    {
+      "syllable": "wu",
+      "initial": "w",
+      "final": "u",
+      "audioId": "py-s-wu",
+      "hanzi": "五",
+      "tone": 1
+    },
+    {
+      "syllable": "wei",
+      "initial": "w",
+      "final": "ui",
+      "audioId": "py-s-wei",
+      "hanzi": "喂",
+      "tone": 1
+    },
+    {
+      "syllable": "wen",
+      "initial": "w",
+      "final": "un",
+      "audioId": "py-s-wen",
+      "hanzi": "问",
+      "tone": 1
+    },
+    {
+      "syllable": "weng",
+      "initial": "w",
+      "final": "ong",
+      "audioId": "py-s-weng",
+      "hanzi": "翁",
+      "tone": 1
+    },
+    {
+      "syllable": "wa",
+      "initial": "w",
+      "final": "ua",
+      "audioId": "py-s-wa",
+      "hanzi": "瓦",
+      "tone": 1
+    },
+    {
+      "syllable": "wo",
+      "initial": "w",
+      "final": "uo",
+      "audioId": "py-s-wo",
+      "hanzi": "我",
+      "tone": 1
+    },
+    {
+      "syllable": "wai",
+      "initial": "w",
+      "final": "uai",
+      "audioId": "py-s-wai",
+      "hanzi": "外",
+      "tone": 1
+    },
+    {
+      "syllable": "wan",
+      "initial": "w",
+      "final": "uan",
+      "audioId": "py-s-wan",
+      "hanzi": "晚",
+      "tone": 1
+    },
+    {
+      "syllable": "wang",
+      "initial": "w",
+      "final": "uang",
+      "audioId": "py-s-wang",
+      "hanzi": "王",
+      "tone": 1
+    }
+  ]
+}

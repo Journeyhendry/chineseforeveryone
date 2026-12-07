@@ -98,6 +98,7 @@ import shape as sh  # noqa: E402
 import quality as qa  # noqa: E402
 import round2 as r2  # noqa: E402
 import round3 as r3  # noqa: E402
+import syllables as syl  # noqa: E402
 
 DATA = ROOT / "data" / "basics" / "basics.json"
 ISSUES = ROOT / "data" / "basics" / "audio-issues.json"
@@ -150,7 +151,19 @@ R3_VARIANTS_WIDE = tuple((kv, kn) for kv in (1.0, 0.95, 1.06, 0.9, 1.12) for kn 
 R3_WHISPER_WIDE = 12
 R3_WHISPER_Z = 18      # z: 6 kandidat terbaik per tingkat pelemahan desis (R3_Z_DECAYS)
 R3_Z_DECAYS = (0, 6, 10)  # dB desis z dilemahkan berangsur (round3.decay_noise); desis datar terdengar seperti s/sh di Whisper  # (faktor panjang bersuara, faktor panjang derau)
-ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES
+# Task 0c stage C: tabel suku kata (data/basics/syllables.json, dibuat scripts/tts-basics/syllables.py) dibaca nada 1 dari fonem
+# misaki (`py-s-<suku kata>`, ü -> v) + 5 bunyi akhir baru bernada 1 (ua uan iang uang iong; uai dan üan memakai huruf
+# bernada 4/2 lewat jalur biasa). Panjang bersuara = angka rujukan ChineseFor.Us (suku kata nada 1) bila ada, selain itu 0,62 s.
+SYLL_PREFIX = "py-s-"
+SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
+SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong"}
+SYLL_VERSION = 1
+SYLL_CHECK = 1         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
+SYLL_MAX_WHISPER = 7   # kandidat paling banyak yang dicek Whisper per item
+SYLL_ITEM_SEC = 210    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
+SYLL_ALT_CHARS = 3     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
+ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
 OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02",
@@ -186,6 +199,20 @@ def audio_items(node, out=None):
         for v in node:
             audio_items(v, out)
     return out
+
+
+def syllable_items() -> list[dict]:
+    """Item tabel suku kata: nada 1, `hanzi` = huruf contoh (boleh kosong; hanya keterangan)."""
+    if not SYLLABLES.exists():
+        return []
+    rows = json.loads(SYLLABLES.read_text(encoding="utf-8"))["syllables"]
+    return [{"audioId": r["audioId"], "hanzi": r["hanzi"], "pinyin": syl.with_tone(r["syllable"], 1), "syllable": r["syllable"],
+             "initial": r["initial"], "final": r["final"]} for r in rows]
+
+
+def skip_ref(aid: str) -> bool:
+    """Item suku kata/bunyi akhir task 0c stage C: tidak dipakai sebagai rujukan rentang penutur atau file kembar."""
+    return aid.startswith(ZB_PREFIXES) or aid in SYLL_FINALS
 
 
 # --------------------------------------------------------------------------
@@ -535,10 +562,10 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     work.mkdir(parents=True, exist_ok=True)
 
-    items = audio_items(json.loads(DATA.read_text(encoding="utf-8")))
+    items = audio_items(json.loads(DATA.read_text(encoding="utf-8"))) + syllable_items()
     ids = [i["audioId"] for i in items]
     if len(set(ids)) != len(ids):
-        sys.exit("audioId ganda di basics.json")
+        sys.exit("audioId ganda di basics.json / syllables.json")
     voice = next(v for v in json.loads((ROOT / "scripts" / "tts" / "voices.json").read_text())["voices"]
                  if v["code"] == VOICE_CODE)
 
@@ -548,11 +575,18 @@ def main():
 
     def same_text(it):
         f = old_files.get(it["audioId"])
-        return (f is not None and f.get("hanzi") == it["hanzi"] and f.get("pinyin") == it["pinyin"]
-                and (out / f["path"]).exists())
+        # suku kata tabel: huruf contoh hanya keterangan (suaranya dari fonem), jadi hanya pinyin yang dibandingkan
+        return (f is not None and (f.get("hanzi") == it["hanzi"] or it["audioId"].startswith(SYLL_PREFIX))
+                and f.get("pinyin") == it["pinyin"] and (out / f["path"]).exists())
 
     def mode(it):
         aid = it["audioId"]
+        if aid.startswith(SYLL_PREFIX) or aid in SYLL_FINALS:
+            f = old_files.get(aid)
+            if (not args.force and same_text(it) and f.get("syllVersion") == SYLL_VERSION
+                    and (f.get("ok") or f.get("syllCheck") == SYLL_CHECK)):
+                return "keep"
+            return "syll"
         if aid.startswith(R3_PREFIXES):
             f = old_files.get(aid)
             # 五 椅 机: satu percobaan saja (rencana 0c); yang sudah dicoba tidak diulang.
@@ -610,11 +644,11 @@ def main():
     for it in items:
         aid = it["audioId"]
         if (modes[aid] not in ("keep", "checkonly", "extend") or old_files[aid].get("ok")
-                or aid.startswith(ZB_PREFIXES)):
+                or skip_ref(aid)):
             continue
         for other in items:
             o = old_files.get(other["audioId"])
-            if other["audioId"].startswith(ZB_PREFIXES):
+            if skip_ref(other["audioId"]):
                 continue
             if (other["audioId"] != aid and o and o.get("ok")
                     and (o.get("checkVersion") == CHECK_VERSION or o.get("checkVersion") in COMPATIBLE_CHECKS)
@@ -627,7 +661,7 @@ def main():
         log(f"[basics] salin file lolos dari item kembar: {twins}")
     n_re = sum(m in ("recheck", "checkonly", "twin", "extend") for m in modes.values())
     n_pitch = sum(m == "pitch" for m in modes.values())
-    n_0b = sum(m in ("reading", "teach", "round2", "round3") for m in modes.values())
+    n_0b = sum(m in ("reading", "teach", "round2", "round3", "syll") for m in modes.values())
     n_mine = len(mine)
     log(f"[basics] shard {args.shard}/{args.shards}: {n_mine} item: {n_keep} tetap, {n_re} dicek ulang, "
         f"{n_pitch} diluruskan nadanya (metode A), {n_0b} task 0b, {n_mine - n_keep - n_re - n_pitch - n_0b} dibuat")
@@ -644,12 +678,12 @@ def main():
         singles = [out / old_files[it["audioId"]]["path"] for it in items
                    if len(HAN.findall(it["hanzi"])) == 1 and same_text(it)
                    and not old_files[it["audioId"]].get("pitchSource")
-                   and not it["audioId"].startswith(ZB_PREFIXES)]
+                   and not skip_ref(it["audioId"])]
         checker.set_speaker_ref(singles)
         # Task 0b: rentang penutur untuk cek nada dipatok ke angka manifest (bila ada), supaya hasil cek item baru
         # tidak bergeser karena file lama pernah disetel ulang (4c) setelah rentang itu dihitung.
         pinned = (old or {}).get("toneCheck", {}).get("refSemitones")
-        if pinned and any(m in ("reading", "teach", "round2", "round3") for m in modes.values()):
+        if pinned and any(m in ("reading", "teach", "round2", "round3", "syll") for m in modes.values()):
             checker.ref = (float(pinned[0]), float(pinned[1]))
             log(f"[f0] rentang penutur dipatok ke manifest: {pinned}")
 
@@ -731,6 +765,19 @@ def main():
                 files[aid] = entry(res, rel, old_files[aid]["attempts"], f"copy of {src}", it)
                 continue
             m = "extend" if old_files[aid].get("attempts", 0) < MAX_ATTEMPTS else "checkonly"
+        if m == "syll":
+            tmp.mkdir(parents=True, exist_ok=True)
+            ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
+            try:
+                e = make_syllable(it, out, tmp, checker, tts, ref, entry, log_res)
+            except Exception as ex:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[syll] {aid} gagal: {type(ex).__name__}: {ex}")
+                e = None
+            if e is not None:
+                files[aid] = e
+            log(f"[basics] {aid}: {time.monotonic() - started:.1f}s")
+            continue
         if m == "round3":
             tmp.mkdir(parents=True, exist_ok=True)
             ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
@@ -1492,6 +1539,188 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
     return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
+_SYLL_EX: list = []
+
+
+def syll_examples() -> "syl.Examples":
+    if not _SYLL_EX:
+        _SYLL_EX.append(syl.Examples())
+    return _SYLL_EX[0]
+
+
+def syll_target(syllable: str, final: str, tone: int) -> tuple[float, dict | None]:
+    """Panjang bagian bersuara (detik): median rujukan ChineseFor.Us suku kata nada 1 (bunyi akhir tanpa awalan: rujukan
+    akhiran), dibatasi 0,50-0,85; tanpa rujukan SYLL_DEFAULT_VOICED."""
+    try:
+        spec = r3.load_ref()
+        s = r3.ref_syllable(spec, syllable, 1) or r3.ref_syllable(spec, syllable.replace("ü", "v"), 1)
+        if s is None and syllable == final:
+            s = r3.ref_final(spec, final)
+    except Exception as e:  # noqa: BLE001
+        log(f"[syll] rujukan tidak terbaca: {e}")
+        s = None
+    if s and s.get("voiced"):
+        return min(sh.TARGET_MAX, max(sh.TARGET_MIN, float(s["voiced"]))), {"n": s["n"], "voiced": s["voiced"], "dur": s["dur"]}
+    return SYLL_DEFAULT_VOICED, None
+
+
+def syll_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
+    """Dasar P3 nada 1 untuk satu suku kata: fonem misaki langsung, huruf bernada 1 (G2P = fonem), bingkai, kecepatan lain."""
+    ps = syl.misaki_phonemes(base_syllable, 1)
+    chars = [c for c in [it["hanzi"]] if c and syl.reading_tone(c, base_syllable) == 1]
+    try:
+        chars += [c for c in syll_examples().ranked(base_syllable, tone=1) if c not in chars][:SYLL_ALT_CHARS]
+    except Exception as e:  # noqa: BLE001
+        log(f"[syll] huruf bernada 1 untuk {base_syllable} tidak terbaca: {e}")
+
+    def frame_ps(wav: Path):
+        f = wav.with_suffix(".frame.wav")
+        tts().synth_ps(f"{ps}, {ps}.", 1.0, f)
+        first_segment(f, wav)
+
+    def middle_ps(wav: Path):
+        f = wav.with_suffix(".frame.wav")
+        tts().synth_ps(f"{ps}, {ps}, {ps}.", 1.0, f)
+        middle_by_valleys(f, wav)
+
+    bases: list[tuple[str, object]] = [(f"fonem {ps}, speed 1.0", lambda w: tts().synth_ps(ps, 1.0, w))]
+    for ch in chars:
+        try:
+            g = tts().g2p(ch)
+        except Exception:  # noqa: BLE001
+            g = None
+        log(f"[syll] {it['audioId']}: huruf {ch} -> {g!r} ({'dipakai' if g == ps else 'tidak dipakai'}; fonem {ps})")
+        if g == ps:
+            bases.append((f"huruf {ch}, speed 1.0", lambda w, ch=ch: tts().synth(ch, 1.0, w)))
+    bases += [(f"bingkai fonem '{ps}, {ps}.' -> pertama", frame_ps),
+              (f"fonem {ps}, speed 0.85", lambda w: tts().synth_ps(ps, 0.85, w)),
+              (f"bingkai fonem '{ps}, {ps}, {ps}.' -> tengah", middle_ps),
+              (f"fonem {ps}, speed 1.1", lambda w: tts().synth_ps(ps, 1.1, w)),
+              (f"fonem '{ps}.'", lambda w: tts().synth_ps(f"{ps}.", 1.0, w))]
+    return bases
+
+
+def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict | None:
+    """Suku kata nada 1 (py-s-*, dan bunyi akhir SYLL_FINALS): lihat SYLL_PREFIX. Dasar P3 -> (bagian bersuara diatur ke
+    sasaran dengan shape.stretch_vowel; nada didatarkan bila nada 1 tidak datar, metode A) -> ukur (satu suku kata, tanpa klik,
+    nada 1 datar menurut tonecheck, -16 LUFS +-1) -> Whisper hanya untuk yang lolos ukur. Dipakai kandidat pertama yang lolos
+    semua; bila tidak ada, yang terbaik disimpan (ok: false -> audio-issues.json)."""
+    aid = it["audioId"]
+    base_syllable = it.get("syllable") or syl.split_tone(it["pinyin"])[0]
+    ini = it.get("initial") if it.get("initial") is not None else (syl.decompose(base_syllable) or ("", ""))[0]
+    fin = it.get("final") or (syl.decompose(base_syllable) or ("", ""))[1]
+    target, ref = syll_target(base_syllable, fin, 1)
+    check_item = {"audioId": aid, "hanzi": it["hanzi"] or "音", "pinyin": it["pinyin"]}
+    flat_st = spk_ref[1] - 0.5
+    t0 = time.monotonic()
+    best, n_cands, n_whisper = None, 0, 0
+
+    def evaluate(label: str, mp3: Path, flat: bool, stretched: bool, info: dict | None, m0: dict) -> dict | None:
+        nonlocal n_whisper, n_cands
+        z = sh.load_mono(mp3)
+        mm = sh.measure(z)
+        lufs = ms.file_lufs(mp3)
+        try:
+            detected, _ = tc.classify(tc.clean_semitones(tc.extract_f0(mp3)), checker.ref)
+        except Exception:  # noqa: BLE001
+            detected = 0
+        n_cands += 1
+        checks = {"single": sh.single_syllable(mm), "noClick": not sh.clicks(z), "tone1": detected == 1,
+                  "lufs": abs(lufs - ms.LUFS) <= 1.0}
+        cand = {"label": label, "mp3": mp3, "m": mm, "m0": m0, "info": info, "flat": flat, "stretched": stretched,
+                "checks": checks, "lufs": lufs, "res": None,
+                "durOk": abs((mm.get("voicedSec") or 0) - target) <= sh.TARGET_TOL}
+        log(f"[syll] {aid} {label}: {checks} bersuara {mm.get('voicedSec')} s (target {target}), total {mm.get('fileSec')}, "
+            f"LUFS {lufs:.1f}, puncak {mm.get('peaks')}, rentang F0 {mm.get('rangeSt')} st")
+        if all(checks.values()) and n_whisper < SYLL_MAX_WHISPER and time.monotonic() - t0 < SYLL_ITEM_SEC:
+            n_whisper += 1
+            res = check0b(checker, mp3, check_item, tmp)
+            cand["res"] = res
+            cand["checks"] = {**checks, "whisper": bool(res["sound"])}
+            log_res(aid, check_item, label, res)
+        return cand
+
+    def rank(c: dict) -> tuple:
+        ch = c["checks"]
+        return (all(ch.values()) and "whisper" in ch, sum(bool(v) for v in ch.values()), c["durOk"], not c["flat"], c["stretched"])
+
+    for n, (label, make) in enumerate(syll_bases(tts, it, base_syllable), start=1):
+        if best and best["checks"].get("whisper") and all(best["checks"].values()):
+            break
+        if n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:
+            break
+        raw, base = tmp / f"sbase{n}.wav", tmp / f"sbase{n}.mp3"
+        try:
+            make(raw)
+            ms.normalize(raw, base, tmp)
+            x = sh.load_mono(base)
+            m0 = sh.measure(x)
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            log(f"[syll] {aid} dasar {label} gagal: {type(e).__name__}: {e}")
+            continue
+        if m0.get("voicedSec", 0) < MIN_BASE_VOICED:
+            log(f"[syll] {aid} dasar {label}: bagian bersuara {m0.get('voicedSec')} s terlalu pendek")
+            continue
+        variants: list[tuple[bool, bool]] = [(True, False), (True, True), (False, False)]  # (diatur panjangnya, datar)
+        tried: dict[tuple[bool, bool], dict] = {}
+        for stretched, flat in variants:
+            if best and best["checks"].get("whisper") and all(best["checks"].values()):
+                break
+            if flat and (tried.get((stretched, False)) or {}).get("tone1", True):
+                continue  # metode A hanya bila versi tanpa datar bukan nada 1
+            if not stretched and abs(m0["voicedSec"] - target) <= 0.03:
+                continue  # sama saja dengan versi diatur
+            tag = f"{'s' if stretched else 'n'}{'f' if flat else ''}"
+            mp3, info = base, None
+            if stretched or flat:
+                wav, mp3 = tmp / f"s{n}{tag}.wav", tmp / f"s{n}{tag}.mp3"
+                try:
+                    y, info = sh.stretch_vowel(x, sh.SR, ini, target if stretched else m0["voicedSec"], flat_st if flat else None)
+                    sh.write_wav(wav, y)
+                    ms.normalize(wav, mp3, tmp)
+                except Exception as e:  # noqa: BLE001
+                    log(f"[syll] {aid} {label} ({tag}) gagal diatur: {type(e).__name__}: {e}")
+                    continue
+            v = f"{label}{' + panjang bersuara diatur' if stretched else ''}{' + metode A (nada 1 didatarkan)' if flat else ''}"
+            try:
+                cand = evaluate(v, mp3, flat, stretched, info, m0)
+            except Exception as e:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[syll] {aid} {v} gagal dicek: {type(e).__name__}: {e}")
+                continue
+            tried[(stretched, flat)] = cand["checks"]
+            if best is None or rank(cand) > rank(best):
+                best = cand
+    if best is None:
+        log(f"[syll] {aid}: tidak ada dasar yang bisa dibuat")
+        return None
+    if best["res"] is None:  # tidak ada yang lolos ukur: Whisper hanya untuk mencatat alasan pada yang terbaik
+        res = check0b(checker, best["mp3"], check_item, tmp)
+        best["res"] = res
+        best["checks"] = {**best["checks"], "whisper": bool(res["sound"])}
+        log_res(aid, check_item, best["label"], res)
+    rel = f"{aid}.mp3"
+    (out / rel).write_bytes(best["mp3"].read_bytes())
+    ok = all(best["checks"].values())
+    failed = [k for k, v in best["checks"].items() if not v]
+    e = entry(best["res"], rel, n_cands, best["label"], check_item)
+    mm, m0 = best["m"], best["m0"]
+    e.update({
+        "hanzi": it["hanzi"], "ok": ok, "syllVersion": SYLL_VERSION, "syllCheck": SYLL_CHECK,
+        "pitchSource": "standard" if best["flat"] else None, "toneTarget": 1,
+        "reason": None if ok else ("; ".join([best["res"]["reason"] or ""] + [f"cek suku kata gagal: {', '.join(failed)}"])).strip("; "),
+        "syllable": {
+            "syllable": base_syllable, "initial": ini, "final": fin, "targetVoiced": round(target, 3), "ref": ref,
+            "voicedSec": mm.get("voicedSec"), "baseVoicedSec": m0.get("voicedSec"), "durationOk": best["durOk"],
+            "lufs": round(best["lufs"], 2), "checks": best["checks"], "peaks": mm.get("peaks"), "rangeSt": mm.get("rangeSt"),
+            "candidates": n_cands, "whisperChecks": n_whisper,
+        },
+    })
+    log(f"[syll] {aid}: dipilih {best['label']} ({'LOLOS' if ok else 'gagal: ' + ', '.join(failed)})")
+    return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
 def merge_parts(part_dir: Path, out: Path, items: list[dict], old_files: dict):
     """Gabungkan part-*.json dari semua shard; mp3 shard disalin ke folder keluaran."""
     files: dict[str, dict] = {}
@@ -1559,8 +1788,9 @@ def finalize(args, items, voice, old, result):
         "pitch", "complete", "pending", "files")}
     # Versi manifest naik bila ada file ronde 4 (task 0c) yang baru masuk (cache-busting klien).
     new_r3 = any(a.startswith(R3_PREFIXES) and a not in (old or {}).get("files", {}) for a in files)
+    new_syll = any((a.startswith(SYLL_PREFIX) or a in SYLL_FINALS) and a not in (old or {}).get("files", {}) for a in files)
     manifest = {
-        "version": (old or {}).get("version", 1) + (1 if new_r3 else 0),
+        "version": (old or {}).get("version", 1) + (1 if (new_r3 or new_syll) else 0),
         "scriptVersion": SCRIPT_VERSION,
         "checkVersion": CHECK_VERSION,
         "generatedAt": old["generatedAt"] if unchanged else now,

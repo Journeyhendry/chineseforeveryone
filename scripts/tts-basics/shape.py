@@ -795,3 +795,26 @@ def splice_at(cons_src: np.ndarray, t_cons: float, vowel_src: np.ndarray, t_vowe
     head, tail = np.asarray(cons_src[:c], dtype=float), np.asarray(vowel_src[v:], dtype=float)
     w = np.linspace(0.0, 1.0, f)
     return np.concatenate([head[:-f], head[-f:] * (1 - w) + tail[:f] * w, tail[f:]])
+
+
+def cut_word(x: np.ndarray, sr: int, pos: int, fade_out: float = 0.025, fade_in: float = 0.004) -> np.ndarray:
+    """Ambil suku kata ke-`pos` (0 = pertama, 1 = kedua) dari kata dua suku kata yang batasnya celah tak bersuara
+    (suku kata kedua berawalan letupan/desis tak bersuara): pos 0 = sampai akhir bagian bersuara pertama + 15 ms
+    (dipudarkan), pos 1 = mulai 10 ms setelah akhir bagian bersuara pertama (konsonan suku kata kedua ikut)."""
+    x = np.asarray(x, dtype=float)
+    xs, f0 = f0_track(x, sr)
+    runs = voiced_runs(f0, min_frames=20, gap=4)
+    if len(runs) < 2:
+        raise ValueError(f"kata tidak terbagi dua bagian bersuara ({len(runs)})")
+    end0 = float(xs[runs[0][1] - 1]) + STEP / 2
+    if pos == 0:
+        c, f = int((end0 + 0.015) * sr), int(fade_out * sr)
+        y = x[:c].copy()
+        y[-f:] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+        return np.concatenate([y, np.zeros(int(0.1 * sr))])
+    start1 = float(xs[runs[1][0]])
+    a = int(min(end0 + 0.01, start1 - 0.005) * sr)
+    y = x[a:].copy()
+    f = int(fade_in * sr)
+    y[:f] *= np.linspace(0, 1, f)
+    return np.concatenate([np.zeros(int(0.1 * sr)), y])

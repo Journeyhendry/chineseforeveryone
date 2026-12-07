@@ -159,7 +159,8 @@ SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 # Putaran perbaikan: uai dan üan juga dibaca nada 1 (hurufnya 快 kuài / 元 yuán tetap tampil; yang dicek dan disintesis kuai1 / yuan1).
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong", "py-f-uai", "py-f-van"}
 SYLL_VERSION = 1
-SYLL_CHECK = 7         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 8         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+# 8: dasar dari kata dua huruf (syll_word_bases), sambungan untuk m n l r
 # 7: dasar sambungan (syll_splice_bases: konsonan / akhiran dari suku kata P3 lain yang lolos) + awal vokal dipotong (tanpa awalan)
 # 6: dasar tambahan (syll_new_bases: nada 2/4 lalu didatarkan, akhiran gabungan terurai), waktu per item lebih panjang
 # 5: variasi kandidat baru (ekor vokal dipotong / tidak diregang, konsonan desis dikeraskan) + pilihan paksa Whisper (gate "forced")
@@ -1973,6 +1974,77 @@ def syll_splice_bases(tts, it: dict, base_syllable: str, ini: str, fin: str, out
     return outl
 
 
+_WORDS: list = []
+SYLL_WORDS = 2  # kata paling banyak per posisi
+
+
+def syll_word_list() -> list[tuple[int, str]]:
+    """Kata dua huruf dari kamus jieba (frekuensi terbesar dulu, 80 000 teratas)."""
+    if not _WORDS:
+        import jieba
+
+        ws = []
+        with open(Path(jieba.__file__).parent / "dict.txt", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and len(parts[0]) == 2 and all("\u4e00" <= c <= "\u9fff" for c in parts[0]):
+                    ws.append((int(parts[1]), parts[0]))
+        ws.sort(key=lambda t: (-t[0], t[1]))
+        _WORDS.append(ws[:80000])
+    return _WORDS[0]
+
+
+def syll_word_bases(tts, it: dict, base_syllable: str, ini: str) -> list[tuple[str, object]]:
+    """Dasar dari kata dua huruf (SYLL_CHECK 8): P3 mengucapkan kata umum yang memuat suku kata ini (bacaan dalam kata
+    menurut pypinyin; nada 3 hanya bila kurang), lalu suku kata itu dipotong di celah tak bersuara antar-suku kata
+    (sh.cut_word): posisi 1 bila suku kata ke-2 berawalan letupan/desis, posisi 2 bila suku kata ini berawalan
+    letupan/desis. Dalam kata, P3 mengucapkan bunyi lebih wajar daripada suku kata tunggal; nadanya lalu didatarkan."""
+    from pypinyin import Style, pinyin
+
+    ps = syl.misaki_phonemes(base_syllable, 1)
+    seg = ps[:-1]
+    found: dict[int, list] = {0: [], 1: []}
+    for f, w in syll_word_list():
+        if all(len(v) >= SYLL_WORDS for v in found.values()):
+            break
+        if not any(base_syllable in char_syllables(c) for c in w):
+            continue
+        try:
+            r = [syl.split_tone(x[0]) for x in pinyin(w, style=Style.TONE)]
+        except Exception:  # noqa: BLE001
+            continue
+        for pos in (0, 1):
+            s_, t = r[pos]
+            if s_ != base_syllable or len(found[pos]) >= 2 * SYLL_WORDS:
+                continue
+            d = syl.decompose(r[1][0]) if pos == 0 else (ini, "")
+            if d is None or d[0] not in SYLL_OBSTRUENT:
+                continue
+            found[pos].append((t == 3, -f, w, t))
+    out: list[tuple[str, object]] = []
+    for pos in (1, 0):
+        n_ok = 0
+        for _, _, w, t in sorted(found[pos]):
+            if n_ok >= SYLL_WORDS:
+                break
+            try:
+                g = re.sub(r"\s", "", tts().g2p(w))
+            except Exception:  # noqa: BLE001
+                g = ""
+            ok = bool(re.match(re.escape(seg) + r"\d", g)) if pos == 0 else bool(re.search(re.escape(seg) + r"\d$", g))
+            log(f"[syll] {it['audioId']}: kata {w} (suku kata {pos + 1}, nada {t}) -> {g!r} ({'dipakai' if ok else 'tidak dipakai'})")
+            if not ok:
+                continue
+            n_ok += 1
+
+            def mk(wav: Path, w=w, pos=pos):
+                r_ = wav.with_suffix(".word.wav")
+                tts().synth(w, 1.0, r_)
+                sh.write_wav(wav, sh.cut_word(sh.load_mono(r_), sh.SR, pos))
+            out.append((f"kata {w} -> suku kata {pos + 1} (nada {t})", mk))
+    return out
+
+
 def syll_head_bases(tts, it: dict, base_syllable: str, ini: str) -> list[tuple[str, object]]:
     """Suku kata tanpa awalan (a, o, e, en, ...): awal bagian bersuara (40 ms) dibuang (sh.trim_head), karena P3 kadang
     memulai vokal dengan luncuran yang terdengar seperti w/l (a -> lai, en -> wen)."""
@@ -2093,7 +2165,8 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         return bool(best and best["checks"].get("whisper") and all(best["checks"].values()))
 
     new_bases = []
-    for fn in (lambda: syll_splice_bases(tts, it, base_syllable, ini, fin, out, tmp),
+    for fn in (lambda: syll_word_bases(tts, it, base_syllable, ini),
+               lambda: syll_splice_bases(tts, it, base_syllable, ini, fin, out, tmp),
                lambda: syll_head_bases(tts, it, base_syllable, ini), lambda: syll_new_bases(tts, it, base_syllable)):
         try:
             new_bases += fn()

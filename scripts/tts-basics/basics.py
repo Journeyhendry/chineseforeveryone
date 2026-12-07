@@ -159,11 +159,12 @@ SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 # Putaran perbaikan: uai dan üan juga dibaca nada 1 (hurufnya 快 kuài / 元 yuán tetap tampil; yang dicek dan disintesis kuai1 / yuan1).
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong", "py-f-uai", "py-f-van"}
 SYLL_VERSION = 1
-SYLL_CHECK = 5         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 6         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+# 6: dasar tambahan (syll_new_bases: nada 2/4 lalu didatarkan, akhiran gabungan terurai), waktu per item lebih panjang
 # 5: variasi kandidat baru (ekor vokal dipotong / tidak diregang, konsonan desis dikeraskan) + pilihan paksa Whisper (gate "forced")
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
 SYLL_MAX_WHISPER = 20  # kandidat paling banyak yang dicek Whisper per item
-SYLL_ITEM_SEC = 420    # batas waktu per item (detik) untuk transkripsi bebas; setelah itu kandidat terbaik dipakai
+SYLL_ITEM_SEC = 720    # batas waktu per item (detik) untuk transkripsi bebas; setelah itu kandidat terbaik dipakai
 # Variasi kandidat versi 5 (dicoba lebih dulu daripada regangan lama):
 SYLL_MONO_END = {"a", "o", "e", "i", "u", "ü", "er", "ia", "ua", "uo", "ie", "üe"}  # vokal akhir tunggal: ekor luncuran dipotong
 SYLL_FRIC = {"c", "ch", "q", "s", "sh", "x", "z", "zh", "j"}  # konsonan desis/afrikat: dikeraskan SYLL_BOOST_DB
@@ -172,8 +173,8 @@ SYLL_HOLD = 0.06        # detik ekor bagian bersuara yang tidak diregang (sh.str
 SYLL_HOLD_NASAL = 0.09  # untuk akhiran -n / -ng (bunyi sengau akhir + peralihannya tetap sepanjang aslinya)
 SYLL_TRIM_KEEP = 0.8    # fraksi bagian bersuara yang disimpan bila sh.drift_keep tidak menemukan luncuran
 # Pilihan paksa Whisper (ForcedChoice): hanya setelah transkripsi bebas semua kandidat gagal.
-SYLL_FORCED_MAX = 4     # kandidat (lolos ukur, gagal transkripsi bebas) paling banyak yang dinilai
-SYLL_FORCED_SEC = 210   # batas waktu tahap pilihan paksa per item (detik)
+SYLL_FORCED_MAX = 16    # kandidat (lolos ukur, gagal transkripsi bebas) paling banyak yang dinilai
+SYLL_FORCED_SEC = 150   # batas waktu tahap pilihan paksa per item (detik)
 SYLL_FORCED_CHARS = 3   # huruf wakil per suku kata (paling umum menurut jieba)
 SYLL_ALT_CHARS = 8     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
@@ -1851,6 +1852,47 @@ def syll_target(syllable: str, final: str, tone: int) -> tuple[float, dict | Non
     return SYLL_DEFAULT_VOICED, None
 
 
+# Lambang akhiran gabungan misaki (satu lambang) -> urutan bopomofo terurai (variasi dasar SYLL_CHECK 6).
+SYLL_DECOMP = {"压": "ㄧㄚ", "言": "ㄧㄢ", "阳": "ㄧㄤ", "要": "ㄧㄠ", "阴": "ㄧㄣ", "应": "ㄧㄥ", "用": "ㄩㄥ", "又": "ㄧㄡ",
+               "中": "ㄨㄥ", "穵": "ㄨㄚ", "外": "ㄨㄞ", "万": "ㄨㄢ", "王": "ㄨㄤ", "为": "ㄨㄟ", "文": "ㄨㄣ", "瓮": "ㄨㄥ",
+               "我": "ㄨㄛ", "元": "ㄩㄢ", "云": "ㄩㄣ", "月": "ㄩㄝ"}
+
+
+def syll_new_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
+    """Dasar tambahan (SYLL_CHECK 6, dicoba lebih dulu untuk item yang gagal): P3 mengucapkan suku kata yang sama dengan
+    nada lain (huruf contoh paling umum bernada 2/4 bila G2P-nya = fonem suku kata itu, lalu fonem nada 4 / nada 2) --
+    nadanya kemudian didatarkan ke nada 1 (metode A), warna bunyinya dari ucapan yang lebih wajar; dan akhiran gabungan
+    misaki yang ditulis terurai (mis. ㄏ王 -> ㄏㄨㄤ)."""
+    ps = syl.misaki_phonemes(base_syllable, 1)
+    seg = ps[:-1]
+    out: list[tuple[str, object]] = []
+    chars = [c for c in [it["hanzi"]] if c]
+    try:
+        chars += [c for c in syll_examples().ranked(base_syllable) if c not in chars]
+    except Exception as e:  # noqa: BLE001
+        log(f"[syll] huruf untuk {base_syllable} tidak terbaca: {e}")
+    used = 0
+    for ch in chars[:6]:
+        t = syl.reading_tone(ch, base_syllable)
+        if t not in (2, 4) or used >= 2:
+            continue
+        try:
+            g = tts().g2p(ch)
+        except Exception:  # noqa: BLE001
+            g = None
+        log(f"[syll] {it['audioId']}: huruf {ch} (nada {t}) -> {g!r} ({'dipakai' if g == f'{seg}{t}' else 'tidak dipakai'})")
+        if g == f"{seg}{t}":
+            out.append((f"huruf {ch} (nada {t}), speed 1.0", lambda w, ch=ch: tts().synth(ch, 1.0, w)))
+            used += 1
+    out.append((f"fonem {seg}4, speed 1.0", lambda w: tts().synth_ps(f"{seg}4", 1.0, w)))
+    dec = "".join(SYLL_DECOMP.get(c, c) for c in seg)
+    if dec != seg:
+        out.append((f"fonem terurai {dec}1, speed 1.0", lambda w: tts().synth_ps(f"{dec}1", 1.0, w)))
+        out.append((f"fonem terurai {dec}4, speed 1.0", lambda w: tts().synth_ps(f"{dec}4", 1.0, w)))
+    out.append((f"fonem {seg}2, speed 1.0", lambda w: tts().synth_ps(f"{seg}2", 1.0, w)))
+    return out
+
+
 def syll_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
     """Dasar P3 nada 1 untuk satu suku kata: fonem misaki langsung, huruf bernada 1 (G2P = fonem), bingkai, kecepatan lain."""
     ps = syl.misaki_phonemes(base_syllable, 1)
@@ -1954,7 +1996,14 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     def done() -> bool:
         return bool(best and best["checks"].get("whisper") and all(best["checks"].values()))
 
-    for n, (label, make) in enumerate(syll_bases(tts, it, base_syllable), start=1):
+    try:
+        new_bases = syll_new_bases(tts, it, base_syllable)
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        log(f"[syll] {aid}: dasar tambahan gagal: {type(e).__name__}: {e}")
+        new_bases = []
+    n_new = len(new_bases)
+    for n, (label, make) in enumerate(new_bases + syll_bases(tts, it, base_syllable), start=1):
         if done() or n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:
             break
         raw, base = tmp / f"sbase{n}.wav", tmp / f"sbase{n}.mp3"
@@ -1995,6 +2044,8 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         variants.append(("g", target, None, hold, False, " + vokal diregang tanpa ekor"))
         variants += [("s", target, None, 0.0, False, " + panjang bersuara diatur"), ("n", None, None, 0.0, False, ""),
                      ("h", (m0["voicedSec"] + target) / 2, None, 0.0, False, " + panjang bersuara setengah jalan")]
+        if n <= n_new:  # dasar tambahan: variasi utama (pertama) + regangan biasa + alami saja (waktu Whisper terbatas)
+            variants = [variants[0]] + [v for v in variants[1:] if v[0] in ("s", "n")]
         for kind, tgt, vkeep, vhold, boost, suffix in variants:
             if kind == "h" and (abs(tgt - target) <= 0.03 or abs(tgt - m0["voicedSec"]) <= 0.05):
                 continue
@@ -2134,6 +2185,7 @@ def pitch_summary(files: dict, pitch_ref: dict | None, old: dict | None) -> dict
 
 def syll_gate_summary(files: dict) -> dict:
     """Stage C: file baru (py-s-* + 7 bunyi akhir) per cara lolos. freeWhisper = transkripsi bebas Whisper (check0b);
+    latin = transkripsi bebas Whisper berhuruf Latin dengan prompt pinyin lain (latin_syllable_ok, putaran awal);
     paraformer = pengecek kedua (hanya bila transkrip Whisper tanpa huruf Han); forced = pilihan paksa Whisper
     (ForcedChoice, hanya setelah transkripsi bebas gagal)."""
     new = {a: f for a, f in files.items() if a.startswith(SYLL_PREFIX) or a in SYLL_FINALS}
@@ -2143,9 +2195,9 @@ def syll_gate_summary(files: dict) -> dict:
             c = str(f.get("check"))
             f["gate"] = ("paraformer" if "paraformer" in c else "forced" if "forced" in c else "latin" if "latin(" in c
                          else "whisper")
-    by = {g: sum(1 for f in ok if f.get("gate") == g) for g in ("whisper", "paraformer", "forced")}
+    by = {g: sum(1 for f in ok if f.get("gate") == g) for g in ("whisper", "latin", "paraformer", "forced")}
     by["other"] = len(ok) - sum(by.values())
-    return {"total": len(new), "passed": len(ok), "freeWhisper": by["whisper"], "byGate": by,
+    return {"total": len(new), "passed": len(ok), "freeWhisper": by["whisper"] + by["latin"], "byGate": by,
             "failed": sorted(a for a, f in new.items() if not f.get("ok"))}
 
 

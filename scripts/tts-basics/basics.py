@@ -158,10 +158,10 @@ SYLL_PREFIX = "py-s-"
 SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong"}
 SYLL_VERSION = 1
-SYLL_CHECK = 1         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 2         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
-SYLL_MAX_WHISPER = 7   # kandidat paling banyak yang dicek Whisper per item
-SYLL_ITEM_SEC = 210    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
+SYLL_MAX_WHISPER = 12  # kandidat paling banyak yang dicek Whisper per item
+SYLL_ITEM_SEC = 330    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
 SYLL_ALT_CHARS = 3     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
@@ -1610,7 +1610,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
     ini = it.get("initial") if it.get("initial") is not None else (syl.decompose(base_syllable) or ("", ""))[0]
     fin = it.get("final") or (syl.decompose(base_syllable) or ("", ""))[1]
     target, ref = syll_target(base_syllable, fin, 1)
-    check_item = {"audioId": aid, "hanzi": it["hanzi"] or "音", "pinyin": it["pinyin"]}
+    check_item = {"audioId": aid, "hanzi": it["hanzi"] or "字", "pinyin": it["pinyin"]}
     flat_st = spk_ref[1] - 0.5
     t0 = time.monotonic()
     best, n_cands, n_whisper = None, 0, 0
@@ -1625,13 +1625,14 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         except Exception:  # noqa: BLE001
             detected = 0
         n_cands += 1
-        checks = {"single": sh.single_syllable(mm), "noClick": not sh.clicks(z), "tone1": detected == 1,
-                  "lufs": abs(lufs - ms.LUFS) <= 1.0}
+        # Gerbang keras: nada 1 datar, -16 LUFS +-1, tanpa klik, Whisper. "single" (satu puncak kenyaringan) hanya penentu urutan:
+        # letupan b p d t g k sering terhitung dua puncak walau bunyinya satu suku kata.
+        checks = {"noClick": not sh.clicks(z), "tone1": detected == 1, "lufs": abs(lufs - ms.LUFS) <= 1.0}
         cand = {"label": label, "mp3": mp3, "m": mm, "m0": m0, "info": info, "flat": flat, "stretched": stretched,
-                "checks": checks, "lufs": lufs, "res": None,
+                "checks": checks, "lufs": lufs, "res": None, "single": sh.single_syllable(mm),
                 "durOk": abs((mm.get("voicedSec") or 0) - target) <= sh.TARGET_TOL}
         log(f"[syll] {aid} {label}: {checks} bersuara {mm.get('voicedSec')} s (target {target}), total {mm.get('fileSec')}, "
-            f"LUFS {lufs:.1f}, puncak {mm.get('peaks')}, rentang F0 {mm.get('rangeSt')} st")
+            f"LUFS {lufs:.1f}, satu suku kata {cand['single']} (puncak {mm.get('peaks')}), rentang F0 {mm.get('rangeSt')} st")
         if all(checks.values()) and n_whisper < SYLL_MAX_WHISPER and time.monotonic() - t0 < SYLL_ITEM_SEC:
             n_whisper += 1
             res = check0b(checker, mp3, check_item, tmp)
@@ -1642,12 +1643,14 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
 
     def rank(c: dict) -> tuple:
         ch = c["checks"]
-        return (all(ch.values()) and "whisper" in ch, sum(bool(v) for v in ch.values()), c["durOk"], not c["flat"], c["stretched"])
+        return (all(ch.values()) and "whisper" in ch, sum(bool(v) for v in ch.values()), c["single"], c["durOk"], not c["flat"],
+                c["stretched"])
+
+    def done() -> bool:
+        return bool(best and best["checks"].get("whisper") and all(best["checks"].values()))
 
     for n, (label, make) in enumerate(syll_bases(tts, it, base_syllable), start=1):
-        if best and best["checks"].get("whisper") and all(best["checks"].values()):
-            break
-        if n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:
+        if done() or n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:
             break
         raw, base = tmp / f"sbase{n}.wav", tmp / f"sbase{n}.mp3"
         try:
@@ -1662,36 +1665,44 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         if m0.get("voicedSec", 0) < MIN_BASE_VOICED:
             log(f"[syll] {aid} dasar {label}: bagian bersuara {m0.get('voicedSec')} s terlalu pendek")
             continue
-        variants: list[tuple[bool, bool]] = [(True, False), (True, True), (False, False)]  # (diatur panjangnya, datar)
-        tried: dict[tuple[bool, bool], dict] = {}
-        for stretched, flat in variants:
-            if best and best["checks"].get("whisper") and all(best["checks"].values()):
-                break
-            if flat and (tried.get((stretched, False)) or {}).get("tone1", True):
-                continue  # metode A hanya bila versi tanpa datar bukan nada 1
-            if not stretched and abs(m0["voicedSec"] - target) <= 0.03:
-                continue  # sama saja dengan versi diatur
-            tag = f"{'s' if stretched else 'n'}{'f' if flat else ''}"
-            mp3, info = base, None
-            if stretched or flat:
-                wav, mp3 = tmp / f"s{n}{tag}.wav", tmp / f"s{n}{tag}.mp3"
-                try:
-                    y, info = sh.stretch_vowel(x, sh.SR, ini, target if stretched else m0["voicedSec"], flat_st if flat else None)
-                    sh.write_wav(wav, y)
-                    ms.normalize(wav, mp3, tmp)
-                except Exception as e:  # noqa: BLE001
-                    log(f"[syll] {aid} {label} ({tag}) gagal diatur: {type(e).__name__}: {e}")
-                    continue
-            v = f"{label}{' + panjang bersuara diatur' if stretched else ''}{' + metode A (nada 1 didatarkan)' if flat else ''}"
-            try:
-                cand = evaluate(v, mp3, flat, stretched, info, m0)
-            except Exception as e:  # noqa: BLE001
-                traceback.print_exc()
-                log(f"[syll] {aid} {v} gagal dicek: {type(e).__name__}: {e}")
+        # Panjang bersuara berurutan: sasaran penuh, lalu alami (tanpa diregang), lalu setengah jalan (regangan besar bisa
+        # membuat Whisper salah dengar, mis. n -> ng); tiap panjang: nada asli dulu, nada 1 didatarkan (metode A) bila bukan nada 1.
+        lengths = [("s", target), ("n", None), ("h", (m0["voicedSec"] + target) / 2)]
+        for kind, tgt in lengths:
+            if kind != "s" and tgt is not None and abs(tgt - target) <= 0.03:
                 continue
-            tried[(stretched, flat)] = cand["checks"]
-            if best is None or rank(cand) > rank(best):
-                best = cand
+            if kind == "h" and abs(tgt - m0["voicedSec"]) <= 0.05:
+                continue
+            tone_ok_plain = None
+            for flat in (False, True):
+                if done() or n_whisper >= SYLL_MAX_WHISPER or time.monotonic() - t0 > SYLL_ITEM_SEC:
+                    break
+                if flat and tone_ok_plain is not False:
+                    continue  # metode A hanya bila versi tanpa datar bukan nada 1
+                tag = f"{kind}{'f' if flat else ''}"
+                mp3, info = base, None
+                if kind != "n" or flat:
+                    wav, mp3 = tmp / f"s{n}{tag}.wav", tmp / f"s{n}{tag}.mp3"
+                    try:
+                        y, info = sh.stretch_vowel(x, sh.SR, ini, tgt if tgt is not None else m0["voicedSec"], flat_st if flat else None)
+                        sh.write_wav(wav, y)
+                        ms.normalize(wav, mp3, tmp)
+                    except Exception as e:  # noqa: BLE001
+                        log(f"[syll] {aid} {label} ({tag}) gagal diatur: {type(e).__name__}: {e}")
+                        tone_ok_plain = tone_ok_plain if flat else None
+                        continue
+                v = (f"{label}{' + panjang bersuara ' + ('diatur' if kind == 's' else 'setengah jalan') if kind != 'n' else ''}"
+                     f"{' + metode A (nada 1 didatarkan)' if flat else ''}")
+                try:
+                    cand = evaluate(v, mp3, flat, kind != "n", info, m0)
+                except Exception as e:  # noqa: BLE001
+                    traceback.print_exc()
+                    log(f"[syll] {aid} {v} gagal dicek: {type(e).__name__}: {e}")
+                    continue
+                if not flat:
+                    tone_ok_plain = cand["checks"]["tone1"]
+                if best is None or rank(cand) > rank(best):
+                    best = cand
     if best is None:
         log(f"[syll] {aid}: tidak ada dasar yang bisa dibuat")
         return None
@@ -1712,6 +1723,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         "reason": None if ok else ("; ".join([best["res"]["reason"] or ""] + [f"cek suku kata gagal: {', '.join(failed)}"])).strip("; "),
         "syllable": {
             "syllable": base_syllable, "initial": ini, "final": fin, "targetVoiced": round(target, 3), "ref": ref,
+            "singleSyllable": best["single"],
             "voicedSec": mm.get("voicedSec"), "baseVoicedSec": m0.get("voicedSec"), "durationOk": best["durOk"],
             "lufs": round(best["lufs"], 2), "checks": best["checks"], "peaks": mm.get("peaks"), "rangeSt": mm.get("rangeSt"),
             "candidates": n_cands, "whisperChecks": n_whisper,

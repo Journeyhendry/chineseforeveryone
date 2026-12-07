@@ -856,14 +856,122 @@ def build_task0b2(args):
     log(f"[0b2] halaman: {len(cards)} butir, {n_r2} file ronde 2, {n_doubt} diragukan mesin")
 
 
+# --------------------------------------------------------------------------
+# Task 0c stage B: Ronde 4 (ChineseFor.Us) -- bagian baru 7; bagian 1-6 tidak dibangun ulang.
+# Daftar dari data/basics/basics.json review.round3, file + angka dari public/audio/basics/manifest.json (round3 di tiap entri).
+# --------------------------------------------------------------------------
+
+C0_START, C0_END = "<!-- tahap0c:mulai -->", "<!-- tahap0c:selesai -->"
+C0_GROUPS = (("huruf", "A. Bunyi huruf awal"), ("akhiran", "B. Bunyi akhir"), ("nada", "C. Contoh nada"), ("bandel", "D. Suku kata bandel (五 机)"))
+C0_CHECK_NAMES = {"whisper": "Whisper", "single": "1 suku kata", "noClick": "tanpa klik", "range": "rentang nada", "lufs": "volume",
+                  "voiced": "panjang bersuara", "refMatch": "cocok rujukan", "fric": "desis z", "noPrevoice": "tanpa dengung", "tone1": "nada 1"}
+
+C0_JS = r"""
+(function(){
+var root=document.getElementById('tc0');if(!root){return;}var cur=null;
+function play(src){if(cur){cur.pause();}cur=new Audio(src);cur.play().catch(function(){});}
+root.querySelectorAll('button.c0play').forEach(function(btn){btn.addEventListener('click',function(){play(btn.getAttribute('data-src'));});});
+var picks={};var ta=document.getElementById('tc0-text');var sum=document.getElementById('tc0-sum');
+var cards=root.querySelectorAll('.c0card');var names={huruf:'Bunyi huruf',akhiran:'Bunyi akhir',nada:'Contoh nada',bandel:'Suku kata bandel'};
+function tally(g){var s={baru:0,lama:0,sama:0,n:0};cards.forEach(function(c){if(g&&c.getAttribute('data-g')!==g){return;}s.n++;var p=picks[c.getAttribute('data-id')];if(p){s[p]++;}});return s;}
+function share(s){var d=s.baru+s.lama+s.sama;return d?Math.round(1000*s.baru/d)/10:null;}
+function update(){var all=tally(null);var done=all.baru+all.lama+all.sama;var sh=share(all);
+sum.textContent='Sudah dipilih '+done+' dari '+all.n+'. Baru lebih baik: '+all.baru+', sekarang lebih baik: '+all.lama+', sama saja: '+all.sama+'. '+(sh===null?'':'Porsi "baru": '+sh+' % (syarat lolos 70 %): '+(sh>=70?'LOLOS':'BELUM')+'.');
+var lines=Object.keys(names).map(function(g){var t=tally(g);var x=share(t);return names[g]+' ('+t.n+'): baru '+t.baru+', sekarang '+t.lama+', sama '+t.sama+', belum '+(t.n-t.baru-t.lama-t.sama)+(x===null?'':', porsi baru '+x+' %');});
+var rinci=[];cards.forEach(function(c){var id=c.getAttribute('data-id');if(picks[id]){rinci.push(id+'='+picks[id]);}});
+ta.value='Uji Tahap 0c ronde 4 ChineseFor.Us (samples-tone.html bagian 7), '+new Date().toISOString().slice(0,10)+'\n'+all.n+' butir: baru '+all.baru+', sekarang '+all.lama+', sama '+all.sama+', belum '+(all.n-done)+(sh===null?'':'; porsi baru '+sh+' % ('+(sh>=70?'LOLOS':'BELUM')+' 70 %)')+'\n'+lines.join('\n')+'\nRinci: '+rinci.join(', ');}
+cards.forEach(function(c){var id=c.getAttribute('data-id');c.querySelectorAll('button[data-p]').forEach(function(btn){btn.addEventListener('click',function(){picks[id]=btn.getAttribute('data-p');
+c.querySelectorAll('button[data-p]').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false');});update();});});});
+document.getElementById('tc0-copy').addEventListener('click',function(ev){ta.select();try{navigator.clipboard.writeText(ta.value);}catch(e){document.execCommand('copy');}ev.target.textContent='Tersalin';});
+update();
+})();
+"""
+
+
+def c0_ms(x) -> str:
+    return "-" if x is None else str(round(1000 * x))
+
+
+def build_task0c(args):
+    data = load(BDATA / "basics.json")
+    items = (data.get("review") or {}).get("round3") or []
+    man = load(AUDIO / "basics" / "manifest.json")["files"]
+    groups = {g: [] for g, _ in C0_GROUPS}
+    n_new = n_doubt = n_missing = 0
+    for it in items:
+        new, old = man.get(it["audioId"]), man.get(it["replaces"])
+        if not old:
+            continue
+        r3 = (new or {}).get("round3") or {}
+        after, before, ref = r3.get("after") or {}, r3.get("before") or {}, r3.get("ref") or {}
+        tag = ""
+        if not new:
+            tag = '<span class="tag bad">file baru belum ada</span>'
+            n_missing += 1
+        elif not new.get("ok"):
+            failed = [C0_CHECK_NAMES.get(k, k) for k, v in (r3.get("checks") or {}).items() if not v]
+            tag = f'<span class="tag bad">mesin pengecek ragu: {h(", ".join(failed) or "cek gagal")}</span>'
+            n_doubt += 1
+        if new:
+            n_new += 1
+        nums = (f"Panjang total: sekarang {b0_num(before.get('total'))} s, baru {b0_num(after.get('total'))} s, rujukan {b0_num(ref.get('dur'))} s. "
+                f"Bersuara: {b0_num(before.get('voicedSec'))} / {b0_num(after.get('voicedSec'))} / {b0_num(ref.get('voiced'))} s. "
+                f"Hembusan/desis: {c0_ms(before.get('vot'))} / {c0_ms(after.get('vot'))} / {c0_ms(ref.get('vot'))} ms. "
+                f"(urutan: sekarang / baru / rujukan; rujukan = median {ref.get('n', '-')} contoh)") if new else "Belum ada file baru."
+        old_src = f"audio/basics/{old['path']}"
+        buttons = (f'<button type="button" class="c0play" data-src="{h(old_src)}">▶ Sekarang</button>' +
+                   (f'<button type="button" class="c0play after" data-src="{h("audio/basics/" + new["path"])}">▶ Baru</button>' if new
+                    else '<button type="button" disabled>Baru (tidak ada)</button>'))
+        title = (f'<span class="hz" lang="zh-CN">{h(it["hanzi"])}</span><span>{h(it["pinyin"])}'
+                 f'{" · pakai " + h(it["replaces"]) if it["kind"] == "huruf" and it["replaces"] == "py-r2-z" else ""}</span>')
+        choices = "".join(f'<button type="button" data-p="{k}" aria-pressed="false">{h(v)}</button>'
+                          for k, v in (("baru", "Baru lebih baik"), ("lama", "Sekarang lebih baik"), ("sama", "Sama saja")))
+        groups[it["kind"]].append(
+            f'<article class="card c0card" data-g="{it["kind"]}" data-id="{h(it["audioId"])}"><div class="title">{title}{tag}</div>'
+            f'<div class="btns">{buttons}</div><p class="small">{h(nums)}</p>'
+            f'<div class="choices" role="group" aria-label="Pilih yang lebih baik: {h(it["audioId"])}">{choices}</div></article>')
+    sections = "".join(f'<h3>{h(label)} ({len(groups[g])})</h3><div class="grid2">{"".join(groups[g])}</div>'
+                       for g, label in C0_GROUPS if groups[g])
+    total = sum(len(v) for v in groups.values())
+    block = f"""{C0_START}
+<style>@media (prefers-color-scheme: dark){{:root:not([data-theme="light"]) #tc0 button.after,:root:not([data-theme="light"]) #tc0 button.primary{{color:#1b1630}}:root:not([data-theme="light"]) #tc0 .tag.bad{{color:#ffa8a8;border-color:#ffa8a8}}}}</style>
+<h2 id="tahap0c">7. Ronde 4 (ChineseFor.Us)</h2>
+<div class="box howto"><p><strong>Ini bagian baru (task 0c).</strong> Suara tetap P3. Bagian 1-6 di atas tidak berubah, dan situs belum memakai file di bagian ini.</p>
+<p>ChineseFor.Us memberi izin kita mengikuti nada, panjang dan tempo mereka (suara asli mereka tidak dipakai dan tidak ada di sini). Angka mereka dibandingkan dengan file Tahap 0 yang kini dipakai situs; hanya yang bedanya nyata (panjang selisih lebih dari 25 %, hembusan p t k q c ch di luar rujukan, atau nada salah arah) dibuat ulang. Isinya {total} butir: bunyi huruf (termasuk <strong>z</strong>), bunyi akhir, contoh nada, dan 五 / 椅 / 机 yang dulu bandel.</p>
+<p>Tiap kotak: <strong>Sekarang</strong> (file yang dipakai situs) dan <strong>Baru</strong>. Pilih satu per kotak, lalu salin teks hasil dan kirim ke Claude. Syarat lolos: "Baru lebih baik" minimal 70 % dari yang dipilih. Tanda <strong>"mesin pengecek ragu"</strong> artinya pengukur otomatis menemukan masalah; tetap dengarkan, telinga Anda yang memutuskan.</p></div>
+<div id="tc0">
+{sections}
+<div class="box"><p class="res" id="tc0-sum" aria-live="polite"></p><label for="tc0-text">Teks hasil (salin dan kirim ke Claude):</label>
+<textarea id="tc0-text" readonly></textarea><div class="btns"><button type="button" class="primary" id="tc0-copy">Salin</button></div></div>
+</div>
+<script>{C0_JS}</script>
+{C0_END}"""
+    doc = OUT.read_text(encoding="utf-8")
+    if C0_START in doc:
+        doc = doc[:doc.index(C0_START)] + block + doc[doc.index(C0_END) + len(C0_END):]
+    else:
+        doc = doc.replace("</main>", block + "\n</main>", 1)
+    nav_old = '<a href="#tahap0b2">6. Tahap 0b ronde 2 (baru)</a></nav>'
+    nav_old2 = '<a href="#tahap0b2">6. Tahap 0b ronde 2</a></nav>'
+    for old in (nav_old, nav_old2):
+        if old in doc:
+            doc = doc.replace(old, '<a href="#tahap0b2">6. Tahap 0b ronde 2</a><a href="#tahap0c">7. Ronde 4 (baru)</a></nav>', 1)
+            break
+    OUT.write_text(doc, encoding="utf-8")
+    log(f"[0c] halaman: {total} butir, {n_new} file baru, {n_doubt} diragukan mesin, {n_missing} belum ada")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before-ref", help="commit sebelum penyetelan (mis. 936a6e0)")
     ap.add_argument("--round3", action="store_true", help="hanya bagian Ronde 3 (bagian lama halaman tidak diubah)")
     ap.add_argument("--task0b", action="store_true", help="hanya bagian 5 Tahap 0b (bagian 1-4 tidak diubah)")
+    ap.add_argument("--task0c", action="store_true", help="hanya bagian 7 Ronde 4 ChineseFor.Us (bagian 1-6 tidak diubah)")
     ap.add_argument("--task0b2", action="store_true", help="hanya bagian 6 Tahap 0b ronde 2 (bagian 1-5 tidak diubah)")
     a = ap.parse_args()
-    if a.task0b2:
+    if a.task0c:
+        build_task0c(a)
+    elif a.task0b2:
         build_task0b2(a)
     elif a.task0b:
         build_task0b(a)

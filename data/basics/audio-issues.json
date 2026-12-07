@@ -3,8 +3,8 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 209,
-    "total": 214
+    "passed": 249,
+    "total": 267
   },
   "pending": [],
   "items": [
@@ -48,6 +48,19 @@
       "file": "py-r-z.mp3"
     },
     {
+      "audioId": "tn3-yi3",
+      "hanzi": "椅",
+      "pinyin": "yǐ",
+      "transcript": "误音。 | x3: 误音误音误音 || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 哦耶 | x3: 哦耶哦耶哦耶",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 2 gagal: whisper",
+      "attempts": 32,
+      "pitchNote": null,
+      "file": "tn3-yi3.mp3"
+    },
+    {
       "audioId": "tn2-yi3",
       "hanzi": "椅",
       "pinyin": "yǐ",
@@ -61,17 +74,173 @@
       "file": "tn2-yi3.mp3"
     },
     {
-      "audioId": "tn3-yi3",
-      "hanzi": "椅",
-      "pinyin": "yǐ",
-      "transcript": "误音。 | x3: 误音误音误音 || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 哦耶 | x3: 哦耶哦耶哦耶",
+      "audioId": "py-r3-r",
+      "hanzi": "日",
+      "pinyin": "rī",
+      "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 咦?咦?咦? || tanpa prompt: i know you | x3: ㄎㄧㄚㄎㄧㄚㄎ",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ri'; cek ronde 4 gagal: whisper",
+      "attempts": 30,
+      "pitchNote": null,
+      "file": "py-r3-r.mp3"
+    },
+    {
+      "audioId": "py-r3-z",
+      "hanzi": "资",
+      "pinyin": "zī",
+      "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
+      "attempts": 864,
+      "pitchNote": null,
+      "file": "py-r3-z.mp3"
+    },
+    {
+      "audioId": "py-r3-f-en",
+      "hanzi": "很",
+      "pinyin": "hěn",
+      "transcript": "不寒。 | x3: 武汉。 || prompt 0b: 不寒。 | x3: 武汉。武汉。 || tanpa prompt: 嗨 | x3: 武漢 武漢武漢",
       "sound": false,
       "toneTarget": 3,
       "toneDetected": 3,
-      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 2 gagal: whisper",
-      "attempts": 32,
+      "reason": "bunyi: transkrip tidak berbunyi 'hen'; cek ronde 4 gagal: single, whisper",
+      "attempts": 60,
       "pitchNote": null,
-      "file": "tn3-yi3.mp3"
+      "file": "py-r3-f-en.mp3"
+    },
+    {
+      "audioId": "py-r3-f-ia",
+      "hanzi": "家",
+      "pinyin": "jiā",
+      "transcript": "佳佳",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek ronde 4 gagal: single",
+      "attempts": 60,
+      "pitchNote": null,
+      "file": "py-r3-f-ia.mp3"
+    },
+    {
+      "audioId": "py-r3-f-in",
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "transcript": "不信。",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek ronde 4 gagal: single",
+      "attempts": 60,
+      "pitchNote": null,
+      "file": "py-r3-f-in.mp3"
+    },
+    {
+      "audioId": "py-r3-f-un",
+      "hanzi": "孙",
+      "pinyin": "sūn",
+      "transcript": "声音。 | x3: swing swing swing || prompt 0b: 三声练习 | x3: 三声练习。 || tanpa prompt: 醉 | x3: Swing Swing Swing",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'sun'; cek ronde 4 gagal: whisper",
+      "attempts": 30,
+      "pitchNote": null,
+      "file": "py-r3-f-un.mp3"
+    },
+    {
+      "audioId": "py-r3-f-v",
+      "hanzi": "雨",
+      "pinyin": "yǔ",
+      "transcript": "嗯。 | x3: 录音室。 || prompt 0b: 词曲 李宗盛 | x3: 四声练习。 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'yu'; cek ronde 4 gagal: whisper",
+      "attempts": 30,
+      "pitchNote": null,
+      "file": "py-r3-f-v.mp3"
+    },
+    {
+      "audioId": "py-r3-f-vn",
+      "hanzi": "云",
+      "pinyin": "yún",
+      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
+      "sound": false,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
+      "attempts": 30,
+      "pitchNote": null,
+      "file": "py-r3-f-vn.mp3"
+    },
+    {
+      "audioId": "tn4-yi1",
+      "hanzi": "衣",
+      "pinyin": "yī",
+      "transcript": "嗯。 | x3: 嗯。嗯。嗯。 || prompt 0b: 嗯。 | x3: 三声练习。 || tanpa prompt: 优优独播 | x3: 嗯嗯嗯",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek ronde 4 gagal: whisper",
+      "attempts": 15,
+      "pitchNote": null,
+      "file": "tn4-yi1.mp3"
+    },
+    {
+      "audioId": "tn4-yi3",
+      "hanzi": "椅",
+      "pinyin": "yǐ",
+      "transcript": "误音。 | x3: VVVV || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 蜜蜂 | x3: 喂喂喂",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 2,
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; nada: F0 terdeteksi nada 2, target nada 3; cek ronde 4 gagal: whisper",
+      "attempts": 12,
+      "pitchNote": null,
+      "file": "tn4-yi3.mp3"
+    },
+    {
+      "audioId": "tn4-tang3",
+      "hanzi": "躺",
+      "pinyin": "tǎng",
+      "transcript": "一行。 | x3: 笔行。 || prompt 0b: 一行。 | x3: 鼻鼾声。 || tanpa prompt: 啪啪啪� | x3: 1、2、3、4",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'tang'; cek ronde 4 gagal: whisper",
+      "attempts": 90,
+      "pitchNote": null,
+      "file": "tn4-tang3.mp3"
+    },
+    {
+      "audioId": "tn4-wu3",
+      "hanzi": "五",
+      "pinyin": "wǔ",
+      "transcript": "嗯? | x3: 录音。 || prompt 0b: 嗯? | x3: 温柔。温柔。温柔。 || tanpa prompt: 嗯? | x3: 嗯嗯嗯嗯嗯",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 2,
+      "reason": "bunyi: transkrip tidak berbunyi 'wu'; nada: F0 terdeteksi nada 2, target nada 3; cek ronde 4 gagal: whisper",
+      "attempts": 12,
+      "pitchNote": null,
+      "file": "tn4-wu3.mp3"
+    },
+    {
+      "audioId": "tn4-ji1",
+      "hanzi": "机",
+      "pinyin": "jī",
+      "transcript": " | x3: 录音。 || prompt 0b: 练习。 | x3: 五音。五音。五音。 || tanpa prompt: 咪 | x3: WiiWiiWii",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek ronde 4 gagal: whisper",
+      "attempts": 18,
+      "pitchNote": null,
+      "file": "tn4-ji1.mp3"
     }
   ]
 }

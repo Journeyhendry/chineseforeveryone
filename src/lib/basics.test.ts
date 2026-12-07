@@ -9,6 +9,8 @@ import { normalizeNumbered, splitSyllables, syllableTone, toNumbered } from './p
 import { playable } from './basics-audio-files'
 
 const data = raw as unknown as BasicsData
+// Daftar uji dengar (task 0b ronde 2 / 0c): tidak ikut BasicsData karena situs tidak memakainya.
+const round3 = (raw as unknown as { review: { round3: { audioId: string; replaces: string; kind: string }[] } }).review.round3
 const root = new URL('../../', import.meta.url)
 const cedict = JSON.parse(readFileSync(new URL('node_modules/cedict-json/cedict.json', root), 'utf8')) as { simplified: string; pinyin: string }[]
 
@@ -233,6 +235,8 @@ describe('basics.json · audio & pinyin', () => {
     // Bunyi huruf (task 0b, py-r-*): huruf hanya masukan suara/cek Whisper; bunyinya (tanpa nada) harus sama
     // dengan bacaan CC-CEDICT huruf itu, nadanya selalu 1 (cara guru membaca bunyi awal). Dicek di tes sendiri.
     const readingIds = new Set(data.pinyin.initials.flatMap((i) => (i.reading ? [i.reading.audioId] : [])))
+    // Bunyi huruf ronde 4 (task 0c, py-r3-*, hanya halaman uji dengar): sama, huruf hanya masukan suara.
+    for (const r of round3) if (r.kind === 'huruf') readingIds.add(r.audioId)
     // Contoh perubahan nada: yang dicek pinyin dasarnya (nada yang berubah memang tidak ada di kamus).
     for (const r of data.sandhi.rules) for (const e of r.examples) check(e.hanzi, e.base, e.audioId)
     for (const i of items) {
@@ -297,6 +301,23 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
       }
     },
   )
+})
+
+describe('basics.json · ronde 4 ChineseFor.Us (task 0c, hanya halaman uji dengar)', () => {
+  const r3 = round3
+  it('daftar file baru: id unik py-r3-* / tn4-*, ada pengganti, jenis dikenal', () => {
+    expect(r3.length).toBeGreaterThan(0)
+    expect(new Set(r3.map((r) => r.audioId)).size).toBe(r3.length)
+    for (const r of r3) {
+      expect(r.audioId, r.audioId).toMatch(/^(py-r3-|tn4-)[a-z0-9-]+$/)
+      expect(r.replaces, r.audioId).not.toBe(r.audioId)
+      expect(['huruf', 'akhiran', 'nada', 'bandel'], r.audioId).toContain(r.kind)
+    }
+  })
+  it('file baru tidak dipasang di situs (tidak ada di luar review.round3), sampai pemilik mendengar', () => {
+    const wired = JSON.stringify({ ...data, review: undefined })
+    for (const r of r3) expect(wired.includes(`"${r.audioId}"`), r.audioId).toBe(false)
+  })
 })
 
 describe('basics · huruf, coretan, font', () => {

@@ -3082,8 +3082,8 @@
   },
   "review": {
     "note": {
-      "id": "Catatan: 12 contoh nada ronde 2 (samples-tone.html bagian 6) dipilih pemilik 2026-12-02 dan dipasang sebagai teach.audioId tn3-* di tones.sets. round1 = file ronde 1 (tn2-*) yang masih dirujuk halaman dengar samples-tone.html; jangan dihapus.",
-      "en": "Note: the 12 round-2 tone examples (samples-tone.html section 6) were chosen by the owner on 2026-12-02 and are wired in as teach.audioId tn3-* in tones.sets. round1 = the round-1 files (tn2-*) still used by the listening page samples-tone.html; keep them."
+      "id": "Catatan: 12 contoh nada ronde 2 (samples-tone.html bagian 6) dipilih pemilik 2026-12-02 dan dipasang sebagai teach.audioId tn3-* di tones.sets. round1 = file ronde 1 (tn2-*) yang masih dirujuk halaman dengar samples-tone.html; jangan dihapus. round3 = file baru task 0c stage B (samples-tone.html bagian 7 'Ronde 4 (ChineseFor.Us)'): mengikuti angka rujukan ChineseFor.Us, hanya untuk uji dengar sampai pemilik mendengar; jangan dipasang di situs.",
+      "en": "Note: the 12 round-2 tone examples (samples-tone.html section 6) were chosen by the owner on 2026-12-02 and are wired in as teach.audioId tn3-* in tones.sets. round1 = the round-1 files (tn2-*) still used by the listening page samples-tone.html; keep them. round3 = new files of task 0c stage B (samples-tone.html section 7): they follow the ChineseFor.Us reference numbers and are for the listening test only until the owner has listened; do not wire them into the site."
     },
     "round2": [
       {
@@ -3211,6 +3211,379 @@
         "hanzi": "资",
         "pinyin": "zī",
         "replaces": "py-r-z"
+      }
+    ],
+    "round3": [
+      {
+        "audioId": "py-r3-c",
+        "hanzi": "雌",
+        "pinyin": "cī",
+        "replaces": "py-r-c",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-ch",
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "replaces": "py-r-ch",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-f",
+        "hanzi": "佛",
+        "pinyin": "fō",
+        "replaces": "py-r-f",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-g",
+        "hanzi": "哥",
+        "pinyin": "gē",
+        "replaces": "py-r-g",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-k",
+        "hanzi": "科",
+        "pinyin": "kē",
+        "replaces": "py-r-k",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-l",
+        "hanzi": "乐",
+        "pinyin": "lē",
+        "replaces": "py-r-l",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-p",
+        "hanzi": "坡",
+        "pinyin": "pō",
+        "replaces": "py-r-p",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-q",
+        "hanzi": "七",
+        "pinyin": "qī",
+        "replaces": "py-r-q",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-r",
+        "hanzi": "日",
+        "pinyin": "rī",
+        "replaces": "py-r-r",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-t",
+        "hanzi": "特",
+        "pinyin": "tē",
+        "replaces": "py-r-t",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-x",
+        "hanzi": "西",
+        "pinyin": "xī",
+        "replaces": "py-r-x",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-y",
+        "hanzi": "衣",
+        "pinyin": "yī",
+        "replaces": "py-r-y",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-zh",
+        "hanzi": "知",
+        "pinyin": "zhī",
+        "replaces": "py-r-zh",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-z",
+        "hanzi": "资",
+        "pinyin": "zī",
+        "replaces": "py-r2-z",
+        "kind": "huruf"
+      },
+      {
+        "audioId": "py-r3-f-a",
+        "hanzi": "阿",
+        "pinyin": "ā",
+        "replaces": "py-f-a",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-an",
+        "hanzi": "三",
+        "pinyin": "sān",
+        "replaces": "py-f-an",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ang",
+        "hanzi": "忙",
+        "pinyin": "máng",
+        "replaces": "py-f-ang",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ao",
+        "hanzi": "好",
+        "pinyin": "hǎo",
+        "replaces": "py-f-ao",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-e",
+        "hanzi": "鹅",
+        "pinyin": "é",
+        "replaces": "py-f-e",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ei",
+        "hanzi": "杯",
+        "pinyin": "bēi",
+        "replaces": "py-f-ei",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-en",
+        "hanzi": "很",
+        "pinyin": "hěn",
+        "replaces": "py-f-en",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-eng",
+        "hanzi": "冷",
+        "pinyin": "lěng",
+        "replaces": "py-f-eng",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-er",
+        "hanzi": "二",
+        "pinyin": "èr",
+        "replaces": "py-f-er",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-i",
+        "hanzi": "衣",
+        "pinyin": "yī",
+        "replaces": "py-f-i",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ia",
+        "hanzi": "家",
+        "pinyin": "jiā",
+        "replaces": "py-f-ia",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ian",
+        "hanzi": "天",
+        "pinyin": "tiān",
+        "replaces": "py-f-ian",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-iao",
+        "hanzi": "小",
+        "pinyin": "xiǎo",
+        "replaces": "py-f-iao",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ie",
+        "hanzi": "写",
+        "pinyin": "xiě",
+        "replaces": "py-f-ie",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-in",
+        "hanzi": "新",
+        "pinyin": "xīn",
+        "replaces": "py-f-in",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ing",
+        "hanzi": "星",
+        "pinyin": "xīng",
+        "replaces": "py-f-ing",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-iu",
+        "hanzi": "六",
+        "pinyin": "liù",
+        "replaces": "py-f-iu",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-o",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "replaces": "py-f-o",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ong",
+        "hanzi": "中",
+        "pinyin": "zhōng",
+        "replaces": "py-f-ong",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ou",
+        "hanzi": "狗",
+        "pinyin": "gǒu",
+        "replaces": "py-f-ou",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-u",
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "replaces": "py-f-u",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-ui",
+        "hanzi": "对",
+        "pinyin": "duì",
+        "replaces": "py-f-ui",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-un",
+        "hanzi": "孙",
+        "pinyin": "sūn",
+        "replaces": "py-f-un",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-uo",
+        "hanzi": "我",
+        "pinyin": "wǒ",
+        "replaces": "py-f-uo",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-v",
+        "hanzi": "雨",
+        "pinyin": "yǔ",
+        "replaces": "py-f-v",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "py-r3-f-vn",
+        "hanzi": "云",
+        "pinyin": "yún",
+        "replaces": "py-f-vn",
+        "kind": "akhiran"
+      },
+      {
+        "audioId": "tn4-ma1",
+        "hanzi": "妈",
+        "pinyin": "mā",
+        "replaces": "tn3-ma1",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-ma2",
+        "hanzi": "麻",
+        "pinyin": "má",
+        "replaces": "tn3-ma2",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-ma3",
+        "hanzi": "马",
+        "pinyin": "mǎ",
+        "replaces": "tn3-ma3",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-ba1",
+        "hanzi": "八",
+        "pinyin": "bā",
+        "replaces": "tn3-ba1",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-ba2",
+        "hanzi": "拔",
+        "pinyin": "bá",
+        "replaces": "tn3-ba2",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-ba3",
+        "hanzi": "把",
+        "pinyin": "bǎ",
+        "replaces": "tn3-ba3",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-yi1",
+        "hanzi": "衣",
+        "pinyin": "yī",
+        "replaces": "tn3-yi1",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-yi3",
+        "hanzi": "椅",
+        "pinyin": "yǐ",
+        "replaces": "tn3-yi3",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-tang1",
+        "hanzi": "汤",
+        "pinyin": "tāng",
+        "replaces": "tn2-tang1",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-tang2",
+        "hanzi": "糖",
+        "pinyin": "táng",
+        "replaces": "tn2-tang2",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-tang3",
+        "hanzi": "躺",
+        "pinyin": "tǎng",
+        "replaces": "tn2-tang3",
+        "kind": "nada"
+      },
+      {
+        "audioId": "tn4-wu3",
+        "hanzi": "五",
+        "pinyin": "wǔ",
+        "replaces": "ph-n5",
+        "kind": "bandel"
+      },
+      {
+        "audioId": "tn4-ji1",
+        "hanzi": "机",
+        "pinyin": "jī",
+        "replaces": "rd-ji1-673a",
+        "kind": "bandel"
       }
     ]
   }

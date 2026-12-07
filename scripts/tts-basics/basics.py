@@ -158,7 +158,7 @@ SYLL_PREFIX = "py-s-"
 SYLLABLES = ROOT / "data" / "basics" / "syllables.json"
 SYLL_FINALS = {"py-f-ua", "py-f-uan", "py-f-iang", "py-f-uang", "py-f-iong"}
 SYLL_VERSION = 1
-SYLL_CHECK = 2         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
+SYLL_CHECK = 3         # naik bila aturan cek berubah (file gagal dengan versi cek lama dicoba lagi)
 SYLL_DEFAULT_VOICED = 0.62  # detik, tanpa rujukan (total file ~0,55-0,8 dtk)
 SYLL_MAX_WHISPER = 12  # kandidat paling banyak yang dicek Whisper per item
 SYLL_ITEM_SEC = 330    # batas waktu per item (detik); setelah itu kandidat terbaik dipakai
@@ -1548,6 +1548,49 @@ def syll_examples() -> "syl.Examples":
     return _SYLL_EX[0]
 
 
+LATIN_PROMPT_SYLLABLES = ["ma", "ba", "na", "la", "ga", "pa", "ta", "fa"]
+SYLL_LATIN_MAX = 4  # pencocokan huruf Latin paling banyak untuk berapa kandidat per item
+
+
+def latin_syllable_ok(checker, mp3: Path, item: dict, tmp: Path) -> tuple[bool, str]:
+    """Cek Whisper tambahan untuk suku kata nada 1 yang gagal cek biasa: initial_prompt berisi suku kata pinyin LAIN (bukan
+    target) sehingga Whisper menulis bunyi sebagai pinyin Latin; lolos hanya bila tulisannya persis suku kata target
+    (tanda nada diabaikan; 1x, atau 2-3x untuk file yang diulang 3x). Prompt tidak memuat target, jadi tidak bisa menyalin."""
+    syl_target = re.sub(r"[^a-zü]", "", toneless(item["pinyin"]))
+    notes = []
+    for k, base in enumerate((["pinyin:"], [])):
+        pool = [s for s in LATIN_PROMPT_SYLLABLES if s != syl_target]
+        prompt = " ".join(base + [s + "," for s in pool[:5]])[:-1] + "." if base else " ".join(pool[:8]) + "."
+        for repeat in (False, True):
+            f = mp3
+            if repeat:
+                f = tmp / "latin-repeat.wav"
+                ms.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-filter_complex",
+                        "[0:a]apad=pad_dur=0.6,asplit=3[a][b][c];[a][b][c]concat=n=3:v=0:a=1", str(f)])
+            got = checker.transcribe(f, item["hanzi"], 24 if repeat else 16, prompt)
+            notes.append(f"latin{k}{'x3' if repeat else ''}: {got}")
+            g = re.sub(r"[^a-zü]", "", toneless(unicodedata.normalize("NFKC", got)))
+            if g and (g == syl_target or (repeat and g in (syl_target * 2, syl_target * 3))):
+                return True, " | ".join(notes)
+    return False, " | ".join(notes)
+
+
+def check_syllable(checker, mp3: Path, item: dict, tmp: Path, allow_latin: bool) -> dict:
+    """check0b, lalu (bila bunyi belum terdengar benar dan allow_latin) pencocokan huruf Latin (latin_syllable_ok)."""
+    res = check0b(checker, mp3, item, tmp)
+    if res["sound"] or not allow_latin:
+        return res
+    ok, notes = latin_syllable_ok(checker, mp3, item, tmp)
+    res["transcript"] = f"{res['transcript']} || {notes}"
+    if ok:
+        want = res["toneTarget"]
+        res["sound"] = True
+        res["ok"] = want == 5 or res["toneDetected"] == want
+        res["check"] = "latin(prompt pinyin)+f0"
+        res["reason"] = None if res["ok"] else res["reason"]
+    return res
+
+
 def syll_target(syllable: str, final: str, tone: int) -> tuple[float, dict | None]:
     """Panjang bagian bersuara (detik): median rujukan ChineseFor.Us suku kata nada 1 (bunyi akhir tanpa awalan: rujukan
     akhiran), dibatasi 0,50-0,85; tanpa rujukan SYLL_DEFAULT_VOICED."""
@@ -1596,7 +1639,9 @@ def syll_bases(tts, it: dict, base_syllable: str) -> list[tuple[str, object]]:
               (f"fonem {ps}, speed 0.85", lambda w: tts().synth_ps(ps, 0.85, w)),
               (f"bingkai fonem '{ps}, {ps}, {ps}.' -> tengah", middle_ps),
               (f"fonem {ps}, speed 1.1", lambda w: tts().synth_ps(ps, 1.1, w)),
-              (f"fonem '{ps}.'", lambda w: tts().synth_ps(f"{ps}.", 1.0, w))]
+              (f"fonem '{ps}.'", lambda w: tts().synth_ps(f"{ps}.", 1.0, w)),
+              (f"fonem {ps}, speed 1.25", lambda w: tts().synth_ps(ps, 1.25, w)),
+              (f"fonem {ps}, speed 0.7", lambda w: tts().synth_ps(ps, 0.7, w))]
     return bases
 
 
@@ -1635,7 +1680,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
             f"LUFS {lufs:.1f}, satu suku kata {cand['single']} (puncak {mm.get('peaks')}), rentang F0 {mm.get('rangeSt')} st")
         if all(checks.values()) and n_whisper < SYLL_MAX_WHISPER and time.monotonic() - t0 < SYLL_ITEM_SEC:
             n_whisper += 1
-            res = check0b(checker, mp3, check_item, tmp)
+            res = check_syllable(checker, mp3, check_item, tmp, n_whisper <= SYLL_LATIN_MAX)
             cand["res"] = res
             cand["checks"] = {**checks, "whisper": bool(res["sound"])}
             log_res(aid, check_item, label, res)
@@ -1707,7 +1752,7 @@ def make_syllable(it, out, tmp, checker, tts, spk_ref, entry, log_res) -> dict |
         log(f"[syll] {aid}: tidak ada dasar yang bisa dibuat")
         return None
     if best["res"] is None:  # tidak ada yang lolos ukur: Whisper hanya untuk mencatat alasan pada yang terbaik
-        res = check0b(checker, best["mp3"], check_item, tmp)
+        res = check_syllable(checker, best["mp3"], check_item, tmp, True)
         best["res"] = res
         best["checks"] = {**best["checks"], "whisper": bool(res["sound"])}
         log_res(aid, check_item, best["label"], res)

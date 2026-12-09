@@ -3,7 +3,7 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 663,
+    "passed": 667,
     "total": 713,
     "syllables": {
       "total": 418,
@@ -62,13 +62,7 @@
       ]
     }
   },
-  "pending": [
-    "b2-ph-nimenhao",
-    "b2-ph-zaoshanghao",
-    "b2-tn-n-haoma",
-    "b2-sd-buyao",
-    "b2-sd-yinian"
-  ],
+  "pending": [],
   "items": [
     {
       "audioId": "py-r-j",
@@ -407,6 +401,19 @@
       "attempts": 32,
       "pitchNote": null,
       "file": "b2-py-r-zh.mp3"
+    },
+    {
+      "audioId": "b2-ph-zaoshanghao",
+      "hanzi": "早上好",
+      "pinyin": "zǎoshang hǎo",
+      "transcript": "早上好。",
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "reason": "cek B2 gagal: zaoRendah",
+      "attempts": 16,
+      "pitchNote": null,
+      "file": "b2-ph-zaoshanghao.mp3"
     },
     {
       "audioId": "py-s-o",

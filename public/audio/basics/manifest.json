@@ -1,8 +1,8 @@
 {
-  "version": 18,
+  "version": 19,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-09T05:10:14Z",
+  "generatedAt": "2026-12-09T05:17:29Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 663,
+    "passed": 667,
     "total": 713,
     "syllables": {
       "total": 418,
@@ -111,14 +111,8 @@
     },
     "notFixed": 0
   },
-  "complete": false,
-  "pending": [
-    "b2-ph-nimenhao",
-    "b2-ph-zaoshanghao",
-    "b2-tn-n-haoma",
-    "b2-sd-buyao",
-    "b2-sd-yinian"
-  ],
+  "complete": true,
+  "pending": [],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -21006,6 +21000,175 @@
         "candidates": 428
       }
     },
+    "b2-ph-nimenhao": {
+      "path": "b2-ph-nimenhao.mp3",
+      "durationSec": 0.95,
+      "transcript": "你们好。",
+      "ok": true,
+      "attempts": 16,
+      "check": "text",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / edit kata panjang x1.0",
+      "hanzi": "你们好",
+      "pinyin": "nǐmen hǎo",
+      "checkVersion": 4,
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "f0": null,
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "b2Check": 1,
+      "b2": {
+        "old": "ph-nimenhao",
+        "group": "install",
+        "status": "LOLOS",
+        "why": [],
+        "checks": {
+          "lufs": true,
+          "syllables": true,
+          "ringanPendek": true,
+          "hao3Utuh": true,
+          "whisper": true,
+          "han": true
+        },
+        "after": {
+          "total": 0.271,
+          "lufs": -16.2,
+          "syllables": [
+            {
+              "t": [
+                0.17,
+                0.32
+              ],
+              "voiced": 0.14,
+              "st": [
+                95.6,
+                95.3,
+                94.7,
+                94.2,
+                93.7,
+                93.6,
+                93.3,
+                93.1,
+                93.0,
+                92.9,
+                92.8
+              ],
+              "mean": 93.82,
+              "range": 2.59,
+              "span": 2.79,
+              "fall": 2.79,
+              "rise": 0.0,
+              "dropToEnd": 2.79,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 95.55,
+              "end": 92.77
+            },
+            {
+              "t": [
+                0.32,
+                0.45
+              ],
+              "voiced": 0.13,
+              "st": [
+                92.8,
+                92.8,
+                92.8,
+                92.7,
+                92.6,
+                92.6,
+                92.6,
+                92.5,
+                92.5,
+                92.4,
+                92.3
+              ],
+              "mean": 92.6,
+              "range": 0.44,
+              "span": 0.49,
+              "fall": 0.49,
+              "rise": 0.0,
+              "dropToEnd": 0.49,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 92.82,
+              "end": 92.33
+            },
+            {
+              "t": [
+                0.45,
+                0.77
+              ],
+              "voiced": 0.19,
+              "st": [
+                92.0,
+                92.0,
+                91.9,
+                91.9,
+                91.9,
+                91.9,
+                92.0,
+                92.5,
+                92.9,
+                93.7,
+                94.1
+              ],
+              "mean": 92.42,
+              "range": 1.98,
+              "span": 2.23,
+              "fall": 0.08,
+              "rise": 2.23,
+              "dropToEnd": 0.0,
+              "earlyRise": 0.0,
+              "endRise": 1.21,
+              "posMin": 0.5,
+              "posMax": 1.0,
+              "start": 91.99,
+              "end": 94.14
+            }
+          ]
+        },
+        "contour": null,
+        "info": {
+          "spansBefore": [
+            [
+              0.17,
+              0.33
+            ],
+            [
+              0.33,
+              0.5
+            ],
+            [
+              0.5,
+              0.83
+            ]
+          ],
+          "stretch": [
+            [
+              0.33,
+              0.5,
+              0.71
+            ]
+          ]
+        },
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / edit kata panjang x1.0",
+        "stage": "baru",
+        "before": {
+          "status": "LOLOS",
+          "why": [],
+          "total": 0.447,
+          "lufs": -16.1
+        },
+        "candidates": 16
+      }
+    },
     "b2-py-i-b": {
       "pitchSource": null,
       "path": "b2-py-i-b.mp3",
@@ -22722,6 +22885,557 @@
           "c_earlyRise": 3.18
         },
         "candidates": 18
+      }
+    },
+    "b2-ph-zaoshanghao": {
+      "path": "b2-ph-zaoshanghao.mp3",
+      "durationSec": 1.11,
+      "transcript": "早上好。",
+      "ok": false,
+      "attempts": 16,
+      "check": "text",
+      "variant": "stage B2: file ph-zaoshanghao / edit kata panjang x1.0",
+      "hanzi": "早上好",
+      "pinyin": "zǎoshang hǎo",
+      "checkVersion": 4,
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "f0": null,
+      "reason": "cek B2 gagal: zaoRendah",
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "b2Check": 1,
+      "b2": {
+        "old": "ph-zaoshanghao",
+        "group": "ronde6",
+        "status": "LOLOS",
+        "why": [],
+        "checks": {
+          "lufs": true,
+          "syllables": true,
+          "zaoRendah": false,
+          "whisper": true,
+          "han": true
+        },
+        "after": {
+          "total": 0.736,
+          "lufs": -16.2,
+          "syllables": [
+            {
+              "t": [
+                0.17,
+                0.24
+              ],
+              "voiced": 0.06,
+              "st": [
+                94.6,
+                94.4,
+                94.3,
+                94.0,
+                93.7,
+                93.6,
+                93.5,
+                93.3,
+                93.1,
+                93.0,
+                93.0
+              ],
+              "mean": 93.68,
+              "range": 1.49,
+              "span": 1.59,
+              "fall": 1.59,
+              "rise": 0.0,
+              "dropToEnd": 1.59,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 94.58,
+              "end": 92.99
+            },
+            {
+              "t": [
+                0.24,
+                0.57
+              ],
+              "voiced": 0.27,
+              "st": [
+                92.5,
+                92.7,
+                92.7,
+                92.7,
+                92.7,
+                92.7,
+                92.6,
+                92.4,
+                92.4,
+                92.3,
+                92.3
+              ],
+              "mean": 92.57,
+              "range": 0.39,
+              "span": 0.41,
+              "fall": 0.41,
+              "rise": 0.0,
+              "dropToEnd": 0.41,
+              "earlyRise": 0.2,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.2,
+              "start": 92.55,
+              "end": 92.33
+            },
+            {
+              "t": [
+                0.57,
+                0.94
+              ],
+              "voiced": 0.25,
+              "st": [
+                95.0,
+                92.4,
+                92.1,
+                92.0,
+                91.9,
+                91.9,
+                91.9,
+                92.1,
+                92.8,
+                93.4,
+                94.2
+              ],
+              "mean": 92.62,
+              "range": 2.7,
+              "span": 3.1,
+              "fall": 3.1,
+              "rise": 2.3,
+              "dropToEnd": 0.81,
+              "earlyRise": 0.0,
+              "endRise": 1.4,
+              "posMin": 0.6,
+              "posMax": 0.0,
+              "start": 95.0,
+              "end": 94.2
+            }
+          ]
+        },
+        "contour": null,
+        "info": {
+          "spansBefore": [
+            [
+              0.17,
+              0.26
+            ],
+            [
+              0.26,
+              0.87
+            ],
+            [
+              0.87,
+              1.24
+            ]
+          ],
+          "stretch": [
+            [
+              0.26,
+              0.87,
+              0.5
+            ]
+          ]
+        },
+        "base": "file ph-zaoshanghao / edit kata panjang x1.0",
+        "stage": "lama",
+        "before": {
+          "status": "LOLOS",
+          "why": [],
+          "total": 0.721,
+          "lufs": -16.2
+        },
+        "candidates": 16
+      }
+    },
+    "b2-tn-n-haoma": {
+      "path": "b2-tn-n-haoma.mp3",
+      "durationSec": 0.72,
+      "transcript": "好吗?",
+      "ok": true,
+      "attempts": 4,
+      "check": "text",
+      "variant": "stage B2: file tn-n-haoma / edit kata panjang x1.0",
+      "hanzi": "好吗",
+      "pinyin": "hǎoma",
+      "checkVersion": 4,
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "f0": null,
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "b2Check": 1,
+      "b2": {
+        "old": "tn-n-haoma",
+        "group": "ronde6",
+        "status": "LOLOS",
+        "why": [],
+        "checks": {
+          "lufs": true,
+          "syllables": true,
+          "maRingan": true,
+          "whisper": true,
+          "han": true
+        },
+        "after": {
+          "total": 0.377,
+          "lufs": -16.2,
+          "syllables": [
+            {
+              "t": [
+                0.17,
+                0.43
+              ],
+              "voiced": 0.15,
+              "st": [
+                93.6,
+                93.6,
+                93.4,
+                93.3,
+                93.2,
+                93.0,
+                92.9,
+                92.8,
+                92.7,
+                92.7,
+                92.6
+              ],
+              "mean": 93.08,
+              "range": 0.94,
+              "span": 0.97,
+              "fall": 0.97,
+              "rise": 0.0,
+              "dropToEnd": 0.97,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 93.62,
+              "end": 92.65
+            },
+            {
+              "t": [
+                0.43,
+                0.55
+              ],
+              "voiced": 0.12,
+              "st": [
+                92.8,
+                92.8,
+                92.7,
+                92.7,
+                92.6,
+                92.6,
+                92.5,
+                92.5,
+                92.4,
+                92.4,
+                92.4
+              ],
+              "mean": 92.58,
+              "range": 0.41,
+              "span": 0.43,
+              "fall": 0.43,
+              "rise": 0.0,
+              "dropToEnd": 0.43,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 92.81,
+              "end": 92.38
+            }
+          ]
+        },
+        "contour": null,
+        "info": {
+          "spansBefore": [
+            [
+              0.17,
+              0.43
+            ],
+            [
+              0.43,
+              0.63
+            ]
+          ],
+          "stretch": [
+            [
+              0.43,
+              0.63,
+              0.6
+            ]
+          ]
+        },
+        "base": "file tn-n-haoma / edit kata panjang x1.0",
+        "stage": "lama",
+        "before": {
+          "status": "LOLOS",
+          "why": [],
+          "total": 0.456,
+          "lufs": -16.1
+        },
+        "candidates": 4
+      }
+    },
+    "b2-sd-buyao": {
+      "path": "b2-sd-buyao.mp3",
+      "durationSec": 0.74,
+      "transcript": "不要。",
+      "ok": true,
+      "attempts": 8,
+      "check": "text",
+      "variant": "stage B2: baru plain (plain, speed 1.0) / edit kata panjang x1.0",
+      "hanzi": "不要",
+      "pinyin": "bú yào",
+      "checkVersion": 4,
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "f0": null,
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "b2Check": 1,
+      "b2": {
+        "old": "sd-buyao",
+        "group": "ronde6",
+        "status": "LOLOS",
+        "why": [],
+        "checks": {
+          "lufs": true,
+          "syllables": true,
+          "buNaik": true,
+          "yaoTurun": true,
+          "whisper": true,
+          "han": true
+        },
+        "after": {
+          "total": 0.326,
+          "lufs": -16.0,
+          "syllables": [
+            {
+              "t": [
+                0.17,
+                0.35
+              ],
+              "voiced": 0.15,
+              "st": [
+                94.3,
+                94.4,
+                94.6,
+                95.0,
+                95.7,
+                96.5,
+                97.3,
+                98.0,
+                98.6,
+                98.9,
+                99.1
+              ],
+              "mean": 96.58,
+              "range": 4.66,
+              "span": 4.83,
+              "fall": 0.0,
+              "rise": 4.83,
+              "dropToEnd": 0.0,
+              "earlyRise": 0.64,
+              "endRise": 0.55,
+              "posMin": 0.0,
+              "posMax": 1.0,
+              "start": 94.32,
+              "end": 99.15
+            },
+            {
+              "t": [
+                0.35,
+                0.57
+              ],
+              "voiced": 0.18,
+              "st": [
+                99.2,
+                98.8,
+                98.3,
+                97.8,
+                97.3,
+                96.8,
+                96.3,
+                95.8,
+                95.3,
+                94.6,
+                93.6
+              ],
+              "mean": 96.73,
+              "range": 4.88,
+              "span": 5.55,
+              "fall": 5.55,
+              "rise": 0.0,
+              "dropToEnd": 5.55,
+              "earlyRise": 0.0,
+              "endRise": 0.0,
+              "posMin": 1.0,
+              "posMax": 0.0,
+              "start": 99.19,
+              "end": 93.64
+            }
+          ]
+        },
+        "contour": null,
+        "info": {
+          "spansBefore": [
+            [
+              0.17,
+              0.34
+            ],
+            [
+              0.34,
+              0.56
+            ]
+          ]
+        },
+        "base": "baru plain (plain, speed 1.0) / edit kata panjang x1.0",
+        "stage": "baru",
+        "before": {
+          "status": "LOLOS",
+          "why": [],
+          "total": 0.328,
+          "lufs": -16.1
+        },
+        "candidates": 8
+      }
+    },
+    "b2-sd-yinian": {
+      "path": "b2-sd-yinian.mp3",
+      "durationSec": 0.85,
+      "transcript": "一年。",
+      "ok": true,
+      "attempts": 2,
+      "check": "text",
+      "variant": "stage B2: file sd-yinian / edit kata panjang x1.0",
+      "hanzi": "一年",
+      "pinyin": "yì nián",
+      "checkVersion": 4,
+      "sound": null,
+      "toneTarget": null,
+      "toneDetected": null,
+      "f0": null,
+      "reason": null,
+      "pitchSource": null,
+      "shapeVersion": 1,
+      "b2Check": 1,
+      "b2": {
+        "old": "sd-yinian",
+        "group": "ronde6",
+        "status": "LOLOS",
+        "why": [],
+        "checks": {
+          "lufs": true,
+          "syllables": true,
+          "nianNaik": true,
+          "whisper": true,
+          "han": true
+        },
+        "after": {
+          "total": 0.503,
+          "lufs": -16.0,
+          "syllables": [
+            {
+              "t": [
+                0.17,
+                0.44
+              ],
+              "voiced": 0.25,
+              "st": [
+                100.7,
+                100.5,
+                100.0,
+                99.0,
+                97.7,
+                96.3,
+                94.6,
+                93.5,
+                92.8,
+                93.0,
+                94.2
+              ],
+              "mean": 96.51,
+              "range": 7.66,
+              "span": 7.87,
+              "fall": 7.87,
+              "rise": 1.36,
+              "dropToEnd": 6.5,
+              "earlyRise": 0.0,
+              "endRise": 1.36,
+              "posMin": 0.8,
+              "posMax": 0.0,
+              "start": 100.68,
+              "end": 94.17
+            },
+            {
+              "t": [
+                0.44,
+                0.68
+              ],
+              "voiced": 0.24,
+              "st": [
+                94.3,
+                94.3,
+                94.4,
+                94.5,
+                94.9,
+                95.7,
+                96.8,
+                97.7,
+                98.4,
+                98.9,
+                99.1
+              ],
+              "mean": 96.26,
+              "range": 4.65,
+              "span": 4.77,
+              "fall": 0.0,
+              "rise": 4.77,
+              "dropToEnd": 0.0,
+              "earlyRise": 0.16,
+              "endRise": 0.67,
+              "posMin": 0.0,
+              "posMax": 1.0,
+              "start": 94.32,
+              "end": 99.1
+            }
+          ]
+        },
+        "contour": null,
+        "info": {
+          "spansBefore": [
+            [
+              0.17,
+              0.44
+            ],
+            [
+              0.44,
+              0.68
+            ]
+          ]
+        },
+        "base": "file sd-yinian / edit kata panjang x1.0",
+        "stage": "lama",
+        "before": {
+          "status": "LOLOS",
+          "why": [],
+          "total": 0.446,
+          "lufs": -16.0
+        },
+        "candidates": 2
       }
     },
     "b2-py-f-ve": {

@@ -2,7 +2,7 @@
   "version": 16,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-09T03:38:04Z",
+  "generatedAt": "2026-12-09T03:45:13Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,8 +21,8 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 643,
-    "total": 680,
+    "passed": 648,
+    "total": 674,
     "syllables": {
       "total": 418,
       "passed": 399,
@@ -107,7 +107,7 @@
     },
     "counts": {
       "audio-cmn": 19,
-      "standard": 366
+      "standard": 365
     },
     "notFixed": 0
   },
@@ -1980,15 +1980,15 @@
         "bytesBefore": 6188
       }
     },
-    "py-r-z": {
-      "pitchSource": "standard",
-      "path": "py-r-z.mp3",
-      "durationSec": 1.11,
-      "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
+    "py-r3-z": {
+      "pitchSource": null,
+      "path": "py-r3-z.mp3",
+      "durationSec": 1.07,
+      "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
       "ok": false,
-      "attempts": 38,
+      "attempts": 864,
       "check": "none",
-      "variant": "fonem ㄗㄭ1, speed 0.85 + metode A (nada 1 didatarkan) + desis tengah vokal dimampatkan",
+      "variant": "ronde 4 (ChineseFor.Us): file lama py-i-z (资), bersuara x1.0, derau x1.0, nada keep1.0",
       "hanzi": "资",
       "pinyin": "zī",
       "checkVersion": 4,
@@ -1996,41 +1996,129 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.62,
-        "e": 4.63,
-        "mn": 4.62,
-        "mx": 4.64,
-        "pmn": 0.33,
-        "mean": 4.62,
-        "frames": 76
+        "s": 4.99,
+        "e": 4.96,
+        "mn": 4.91,
+        "mx": 5.0,
+        "pmn": 0.69,
+        "mean": 4.95,
+        "frames": 62
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek 0b gagal: whisper",
-      "shapeVersion": 5,
-      "reading": {
-        "initial": "z",
-        "targetSec": 0.76,
-        "voicedSec": 0.757,
-        "baseVoicedSec": 0.451,
-        "stretch": 2.268,
-        "protectSec": 0.03,
-        "squeezedSec": 0.08,
-        "dipFillDb": 7.2,
-        "vot": 0.0078,
-        "baseVot": 0.0016,
-        "prevoiced": false,
-        "voicedRuns": 1,
-        "peaks": 1,
-        "f0Hz": 298.1,
-        "rangeSt": 0.11,
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
+      "shapeVersion": 1,
+      "r3Check": 3,
+      "round3": {
+        "kind": "letter",
+        "base": "file lama py-i-z (资)",
         "checks": {
-          "whisper": false,
-          "tone1": true,
-          "duration": true,
           "single": true,
           "noClick": true,
-          "vot": true
-        }
-      }
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "fric": true,
+          "noPrevoice": true,
+          "whisper": false,
+          "tone": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 3.734,
+            "voicedBefore": 0.199,
+            "dipFillDb": 0.5,
+            "consonantSec": 0.0465,
+            "squeezedSec": 0
+          },
+          "noiseBefore": 0.049,
+          "noiseTarget": 0.096
+        },
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": null,
+          "real": false,
+          "noRef": false,
+          "durPct": 3.0
+        },
+        "lufs": -16.0,
+        "targets": {
+          "voiced": 0.62,
+          "noise": 0.0955,
+          "tone": 1
+        },
+        "ref": {
+          "n": 2,
+          "dur": 0.69,
+          "voiced": 0.62,
+          "vot": 0.0955,
+          "range_st": 0.5132499999999998,
+          "videos": [
+            "3dc24305",
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.62,
+          "voicedStart": 0.2702,
+          "voicedEnd": 0.8902,
+          "soundStart": 0.178,
+          "burst": 0.179,
+          "vot": 0.0912,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 306.0,
+          "rangeSt": 0.21,
+          "fileSec": 1.066,
+          "total": 0.711,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          99.16,
+          99.29,
+          99.16,
+          99.12,
+          99.13,
+          99.12,
+          99.11,
+          99.09,
+          99.08,
+          99.04,
+          99.03,
+          99.03,
+          99.04,
+          99.0,
+          98.99,
+          99.02,
+          99.08,
+          99.08,
+          99.09,
+          99.13,
+          99.26
+        ],
+        "before": {
+          "voicedSec": 0.22,
+          "voicedStart": 0.3123,
+          "voicedEnd": 0.5323,
+          "soundStart": 0.178,
+          "burst": 0.183,
+          "vot": 0.1293,
+          "prevoiced": false,
+          "voicedRuns": 2,
+          "peaks": 2,
+          "f0Hz": 306.2,
+          "rangeSt": 0.2,
+          "fileSec": 0.707,
+          "total": 0.354,
+          "single": false,
+          "click": false
+        },
+        "candidates": 864
+      },
+      "ownerApproved": "2026-12-09"
     },
     "py-i-c": {
       "pitchSource": null,
@@ -2089,15 +2177,15 @@
         "bytesBefore": 5804
       }
     },
-    "py-r-c": {
+    "py-r3-c": {
       "pitchSource": null,
-      "path": "py-r-c.mp3",
-      "durationSec": 0.94,
+      "path": "py-r3-c.mp3",
+      "durationSec": 1.18,
       "transcript": "词。",
       "ok": true,
-      "attempts": 7,
+      "attempts": 30,
       "check": "sound+f0",
-      "variant": "bingkai fonem 'ㄘㄭ1, ㄘㄭ1, ㄘㄭ1.' -> tengah",
+      "variant": "ronde 4 (ChineseFor.Us): file py-r-c, bersuara x1.0, derau x0.85, nada keep1.0",
       "hanzi": "雌",
       "pinyin": "cī",
       "checkVersion": 4,
@@ -2106,38 +2194,128 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.08,
-        "e": 4.21,
-        "mn": 3.15,
-        "mx": 4.42,
-        "pmn": 0.76,
-        "mean": 3.95,
-        "frames": 50
+        "e": 3.87,
+        "mn": 3.12,
+        "mx": 4.36,
+        "pmn": 0.8,
+        "mean": 3.94,
+        "frames": 64
       },
       "reason": null,
-      "shapeVersion": 3,
-      "reading": {
-        "initial": "c",
-        "targetSec": 0.5,
-        "voicedSec": 0.502,
-        "baseVoicedSec": 0.19,
-        "stretch": 3.138,
-        "protectSec": 0.03,
-        "dipFillDb": 1.7,
-        "vot": 0.0897,
-        "baseVot": 0.091,
-        "prevoiced": false,
-        "voicedRuns": 1,
-        "peaks": 1,
-        "f0Hz": 286.2,
-        "rangeSt": 1.56,
+      "shapeVersion": 1,
+      "r3Check": 2,
+      "round3": {
+        "kind": "letter",
+        "base": "file py-r-c",
         "checks": {
-          "whisper": true,
-          "tone1": true,
-          "duration": true,
           "single": true,
           "noClick": true,
-          "vot": true
-        }
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "whisper": true,
+          "tone": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 1.291,
+            "voicedBefore": 0.502,
+            "dipFillDb": 2.8,
+            "consonantSec": 0.0897,
+            "squeezedSec": 0
+          },
+          "noiseBefore": 0.093,
+          "noiseTarget": 0.204
+        },
+        "diff": {
+          "dur": false,
+          "vot": false,
+          "dir": null,
+          "real": false,
+          "noRef": false,
+          "durPct": -3.8,
+          "votRange": [
+            0.168,
+            0.313
+          ]
+        },
+        "lufs": -16.1,
+        "targets": {
+          "voiced": 0.635,
+          "noise": 0.2405,
+          "tone": 1
+        },
+        "ref": {
+          "n": 2,
+          "dur": 0.865,
+          "voiced": 0.635,
+          "vot": 0.2405,
+          "range_st": 0.33674999999999955,
+          "videos": [
+            "3dc24305",
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.631,
+          "voicedStart": 0.3771,
+          "voicedEnd": 1.0081,
+          "soundStart": 0.175,
+          "burst": 0.178,
+          "vot": 0.1991,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 286.3,
+          "rangeSt": 1.73,
+          "fileSec": 1.182,
+          "total": 0.832,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          98.77,
+          98.52,
+          98.03,
+          97.95,
+          97.93,
+          97.95,
+          97.84,
+          97.85,
+          97.9,
+          97.93,
+          97.99,
+          98.06,
+          97.9,
+          97.64,
+          97.04,
+          96.59,
+          97.12,
+          98.13,
+          98.39,
+          98.14,
+          97.66
+        ],
+        "before": {
+          "voicedSec": 0.502,
+          "voicedStart": 0.2677,
+          "voicedEnd": 0.7697,
+          "soundStart": 0.177,
+          "burst": 0.178,
+          "vot": 0.0897,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 286.2,
+          "rangeSt": 1.73,
+          "fileSec": 0.943,
+          "total": 0.592,
+          "single": true,
+          "click": false
+        },
+        "candidates": 30
       }
     },
     "py-i-s": {
@@ -2629,31 +2807,140 @@
         "bytesBefore": 6188
       }
     },
-    "py-f-i": {
+    "py-r3-f-i": {
       "pitchSource": null,
-      "path": "py-f-i.mp3",
-      "durationSec": 0.73,
-      "transcript": "一。",
+      "path": "py-r3-f-i.mp3",
+      "durationSec": 1.18,
+      "transcript": "音乐。 | x3: 音乐。 || prompt 0b: 音乐。 | x3: 一一一一",
       "ok": true,
-      "attempts": 1,
-      "check": "exact",
-      "variant": "text + 。, speed 0.9",
+      "attempts": 6,
+      "check": "exact(x3)(prompt 0b)",
+      "variant": "ronde 4 (ChineseFor.Us): file py-f-i, bersuara x1.0, derau x1.0, nada flat1.0",
       "hanzi": "衣",
       "pinyin": "yī",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 0,
+      "toneDetected": 1,
       "f0": {
-        "s": 3.1,
-        "e": 2.03,
-        "mn": 1.35,
-        "mx": 4.44,
-        "pmn": 0.96,
-        "mean": 3.38,
-        "frames": 35
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.64,
+        "pmn": 0.0,
+        "mean": 4.62,
+        "frames": 80
       },
-      "reason": null
+      "reason": null,
+      "shapeVersion": 1,
+      "r3Check": 1,
+      "round3": {
+        "kind": "final",
+        "base": "file py-f-i",
+        "checks": {
+          "single": true,
+          "noClick": true,
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "whisper": true,
+          "tone1": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 2.435,
+            "voicedBefore": 0.355,
+            "dipFillDb": 2.8,
+            "consonantSec": 0.0215,
+            "squeezedSec": 0
+          }
+        },
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": null,
+          "real": false,
+          "noRef": false,
+          "durPct": -4.0
+        },
+        "lufs": -16.1,
+        "targets": {
+          "voiced": 0.8,
+          "noise": null,
+          "tone": 1
+        },
+        "ref": {
+          "n": 7,
+          "dur": 0.86,
+          "voiced": 0.8,
+          "vot": 0.012,
+          "range_st": 0.3884999999999981,
+          "videos": [
+            "82df46eb",
+            "91a2a0b1"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.801,
+          "voicedStart": 0.2031,
+          "voicedEnd": 1.0041,
+          "soundStart": 0.174,
+          "burst": 0.18,
+          "vot": 0.0231,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 298.0,
+          "rangeSt": 0.08,
+          "fileSec": 1.18,
+          "total": 0.826,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          98.9,
+          98.63,
+          98.65,
+          98.63,
+          98.66,
+          98.64,
+          98.61,
+          98.59,
+          98.6,
+          98.63,
+          98.64,
+          98.64,
+          98.63,
+          98.64,
+          98.64,
+          98.6,
+          98.58,
+          98.62,
+          98.64,
+          98.63,
+          98.7
+        ],
+        "before": {
+          "voicedSec": 0.355,
+          "voicedStart": 0.2005,
+          "voicedEnd": 0.5556,
+          "soundStart": 0.172,
+          "burst": 0.179,
+          "vot": 0.0215,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 260.6,
+          "rangeSt": 4.31,
+          "fileSec": 0.725,
+          "total": 0.38,
+          "single": true,
+          "click": false
+        },
+        "candidates": 6
+      }
     },
     "py-f-u": {
       "pitchSource": null,
@@ -3487,31 +3774,156 @@
         "bytesBefore": 6188
       }
     },
-    "py-f-vn": {
+    "py-r3-f-vn": {
       "pitchSource": null,
-      "path": "py-f-vn.mp3",
-      "durationSec": 0.77,
-      "transcript": "云。",
-      "ok": true,
-      "attempts": 1,
-      "check": "exact",
-      "variant": "plain, speed 1.0",
+      "path": "py-r3-f-vn.mp3",
+      "durationSec": 1.13,
+      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
+      "ok": false,
+      "attempts": 30,
+      "check": "none",
+      "variant": "ronde 4 (ChineseFor.Us): file py-f-vn, bersuara x1.0, derau x1.15, nada teach0.8",
       "hanzi": "云",
       "pinyin": "yún",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 2,
-      "toneDetected": 0,
+      "toneDetected": 2,
       "f0": {
-        "s": 2.83,
-        "e": 2.38,
-        "mn": 2.12,
-        "mx": 3.04,
-        "pmn": 0.65,
-        "mean": 2.58,
-        "frames": 29
+        "s": 1.86,
+        "e": 7.22,
+        "mn": 1.48,
+        "mx": 7.23,
+        "pmn": 0.0,
+        "mean": 5.34,
+        "frames": 64
       },
-      "reason": null
+      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
+      "shapeVersion": 1,
+      "r3Check": 3,
+      "round3": {
+        "kind": "final",
+        "base": "file py-f-vn",
+        "checks": {
+          "single": true,
+          "noClick": true,
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "whisper": false,
+          "tone": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 2.355,
+            "voicedBefore": 0.302,
+            "dipFillDb": 1.0,
+            "consonantSec": 0.001,
+            "squeezedSec": 0
+          },
+          "contour": {
+            "stretch": 1.0,
+            "contourOn": 0.185,
+            "contourOff": 0.6,
+            "targetSt": [
+              -1.76,
+              -1.93,
+              -2.06,
+              -1.93,
+              -1.28,
+              0.12,
+              2.14,
+              3.9,
+              5.6
+            ]
+          }
+        },
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": null,
+          "real": false,
+          "noRef": false,
+          "durPct": -3.4
+        },
+        "lufs": -16.1,
+        "targets": {
+          "voiced": 0.6501333333333333,
+          "noise": null,
+          "tone": 2
+        },
+        "ref": {
+          "n": 1,
+          "dur": 0.6854666666666667,
+          "voiced": 0.6501333333333333,
+          "vot": 0.151,
+          "range_st": 0.5639999999999993,
+          "videos": [
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.645,
+          "voicedStart": 0.1948,
+          "voicedEnd": 0.8398,
+          "soundStart": 0.178,
+          "burst": 0.179,
+          "vot": 0.0158,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 323.1,
+          "rangeSt": 7.66,
+          "fileSec": 1.128,
+          "total": 0.662,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          94.28,
+          94.58,
+          94.48,
+          94.42,
+          94.47,
+          94.83,
+          95.35,
+          96.3,
+          97.55,
+          98.88,
+          99.99,
+          101.14,
+          102.03,
+          102.06,
+          102.12,
+          102.07,
+          102.08,
+          102.08,
+          102.08,
+          102.07,
+          102.13
+        ],
+        "before": {
+          "voicedSec": 0.302,
+          "voicedStart": 0.18,
+          "voicedEnd": 0.482,
+          "soundStart": 0.168,
+          "burst": 0.179,
+          "vot": 0.001,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 256.0,
+          "rangeSt": 1.96,
+          "fileSec": 0.77,
+          "total": 0.313,
+          "single": true,
+          "click": false
+        },
+        "candidates": 30
+      },
+      "ownerApproved": "2026-12-09"
     },
     "py-f-van": {
       "pitchSource": "standard",
@@ -3802,31 +4214,141 @@
       },
       "reason": null
     },
-    "py-f-ong": {
+    "py-r3-f-ong": {
       "pitchSource": null,
-      "path": "py-f-ong.mp3",
-      "durationSec": 0.69,
-      "transcript": "中",
+      "path": "py-r3-f-ong.mp3",
+      "durationSec": 1.55,
+      "transcript": "中。",
       "ok": true,
-      "attempts": 1,
+      "attempts": 6,
       "check": "exact",
-      "variant": "plain, speed 1.0",
+      "variant": "ronde 4 (ChineseFor.Us): file py-f-ong, bersuara x1.06, derau x1.15, nada flat1.0",
       "hanzi": "中",
       "pinyin": "zhōng",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 2,
+      "toneDetected": 1,
       "f0": {
-        "s": 2.12,
-        "e": 3.37,
-        "mn": 1.78,
-        "mx": 3.6,
-        "pmn": 0.18,
-        "mean": 2.54,
-        "frames": 26
+        "s": 4.62,
+        "e": 4.62,
+        "mn": 4.61,
+        "mx": 4.63,
+        "pmn": 0.55,
+        "mean": 4.62,
+        "frames": 109
       },
-      "reason": null
+      "reason": null,
+      "shapeVersion": 1,
+      "r3Check": 1,
+      "round3": {
+        "kind": "final",
+        "base": "file py-f-ong",
+        "checks": {
+          "single": true,
+          "noClick": true,
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
+          "whisper": true,
+          "tone1": true
+        },
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 4.89,
+            "voicedBefore": 0.258,
+            "dipFillDb": 4.5,
+            "consonantSec": 0.0957,
+            "squeezedSec": 0
+          }
+        },
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": null,
+          "real": false,
+          "noRef": false,
+          "durPct": 9.1
+        },
+        "lufs": -16.1,
+        "targets": {
+          "voiced": 1.025,
+          "noise": null,
+          "tone": 1
+        },
+        "ref": {
+          "n": 4,
+          "dur": 1.085,
+          "voiced": 1.025,
+          "vot": 0.0455,
+          "range_st": 0.4917499999999988,
+          "videos": [
+            "31825704",
+            "6f02b243",
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 1.086,
+          "voicedStart": 0.2763,
+          "voicedEnd": 1.3623,
+          "soundStart": 0.165,
+          "burst": 0.18,
+          "vot": 0.0963,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 298.1,
+          "rangeSt": 0.07,
+          "fileSec": 1.547,
+          "total": 1.184,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          98.96,
+          98.62,
+          98.62,
+          98.61,
+          98.63,
+          98.65,
+          98.63,
+          98.66,
+          98.65,
+          98.62,
+          98.62,
+          98.63,
+          98.61,
+          98.62,
+          98.63,
+          98.65,
+          98.64,
+          98.64,
+          98.61,
+          98.63,
+          98.71
+        ],
+        "before": {
+          "voicedSec": 0.258,
+          "voicedStart": 0.2657,
+          "voicedEnd": 0.5237,
+          "soundStart": 0.167,
+          "burst": 0.17,
+          "vot": 0.0957,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 257.6,
+          "rangeSt": 3.47,
+          "fileSec": 0.691,
+          "total": 0.355,
+          "single": true,
+          "click": false
+        },
+        "candidates": 6
+      }
     },
     "py-f-ua": {
       "pitchSource": "standard",
@@ -5785,15 +6307,15 @@
         "bytesBefore": 5996
       }
     },
-    "tn3-ba2": {
-      "pitchSource": "teach2",
-      "path": "tn3-ba2.mp3",
-      "durationSec": 0.69,
+    "tn4-ba2": {
+      "pitchSource": null,
+      "path": "tn4-ba2.mp3",
+      "durationSec": 0.98,
       "transcript": "吧。",
       "ok": true,
-      "attempts": 28,
+      "attempts": 9,
       "check": "sound+f0",
-      "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+      "variant": "ronde 4 (ChineseFor.Us): file tn3-ba2, bersuara x1.0, derau x1.0, nada teach0.8",
       "hanzi": "拔",
       "pinyin": "bá",
       "checkVersion": 4,
@@ -5801,249 +6323,138 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 1.07,
-        "e": 4.88,
-        "mn": 1.07,
-        "mx": 5.36,
+        "s": 1.55,
+        "e": 7.23,
+        "mn": 1.46,
+        "mx": 7.23,
         "pmn": 0.0,
-        "mean": 2.4,
-        "frames": 25
+        "mean": 4.63,
+        "frames": 45
       },
       "reason": null,
-      "shapeVersion": 2,
-      "round2": {
-        "base": "teks + 。, speed 0.85",
-        "strength": 1.0,
-        "flat": null,
+      "shapeVersion": 1,
+      "r3Check": 1,
+      "round3": {
+        "kind": "tone",
+        "base": "file tn3-ba2",
         "checks": {
           "single": true,
           "noClick": true,
-          "hnr": true,
-          "jitter": true,
-          "smooth": true,
-          "offglide": true,
-          "noPrevoice": true,
-          "shape": true,
-          "duration": true,
-          "vowel": true,
+          "range": true,
+          "lufs": true,
+          "voiced": true,
+          "refMatch": true,
           "whisper": true
         },
-        "why": "naik 9.6 st (>= 8), turun awal 0.21 st (<= 1,5)",
-        "clean": {
-          "before": {
-            "soundStart": 0.17,
-            "voiceOn": 0.185,
-            "burst": 0.3,
-            "vowelOn": 0.325,
-            "voiceOff": 0.605,
-            "vowelEnd": 0.54,
-            "murmurSec": 0.0,
-            "prevoiceMs": 120,
-            "fricSec": 0.0,
-            "offglideBark": 1.3
+        "info": {
+          "vowel": {
+            "protectSec": 0.03,
+            "factor": 1.51,
+            "voicedBefore": 0.333,
+            "dipFillDb": 1.6,
+            "consonantSec": 0.0019,
+            "squeezedSec": 0
           },
-          "cutStart": 0.297,
-          "cutEnd": 0.56,
-          "trimmedHeadSec": 0.127,
-          "trimmedTailSec": 0.045
-        },
-        "after": {
-          "syllables": 1,
-          "voicedRuns": 1,
-          "single": true,
-          "fileSec": 0.686,
-          "voicedSec": 0.333,
-          "vot": 0.0019,
-          "prevoiced": false,
-          "prevoiceMs": 0.0,
-          "click": false,
           "contour": {
-            "ok": true,
-            "start": 0.203,
-            "end": 0.513,
-            "voicedSec": 0.32,
-            "medianHz": 251.1,
-            "points": [
-              -1.4,
-              -1.63,
-              -1.78,
-              -1.65,
-              -1.06,
-              -0.0,
-              1.87,
-              3.94,
-              5.79,
-              7.68,
-              7.79
-            ],
-            "span": 9.64,
-            "maxJump": 0.75,
-            "jumps1": 0,
-            "rough": 0.113,
-            "breaks": 0
-          },
-          "quality": {
-            "jitter": 1.2,
-            "shimmer": 2.63,
-            "hnr": 16.16
-          },
-          "formants": {
-            "p25": [
-              832,
-              1538
-            ],
-            "p50": [
-              685,
-              1419
-            ],
-            "p80": [
-              818,
-              1665
+            "stretch": 1.0,
+            "contourOn": 0.215,
+            "contourOff": 0.56,
+            "targetSt": [
+              -1.76,
+              -1.93,
+              -2.06,
+              -1.93,
+              -1.28,
+              0.12,
+              2.14,
+              3.9,
+              5.6
             ]
-          },
-          "seg": {
-            "soundStart": 0.17,
-            "voiceOn": 0.195,
-            "burst": 0.18,
-            "vowelOn": 0.205,
-            "voiceOff": 0.515,
-            "vowelEnd": 0.51,
-            "murmurSec": 0.0,
-            "prevoiceMs": 0,
-            "fricSec": 0.0,
-            "offglideBark": 0.68
-          },
-          "cmnBark": 0.62
-        },
-        "baseMeasure": {
-          "syllables": 2,
-          "voicedRuns": 2,
-          "single": false,
-          "fileSec": 0.776,
-          "voicedSec": 0.312,
-          "vot": 0.1202,
-          "prevoiced": false,
-          "prevoiceMs": 0.0,
-          "click": false,
-          "contour": {
-            "ok": true,
-            "start": 0.193,
-            "end": 0.603,
-            "voicedSec": 0.42,
-            "medianHz": 255.0,
-            "points": [
-              -0.82,
-              -0.1,
-              -0.39,
-              1.72,
-              1.38,
-              -0.15,
-              -0.85,
-              -0.12,
-              0.39,
-              0.34,
-              1.53
-            ],
-            "span": 3.95,
-            "maxJump": 0.89,
-            "jumps1": 0,
-            "rough": 0.613,
-            "breaks": 1
-          },
-          "quality": {
-            "jitter": 1.27,
-            "shimmer": 5.63,
-            "hnr": 14.68
-          },
-          "formants": {
-            "p25": [
-              283,
-              1017
-            ],
-            "p50": [
-              819,
-              1231
-            ],
-            "p80": [
-              756,
-              1600
-            ]
-          },
-          "seg": {
-            "soundStart": 0.17,
-            "voiceOn": 0.185,
-            "burst": 0.3,
-            "vowelOn": 0.325,
-            "voiceOff": 0.605,
-            "vowelEnd": 0.54,
-            "murmurSec": 0.0,
-            "prevoiceMs": 120,
-            "fricSec": 0.0,
-            "offglideBark": 1.3
-          },
-          "cmnBark": 1.59
-        },
-        "cmn": {
-          "key": "ba2",
-          "measure": {
-            "syllables": 1,
-            "voicedRuns": 1,
-            "single": true,
-            "fileSec": 0.936,
-            "voicedSec": 0.286,
-            "vot": 0.009,
-            "prevoiced": false,
-            "prevoiceMs": 122.0,
-            "click": false,
-            "contour": {
-              "ok": true,
-              "start": 0.303,
-              "end": 0.583,
-              "voicedSec": 0.29,
-              "medianHz": 224.7,
-              "points": [
-                0.72,
-                -1.38,
-                -1.65,
-                -1.4,
-                -0.97,
-                -0.25,
-                0.63,
-                1.96,
-                3.54,
-                5.51,
-                7.27
-              ],
-              "span": 8.95,
-              "maxJump": 1.2,
-              "jumps1": 1,
-              "rough": 0.233,
-              "breaks": 0
-            },
-            "quality": {
-              "jitter": 0.9,
-              "shimmer": 5.62,
-              "hnr": 13.39
-            },
-            "formants": {
-              "p25": [
-                815,
-                1440
-              ],
-              "p50": [
-                733,
-                1528
-              ],
-              "p80": [
-                700,
-                1610
-              ]
-            }
           }
         },
-        "candidates": 28
-      },
-      "ownerApproved": "2026-12-02"
+        "diff": {
+          "dur": false,
+          "vot": null,
+          "dir": false,
+          "real": false,
+          "noRef": false,
+          "durPct": -8.7
+        },
+        "lufs": -16.0,
+        "targets": {
+          "voiced": 0.48,
+          "noise": null,
+          "tone": 2
+        },
+        "ref": {
+          "n": 3,
+          "dur": 0.53,
+          "voiced": 0.48,
+          "vot": 0.097,
+          "range_st": 5.9155,
+          "videos": [
+            "82df46eb"
+          ]
+        },
+        "after": {
+          "voicedSec": 0.48,
+          "voicedStart": 0.182,
+          "voicedEnd": 0.662,
+          "soundStart": 0.178,
+          "burst": 0.179,
+          "vot": 0.003,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 286.0,
+          "rangeSt": 7.68,
+          "fileSec": 0.98,
+          "total": 0.484,
+          "single": true,
+          "click": false
+        },
+        "contourSt": [
+          94.71,
+          94.62,
+          94.53,
+          94.46,
+          94.43,
+          94.5,
+          94.78,
+          95.17,
+          95.77,
+          96.7,
+          97.94,
+          99.07,
+          100.02,
+          100.96,
+          101.86,
+          102.06,
+          102.14,
+          102.09,
+          102.07,
+          102.05,
+          102.11
+        ],
+        "before": {
+          "voicedSec": 0.333,
+          "voicedStart": 0.1809,
+          "voicedEnd": 0.514,
+          "soundStart": 0.178,
+          "burst": 0.179,
+          "vot": 0.0019,
+          "prevoiced": false,
+          "voicedRuns": 1,
+          "peaks": 1,
+          "f0Hz": 252.1,
+          "rangeSt": 9.58,
+          "fileSec": 0.686,
+          "total": 0.336,
+          "single": true,
+          "click": false
+        },
+        "candidates": 9
+      }
     },
     "tn-ba3": {
       "pitchSource": null,
@@ -13685,147 +14096,6 @@
         "candidates": 24
       }
     },
-    "py-r3-c": {
-      "pitchSource": null,
-      "path": "py-r3-c.mp3",
-      "durationSec": 1.18,
-      "transcript": "词。",
-      "ok": true,
-      "attempts": 30,
-      "check": "sound+f0",
-      "variant": "ronde 4 (ChineseFor.Us): file py-r-c, bersuara x1.0, derau x0.85, nada keep1.0",
-      "hanzi": "雌",
-      "pinyin": "cī",
-      "checkVersion": 4,
-      "sound": true,
-      "toneTarget": 1,
-      "toneDetected": 1,
-      "f0": {
-        "s": 4.08,
-        "e": 3.87,
-        "mn": 3.12,
-        "mx": 4.36,
-        "pmn": 0.8,
-        "mean": 3.94,
-        "frames": 64
-      },
-      "reason": null,
-      "shapeVersion": 1,
-      "r3Check": 2,
-      "round3": {
-        "kind": "letter",
-        "base": "file py-r-c",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "whisper": true,
-          "tone": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 1.291,
-            "voicedBefore": 0.502,
-            "dipFillDb": 2.8,
-            "consonantSec": 0.0897,
-            "squeezedSec": 0
-          },
-          "noiseBefore": 0.093,
-          "noiseTarget": 0.204
-        },
-        "diff": {
-          "dur": false,
-          "vot": false,
-          "dir": null,
-          "real": false,
-          "noRef": false,
-          "durPct": -3.8,
-          "votRange": [
-            0.168,
-            0.313
-          ]
-        },
-        "lufs": -16.1,
-        "targets": {
-          "voiced": 0.635,
-          "noise": 0.2405,
-          "tone": 1
-        },
-        "ref": {
-          "n": 2,
-          "dur": 0.865,
-          "voiced": 0.635,
-          "vot": 0.2405,
-          "range_st": 0.33674999999999955,
-          "videos": [
-            "3dc24305",
-            "82df46eb"
-          ]
-        },
-        "after": {
-          "voicedSec": 0.631,
-          "voicedStart": 0.3771,
-          "voicedEnd": 1.0081,
-          "soundStart": 0.175,
-          "burst": 0.178,
-          "vot": 0.1991,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 286.3,
-          "rangeSt": 1.73,
-          "fileSec": 1.182,
-          "total": 0.832,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          98.77,
-          98.52,
-          98.03,
-          97.95,
-          97.93,
-          97.95,
-          97.84,
-          97.85,
-          97.9,
-          97.93,
-          97.99,
-          98.06,
-          97.9,
-          97.64,
-          97.04,
-          96.59,
-          97.12,
-          98.13,
-          98.39,
-          98.14,
-          97.66
-        ],
-        "before": {
-          "voicedSec": 0.502,
-          "voicedStart": 0.2677,
-          "voicedEnd": 0.7697,
-          "soundStart": 0.177,
-          "burst": 0.178,
-          "vot": 0.0897,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 286.2,
-          "rangeSt": 1.73,
-          "fileSec": 0.943,
-          "total": 0.592,
-          "single": true,
-          "click": false
-        },
-        "candidates": 30
-      }
-    },
     "py-r3-ch": {
       "pitchSource": null,
       "path": "py-r3-ch.mp3",
@@ -15480,146 +15750,6 @@
         "candidates": 6
       }
     },
-    "py-r3-z": {
-      "pitchSource": null,
-      "path": "py-r3-z.mp3",
-      "durationSec": 1.07,
-      "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
-      "ok": false,
-      "attempts": 864,
-      "check": "none",
-      "variant": "ronde 4 (ChineseFor.Us): file lama py-i-z (资), bersuara x1.0, derau x1.0, nada keep1.0",
-      "hanzi": "资",
-      "pinyin": "zī",
-      "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 1,
-      "toneDetected": 1,
-      "f0": {
-        "s": 4.99,
-        "e": 4.96,
-        "mn": 4.91,
-        "mx": 5.0,
-        "pmn": 0.69,
-        "mean": 4.95,
-        "frames": 62
-      },
-      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
-      "shapeVersion": 1,
-      "r3Check": 3,
-      "round3": {
-        "kind": "letter",
-        "base": "file lama py-i-z (资)",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "fric": true,
-          "noPrevoice": true,
-          "whisper": false,
-          "tone": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 3.734,
-            "voicedBefore": 0.199,
-            "dipFillDb": 0.5,
-            "consonantSec": 0.0465,
-            "squeezedSec": 0
-          },
-          "noiseBefore": 0.049,
-          "noiseTarget": 0.096
-        },
-        "diff": {
-          "dur": false,
-          "vot": null,
-          "dir": null,
-          "real": false,
-          "noRef": false,
-          "durPct": 3.0
-        },
-        "lufs": -16.0,
-        "targets": {
-          "voiced": 0.62,
-          "noise": 0.0955,
-          "tone": 1
-        },
-        "ref": {
-          "n": 2,
-          "dur": 0.69,
-          "voiced": 0.62,
-          "vot": 0.0955,
-          "range_st": 0.5132499999999998,
-          "videos": [
-            "3dc24305",
-            "82df46eb"
-          ]
-        },
-        "after": {
-          "voicedSec": 0.62,
-          "voicedStart": 0.2702,
-          "voicedEnd": 0.8902,
-          "soundStart": 0.178,
-          "burst": 0.179,
-          "vot": 0.0912,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 306.0,
-          "rangeSt": 0.21,
-          "fileSec": 1.066,
-          "total": 0.711,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          99.16,
-          99.29,
-          99.16,
-          99.12,
-          99.13,
-          99.12,
-          99.11,
-          99.09,
-          99.08,
-          99.04,
-          99.03,
-          99.03,
-          99.04,
-          99.0,
-          98.99,
-          99.02,
-          99.08,
-          99.08,
-          99.09,
-          99.13,
-          99.26
-        ],
-        "before": {
-          "voicedSec": 0.22,
-          "voicedStart": 0.3123,
-          "voicedEnd": 0.5323,
-          "soundStart": 0.178,
-          "burst": 0.183,
-          "vot": 0.1293,
-          "prevoiced": false,
-          "voicedRuns": 2,
-          "peaks": 2,
-          "f0Hz": 306.2,
-          "rangeSt": 0.2,
-          "fileSec": 0.707,
-          "total": 0.354,
-          "single": false,
-          "click": false
-        },
-        "candidates": 864
-      },
-      "ownerApproved": "2026-12-09"
-    },
     "py-r3-f-a": {
       "pitchSource": null,
       "path": "py-r3-f-a.mp3",
@@ -16581,141 +16711,6 @@
           "click": false
         },
         "candidates": 4
-      }
-    },
-    "py-r3-f-i": {
-      "pitchSource": null,
-      "path": "py-r3-f-i.mp3",
-      "durationSec": 1.18,
-      "transcript": "音乐。 | x3: 音乐。 || prompt 0b: 音乐。 | x3: 一一一一",
-      "ok": true,
-      "attempts": 6,
-      "check": "exact(x3)(prompt 0b)",
-      "variant": "ronde 4 (ChineseFor.Us): file py-f-i, bersuara x1.0, derau x1.0, nada flat1.0",
-      "hanzi": "衣",
-      "pinyin": "yī",
-      "checkVersion": 4,
-      "sound": true,
-      "toneTarget": 1,
-      "toneDetected": 1,
-      "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.64,
-        "pmn": 0.0,
-        "mean": 4.62,
-        "frames": 80
-      },
-      "reason": null,
-      "shapeVersion": 1,
-      "r3Check": 1,
-      "round3": {
-        "kind": "final",
-        "base": "file py-f-i",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "whisper": true,
-          "tone1": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 2.435,
-            "voicedBefore": 0.355,
-            "dipFillDb": 2.8,
-            "consonantSec": 0.0215,
-            "squeezedSec": 0
-          }
-        },
-        "diff": {
-          "dur": false,
-          "vot": null,
-          "dir": null,
-          "real": false,
-          "noRef": false,
-          "durPct": -4.0
-        },
-        "lufs": -16.1,
-        "targets": {
-          "voiced": 0.8,
-          "noise": null,
-          "tone": 1
-        },
-        "ref": {
-          "n": 7,
-          "dur": 0.86,
-          "voiced": 0.8,
-          "vot": 0.012,
-          "range_st": 0.3884999999999981,
-          "videos": [
-            "82df46eb",
-            "91a2a0b1"
-          ]
-        },
-        "after": {
-          "voicedSec": 0.801,
-          "voicedStart": 0.2031,
-          "voicedEnd": 1.0041,
-          "soundStart": 0.174,
-          "burst": 0.18,
-          "vot": 0.0231,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 298.0,
-          "rangeSt": 0.08,
-          "fileSec": 1.18,
-          "total": 0.826,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          98.9,
-          98.63,
-          98.65,
-          98.63,
-          98.66,
-          98.64,
-          98.61,
-          98.59,
-          98.6,
-          98.63,
-          98.64,
-          98.64,
-          98.63,
-          98.64,
-          98.64,
-          98.6,
-          98.58,
-          98.62,
-          98.64,
-          98.63,
-          98.7
-        ],
-        "before": {
-          "voicedSec": 0.355,
-          "voicedStart": 0.2005,
-          "voicedEnd": 0.5556,
-          "soundStart": 0.172,
-          "burst": 0.179,
-          "vot": 0.0215,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 260.6,
-          "rangeSt": 4.31,
-          "fileSec": 0.725,
-          "total": 0.38,
-          "single": true,
-          "click": false
-        },
-        "candidates": 6
       }
     },
     "py-r3-f-ia": {
@@ -17815,142 +17810,6 @@
         "candidates": 6
       }
     },
-    "py-r3-f-ong": {
-      "pitchSource": null,
-      "path": "py-r3-f-ong.mp3",
-      "durationSec": 1.55,
-      "transcript": "中。",
-      "ok": true,
-      "attempts": 6,
-      "check": "exact",
-      "variant": "ronde 4 (ChineseFor.Us): file py-f-ong, bersuara x1.06, derau x1.15, nada flat1.0",
-      "hanzi": "中",
-      "pinyin": "zhōng",
-      "checkVersion": 4,
-      "sound": true,
-      "toneTarget": 1,
-      "toneDetected": 1,
-      "f0": {
-        "s": 4.62,
-        "e": 4.62,
-        "mn": 4.61,
-        "mx": 4.63,
-        "pmn": 0.55,
-        "mean": 4.62,
-        "frames": 109
-      },
-      "reason": null,
-      "shapeVersion": 1,
-      "r3Check": 1,
-      "round3": {
-        "kind": "final",
-        "base": "file py-f-ong",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "whisper": true,
-          "tone1": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 4.89,
-            "voicedBefore": 0.258,
-            "dipFillDb": 4.5,
-            "consonantSec": 0.0957,
-            "squeezedSec": 0
-          }
-        },
-        "diff": {
-          "dur": false,
-          "vot": null,
-          "dir": null,
-          "real": false,
-          "noRef": false,
-          "durPct": 9.1
-        },
-        "lufs": -16.1,
-        "targets": {
-          "voiced": 1.025,
-          "noise": null,
-          "tone": 1
-        },
-        "ref": {
-          "n": 4,
-          "dur": 1.085,
-          "voiced": 1.025,
-          "vot": 0.0455,
-          "range_st": 0.4917499999999988,
-          "videos": [
-            "31825704",
-            "6f02b243",
-            "82df46eb"
-          ]
-        },
-        "after": {
-          "voicedSec": 1.086,
-          "voicedStart": 0.2763,
-          "voicedEnd": 1.3623,
-          "soundStart": 0.165,
-          "burst": 0.18,
-          "vot": 0.0963,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 298.1,
-          "rangeSt": 0.07,
-          "fileSec": 1.547,
-          "total": 1.184,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          98.96,
-          98.62,
-          98.62,
-          98.61,
-          98.63,
-          98.65,
-          98.63,
-          98.66,
-          98.65,
-          98.62,
-          98.62,
-          98.63,
-          98.61,
-          98.62,
-          98.63,
-          98.65,
-          98.64,
-          98.64,
-          98.61,
-          98.63,
-          98.71
-        ],
-        "before": {
-          "voicedSec": 0.258,
-          "voicedStart": 0.2657,
-          "voicedEnd": 0.5237,
-          "soundStart": 0.167,
-          "burst": 0.17,
-          "vot": 0.0957,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 257.6,
-          "rangeSt": 3.47,
-          "fileSec": 0.691,
-          "total": 0.355,
-          "single": true,
-          "click": false
-        },
-        "candidates": 6
-      }
-    },
     "py-r3-f-ou": {
       "pitchSource": null,
       "path": "py-r3-f-ou.mp3",
@@ -18778,157 +18637,6 @@
         "candidates": 30
       }
     },
-    "py-r3-f-vn": {
-      "pitchSource": null,
-      "path": "py-r3-f-vn.mp3",
-      "durationSec": 1.13,
-      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
-      "ok": false,
-      "attempts": 30,
-      "check": "none",
-      "variant": "ronde 4 (ChineseFor.Us): file py-f-vn, bersuara x1.0, derau x1.15, nada teach0.8",
-      "hanzi": "云",
-      "pinyin": "yún",
-      "checkVersion": 4,
-      "sound": false,
-      "toneTarget": 2,
-      "toneDetected": 2,
-      "f0": {
-        "s": 1.86,
-        "e": 7.22,
-        "mn": 1.48,
-        "mx": 7.23,
-        "pmn": 0.0,
-        "mean": 5.34,
-        "frames": 64
-      },
-      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
-      "shapeVersion": 1,
-      "r3Check": 3,
-      "round3": {
-        "kind": "final",
-        "base": "file py-f-vn",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "whisper": false,
-          "tone": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 2.355,
-            "voicedBefore": 0.302,
-            "dipFillDb": 1.0,
-            "consonantSec": 0.001,
-            "squeezedSec": 0
-          },
-          "contour": {
-            "stretch": 1.0,
-            "contourOn": 0.185,
-            "contourOff": 0.6,
-            "targetSt": [
-              -1.76,
-              -1.93,
-              -2.06,
-              -1.93,
-              -1.28,
-              0.12,
-              2.14,
-              3.9,
-              5.6
-            ]
-          }
-        },
-        "diff": {
-          "dur": false,
-          "vot": null,
-          "dir": null,
-          "real": false,
-          "noRef": false,
-          "durPct": -3.4
-        },
-        "lufs": -16.1,
-        "targets": {
-          "voiced": 0.6501333333333333,
-          "noise": null,
-          "tone": 2
-        },
-        "ref": {
-          "n": 1,
-          "dur": 0.6854666666666667,
-          "voiced": 0.6501333333333333,
-          "vot": 0.151,
-          "range_st": 0.5639999999999993,
-          "videos": [
-            "82df46eb"
-          ]
-        },
-        "after": {
-          "voicedSec": 0.645,
-          "voicedStart": 0.1948,
-          "voicedEnd": 0.8398,
-          "soundStart": 0.178,
-          "burst": 0.179,
-          "vot": 0.0158,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 323.1,
-          "rangeSt": 7.66,
-          "fileSec": 1.128,
-          "total": 0.662,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          94.28,
-          94.58,
-          94.48,
-          94.42,
-          94.47,
-          94.83,
-          95.35,
-          96.3,
-          97.55,
-          98.88,
-          99.99,
-          101.14,
-          102.03,
-          102.06,
-          102.12,
-          102.07,
-          102.08,
-          102.08,
-          102.08,
-          102.07,
-          102.13
-        ],
-        "before": {
-          "voicedSec": 0.302,
-          "voicedStart": 0.18,
-          "voicedEnd": 0.482,
-          "soundStart": 0.168,
-          "burst": 0.179,
-          "vot": 0.001,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 256.0,
-          "rangeSt": 1.96,
-          "fileSec": 0.77,
-          "total": 0.313,
-          "single": true,
-          "click": false
-        },
-        "candidates": 30
-      },
-      "ownerApproved": "2026-12-09"
-    },
     "tn4-ma1": {
       "pitchSource": null,
       "path": "tn4-ma1.mp3",
@@ -19208,155 +18916,6 @@
           "rangeSt": 8.49,
           "fileSec": 0.744,
           "total": 0.395,
-          "single": true,
-          "click": false
-        },
-        "candidates": 9
-      }
-    },
-    "tn4-ba2": {
-      "pitchSource": null,
-      "path": "tn4-ba2.mp3",
-      "durationSec": 0.98,
-      "transcript": "吧。",
-      "ok": true,
-      "attempts": 9,
-      "check": "sound+f0",
-      "variant": "ronde 4 (ChineseFor.Us): file tn3-ba2, bersuara x1.0, derau x1.0, nada teach0.8",
-      "hanzi": "拔",
-      "pinyin": "bá",
-      "checkVersion": 4,
-      "sound": true,
-      "toneTarget": 2,
-      "toneDetected": 2,
-      "f0": {
-        "s": 1.55,
-        "e": 7.23,
-        "mn": 1.46,
-        "mx": 7.23,
-        "pmn": 0.0,
-        "mean": 4.63,
-        "frames": 45
-      },
-      "reason": null,
-      "shapeVersion": 1,
-      "r3Check": 1,
-      "round3": {
-        "kind": "tone",
-        "base": "file tn3-ba2",
-        "checks": {
-          "single": true,
-          "noClick": true,
-          "range": true,
-          "lufs": true,
-          "voiced": true,
-          "refMatch": true,
-          "whisper": true
-        },
-        "info": {
-          "vowel": {
-            "protectSec": 0.03,
-            "factor": 1.51,
-            "voicedBefore": 0.333,
-            "dipFillDb": 1.6,
-            "consonantSec": 0.0019,
-            "squeezedSec": 0
-          },
-          "contour": {
-            "stretch": 1.0,
-            "contourOn": 0.215,
-            "contourOff": 0.56,
-            "targetSt": [
-              -1.76,
-              -1.93,
-              -2.06,
-              -1.93,
-              -1.28,
-              0.12,
-              2.14,
-              3.9,
-              5.6
-            ]
-          }
-        },
-        "diff": {
-          "dur": false,
-          "vot": null,
-          "dir": false,
-          "real": false,
-          "noRef": false,
-          "durPct": -8.7
-        },
-        "lufs": -16.0,
-        "targets": {
-          "voiced": 0.48,
-          "noise": null,
-          "tone": 2
-        },
-        "ref": {
-          "n": 3,
-          "dur": 0.53,
-          "voiced": 0.48,
-          "vot": 0.097,
-          "range_st": 5.9155,
-          "videos": [
-            "82df46eb"
-          ]
-        },
-        "after": {
-          "voicedSec": 0.48,
-          "voicedStart": 0.182,
-          "voicedEnd": 0.662,
-          "soundStart": 0.178,
-          "burst": 0.179,
-          "vot": 0.003,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 286.0,
-          "rangeSt": 7.68,
-          "fileSec": 0.98,
-          "total": 0.484,
-          "single": true,
-          "click": false
-        },
-        "contourSt": [
-          94.71,
-          94.62,
-          94.53,
-          94.46,
-          94.43,
-          94.5,
-          94.78,
-          95.17,
-          95.77,
-          96.7,
-          97.94,
-          99.07,
-          100.02,
-          100.96,
-          101.86,
-          102.06,
-          102.14,
-          102.09,
-          102.07,
-          102.05,
-          102.11
-        ],
-        "before": {
-          "voicedSec": 0.333,
-          "voicedStart": 0.1809,
-          "voicedEnd": 0.514,
-          "soundStart": 0.178,
-          "burst": 0.179,
-          "vot": 0.0019,
-          "prevoiced": false,
-          "voicedRuns": 1,
-          "peaks": 1,
-          "f0Hz": 252.1,
-          "rangeSt": 9.58,
-          "fileSec": 0.686,
-          "total": 0.336,
           "single": true,
           "click": false
         },
@@ -20406,6 +19965,7 @@
       }
     },
     "py-s-o": {
+      "pitchSource": null,
       "path": "py-s-o.mp3",
       "durationSec": 1.18,
       "transcript": "咦? | x3:  || prompt 0b: 咦? | x3: 语语语语 || tanpa prompt: 咦? | x3: 咿咿咿 || paraformer: you || pilihan paksa: tidak ada huruf wakil yang bacaannya hanya 'o' (哦)",
@@ -20429,7 +19989,6 @@
         "frames": 81
       },
       "reason": "bunyi: transkrip tidak berbunyi 'o'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "xi",
@@ -20581,6 +20140,7 @@
       "gate": "whisper"
     },
     "py-s-ei": {
+      "pitchSource": "standard",
       "path": "py-s-ei.mp3",
       "durationSec": 1.17,
       "transcript": "请不吝点赞 订� | x3: Face.Face.Face. || prompt 0b: 请不吝点赞 订� | x3: 胚子胚子胚子胚子 || tanpa prompt: 请不吝点赞 | x3: BaseBaseBase || paraformer: a",
@@ -20604,7 +20164,6 @@
         "frames": 82
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ei'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -20863,6 +20422,7 @@
       "gate": "whisper"
     },
     "py-s-en": {
+      "pitchSource": null,
       "path": "py-s-en.mp3",
       "durationSec": 1.22,
       "transcript": "我。 | x3: 文。文。文。 || prompt 0b: 五声练习。 | x3: 五声练习。 || tanpa prompt: 我 | x3: 我我我 || paraformer: ",
@@ -20886,7 +20446,6 @@
         "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'en'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -20983,6 +20542,7 @@
       "gate": "whisper"
     },
     "py-s-eng": {
+      "pitchSource": "standard",
       "path": "py-s-eng.mp3",
       "durationSec": 1.23,
       "transcript": "中文字幕提供。 | x3: 放。放。放。 || prompt 0b: 整理&字幕志愿者 � | x3: 三声练习。 || tanpa prompt: 噗~~~~~ | x3: BoneBoneBone || paraformer: 嗯",
@@ -21006,7 +20566,6 @@
         "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'eng'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -23361,6 +22920,7 @@
       "gate": "whisper"
     },
     "py-s-miu": {
+      "pitchSource": "standard",
       "path": "py-s-miu.mp3",
       "durationSec": 1.21,
       "transcript": "Mute. | x3: Mute Mute Mute || prompt 0b: 喵。 | x3: 喵喵喵喵 || tanpa prompt: 喵 | x3: 喵 || paraformer: new || pilihan paksa: target 谬 (miu) -6.74 kalah/seri: 妙 (miao) -4.06; 4 panggilan decoder",
@@ -23384,7 +22944,6 @@
         "frames": 85
       },
       "reason": "bunyi: transkrip tidak berbunyi 'miu'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "miao"
@@ -25075,6 +24634,7 @@
       "gate": "whisper"
     },
     "py-s-den": {
+      "pitchSource": "standard",
       "path": "py-s-den.mp3",
       "durationSec": 1.1,
       "transcript": "咚。 | x3: 中文字幕提供。 || prompt 0b: 本歌曲来自〖云上工作 | x3: 咚咚咚咚 || tanpa prompt: 登 | x3: 登登登 || paraformer: 灯 || pilihan paksa: target 扥 (den) -17.58 kalah/seri: 登 (de/deng) -2.15; 2 panggilan decoder",
@@ -25098,7 +24658,6 @@
         "frames": 63
       },
       "reason": "bunyi: transkrip tidak berbunyi 'den'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "de",
@@ -25964,6 +25523,7 @@
       "gate": "whisper"
     },
     "py-s-tei": {
+      "pitchSource": null,
       "path": "py-s-tei.mp3",
       "durationSec": 1.24,
       "transcript": "today | x3: 今天。今天。今天。 || prompt 0b: 拜拜。 | x3: 今天。今天。今天。 || tanpa prompt: 拜拜 | x3: TodayTodayToday || paraformer: today",
@@ -25987,7 +25547,6 @@
         "frames": 72
       },
       "reason": "bunyi: transkrip tidak berbunyi 'tei'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -27238,6 +26797,7 @@
       "gate": "whisper"
     },
     "py-s-nou": {
+      "pitchSource": null,
       "path": "py-s-nou.mp3",
       "durationSec": 1.3,
       "transcript": "No. | x3: 录音。 || prompt 0b: 词曲 李宗盛 | x3: 脑。脑。脑。 || tanpa prompt: NOTE | x3: NO NO NO || paraformer: no",
@@ -27261,7 +26821,6 @@
         "frames": 85
       },
       "reason": "bunyi: transkrip tidak berbunyi 'nou'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -28184,6 +27743,7 @@
       "gate": "whisper"
     },
     "py-s-lo": {
+      "pitchSource": null,
       "path": "py-s-lo.mp3",
       "durationSec": 1.2,
       "transcript": " | x3: 录音。 || prompt 0b: 三声练习 | x3: 三声练习。 || tanpa prompt:  | x3: 嗯嗯嗯 || paraformer: 一",
@@ -28207,7 +27767,6 @@
         "frames": 86
       },
       "reason": "bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "lu",
@@ -30889,6 +30448,7 @@
       "gate": "whisper"
     },
     "py-s-kei": {
+      "pitchSource": "standard",
       "path": "py-s-kei.mp3",
       "durationSec": 1.21,
       "transcript": "OK。 | x3: k k k || prompt 0b: OK。 | x3: 开。开。开。 || tanpa prompt: OK | x3: 可以可以可以 || paraformer: k || pilihan paksa: tidak ada huruf wakil yang bacaannya hanya 'kei' (刻)",
@@ -30912,7 +30472,6 @@
         "frames": 66
       },
       "reason": "bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "kai"
@@ -31173,6 +30732,7 @@
       "gate": "whisper"
     },
     "py-s-ken": {
+      "pitchSource": "standard",
       "path": "py-s-ken.mp3",
       "durationSec": 1.03,
       "transcript": "CUT! | x3: 可。可。可。 || prompt 0b: 词曲 李宗盛 | x3: 可。可。可。 || tanpa prompt: CUT | x3: 可可可 || paraformer:  || pilihan paksa: target 啃 (ken) -7.16 kalah/seri: 可 (ge/ke) -2.76; 4 panggilan decoder",
@@ -31196,7 +30756,6 @@
         "frames": 62
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "ge",
@@ -31458,6 +31017,7 @@
       "gate": "whisper"
     },
     "py-s-kua": {
+      "pitchSource": null,
       "path": "py-s-kua.mp3",
       "durationSec": 1.23,
       "transcript": " | x3: 呼。呼。呼。 || prompt 0b: 喊声。 | x3: 咕咕咕咕 || tanpa prompt: 呃... | x3: 噗噗噗 || paraformer: 哥 || pilihan paksa: target 夸 (kua) -7.08 kalah/seri: 啊 (a/e) -2.50; 4 panggilan decoder",
@@ -31481,7 +31041,6 @@
         "frames": 84
       },
       "reason": "bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "ai",
@@ -32746,6 +32305,7 @@
       "gate": "whisper"
     },
     "py-s-huang": {
+      "pitchSource": "standard",
       "path": "py-s-huang.mp3",
       "durationSec": 0.71,
       "transcript": "欢迎观看。 | x3: 欢。欢。欢。 || prompt 0b: 欢迎观看。 | x3: 欢。欢。欢。 || tanpa prompt: 欢迎订阅我的 | x3: 荒荒荒",
@@ -32769,7 +32329,6 @@
         "frames": 24
       },
       "reason": null,
-      "pitchSource": "standard",
       "verdict": "ok",
       "syllVersion": 1,
       "syllCheck": 9,
@@ -33902,6 +33461,7 @@
       "gate": "whisper"
     },
     "py-s-qun": {
+      "pitchSource": "standard",
       "path": "py-s-qun.mp3",
       "durationSec": 1.01,
       "transcript": "圈。 | x3: 圈 圈 圈 || prompt 0b: 圈。 | x3: 圈圈圈 || tanpa prompt: 圈 | x3: 圈圈圈 || paraformer: 裙",
@@ -33925,7 +33485,6 @@
         "frames": 54
       },
       "reason": null,
-      "pitchSource": "standard",
       "verdict": "ok",
       "syllVersion": 1,
       "syllCheck": 9,
@@ -34068,6 +33627,7 @@
       "gate": "whisper"
     },
     "py-s-qia": {
+      "pitchSource": "standard",
       "path": "py-s-qia.mp3",
       "durationSec": 1.35,
       "transcript": "尖叫。 | x3: 真假。真假。真假。 || prompt 0b: 尖叫。 | x3: 真强。真强。真强。 || tanpa prompt: 尖叫 | x3: 真恰真恰真恰",
@@ -34091,7 +33651,6 @@
         "frames": 72
       },
       "reason": null,
-      "pitchSource": "standard",
       "verdict": "ok",
       "syllVersion": 1,
       "syllCheck": 9,
@@ -36984,6 +36543,7 @@
       "gate": "whisper"
     },
     "py-s-chua": {
+      "pitchSource": "standard",
       "path": "py-s-chua.mp3",
       "durationSec": 1.06,
       "transcript": "这…… | x3: 猪。猪。猪。 || prompt 0b: 作。 | x3: 猪猪猪 || tanpa prompt: 作曲 李宗� | x3: 猪猪猪 || paraformer: 你说 || pilihan paksa: tidak ada huruf wakil yang bacaannya hanya 'chua' (撮)",
@@ -37007,7 +36567,6 @@
         "frames": 60
       },
       "reason": "bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "zhe",
@@ -37331,6 +36890,7 @@
       "gate": "whisper"
     },
     "py-s-she": {
+      "pitchSource": null,
       "path": "py-s-she.mp3",
       "durationSec": 1.13,
       "transcript": "咻。 | x3: 是。是。是。 || prompt 0b: 十声练习。 | x3: 四声练习。 || tanpa prompt: 咻 | x3: 是……是……是…… || paraformer: 这 || pilihan paksa: target 社 (she) -6.98 kalah/seri: 是 (shi/ti) -2.79; 3 panggilan decoder",
@@ -37354,7 +36914,6 @@
         "frames": 68
       },
       "reason": "bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "shi",
@@ -38985,6 +38544,7 @@
       "gate": "whisper"
     },
     "py-s-rua": {
+      "pitchSource": null,
       "path": "py-s-rua.mp3",
       "durationSec": 1.12,
       "transcript": " | x3: 录音。 || prompt 0b: 练习。 | x3: 练习。 || tanpa prompt: 呜 | x3: 噜噜噜 || paraformer: 鱼 || pilihan paksa: tidak ada huruf wakil yang bacaannya hanya 'rua' (挼)",
@@ -39008,7 +38568,6 @@
         "frames": 76
       },
       "reason": "bunyi: transkrip tidak berbunyi 'rua'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "lian",
@@ -40100,6 +39659,7 @@
       "gate": "whisper"
     },
     "py-s-ca": {
+      "pitchSource": null,
       "path": "py-s-ca.mp3",
       "durationSec": 0.96,
       "transcript": "三、二、一。 | x3: 三五。三五。三五。 || prompt 0b: 三声。 | x3: 参谋 参谋 参谋 || tanpa prompt: 早安 | x3: 三二三二三二 || paraformer: 擦",
@@ -40123,7 +39683,6 @@
         "frames": 54
       },
       "reason": null,
-      "pitchSource": null,
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": "paraformer",
@@ -40486,6 +40045,7 @@
       "gate": "whisper"
     },
     "py-s-cou": {
+      "pitchSource": "standard",
       "path": "py-s-cou.mp3",
       "durationSec": 1.09,
       "transcript": "噪音。 | x3: 通。通。通。 || prompt 0b: 三声练习。 | x3: 三声练习。 || tanpa prompt: Zither Harp | x3: 臭人臭人臭人 || paraformer: 春 || pilihan paksa: target 凑 (cou) -8.64 kalah/seri: 作 (zuo) -2.99; 2 panggilan decoder",
@@ -40509,7 +40069,6 @@
         "frames": 68
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "tong",
@@ -40719,6 +40278,7 @@
       "gate": "whisper"
     },
     "py-s-cang": {
+      "pitchSource": "standard",
       "path": "py-s-cang.mp3",
       "durationSec": 0.99,
       "transcript": "唱。 | x3: 常常常 || prompt 0b: 唱。 | x3: 唱。唱。唱。 || tanpa prompt: 長 | x3: 長長長 || paraformer: 仓",
@@ -40742,7 +40302,6 @@
         "frames": 56
       },
       "reason": null,
-      "pitchSource": "standard",
       "verdict": "ok",
       "syllVersion": 1,
       "syllCheck": 9,
@@ -40940,6 +40499,7 @@
       "gate": "whisper"
     },
     "py-s-cuan": {
+      "pitchSource": "standard",
       "path": "py-s-cuan.mp3",
       "durationSec": 1.04,
       "transcript": "醉。 | x3: 追。追。追。 || prompt 0b: 醉。 | x3: 醉醉醉 || tanpa prompt: 醉 | x3: 醉醉醉 || paraformer:  || pilihan paksa: target 蹿 (cuan) -10.91 kalah/seri: 醇 (chun) -10.61; 5 panggilan decoder",
@@ -40963,7 +40523,6 @@
         "frames": 64
       },
       "reason": "bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
-      "pitchSource": "standard",
       "checkers": {
         "whisper": [
           "dui",
@@ -41498,6 +41057,7 @@
       "gate": "whisper"
     },
     "py-s-sen": {
+      "pitchSource": null,
       "path": "py-s-sen.mp3",
       "durationSec": 1.05,
       "transcript": "字幕由 Amara.org 社区 | x3: 声音。声音。声音。 || prompt 0b: 四声练习 | x3: 四声练习。 || tanpa prompt: Sing | x3: 嘖 嘖 嘖 || paraformer: 真 || pilihan paksa: target 森 (sen) -8.30 kalah/seri: 生 (sheng) -3.94; 2 panggilan decoder",
@@ -41521,7 +41081,6 @@
         "frames": 65
       },
       "reason": "bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "ze"
@@ -41674,6 +41233,7 @@
       "gate": "whisper"
     },
     "py-s-seng": {
+      "pitchSource": null,
       "path": "py-s-seng.mp3",
       "durationSec": 1.09,
       "transcript": " | x3: 声。声。声。 || prompt 0b: 四声练习 | x3: 声声声 || tanpa prompt: 輸 | x3: Sing Sing Sing || paraformer: 这 || pilihan paksa: target 鬙 (seng) -17.00 kalah/seri: 生 (sheng) -4.00; 2 panggilan decoder",
@@ -41697,7 +41257,6 @@
         "frames": 66
       },
       "reason": "bunyi: transkrip tidak berbunyi 'seng'; cek suku kata gagal: whisper",
-      "pitchSource": null,
       "checkers": {
         "whisper": [
           "qing",
@@ -43163,6 +42722,395 @@
         "whisperChecks": 4
       },
       "gate": "whisper"
+    },
+    "py-r-c": {
+      "pitchSource": null,
+      "path": "py-r-c.mp3",
+      "durationSec": 0.94,
+      "transcript": "词。",
+      "ok": true,
+      "attempts": 7,
+      "check": "sound+f0",
+      "variant": "bingkai fonem 'ㄘㄭ1, ㄘㄭ1, ㄘㄭ1.' -> tengah",
+      "hanzi": "雌",
+      "pinyin": "cī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.08,
+        "e": 4.21,
+        "mn": 3.15,
+        "mx": 4.42,
+        "pmn": 0.76,
+        "mean": 3.95,
+        "frames": 50
+      },
+      "reason": null,
+      "shapeVersion": 3,
+      "reading": {
+        "initial": "c",
+        "targetSec": 0.5,
+        "voicedSec": 0.502,
+        "baseVoicedSec": 0.19,
+        "stretch": 3.138,
+        "protectSec": 0.03,
+        "dipFillDb": 1.7,
+        "vot": 0.0897,
+        "baseVot": 0.091,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 286.2,
+        "rangeSt": 1.56,
+        "checks": {
+          "whisper": true,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
+    },
+    "py-f-i": {
+      "pitchSource": null,
+      "path": "py-f-i.mp3",
+      "durationSec": 0.73,
+      "transcript": "一。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "text + 。, speed 0.9",
+      "hanzi": "衣",
+      "pinyin": "yī",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 0,
+      "f0": {
+        "s": 3.1,
+        "e": 2.03,
+        "mn": 1.35,
+        "mx": 4.44,
+        "pmn": 0.96,
+        "mean": 3.38,
+        "frames": 35
+      },
+      "reason": null
+    },
+    "py-f-vn": {
+      "pitchSource": null,
+      "path": "py-f-vn.mp3",
+      "durationSec": 0.77,
+      "transcript": "云。",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "plain, speed 1.0",
+      "hanzi": "云",
+      "pinyin": "yún",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 2,
+      "toneDetected": 0,
+      "f0": {
+        "s": 2.83,
+        "e": 2.38,
+        "mn": 2.12,
+        "mx": 3.04,
+        "pmn": 0.65,
+        "mean": 2.58,
+        "frames": 29
+      },
+      "reason": null
+    },
+    "py-f-ong": {
+      "pitchSource": null,
+      "path": "py-f-ong.mp3",
+      "durationSec": 0.69,
+      "transcript": "中",
+      "ok": true,
+      "attempts": 1,
+      "check": "exact",
+      "variant": "plain, speed 1.0",
+      "hanzi": "中",
+      "pinyin": "zhōng",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 2,
+      "f0": {
+        "s": 2.12,
+        "e": 3.37,
+        "mn": 1.78,
+        "mx": 3.6,
+        "pmn": 0.18,
+        "mean": 2.54,
+        "frames": 26
+      },
+      "reason": null
+    },
+    "tn3-ba2": {
+      "pitchSource": "teach2",
+      "path": "tn3-ba2.mp3",
+      "durationSec": 0.69,
+      "transcript": "吧。",
+      "ok": true,
+      "attempts": 28,
+      "check": "sound+f0",
+      "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
+      "hanzi": "拔",
+      "pinyin": "bá",
+      "checkVersion": 4,
+      "sound": true,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "f0": {
+        "s": 1.07,
+        "e": 4.88,
+        "mn": 1.07,
+        "mx": 5.36,
+        "pmn": 0.0,
+        "mean": 2.4,
+        "frames": 25
+      },
+      "reason": null,
+      "shapeVersion": 2,
+      "round2": {
+        "base": "teks + 。, speed 0.85",
+        "strength": 1.0,
+        "flat": null,
+        "checks": {
+          "single": true,
+          "noClick": true,
+          "hnr": true,
+          "jitter": true,
+          "smooth": true,
+          "offglide": true,
+          "noPrevoice": true,
+          "shape": true,
+          "duration": true,
+          "vowel": true,
+          "whisper": true
+        },
+        "why": "naik 9.6 st (>= 8), turun awal 0.21 st (<= 1,5)",
+        "clean": {
+          "before": {
+            "soundStart": 0.17,
+            "voiceOn": 0.185,
+            "burst": 0.3,
+            "vowelOn": 0.325,
+            "voiceOff": 0.605,
+            "vowelEnd": 0.54,
+            "murmurSec": 0.0,
+            "prevoiceMs": 120,
+            "fricSec": 0.0,
+            "offglideBark": 1.3
+          },
+          "cutStart": 0.297,
+          "cutEnd": 0.56,
+          "trimmedHeadSec": 0.127,
+          "trimmedTailSec": 0.045
+        },
+        "after": {
+          "syllables": 1,
+          "voicedRuns": 1,
+          "single": true,
+          "fileSec": 0.686,
+          "voicedSec": 0.333,
+          "vot": 0.0019,
+          "prevoiced": false,
+          "prevoiceMs": 0.0,
+          "click": false,
+          "contour": {
+            "ok": true,
+            "start": 0.203,
+            "end": 0.513,
+            "voicedSec": 0.32,
+            "medianHz": 251.1,
+            "points": [
+              -1.4,
+              -1.63,
+              -1.78,
+              -1.65,
+              -1.06,
+              -0.0,
+              1.87,
+              3.94,
+              5.79,
+              7.68,
+              7.79
+            ],
+            "span": 9.64,
+            "maxJump": 0.75,
+            "jumps1": 0,
+            "rough": 0.113,
+            "breaks": 0
+          },
+          "quality": {
+            "jitter": 1.2,
+            "shimmer": 2.63,
+            "hnr": 16.16
+          },
+          "formants": {
+            "p25": [
+              832,
+              1538
+            ],
+            "p50": [
+              685,
+              1419
+            ],
+            "p80": [
+              818,
+              1665
+            ]
+          },
+          "seg": {
+            "soundStart": 0.17,
+            "voiceOn": 0.195,
+            "burst": 0.18,
+            "vowelOn": 0.205,
+            "voiceOff": 0.515,
+            "vowelEnd": 0.51,
+            "murmurSec": 0.0,
+            "prevoiceMs": 0,
+            "fricSec": 0.0,
+            "offglideBark": 0.68
+          },
+          "cmnBark": 0.62
+        },
+        "baseMeasure": {
+          "syllables": 2,
+          "voicedRuns": 2,
+          "single": false,
+          "fileSec": 0.776,
+          "voicedSec": 0.312,
+          "vot": 0.1202,
+          "prevoiced": false,
+          "prevoiceMs": 0.0,
+          "click": false,
+          "contour": {
+            "ok": true,
+            "start": 0.193,
+            "end": 0.603,
+            "voicedSec": 0.42,
+            "medianHz": 255.0,
+            "points": [
+              -0.82,
+              -0.1,
+              -0.39,
+              1.72,
+              1.38,
+              -0.15,
+              -0.85,
+              -0.12,
+              0.39,
+              0.34,
+              1.53
+            ],
+            "span": 3.95,
+            "maxJump": 0.89,
+            "jumps1": 0,
+            "rough": 0.613,
+            "breaks": 1
+          },
+          "quality": {
+            "jitter": 1.27,
+            "shimmer": 5.63,
+            "hnr": 14.68
+          },
+          "formants": {
+            "p25": [
+              283,
+              1017
+            ],
+            "p50": [
+              819,
+              1231
+            ],
+            "p80": [
+              756,
+              1600
+            ]
+          },
+          "seg": {
+            "soundStart": 0.17,
+            "voiceOn": 0.185,
+            "burst": 0.3,
+            "vowelOn": 0.325,
+            "voiceOff": 0.605,
+            "vowelEnd": 0.54,
+            "murmurSec": 0.0,
+            "prevoiceMs": 120,
+            "fricSec": 0.0,
+            "offglideBark": 1.3
+          },
+          "cmnBark": 1.59
+        },
+        "cmn": {
+          "key": "ba2",
+          "measure": {
+            "syllables": 1,
+            "voicedRuns": 1,
+            "single": true,
+            "fileSec": 0.936,
+            "voicedSec": 0.286,
+            "vot": 0.009,
+            "prevoiced": false,
+            "prevoiceMs": 122.0,
+            "click": false,
+            "contour": {
+              "ok": true,
+              "start": 0.303,
+              "end": 0.583,
+              "voicedSec": 0.29,
+              "medianHz": 224.7,
+              "points": [
+                0.72,
+                -1.38,
+                -1.65,
+                -1.4,
+                -0.97,
+                -0.25,
+                0.63,
+                1.96,
+                3.54,
+                5.51,
+                7.27
+              ],
+              "span": 8.95,
+              "maxJump": 1.2,
+              "jumps1": 1,
+              "rough": 0.233,
+              "breaks": 0
+            },
+            "quality": {
+              "jitter": 0.9,
+              "shimmer": 5.62,
+              "hnr": 13.39
+            },
+            "formants": {
+              "p25": [
+                815,
+                1440
+              ],
+              "p50": [
+                733,
+                1528
+              ],
+              "p80": [
+                700,
+                1610
+              ]
+            }
+          }
+        },
+        "candidates": 28
+      },
+      "ownerApproved": "2026-12-02"
     },
     "py-f-ang": {
       "pitchSource": null,

@@ -3,8 +3,8 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 643,
-    "total": 680,
+    "passed": 648,
+    "total": 674,
     "syllables": {
       "total": 418,
       "passed": 399,
@@ -91,17 +91,30 @@
       "file": "py-r-r.mp3"
     },
     {
-      "audioId": "py-r-z",
+      "audioId": "py-r3-z",
       "hanzi": "资",
       "pinyin": "zī",
-      "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
+      "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek 0b gagal: whisper",
-      "attempts": 38,
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
+      "attempts": 864,
       "pitchNote": null,
-      "file": "py-r-z.mp3"
+      "file": "py-r3-z.mp3"
+    },
+    {
+      "audioId": "py-r3-f-vn",
+      "hanzi": "云",
+      "pinyin": "yún",
+      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
+      "sound": false,
+      "toneTarget": 2,
+      "toneDetected": 2,
+      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
+      "attempts": 30,
+      "pitchNote": null,
+      "file": "py-r3-f-vn.mp3"
     },
     {
       "audioId": "tn3-yi3",
@@ -141,19 +154,6 @@
       "attempts": 30,
       "pitchNote": null,
       "file": "py-r3-r.mp3"
-    },
-    {
-      "audioId": "py-r3-z",
-      "hanzi": "资",
-      "pinyin": "zī",
-      "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
-      "sound": false,
-      "toneTarget": 1,
-      "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek ronde 4 gagal: whisper",
-      "attempts": 864,
-      "pitchNote": null,
-      "file": "py-r3-z.mp3"
     },
     {
       "audioId": "py-r3-f-en",
@@ -219,19 +219,6 @@
       "attempts": 30,
       "pitchNote": null,
       "file": "py-r3-f-v.mp3"
-    },
-    {
-      "audioId": "py-r3-f-vn",
-      "hanzi": "云",
-      "pinyin": "yún",
-      "transcript": "语音。 | x3: 远。远。远。 || prompt 0b: 语音 | x3: 语音语音语音 || tanpa prompt: 嗯 | x3: 嗯嗯嗯",
-      "sound": false,
-      "toneTarget": 2,
-      "toneDetected": 2,
-      "reason": "bunyi: transkrip tidak berbunyi 'yun'; cek ronde 4 gagal: whisper",
-      "attempts": 30,
-      "pitchNote": null,
-      "file": "py-r3-f-vn.mp3"
     },
     {
       "audioId": "tn4-yi1",

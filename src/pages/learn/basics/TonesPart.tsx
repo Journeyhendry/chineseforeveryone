@@ -14,7 +14,7 @@ export function TonesPart({ data }: { data: BasicsData }) {
   const audio = useBasicsAudio()
   const seq = useSequence(audio.play)
   const firstSet = d.sets[0]
-  // Task 0b: contoh nada memakai versi mengajar (tn3-* untuk ma/ba/yi, tn2-* untuk tang) bila filenya ada.
+  // Task 0b: contoh nada memakai versi mengajar (tn4-*/tn3-* untuk ma/ba/yi, tn2-* untuk tang) bila filenya ada.
   const hasFile = (i: AudioItem) => audio.source(i) === 'file'
   const teach = (it: (typeof firstSet.items)[number]) => teachItem(it, hasFile)
   return (

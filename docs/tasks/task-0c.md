@@ -83,3 +83,29 @@ Dasar: KEPUTUSAN PEMILIK 2026-12-09 poin 5. Cabang `task-0c` sudah digabung deng
 - Whisper/LUFS/nada 1 tetap jadi gerbang; −16 LUFS ±1 semua file baru; versi manifest naik.
 - `npm ci && npm run typecheck && npm run lint && npm test && npm run build && npm run check:data` hijau; `python -m pytest scripts/tts-basics` (tes yang ada) hijau.
 - `git ls-files` tanpa audio/video ChineseFor.Us.
+
+## Ronde 5 · hasil dengar pemilik (2026-12-09)
+Halaman `samples-tone.html` bagian 8, 10 butir Sekarang / Baru. Hasil pemilik:
+
+| Butir | Sekarang → Baru | Hasil | Tindakan |
+|---|---|---|---|
+| 资 zī | `py-r-z` (situs) → `py-r3-z` | Baru | dipasang (reading huruf z) |
+| 雌 cī | `py-r-c` → `py-r3-c` | Baru | dipasang (reading huruf c) |
+| 衣 yī | `py-f-i` → `py-r3-f-i` | Baru | dipasang (akhiran i) |
+| 中 zhōng | `py-f-ong` → `py-r3-f-ong` | Baru | dipasang (akhiran ong) |
+| 云 yún | `py-f-vn` → `py-r3-f-vn` | Baru | dipasang (akhiran ün) |
+| 拔 bá | `tn3-ba2` → `tn4-ba2` | Baru | dipasang (teach nada 2) |
+| 五 wǔ | `tn4-wu3` vs suara sekarang | Sekarang | tetap suara sekarang |
+| 躺 tǎng | `tn2-tang3` → `tn4-tang3` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+| 机 jī | `rd-ji1-673a` → `tn4-ji1` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+| 椅 yǐ | `tn3-yi3` → `tn4-yi3` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+
+Ringkasan: 6 Baru, 1 Sekarang, 0 sama, 3 tidak dipilih. 躺 机 椅 menjadi kandidat untuk penutur asli sukarelawan.
+
+Perubahan teknis:
+- `data/basics/basics.json`: 6 audioId diganti (teach untuk 拔, reading untuk 资 雌, akhiran untuk 衣 中 云). Tidak ada file mp3 yang dihapus.
+- `public/audio/basics/manifest.json`: `py-r3-z` dan `py-r3-f-vn` gagal cek Whisper (`ok: false`), jadi situs tidak akan memutarnya tanpa persetujuan. Pemilik sudah memilih Baru, maka keduanya diberi `ownerApproved: 2026-12-09`. Cara ini sama dengan `py-r-j` (ronde 0b).
+- `data/basics/question-bank.json` dibangkitkan ulang (`npm run build:question-bank`), 269 soal Tahap 0; soal dengar untuk 资 dan 云 kini memakai file baru.
+- `src/lib/basics.test.ts`: daftar file yang dipasang (11 = 5 ronde 4 + 6 ronde 5), penanda `tn4-*` untuk 拔, dan pengecualian bunyi huruf z/c.
+
+Catatan: halaman uji dengar sebelumnya memberi label "Sekarang" untuk 资 dengan `py-r2-z`, sedangkan situs memakai `py-r-z`. `py-r-z` tidak lolos cek dan tidak diberi persetujuan, jadi situs sebelumnya memakai suara perangkat untuk 资. Setelah perubahan ini situs memutar `py-r3-z`.

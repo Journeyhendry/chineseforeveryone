@@ -2485,6 +2485,12 @@ def finalize(args, items, voice, old, result):
     files, pending, ref, pitch_ref = result
     out = Path(args.out)
     manifest_path = out / "manifest.json"
+    # Item yang tidak ada lagi di daftar (mis. file lama sebelum pemasangan ronde 5; masih dirujuk halaman uji dengar):
+    # entri dan file lolosnya dipertahankan, tidak dihapus.
+    item_ids = {i["audioId"] for i in items}
+    for aid, f in (old or {}).get("files", {}).items():
+        if aid not in files and aid not in item_ids and aid not in pending and f.get("ok") and (out / f["path"]).exists():
+            files[aid] = f
     keep = {f["path"] for f in files.values()} | {"manifest.json"}
     for p in out.iterdir():
         if p.name not in keep:

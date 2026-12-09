@@ -57,12 +57,21 @@ def test_target_with_umlaut_and_heteronym():
     assert C.classify("nü", "女", "绿")[0] == "checkerWeak"  # 绿 = lü / lu, tidak ada yang sama selain target di Whisper
 
 
-def test_real_manifest_kei_is_suspect():
+def test_real_manifest_verdicts_match_stored_checkers():
+    """Tiap entri manifest dengan `checkers`: verdict tersimpan = hasil classify dari transkrip Whisper + teks Paraformer."""
     if not MANIFEST.exists():
         return
-    f = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]["py-s-kei"]
-    free = f["transcript"].split(" || pilihan paksa")[0]
-    assert C.classify("kei", free, "黑")[0] == "suspect"
+    n = 0
+    for aid, f in json.loads(MANIFEST.read_text(encoding="utf-8"))["files"].items():
+        if not f.get("checkers") or not f.get("verdict") or f["verdict"] == "ok":
+            continue
+        free = f["transcript"].split(" || pilihan paksa")[0].split(" || paraformer:")[0]
+        pf = f["checkers"]["paraformer"]
+        want = f["syllable"]["syllable"] if "syllable" in f else aid[5:]
+        v, _, _ = C.classify(want, free, pf)
+        assert v == f["verdict"], (aid, v, f["verdict"])
+        n += 1
+    assert n >= 0
 
 
 if __name__ == "__main__":

@@ -368,11 +368,9 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
     }
     // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
     // butir ronde 4 yang terpasang muncul dua kali di basics.json (satu audioId = satu item di manifest)
-    // file lama yang sudah digantikan b2-* / dipakai ulang tetap ada di manifest (file lama tidak dihapus)
-    const bank = (raw as unknown as { review: { b2: { replaces: string }[] } }).review.b2
-    const ids = new Set([...items.map((i) => i.audioId), ...bank.map((b) => b.replaces), 'ph-nihao', 'tn-ba1', 'tn-ba3', 'tn-ba4', 'ph-n8'])
+    // file lama yang sudah digantikan b2-* tetap ada di disk (tidak dihapus) tetapi tidak dihitung lagi
     const b2Done = items.filter((i) => i.audioId.startsWith('b2-')).every((i) => manifest.files[i.audioId])
-    if (b2Done) expect(manifest.whisper.total).toBe(ids.size + syllables.syllables.length)
+    if (b2Done) expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
   })
 })
 

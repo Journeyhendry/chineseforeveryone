@@ -78,6 +78,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import itertools
+import hashlib
 import json
 import re
 import subprocess
@@ -100,6 +101,8 @@ import round2 as r2  # noqa: E402
 import round3 as r3  # noqa: E402
 import syllables as syl  # noqa: E402
 import checkers as ck  # noqa: E402
+import measure_b2 as mb  # noqa: E402
+import b2 as b2m  # noqa: E402
 
 DATA = ROOT / "data" / "basics" / "basics.json"
 ISSUES = ROOT / "data" / "basics" / "audio-issues.json"
@@ -184,7 +187,16 @@ SYLL_FORCED_MAX = 16    # kandidat (lolos ukur, gagal transkripsi bebas) paling 
 SYLL_FORCED_SEC = 150   # batas waktu tahap pilihan paksa per item (detik)
 SYLL_FORCED_CHARS = 3   # huruf wakil per suku kata (paling umum menurut jieba)
 SYLL_ALT_CHARS = 8     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai dasar tambahan
-ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX,)
+# Task 0c stage B2 (scripts/tts-basics/b2.py + measure_b2.py): file baru `b2-<id lama>` untuk suara Tahap 0 yang angkanya SALAH
+# (bunyi tambahan sebelum konsonan, dengung sebelum b/d, desis/hembusan lemah, nada lemah). Gerbang baru: jumlah huruf Han
+# transkrip Whisper = jumlah suku kata, tanpa bunyi bersuara >= 60 ms sebelum konsonan, status alat ukur LOLOS.
+# B2_CHECK naik bila aturan berubah (file b2 gagal dengan aturan lama dicoba lagi); file lain tidak disentuh.
+B2_PREFIX = b2m.B2_PREFIX
+B2_VERSION = 1
+B2_CHECK = 1
+B2_MAX_WHISPER = 8    # kandidat paling banyak yang dicek Whisper per tahap
+B2_FRESH = ((1, "plain"), (4, "frame"), (5, "frame lambat"))  # percobaan make_raw sebagai dasar baru (tahap 2)
+ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX, B2_PREFIX)
 # Disetujui telinga pemilik walau Whisper gagal (py-r-j/py-r-r: hasil dengar samples-tone.html bagian 5; tn3-*: bagian 6,
 # 2026-12-02): situs memutar file ini (manifest: `ownerApproved`; `ok` tetap hasil cek mesin). z tidak termasuk (pemilik: belum pas).
 OWNER_APPROVED = {"py-r-j": "2026-12-02", "py-r-r": "2026-12-02",
@@ -588,8 +600,12 @@ def main():
     # sama audioId, sama huruf dan pinyin -> satu item (yang pertama).
     firsts: dict[str, dict] = {}
     for i in items:
-        if i["audioId"] in firsts and (firsts[i["audioId"]]["hanzi"], firsts[i["audioId"]]["pinyin"]) != (i["hanzi"], i["pinyin"]):
-            sys.exit(f"audioId sama dengan teks beda: {i['audioId']}")
+        if i["audioId"] in firsts:
+            a = firsts[i["audioId"]]
+            # kata (2+ huruf) boleh dipakai dua tempat dengan pinyin tertulis beda (nǐ hǎo di Salam, ní hǎo di perubahan nada)
+            same_word = a["hanzi"] == i["hanzi"] and len(HAN.findall(i["hanzi"])) > 1
+            if (a["hanzi"], a["pinyin"]) != (i["hanzi"], i["pinyin"]) and not same_word:
+                sys.exit(f"audioId sama dengan teks beda: {i['audioId']}")
         firsts.setdefault(i["audioId"], i)
     items = list(firsts.values())
     ids = [i["audioId"] for i in items]
@@ -616,6 +632,11 @@ def main():
                     and (f.get("ok") or f.get("syllCheck") == SYLL_CHECK)):
                 return "keep"
             return "syll"
+        if aid.startswith(B2_PREFIX):
+            f = old_files.get(aid)
+            if (not args.force and same_text(it) and f.get("shapeVersion") == B2_VERSION and f.get("b2Check") == B2_CHECK):
+                return "keep"
+            return "b2"
         if aid.startswith(R3_PREFIXES):
             f = old_files.get(aid)
             # 五 椅 机: satu percobaan saja (rencana 0c); yang sudah dicoba tidak diulang.
@@ -695,7 +716,7 @@ def main():
         log(f"[basics] salin file lolos dari item kembar: {twins}")
     n_re = sum(m in ("recheck", "checkonly", "twin", "extend") for m in modes.values())
     n_pitch = sum(m == "pitch" for m in modes.values())
-    n_0b = sum(m in ("reading", "teach", "round2", "round3", "syll") for m in modes.values())
+    n_0b = sum(m in ("reading", "teach", "round2", "round3", "syll", "b2") for m in modes.values())
     n_mine = len(mine)
     log(f"[basics] shard {args.shard}/{args.shards}: {n_mine} item: {n_keep} tetap, {n_re} dicek ulang, "
         f"{n_pitch} diluruskan nadanya (metode A), {n_0b} task 0b, {n_mine - n_keep - n_re - n_pitch - n_0b} dibuat")
@@ -717,7 +738,7 @@ def main():
         # Task 0b: rentang penutur untuk cek nada dipatok ke angka manifest (bila ada), supaya hasil cek item baru
         # tidak bergeser karena file lama pernah disetel ulang (4c) setelah rentang itu dihitung.
         pinned = (old or {}).get("toneCheck", {}).get("refSemitones")
-        if pinned and any(m in ("reading", "teach", "round2", "round3", "syll") for m in modes.values()):
+        if pinned and any(m in ("reading", "teach", "round2", "round3", "syll", "b2") for m in modes.values()):
             checker.ref = (float(pinned[0]), float(pinned[1]))
             log(f"[f0] rentang penutur dipatok ke manifest: {pinned}")
 
@@ -840,6 +861,21 @@ def main():
                 e = f_old
             if e is not None:
                 files[aid] = e
+            log(f"[basics] {aid}: {time.monotonic() - started:.1f}s")
+            continue
+        if m == "b2":
+            tmp.mkdir(parents=True, exist_ok=True)
+            ref = tuple((old or {}).get("toneCheck", {}).get("refSemitones") or checker.ref)
+            try:
+                e = make_b2(it, out, tmp, checker, tts, old_files, ref, entry, log_res)
+            except Exception as ex:  # noqa: BLE001
+                traceback.print_exc()
+                log(f"[b2] {aid} gagal: {type(ex).__name__}: {ex}")
+                e = None
+            if e is not None:
+                files[aid] = e
+            elif aid in old_files and (out / old_files[aid]["path"]).exists():
+                files[aid] = old_files[aid]
             log(f"[basics] {aid}: {time.monotonic() - started:.1f}s")
             continue
         if m == "round3":
@@ -1600,6 +1636,246 @@ def make_round3(it, out, tmp, checker, tts, old_files, spk_ref, entry, log_res) 
                    "before": {k: v for k, v in c["base"].items() if k != "contourSt"}, "candidates": len(cands)},
     })
     log(f"[r3] {aid}: dipilih {variant} ({'LOLOS' if ok else 'gagal: ' + ', '.join(failed)})")
+    return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
+
+
+# --------------------------------------------------------------------------
+# Task 0c stage B2: file baru b2-<id lama> (lihat b2.py / measure_b2.py)
+# --------------------------------------------------------------------------
+
+def han_gate(checker, res: dict, n: int, reading: bool = False) -> bool:
+    """Gerbang baru (a): jumlah huruf Han di transkrip Whisper sekali-putar = jumlah suku kata (file diulang 3x: 3x jumlah).
+    Cara baca huruf boleh berhuruf Latin (pinyin) dan tidak dihitung."""
+    if str(res.get("check", "")).startswith("text"):
+        return True
+    last = str(res.get("transcript", "")).split(" || ")[-1]
+    parts = last.split(" | ")
+    first = checker.norm(parts[0].split(": ", 1)[-1] if parts[0].startswith(("prompt", "tanpa")) else parts[0])
+    if str(res.get("check", "")).endswith("(x3)") or "(x3)" in str(res.get("check", "")):
+        x3 = next((p for p in parts if p.startswith("x3:")), "")
+        return len(HAN.findall(checker.norm(x3[3:]))) == 3 * n
+    if reading and first and first.isascii():
+        return True
+    return len(HAN.findall(first)) == n
+
+
+def b2_word_checks(word: str, m: dict) -> dict:
+    """Syarat bentuk per suku kata (perkiraan dari lembah kenyaringan; measure_b2.word_contours)."""
+    syl = m.get("syllables") or []
+    n = len(b2m.WORD_EDITS[word])
+    if len(syl) != n or any(not s.get("voiced") for s in syl):
+        return {"syllables": False}
+    out = {"syllables": True}
+    mean_all = float(np.mean([s["mean"] for s in syl]))
+    if word == "nimenhao":
+        out["ringanPendek"] = syl[1]["voiced"] <= 0.14
+        out["hao3Utuh"] = syl[2]["voiced"] >= 0.12
+    elif word == "zaoshanghao":
+        out["zaoRendah"] = syl[0]["mean"] <= mean_all - 0.2
+    elif word == "haoma":
+        out["maRingan"] = syl[1]["voiced"] <= 0.14 and syl[1].get("rise", 9) <= 2.0
+    elif word == "buyao":
+        out["buNaik"] = syl[0].get("rise", 0) >= 4.0
+        out["yaoTurun"] = syl[1].get("dropToEnd", 0) >= 4.0
+    elif word == "yinian":
+        out["nianNaik"] = syl[1].get("rise", 0) >= 4.0
+    return out
+
+
+def b2_eval(mp3: Path, it: dict, spec: dict, ini: str, tone: int | None, lufs: float | None = None) -> dict:
+    """Ukuran + status + cek objektif (tanpa Whisper) untuk satu kandidat mp3."""
+    n = len(HAN.findall(it["hanzi"]))
+    reading = spec["role"] == "reading"
+    mspec = {"n": n, "initial": ini, "tone": tone}
+    m = mb.measure(sh.load_mono(mp3), mspec)
+    if lufs is None:
+        lufs = ms.file_lufs(mp3)
+    m["lufs"] = round(lufs, 2)
+    st, why = mb.status(m, mspec, reading)
+    checks: dict[str, bool] = {"lufs": abs(lufs - mb.LUFS_TARGET) <= mb.LUFS_TOL}
+    if n == 1:
+        checks["noExtra"] = m.get("extra", 0) < mb.EXTRA_FAIL_MS
+        checks["single"] = bool(m.get("single"))
+        checks["noClick"] = not m.get("click")
+        if ini in ("b", "d", "g"):
+            checks["noPrevoice"] = m.get("prevoice", 0) <= mb.PREVOICE_OK_MS and m.get("extra", 0) <= mb.PREVOICE_OK_MS
+        if ini in mb.FRIC_TARGET:
+            lo, hi = mb.FRIC_TARGET[ini]
+            if spec.get("goal"):
+                lo, hi = spec["goal"] * 0.8, spec["goal"] * 1.25
+            checks["fricGoal"] = lo <= m.get("fric", 0) <= hi
+        checks["status"] = st == mb.LOLOS
+    else:
+        for k, v in b2_word_checks(spec["word"], m).items():
+            checks[k] = bool(v)
+    return {"m": m, "status": st, "why": why, "checks": checks, "lufs": lufs}
+
+
+def b2_whisper(checker, c: dict, it: dict, tmp: Path, reading: bool) -> dict:
+    """Cek Whisper + nada pada kandidat c (diisi: res, checks.whisper/han/tone)."""
+    res = check0b(checker, c["mp3"], it, tmp)
+    n = len(HAN.findall(it["hanzi"]))
+    c["res"] = res
+    c["checks"]["whisper"] = bool(res["ok"] if n != 1 else res["sound"] or res["ok"])
+    c["checks"]["han"] = han_gate(checker, res, n, reading)
+    if n == 1 and res["toneTarget"] in (1, 2, 3, 4):
+        c["checks"]["tone"] = res["toneDetected"] == res["toneTarget"]
+    return res
+
+
+def b2_fresh_bases(tts, it: dict, spec: dict, ini: str, tmp: Path, pinyin: str) -> list[tuple[str, Path]]:
+    """Dasar baru dari Kokoro (tahap 2): make_raw (plain, bingkai) dan fonem langsung (hanya satu suku kata)."""
+    found: list[tuple[str, Path]] = []
+    n = len(HAN.findall(it["hanzi"]))
+    for attempt, name in B2_FRESH:
+        raw, mp3 = tmp / f"fr{attempt}.wav", tmp / f"fr{attempt}.mp3"
+        try:
+            v = make_raw(tts(), it, attempt, raw)
+            ms.normalize(raw, mp3, tmp)
+            found.append((f"baru {name} ({v})", mp3))
+        except Exception as e:  # noqa: BLE001
+            log(f"[b2] {it['audioId']} dasar baru {name} gagal: {type(e).__name__}: {e}")
+    if n == 1 and spec["role"] != "word":
+        try:
+            ps = sh.misaki_phonemes(pinyin)
+            for sp in (1.0, 0.9):
+                raw, mp3 = tmp / f"ps{sp}.wav", tmp / f"ps{sp}.mp3"
+                tts().synth_ps(ps, sp, raw)
+                ms.normalize(raw, mp3, tmp)
+                found.append((f"baru fonem {ps} x{sp}", mp3))
+        except Exception as e:  # noqa: BLE001
+            log(f"[b2] {it['audioId']} dasar fonem gagal: {type(e).__name__}: {e}")
+    return found
+
+
+def make_b2(it, out, tmp, checker, tts, old_files, ref, entry, log_res) -> dict | None:
+    """Satu file stage B2: dasar = file P3 yang ada (spec["bases"]; tahap 2: sintesis baru) -> variasi (b2.mono_variants /
+    b2.edit_word) -> ukur (b2_eval) -> kandidat terbaik dicek Whisper (check0b) -> gerbang baru. Tidak pernah menyentuh file lama."""
+    aid = it["audioId"]
+    spec = b2m.SPECS[aid]
+    n = len(HAN.findall(it["hanzi"]))
+    reading = spec["role"] == "reading"
+    old_id = spec["old"]
+    ini, tone = "", None
+    if n == 1:
+        ini, _, t = sh.split_pinyin(it["pinyin"])
+        tone = t if t in (1, 2, 3, 4) else None
+    before = None
+    of = old_files.get(old_id)
+    if of and (out / of["path"]).exists():
+        try:
+            before = b2_eval(out / of["path"], {**it, "audioId": old_id}, spec, ini, tone)
+        except Exception as e:  # noqa: BLE001
+            log(f"[b2] {aid} ukuran file lama gagal: {type(e).__name__}: {e}")
+    donors = {d: sh.load_mono(out / old_files[d]["path"]) for d in b2m.DONORS.get(ini, [])
+              if d in old_files and (out / old_files[d]["path"]).exists()} if n == 1 else {}
+    best = None
+    all_cands: list[dict] = []
+    seen: set[str] = set()
+    t_start = time.monotonic()
+    stages = ["lama", "baru"]
+    for stage in stages:
+        bases: list[tuple[str, Path]] = []
+        if stage == "lama":
+            for bid in spec["bases"]:
+                f = old_files.get(bid)
+                if f and (out / f["path"]).exists():
+                    bases.append((f"file {bid}", out / f["path"]))
+        else:
+            if tts is None or time.monotonic() - t_start > 20 * 60:
+                break  # (tts = fungsi pemuat Kokoro; None bila tidak tersedia)
+            bases = b2_fresh_bases(tts, it, spec, ini, tmp, it["pinyin"])
+        if not bases:
+            continue
+        cands: list[dict] = []
+        for label, path in bases:
+            try:
+                x = sh.load_mono(path)
+                if n == 1:
+                    gen = b2m.mono_variants(x, ini, tone, spec["role"], spec["tone_fix"], donors, ref, spec.get("goal"))
+                else:
+                    gen = ((f"edit kata {'panjang' if L else 'tanpa panjang'} x{sp}", *b2m.edit_word(x, spec["word"], ref, sp, L))
+                           for L in (True, False) for sp in (1.0, 0.8))
+            except Exception as e:  # noqa: BLE001
+                log(f"[b2] {aid} {label}: tidak bisa dibaca ({type(e).__name__}: {e})")
+                continue
+            it_gen = iter(gen)
+            while True:
+                try:
+                    vlabel, y, info = next(it_gen)
+                except StopIteration:
+                    break
+                except Exception as e:  # noqa: BLE001
+                    log(f"[b2] {aid} {label}: variasi gagal ({type(e).__name__}: {e})")
+                    continue
+                k = len(all_cands) + len(cands)
+                wav, mp3 = tmp / f"b2c{k}.wav", tmp / f"b2c{k}.mp3"
+                try:
+                    sh.write_wav(wav, y)
+                    ms.normalize(wav, mp3, tmp)
+                    ev = b2_eval(mp3, it, spec, ini, tone)
+                except Exception as e:  # noqa: BLE001
+                    log(f"[b2] {aid} {label} {vlabel}: gagal ukur ({type(e).__name__}: {e})")
+                    continue
+                goal = b2m.fric_goal(ini)
+                tt = b2m.total_target(tone, spec["role"]) if n == 1 else None
+                rank = (sum(bool(v) for v in ev["checks"].values()), -mb._RANK[ev["status"]], -len(ev["why"]),
+                        -abs(ev["m"].get("fric", 0) - goal) if goal and n == 1 else 0,
+                        -abs((ev["m"].get("total") or 0) - tt) if tt else 0)
+                digest = hashlib.sha1(mp3.read_bytes()).hexdigest()
+                if digest in seen:  # dasar kembar (mis. py-i-j dan rd-ji1-673a) menghasilkan kandidat yang sama
+                    continue
+                seen.add(digest)
+                cands.append({"label": f"{label} / {vlabel}", "mp3": mp3, "ev": ev, "checks": dict(ev["checks"]), "info": info,
+                              "rank": rank, "stage": stage})
+        cands.sort(key=lambda c: c["rank"], reverse=True)
+        for c in cands[:6]:
+            m = c["ev"]["m"]
+            log(f"[b2] {aid} {c['label']}: {c['ev']['status']} {c['checks']} extra {m.get('extra')} fric {m.get('fric')} "
+                f"total {m.get('total')} {c['ev']['why']}")
+        all_cands += cands
+        for c in cands[:B2_MAX_WHISPER]:
+            if not all(c["checks"].values()):
+                continue  # Whisper hanya untuk kandidat yang lolos ukuran
+            res = b2_whisper(checker, c, it, tmp, reading)
+            log_res(aid, it, f"b2 {c['label']}", res)
+            score = (all(c["checks"].values()), sum(bool(v) for v in c["checks"].values()), c["rank"])
+            if best is None or score > best[0]:
+                best = (score, c)
+            if score[0]:
+                break
+        if best is not None and best[0][0]:
+            break
+        if best is None:  # tidak ada yang lolos ukuran: cek Whisper pada yang terbaik supaya ada catatan alasan
+            for c in cands[:2]:
+                res = b2_whisper(checker, c, it, tmp, reading)
+                log_res(aid, it, f"b2 (gagal ukuran) {c['label']}", res)
+                score = (all(c["checks"].values()), sum(bool(v) for v in c["checks"].values()), c["rank"])
+                if best is None or score > best[0]:
+                    best = (score, c)
+    if best is None:
+        log(f"[b2] {aid}: tidak ada kandidat")
+        return None
+    c = best[1]
+    rel = f"{aid}.mp3"
+    (out / rel).write_bytes(c["mp3"].read_bytes())
+    ok = all(c["checks"].values())
+    failed = [k for k, v in c["checks"].items() if not v]
+    variant = f"stage B2: {c['label']}"
+    e = entry(c["res"], rel, len(all_cands), variant, it)
+    m = c["ev"]["m"]
+    keep = ("extra", "fric", "total", "voiced", "prevoice", "lufs", "c_range", "c_fall", "c_rise", "c_dropToEnd", "c_earlyRise")
+    e.update({
+        "ok": ok, "shapeVersion": B2_VERSION, "b2Check": B2_CHECK, "pitchSource": None,
+        "reason": None if ok else ("; ".join([c["res"]["reason"] or ""] + [f"cek B2 gagal: {', '.join(failed)}"])).strip("; "),
+        "b2": {"old": old_id, "group": spec["group"], "status": c["ev"]["status"], "why": c["ev"]["why"], "checks": c["checks"],
+               "after": {k: m.get(k) for k in keep if k in m} | ({"syllables": m.get("syllables")} if n != 1 else {}),
+               "contour": m.get("contour"), "info": c["info"], "base": c["label"], "stage": c["stage"],
+               "before": None if before is None else {"status": before["status"], "why": before["why"],
+                                                        **{k: before["m"].get(k) for k in keep if k in before["m"]}},
+               "candidates": len(all_cands)},
+    })
+    log(f"[b2] {aid}: dipilih {variant} ({'LOLOS' if ok else 'gagal: ' + ', '.join(failed)}; status {c['ev']['status']})")
     return json.loads(json.dumps(e, default=lambda o: o.item() if hasattr(o, "item") else str(o)))
 
 
@@ -2510,7 +2786,8 @@ def finalize(args, items, voice, old, result):
         "version", "scriptVersion", "checkVersion", "generatedAt", "voice", "format", "whisper", "toneCheck",
         "pitch", "complete", "pending", "files")}
     # Versi manifest naik bila ada file ronde 4 (task 0c) yang baru masuk (cache-busting klien).
-    new_r3 = any(a.startswith(R3_PREFIXES) and a not in (old or {}).get("files", {}) for a in files)
+    new_r3 = (any(a.startswith(R3_PREFIXES) and a not in (old or {}).get("files", {}) for a in files)
+              or any(a.startswith(B2_PREFIX) and (old or {}).get("files", {}).get(a) != f for a, f in files.items()))
     syll_summary = syll_gate_summary(files)  # juga mengisi kolom gate file lama yang lolos
     # stage C: file suku kata yang dibuat ulang (putaran perbaikan) juga menaikkan versi
     new_syll = any((a.startswith(SYLL_PREFIX) or a in SYLL_FINALS) and (old or {}).get("files", {}).get(a) != f

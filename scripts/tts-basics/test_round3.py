@@ -155,6 +155,35 @@ def test_shape_override_restores():
     assert pts and pts[0][0] == 0.0 and pts[-1][0] == 1.0 and len(pts) == 11
 
 
+def test_tone2_rises_to_the_end_b2a():
+    """Task 0c stage B2a: nada 2 (retune) naik sampai ujung bagian bersuara, tidak tertahan datar di puncak; nada 1/3/4 sama
+    persis dengan perhitungan lama (akhir kontur = vowelEnd + 20 ms)."""
+    import round2 as r2
+    ref = (93.83, 99.13)
+    # akhir kontur: nada 2 sampai akhir bersuara, lainnya seperti ronde 2
+    seg = {"vowelOn": 0.2, "voiceOff": 0.70, "vowelEnd": 0.62}
+    assert abs(r2.voiced_end(seg, 2) - 0.695) < 1e-9
+    for t in (1, 3, 4):
+        assert abs(r2.voiced_end(seg, t) - 0.64) < 1e-9
+    y = _asp_syllable(0.04, 0.50)
+    legacy = lambda s, tone: min(s["voiceOff"], s["vowelEnd"] + 0.02)  # noqa: E731
+    new_fn = r2.voiced_end
+    try:
+        for t in (1, 3, 4):
+            z_new, _ = r2.retune(y, "b", "a", t, ref, 0.8, target_voiced=0.0)
+            r2.voiced_end = legacy
+            z_old, _ = r2.retune(y, "b", "a", t, ref, 0.8, target_voiced=0.0)
+            r2.voiced_end = new_fn
+            assert np.array_equal(z_new, z_old), f"nada {t} berubah"
+    finally:
+        r2.voiced_end = new_fn
+    z, _ = r2.retune(y, "b", "a", 2, ref, 0.8, target_voiced=0.0)
+    c = np.asarray(R.measure3(z)["contourSt"])
+    last = c[int(len(c) * 0.75):]
+    assert last[-1] - last.min() >= 1.0, c.round(1).tolist()  # masih naik >= 1 st di 25 % terakhir
+    assert c[-1] - c.min() >= 4.5, c.round(1).tolist()
+
+
 def main() -> int:
     fails = 0
     for name, fn in sorted(globals().items()):

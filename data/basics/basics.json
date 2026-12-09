@@ -25,7 +25,11 @@
           "pā",
           "mā",
           "fā"
-        ]
+        ],
+        "note": {
+          "id": "Tanpa getar dan tanpa hembusan: seperti p di \"pagi\" (bukan b yang bergetar). Kertas di depan mulut tidak bergerak.",
+          "en": "No voice buzz and no puff of air: like the p in \"spin\" (not a buzzing b). Paper in front of your mouth stays still."
+        }
       },
       {
         "sound": "p",
@@ -113,7 +117,11 @@
           "té",
           "gé",
           "lé"
-        ]
+        ],
+        "note": {
+          "id": "Tanpa getar dan tanpa hembusan: seperti t di \"tadi\" (bukan d yang bergetar). Kertas di depan mulut tidak bergerak.",
+          "en": "No voice buzz and no puff of air: like the t in \"stop\" (not a buzzing d). Paper in front of your mouth stays still."
+        }
       },
       {
         "sound": "t",
@@ -201,7 +209,11 @@
           "kē",
           "hē",
           "dē"
-        ]
+        ],
+        "note": {
+          "id": "Tanpa getar dan tanpa hembusan: seperti k di \"kita\" (bukan g yang bergetar). Kertas di depan mulut tidak bergerak.",
+          "en": "No voice buzz and no puff of air: like the k in \"sky\" (not a buzzing g). Paper in front of your mouth stays still."
+        }
       },
       {
         "sound": "k",
@@ -274,8 +286,8 @@
           "zhī"
         ],
         "note": {
-          "id": "Lidah datar di belakang gigi bawah, bibir agak tersenyum. Mirip \"j\" di \"jin\" tetapi lebih ringan.",
-          "en": "Tongue flat behind the lower teeth, lips smiling. Close to \"j\" in \"jeep\" but lighter."
+          "id": "Lidah datar di belakang gigi bawah, bibir agak tersenyum. Tanpa getar dan tanpa hembusan: seperti c di \"cari\" (bukan j di \"jin\" yang bergetar).",
+          "en": "Tongue flat behind the lower teeth, lips smiling. No voice buzz and no puff of air: like the \"ch\" in \"cheese\" without the puff (not the buzzing \"j\" of \"jeep\")."
         }
       },
       {
@@ -299,8 +311,8 @@
           "chī"
         ],
         "note": {
-          "id": "Posisi seperti j, ditambah hembusan udara. Bunyinya mirip \"c\" di \"cium\", bukan \"k\".",
-          "en": "Same position as j, plus a puff of air. Sounds like \"ch\" in \"cheese\", never \"k\"."
+          "id": "Posisi seperti j, ditambah hembusan udara kuat. Bunyinya seperti c di \"cium\" ditambah hembusan (kertas di depan mulut bergerak), bukan \"k\".",
+          "en": "Same position as j, plus a strong puff of air. Like \"ch\" in \"cheese\" with a strong puff (paper in front of your mouth moves), never \"k\"."
         }
       },
       {
@@ -349,8 +361,8 @@
           "chī"
         ],
         "note": {
-          "id": "Ujung lidah ditekuk ke atas-belakang. Mirip \"j\" yang berat.",
-          "en": "Curl the tongue tip up and back. Like a heavy \"j\" in \"jungle\"."
+          "id": "Ujung lidah ditekuk ke atas-belakang. Tanpa getar dan tanpa hembusan: seperti c di \"cari\" dengan lidah ditekuk (bukan j yang bergetar).",
+          "en": "Curl the tongue tip up and back. No voice buzz and no puff of air: like \"ch\" without the puff, with the tongue curled (not a buzzing \"j\")."
         }
       },
       {
@@ -374,8 +386,8 @@
           "zhī"
         ],
         "note": {
-          "id": "Lidah ditekuk seperti zh, ditambah hembusan udara.",
-          "en": "Curled tongue like zh, plus a puff of air."
+          "id": "Lidah ditekuk seperti zh, ditambah hembusan udara kuat.",
+          "en": "Curled tongue like zh, plus a strong puff of air."
         }
       },
       {
@@ -449,8 +461,8 @@
           "jī"
         ],
         "note": {
-          "id": "Ujung lidah di belakang gigi atas. Bunyinya \"dz\".",
-          "en": "Tongue tip behind the upper teeth. Sounds like \"ds\" in \"kids\"."
+          "id": "Ujung lidah di belakang gigi atas. Tanpa getar dan tanpa hembusan: seperti \"ts\" pendek tanpa hembusan (bukan \"dz\").",
+          "en": "Tongue tip behind the upper teeth. No voice buzz and no puff of air: a short \"ts\" as in \"cats\", without the puff (not \"ds\")."
         }
       },
       {
@@ -3700,6 +3712,359 @@
         "pinyin": "jī",
         "replaces": "rd-ji1-673a",
         "kind": "bandel"
+      }
+    ],
+    "b2": [
+      {
+        "audioId": "b2-py-i-j",
+        "hanzi": "鸡",
+        "pinyin": "jī",
+        "replaces": "py-i-j",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + desis j"
+      },
+      {
+        "audioId": "b2-py-i-x",
+        "hanzi": "西",
+        "pinyin": "xī",
+        "replaces": "py-i-x",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan"
+      },
+      {
+        "audioId": "b2-py-i-sh",
+        "hanzi": "诗",
+        "pinyin": "shī",
+        "replaces": "py-i-sh",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan"
+      },
+      {
+        "audioId": "b2-py-f-en",
+        "hanzi": "很",
+        "pinyin": "hěn",
+        "replaces": "py-f-en",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + nada 3 lemah"
+      },
+      {
+        "audioId": "b2-py-f-in",
+        "hanzi": "新",
+        "pinyin": "xīn",
+        "replaces": "py-f-in",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan"
+      },
+      {
+        "audioId": "b2-rd-chi1-5403",
+        "hanzi": "吃",
+        "pinyin": "chī",
+        "replaces": "rd-chi1-5403",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + nada 1"
+      },
+      {
+        "audioId": "b2-rd-cha2-8336",
+        "hanzi": "茶",
+        "pinyin": "chá",
+        "replaces": "rd-cha2-8336",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + hembusan ch"
+      },
+      {
+        "audioId": "b2-rd-han4-6c49",
+        "hanzi": "汉",
+        "pinyin": "hàn",
+        "replaces": "rd-han4-6c49",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + naik dulu"
+      },
+      {
+        "audioId": "b2-rd-jie3-59d0",
+        "hanzi": "姐",
+        "pinyin": "jiě",
+        "replaces": "rd-jie3-59d0",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + desis j + nada 3"
+      },
+      {
+        "audioId": "b2-rd-zen3-600e",
+        "hanzi": "怎",
+        "pinyin": "zěn",
+        "replaces": "rd-zen3-600e",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + desis z + nada 3"
+      },
+      {
+        "audioId": "b2-ph-nimenhao",
+        "hanzi": "你们好",
+        "pinyin": "nǐmen hǎo",
+        "replaces": "ph-nimenhao",
+        "group": "install",
+        "kind": "word",
+        "note": "们 ringan-pendek, 好 tidak terpotong"
+      },
+      {
+        "audioId": "b2-py-i-b",
+        "hanzi": "八",
+        "pinyin": "bā",
+        "replaces": "py-i-b",
+        "group": "install",
+        "kind": "example",
+        "note": "dengung sebelum b (juga ph-n8)"
+      },
+      {
+        "audioId": "b2-rd-dao4-9053",
+        "hanzi": "道",
+        "pinyin": "dào",
+        "replaces": "rd-dao4-9053",
+        "group": "install",
+        "kind": "example",
+        "note": "dengung sebelum d"
+      },
+      {
+        "audioId": "b2-py-i-z",
+        "hanzi": "资",
+        "pinyin": "zī",
+        "replaces": "py-i-z",
+        "group": "install",
+        "kind": "example",
+        "note": "desis z"
+      },
+      {
+        "audioId": "b2-py-i-zh",
+        "hanzi": "知",
+        "pinyin": "zhī",
+        "replaces": "py-i-zh",
+        "group": "install",
+        "kind": "example",
+        "note": "desis zh"
+      },
+      {
+        "audioId": "b2-rd-zhao3-627e",
+        "hanzi": "找",
+        "pinyin": "zhǎo",
+        "replaces": "rd-zhao3-627e",
+        "group": "install",
+        "kind": "example",
+        "note": "bunyi tambahan + desis zh + nada 3"
+      },
+      {
+        "audioId": "b2-py-i-q",
+        "hanzi": "七",
+        "pinyin": "qī",
+        "replaces": "py-i-q",
+        "group": "install",
+        "kind": "example",
+        "note": "hembusan q + panjang"
+      },
+      {
+        "audioId": "b2-py-i-m",
+        "hanzi": "摸",
+        "pinyin": "mō",
+        "replaces": "py-i-m",
+        "group": "install",
+        "kind": "example",
+        "note": "panjang"
+      },
+      {
+        "audioId": "b2-tn-ma4",
+        "hanzi": "骂",
+        "pinyin": "mà",
+        "replaces": "tn-ma4",
+        "group": "install",
+        "kind": "example",
+        "note": "nada 4 turun >= 7 st"
+      },
+      {
+        "audioId": "b2-cp-nan2",
+        "hanzi": "男",
+        "pinyin": "nán",
+        "replaces": "cp-nan2",
+        "group": "install",
+        "kind": "example",
+        "note": "nada 2 naik >= 4,5 st"
+      },
+      {
+        "audioId": "b2-cp-guo2",
+        "hanzi": "国",
+        "pinyin": "guó",
+        "replaces": "cp-guo2",
+        "group": "install",
+        "kind": "example",
+        "note": "nada 2 naik >= 4,5 st"
+      },
+      {
+        "audioId": "b2-tn-tang3",
+        "hanzi": "躺",
+        "pinyin": "tǎng",
+        "replaces": "tn-tang3",
+        "group": "install",
+        "kind": "example",
+        "note": "hembusan t, nada 3 tetap"
+      },
+      {
+        "audioId": "b2-py-r-j",
+        "hanzi": "基",
+        "pinyin": "jī",
+        "replaces": "py-r-j",
+        "group": "ronde6",
+        "kind": "reading",
+        "note": "desis j"
+      },
+      {
+        "audioId": "b2-py-r-zh",
+        "hanzi": "知",
+        "pinyin": "zhī",
+        "replaces": "py-r-zh",
+        "group": "ronde6",
+        "kind": "reading",
+        "note": "desis zh"
+      },
+      {
+        "audioId": "b2-tn2-tang3",
+        "hanzi": "躺",
+        "pinyin": "tǎng",
+        "replaces": "tn2-tang3",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "contoh ajar 躺: hembusan t (versi ketiga)"
+      },
+      {
+        "audioId": "b2-rd-ji1-673a",
+        "hanzi": "机",
+        "pinyin": "jī",
+        "replaces": "rd-ji1-673a",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "机: tanpa bunyi tambahan, desis j (versi ketiga)"
+      },
+      {
+        "audioId": "b2-ph-n1",
+        "hanzi": "一",
+        "pinyin": "yī",
+        "replaces": "ph-n1",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "一/衣 datar"
+      },
+      {
+        "audioId": "b2-ph-zaoshanghao",
+        "hanzi": "早上好",
+        "pinyin": "zǎoshang hǎo",
+        "replaces": "ph-zaoshanghao",
+        "group": "ronde6",
+        "kind": "word",
+        "note": "早 rendah"
+      },
+      {
+        "audioId": "b2-tn-n-haoma",
+        "hanzi": "好吗",
+        "pinyin": "hǎoma",
+        "replaces": "tn-n-haoma",
+        "group": "ronde6",
+        "kind": "word",
+        "note": "吗 ringan"
+      },
+      {
+        "audioId": "b2-sd-buyao",
+        "hanzi": "不要",
+        "pinyin": "bú yào",
+        "replaces": "sd-buyao",
+        "group": "ronde6",
+        "kind": "word",
+        "note": "不 naik"
+      },
+      {
+        "audioId": "b2-sd-yinian",
+        "hanzi": "一年",
+        "pinyin": "yì nián",
+        "replaces": "sd-yinian",
+        "group": "ronde6",
+        "kind": "word",
+        "note": "年 naik"
+      },
+      {
+        "audioId": "b2-py-f-ve",
+        "hanzi": "月",
+        "pinyin": "yuè",
+        "replaces": "py-f-ve",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "月: tanpa naik dulu"
+      },
+      {
+        "audioId": "b2-rd-xie4-8c22",
+        "hanzi": "谢",
+        "pinyin": "xiè",
+        "replaces": "rd-xie4-8c22",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "谢: tanpa naik dulu"
+      },
+      {
+        "audioId": "b2-rd-zhu4-4f4f",
+        "hanzi": "住",
+        "pinyin": "zhù",
+        "replaces": "rd-zhu4-4f4f",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "住: tanpa naik dulu"
+      },
+      {
+        "audioId": "b2-py-i-s",
+        "hanzi": "思",
+        "pinyin": "sī",
+        "replaces": "py-i-s",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "思 contoh: desis s"
+      },
+      {
+        "audioId": "b2-py-r-s",
+        "hanzi": "思",
+        "pinyin": "sī",
+        "replaces": "py-r-s",
+        "group": "ronde6",
+        "kind": "reading",
+        "note": "思 cara baca: desis s"
+      },
+      {
+        "audioId": "b2-py-r-sh",
+        "hanzi": "诗",
+        "pinyin": "shī",
+        "replaces": "py-r-sh",
+        "group": "ronde6",
+        "kind": "reading",
+        "note": "诗 cara baca: desis sh"
+      },
+      {
+        "audioId": "b2-ph-n4",
+        "hanzi": "四",
+        "pinyin": "sì",
+        "replaces": "ph-n4",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "四: desis s"
+      },
+      {
+        "audioId": "b2-rd-shuo1-8bf4",
+        "hanzi": "说",
+        "pinyin": "shuō",
+        "replaces": "rd-shuo1-8bf4",
+        "group": "ronde6",
+        "kind": "example",
+        "note": "说: desis sh"
       }
     ]
   }

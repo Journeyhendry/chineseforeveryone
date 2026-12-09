@@ -243,6 +243,7 @@ describe('basics.json · audio & pinyin', () => {
     for (const r of data.sandhi.rules) for (const e of r.examples) check(e.hanzi, e.base, e.audioId)
     for (const i of items) {
       if (sandhiIds.has(i.audioId) || readingIds.has(i.audioId)) continue
+      if (i.audioId.startsWith('b2-')) continue // task 0c stage B2: salinan huruf + pinyin butir situs (butir aslinya dicek di sini)
       if (i.audioId === 'ph-nihao' || i.audioId === 'ph-bukeqi') continue // dicek terpisah di bawah
       check(i.hanzi, i.pinyin, i.audioId)
     }
@@ -353,6 +354,8 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
     for (const i of items) {
       const f = manifest.files[i.audioId]
       if (!f) {
+        // task 0c stage B2: kandidat b2- baru ada di manifest setelah workflow jalan
+        if (i.audioId.startsWith('b2-')) continue
         expect(listed.has(i.audioId), i.audioId).toBe(true)
         continue
       }
@@ -363,7 +366,8 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
     }
     // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
     // butir ronde 4 yang terpasang muncul dua kali di basics.json (satu audioId = satu item di manifest)
-    expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
+    const b2Done = items.filter((i) => i.audioId.startsWith('b2-')).every((i) => manifest.files[i.audioId])
+    if (b2Done) expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
   })
 })
 

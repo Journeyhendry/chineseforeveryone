@@ -1,8 +1,8 @@
 {
-  "version": 19,
+  "version": 20,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-09T05:17:29Z",
+  "generatedAt": "2026-12-09T06:28:50Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 649,
+    "passed": 641,
     "total": 695,
     "syllables": {
       "total": 418,
@@ -111,8 +111,10 @@
     },
     "notFixed": 0
   },
-  "complete": true,
-  "pending": [],
+  "complete": false,
+  "pending": [
+    "b2-ph-n4"
+  ],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -120,12 +122,11 @@
   },
   "files": {
     "b2-py-i-b": {
-      "pitchSource": null,
       "path": "b2-py-i-b.mp3",
       "durationSec": 0.81,
       "transcript": "吧。",
       "ok": true,
-      "attempts": 5,
+      "attempts": 1,
       "check": "exact",
       "variant": "stage B2: file py-i-b / tanpa ubah desis / bersuara 0.46s / nada tetap",
       "hanzi": "八",
@@ -144,8 +145,9 @@
         "frames": 46
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-b",
         "group": "install",
@@ -205,6 +207,14 @@
         },
         "base": "file py-i-b / tanpa ubah desis / bersuara 0.46s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "吧。",
+          "x3": "吧。吧。吧。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -223,7 +233,7 @@
           "c_dropToEnd": 0.47,
           "c_earlyRise": 0.23
         },
-        "candidates": 5
+        "candidates": 1
       }
     },
     "py-r-b": {
@@ -356,14 +366,13 @@
       }
     },
     "b2-py-i-m": {
-      "pitchSource": null,
       "path": "b2-py-i-m.mp3",
       "durationSec": 0.81,
       "transcript": "摸。",
       "ok": true,
-      "attempts": 3,
+      "attempts": 18,
       "check": "exact",
-      "variant": "stage B2: file py-i-m / tanpa ubah desis / bersuara 0.46s / nada tetap",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.43s / nada tetap",
       "hanzi": "摸",
       "pinyin": "mō",
       "checkVersion": 4,
@@ -372,16 +381,17 @@
       "toneDetected": 1,
       "f0": {
         "s": 4.1,
-        "e": 3.14,
-        "mn": 3.07,
-        "mx": 4.27,
-        "pmn": 1.0,
-        "mean": 3.74,
-        "frames": 47
+        "e": 3.15,
+        "mn": 3.09,
+        "mx": 4.44,
+        "pmn": 0.97,
+        "mean": 3.88,
+        "frames": 44
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-m",
         "group": "install",
@@ -399,46 +409,54 @@
         },
         "after": {
           "extra": 0,
-          "fric": 2,
+          "fric": 22,
           "total": 0.459,
-          "voiced": 0.457,
+          "voiced": 0.433,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 1.91,
-          "c_fall": 2.02,
+          "c_range": 1.77,
+          "c_fall": 2.0,
           "c_rise": 0.0,
-          "c_dropToEnd": 2.02,
-          "c_earlyRise": 1.44
+          "c_dropToEnd": 2.0,
+          "c_earlyRise": 0.49
         },
         "contour": [
-          96.7,
-          96.2,
-          96.7,
-          96.7,
-          97.6,
           97.9,
-          98.0,
-          98.2,
+          96.8,
+          97.0,
+          97.2,
+          97.5,
+          97.9,
+          98.3,
+          98.4,
+          98.4,
           98.2,
           98.0,
           97.8,
           97.6,
+          97.4,
           97.3,
-          97.1,
-          96.9,
+          97.0,
           96.8,
+          96.6,
+          96.6,
           96.7,
-          96.6,
-          96.6,
-          96.4,
-          96.2
+          96.4
         ],
         "info": {
           "extraRemoved": 0,
-          "stretch": 2.397
+          "stretch": 1.979
         },
-        "base": "file py-i-m / tanpa ubah desis / bersuara 0.46s / nada tetap",
-        "stage": "lama",
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.43s / nada tetap",
+        "stage": "baru",
+        "strict": {
+          "x1": "摸。",
+          "x3": "模。模。模。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -456,7 +474,7 @@
           "c_dropToEnd": 2.0,
           "c_earlyRise": 0.99
         },
-        "candidates": 3
+        "candidates": 18
       }
     },
     "py-r-m": {
@@ -1841,32 +1859,32 @@
       }
     },
     "b2-py-i-sh": {
-      "pitchSource": null,
       "path": "b2-py-i-sh.mp3",
-      "durationSec": 0.75,
-      "transcript": "是。",
-      "ok": true,
-      "attempts": 21,
-      "check": "sound+f0",
-      "variant": "stage B2: file py-i-sh / desis sendiri 150ms / panjang tetap / nada tetap",
+      "durationSec": 0.88,
+      "transcript": "虚。 | x3: 是。是。是。",
+      "ok": false,
+      "attempts": 126,
+      "check": "none",
+      "variant": "stage B2: baru fonem ㄕ十1 x1.0 / desis sendiri 150ms / bersuara 0.36s / nada tetap",
       "hanzi": "诗",
       "pinyin": "shī",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 1,
+      "toneDetected": 0,
       "f0": {
-        "s": 4.64,
-        "e": 4.63,
-        "mn": 4.59,
-        "mx": 4.69,
+        "s": 2.63,
+        "e": 2.62,
+        "mn": 2.5,
+        "mx": 2.93,
         "pmn": 0.0,
-        "mean": 4.66,
-        "frames": 24
+        "mean": 2.74,
+        "frames": 36
       },
-      "reason": null,
+      "reason": "nada: F0 terdeteksi tidak jelas, target nada 1; cek B2 gagal: tone",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-sh",
         "group": "install",
@@ -1880,52 +1898,60 @@
           "status": true,
           "whisper": true,
           "han": true,
-          "tone": true
+          "tone": false
         },
         "after": {
           "extra": 0,
-          "fric": 145,
-          "total": 0.39,
-          "voiced": 0.245,
-          "prevoice": 7.0,
-          "lufs": -16.0,
-          "c_range": 0.34,
-          "c_fall": 0.34,
-          "c_rise": 0.53,
-          "c_dropToEnd": 0.0,
-          "c_earlyRise": 0.02
+          "fric": 146,
+          "total": 0.512,
+          "voiced": 0.355,
+          "prevoice": 0.0,
+          "lufs": -16.2,
+          "c_range": 0.82,
+          "c_fall": 2.4,
+          "c_rise": 0.41,
+          "c_dropToEnd": 1.99,
+          "c_earlyRise": 0.0
         },
         "contour": [
-          98.7,
-          98.3,
-          98.4,
-          98.5,
-          98.6,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.7,
-          98.6,
-          98.7,
-          98.7,
-          98.6,
-          98.8,
-          98.9
+          97.9,
+          95.6,
+          95.5,
+          95.7,
+          95.8,
+          96.0,
+          96.0,
+          96.1,
+          96.2,
+          96.2,
+          96.2,
+          96.2,
+          96.3,
+          96.4,
+          96.4,
+          96.3,
+          96.1,
+          95.8,
+          95.8,
+          95.9,
+          95.9
         ],
         "info": {
-          "extraRemoved": 180,
-          "consonantAt": 0.309,
-          "noiseBeforeMs": 103,
-          "noiseTargetMs": 150
+          "extraRemoved": 0,
+          "noiseBeforeMs": 67,
+          "noiseTargetMs": 150,
+          "stretch": 2.296
         },
-        "base": "file py-i-sh / desis sendiri 150ms / panjang tetap / nada tetap",
-        "stage": "lama",
+        "base": "baru fonem ㄕ十1 x1.0 / desis sendiri 150ms / bersuara 0.36s / nada tetap",
+        "stage": "baru",
+        "strict": {
+          "x1": "虚。",
+          "x3": "是。是。是。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -1945,7 +1971,7 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.8
         },
-        "candidates": 21
+        "candidates": 126
       }
     },
     "py-r-sh": {
@@ -2108,32 +2134,32 @@
       "ownerApproved": "2026-12-02"
     },
     "b2-py-i-z": {
-      "pitchSource": null,
       "path": "b2-py-i-z.mp3",
       "durationSec": 0.81,
-      "transcript": "嘶。 | x3: 字。字。字。",
-      "ok": true,
-      "attempts": 36,
-      "check": "sound(x3)+f0",
-      "variant": "stage B2: file py-i-z / derau py-r3-c 78ms / bersuara 0.39s / nada tetap",
+      "transcript": "嘶。 | x3: 分。分。分。 || prompt 0b: 三声。 | x3: 四声练习 || tanpa prompt: 嘶 | x3: 分分分",
+      "ok": false,
+      "attempts": 147,
+      "check": "none",
+      "variant": "stage B2: file py-i-z / desis sendiri 78ms / bersuara 0.38s / nada tetap",
       "hanzi": "资",
       "pinyin": "zī",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.99,
-        "e": 4.95,
-        "mn": 4.91,
+        "s": 5.0,
+        "e": 4.99,
+        "mn": 4.9,
         "mx": 5.03,
-        "pmn": 0.63,
+        "pmn": 0.65,
         "mean": 4.95,
-        "frames": 39
+        "frames": 38
       },
-      "reason": null,
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek B2 gagal: whisper",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-z",
         "group": "install",
@@ -2146,55 +2172,63 @@
           "noClick": true,
           "fricGoal": true,
           "status": true,
-          "whisper": true,
+          "whisper": false,
           "han": true,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 67,
-          "total": 0.463,
-          "voiced": 0.391,
-          "prevoice": 3.0,
+          "fric": 74,
+          "total": 0.455,
+          "voiced": 0.381,
+          "prevoice": 0.0,
           "lufs": -16.0,
           "c_range": 0.21,
-          "c_fall": 0.28,
+          "c_fall": 0.49,
           "c_rise": 0.0,
-          "c_dropToEnd": 0.28,
-          "c_earlyRise": 0.0
+          "c_dropToEnd": 0.49,
+          "c_earlyRise": 0.18
         },
         "contour": [
           99.2,
+          99.4,
+          99.2,
+          99.1,
+          99.1,
+          99.1,
+          99.1,
+          99.1,
+          99.1,
+          99.0,
+          99.0,
+          99.0,
+          99.0,
+          99.0,
+          99.0,
+          99.0,
+          99.0,
+          99.1,
           99.2,
           99.2,
-          99.1,
-          99.1,
-          99.1,
-          99.1,
-          99.1,
-          99.1,
-          99.0,
-          99.0,
-          99.1,
-          99.0,
-          99.0,
-          99.0,
-          99.0,
-          99.0,
-          99.2,
-          99.2,
-          99.2,
-          99.0
+          98.9
         ],
         "info": {
           "extraRemoved": 110,
           "consonantAt": 0.289,
-          "donorNoiseMs": 73,
+          "noiseBeforeMs": 27,
           "noiseTargetMs": 78,
-          "stretch": 2.007
+          "stretch": 1.935
         },
-        "base": "file py-i-z / derau py-r3-c 78ms / bersuara 0.39s / nada tetap",
+        "base": "file py-i-z / desis sendiri 78ms / bersuara 0.38s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "嘶。",
+          "x3": "分。分。分。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -2214,7 +2248,7 @@
           "c_dropToEnd": 0.3,
           "c_earlyRise": 0.02
         },
-        "candidates": 36
+        "candidates": 147
       }
     },
     "py-r3-z": {
@@ -3874,12 +3908,11 @@
       }
     },
     "b2-py-f-en": {
-      "pitchSource": null,
       "path": "b2-py-f-en.mp3",
       "durationSec": 0.92,
       "transcript": "哼。 | x3: 很。很。很。",
       "ok": true,
-      "attempts": 48,
+      "attempts": 1,
       "check": "exact(x3)",
       "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.47s / nada x1.0",
       "hanzi": "很",
@@ -3898,8 +3931,9 @@
         "frames": 47
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-f-en",
         "group": "install",
@@ -3958,6 +3992,14 @@
         },
         "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.47s / nada x1.0",
         "stage": "baru",
+        "strict": {
+          "x1": "哼。",
+          "x3": "很。很。很。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -3977,7 +4019,7 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.36
         },
-        "candidates": 48
+        "candidates": 1
       }
     },
     "py-f-in": {
@@ -8444,14 +8486,13 @@
       }
     },
     "b2-tn-tang3": {
-      "pitchSource": null,
       "path": "b2-tn-tang3.mp3",
-      "durationSec": 1.05,
-      "transcript": "腾音。 | x3: 通。通。通。 || prompt 0b: 腾音 | x3: 腾。腾。 || tanpa prompt: 湯",
+      "durationSec": 1.0,
+      "transcript": "腾。 | x3: tongue。 || prompt 0b: 腾。 | x3: 汤。汤。汤。",
       "ok": true,
-      "attempts": 372,
-      "check": "sound+f0(tanpa prompt)",
-      "variant": "stage B2: baru plain (plain, speed 1.0) / desis sendiri 100ms / bersuara 0.55s / nada x1.0",
+      "attempts": 348,
+      "check": "sound(x3)+f0(prompt 0b)",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.55s / nada x0.8",
       "hanzi": "躺",
       "pinyin": "tǎng",
       "checkVersion": 4,
@@ -8459,17 +8500,18 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 1.12,
-        "e": 0.42,
-        "mn": -0.46,
-        "mx": 1.7,
-        "pmn": 0.42,
-        "mean": 0.1,
-        "frames": 53
+        "s": 1.72,
+        "e": 0.65,
+        "mn": 0.24,
+        "mx": 2.21,
+        "pmn": 0.49,
+        "mean": 0.73,
+        "frames": 54
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "tn-tang3",
         "group": "install",
@@ -8488,49 +8530,57 @@
         },
         "after": {
           "extra": 0,
-          "fric": 99,
-          "total": 0.657,
-          "voiced": 0.558,
+          "fric": 102,
+          "total": 0.647,
+          "voiced": 0.544,
           "prevoice": 0.0,
-          "lufs": -16.1,
-          "c_range": 4.29,
-          "c_fall": 5.76,
-          "c_rise": 0.0,
-          "c_dropToEnd": 5.76,
+          "lufs": -16.0,
+          "c_range": 3.5,
+          "c_fall": 3.77,
+          "c_rise": 3.03,
+          "c_dropToEnd": 0.74,
           "c_earlyRise": 0.0
         },
         "contour": [
+          96.6,
           96.3,
-          96.2,
+          96.0,
           95.7,
           95.3,
           94.8,
-          94.1,
-          93.3,
-          92.7,
-          92.1,
-          91.9,
-          91.9,
-          91.9,
-          91.9,
-          92.0,
-          92.0,
-          92.3,
-          92.8,
+          94.3,
           93.7,
-          94.6,
-          95.1,
-          90.5
+          93.2,
+          92.9,
+          92.8,
+          92.8,
+          92.8,
+          92.9,
+          92.9,
+          93.0,
+          93.2,
+          93.7,
+          94.4,
+          95.0,
+          95.8
         ],
         "info": {
           "extraRemoved": 0,
-          "noiseBeforeMs": 54,
+          "noiseBeforeMs": 47,
           "noiseTargetMs": 100,
-          "stretch": 1.756,
-          "toneSpan": 1.0
+          "stretch": 2.414,
+          "toneSpan": 0.8
         },
-        "base": "baru plain (plain, speed 1.0) / desis sendiri 100ms / bersuara 0.55s / nada x1.0",
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.55s / nada x0.8",
         "stage": "baru",
+        "strict": {
+          "x1": "腾。",
+          "x3": "唐 唐 唐",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -8551,7 +8601,7 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.03
         },
-        "candidates": 372
+        "candidates": 348
       }
     },
     "tn2-tang3": {
@@ -9933,14 +9983,13 @@
       "reason": null
     },
     "b2-rd-chi1-5403": {
-      "pitchSource": null,
       "path": "b2-rd-chi1-5403.mp3",
-      "durationSec": 0.8,
+      "durationSec": 0.81,
       "transcript": "吃。",
       "ok": true,
       "attempts": 252,
       "check": "exact",
-      "variant": "stage B2: baru plain (plain, speed 1.0) / desis sendiri 120ms / bersuara 0.33s / nada x1.0",
+      "variant": "stage B2: baru fonem ㄔ十1 x0.9 / desis sendiri 120ms / bersuara 0.33s / nada x1.0",
       "hanzi": "吃",
       "pinyin": "chī",
       "checkVersion": 4,
@@ -9949,16 +9998,17 @@
       "toneDetected": 1,
       "f0": {
         "s": 3.6,
-        "e": 3.62,
+        "e": 3.6,
         "mn": 3.59,
         "mx": 3.62,
-        "pmn": 0.36,
-        "mean": 3.61,
-        "frames": 33
+        "pmn": 0.83,
+        "mean": 3.6,
+        "frames": 34
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-chi1-5403",
         "group": "install",
@@ -9976,26 +10026,19 @@
         },
         "after": {
           "extra": 0,
-          "fric": 117,
-          "total": 0.455,
-          "voiced": 0.322,
+          "fric": 118,
+          "total": 0.459,
+          "voiced": 0.329,
           "prevoice": 0.0,
-          "lufs": -16.0,
-          "c_range": 0.06,
-          "c_fall": 0.42,
-          "c_rise": 0.0,
-          "c_dropToEnd": 0.42,
-          "c_earlyRise": 0.05
+          "lufs": -16.2,
+          "c_range": 0.16,
+          "c_fall": 0.17,
+          "c_rise": 0.3,
+          "c_dropToEnd": 0.0,
+          "c_earlyRise": 0.0
         },
         "contour": [
-          97.2,
-          97.3,
-          97.3,
-          97.3,
-          97.3,
-          97.2,
-          97.3,
-          97.3,
+          97.4,
           97.3,
           97.2,
           97.3,
@@ -10003,22 +10046,37 @@
           97.2,
           97.3,
           97.3,
+          97.3,
+          97.3,
+          97.3,
           97.2,
           97.3,
           97.3,
-          97.2,
           97.3,
-          96.9
+          97.3,
+          97.3,
+          97.3,
+          97.3,
+          97.3,
+          97.5
         ],
         "info": {
           "extraRemoved": 0,
-          "noiseBeforeMs": 70,
+          "noiseBeforeMs": 81,
           "noiseTargetMs": 120,
-          "stretch": 1.302,
+          "stretch": 1.254,
           "toneSpan": 1.0
         },
-        "base": "baru plain (plain, speed 1.0) / desis sendiri 120ms / bersuara 0.33s / nada x1.0",
+        "base": "baru fonem ㄔ十1 x0.9 / desis sendiri 120ms / bersuara 0.33s / nada x1.0",
         "stage": "baru",
+        "strict": {
+          "x1": "吃。",
+          "x3": "吃。吃。吃。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -10234,11 +10292,10 @@
       }
     },
     "b2-rd-jie3-59d0": {
-      "pitchSource": null,
       "path": "b2-rd-jie3-59d0.mp3",
       "durationSec": 0.93,
       "transcript": "继续。 | x3: 姐。姐。姐。",
-      "ok": true,
+      "ok": false,
       "attempts": 84,
       "check": "exact(x3)",
       "variant": "stage B2: file rd-jie3-59d0 / desis sendiri 78ms / bersuara 0.51s / nada x1.2",
@@ -10257,9 +10314,10 @@
         "mean": -0.41,
         "frames": 49
       },
-      "reason": null,
+      "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-jie3-59d0",
         "group": "install",
@@ -10273,20 +10331,20 @@
           "fricGoal": true,
           "status": true,
           "whisper": true,
-          "han": true,
+          "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 78,
+          "fric": 77,
           "total": 0.575,
           "voiced": 0.498,
           "prevoice": 0.0,
           "lufs": -16.0,
           "c_range": 5.34,
           "c_fall": 5.7,
-          "c_rise": 4.14,
-          "c_dropToEnd": 1.56,
+          "c_rise": 4.16,
+          "c_dropToEnd": 1.54,
           "c_earlyRise": 0.0
         },
         "contour": [
@@ -10307,7 +10365,7 @@
           91.1,
           91.2,
           91.5,
-          92.4,
+          92.3,
           93.3,
           94.2,
           95.1
@@ -10322,6 +10380,14 @@
         },
         "base": "file rd-jie3-59d0 / desis sendiri 78ms / bersuara 0.51s / nada x1.2",
         "stage": "lama",
+        "strict": {
+          "x1": "谢谢。",
+          "x3": "姐。姐。姐。",
+          "han1": 2,
+          "han3": 3,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -10993,12 +11059,11 @@
       }
     },
     "b2-rd-zhao3-627e": {
-      "pitchSource": null,
       "path": "b2-rd-zhao3-627e.mp3",
       "durationSec": 0.99,
       "transcript": "招。",
       "ok": true,
-      "attempts": 60,
+      "attempts": 1,
       "check": "sound+f0",
       "variant": "stage B2: file rd-zhao3-627e / derau py-r-ch 81ms / bersuara 0.55s / nada x0.8",
       "hanzi": "找",
@@ -11017,8 +11082,9 @@
         "frames": 53
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-zhao3-627e",
         "group": "install",
@@ -11081,6 +11147,14 @@
         },
         "base": "file rd-zhao3-627e / derau py-r-ch 81ms / bersuara 0.55s / nada x0.8",
         "stage": "lama",
+        "strict": {
+          "x1": "招。",
+          "x3": "小。小。小。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -11101,7 +11175,7 @@
           "c_dropToEnd": 0.81,
           "c_earlyRise": 0.01
         },
-        "candidates": 60
+        "candidates": 1
       }
     },
     "rd-shuo1-8bf4": {
@@ -11488,12 +11562,11 @@
       }
     },
     "b2-rd-cha2-8336": {
-      "pitchSource": null,
       "path": "b2-rd-cha2-8336.mp3",
       "durationSec": 0.94,
       "transcript": "啥? | x3: 茶?茶?茶?",
       "ok": true,
-      "attempts": 472,
+      "attempts": 1,
       "check": "exact(x3)",
       "variant": "stage B2: baru fonem ㄔㄚ2 x0.9 / derau py-r-sh 120ms / bersuara 0.47s / nada x1.2",
       "hanzi": "茶",
@@ -11512,8 +11585,9 @@
         "frames": 41
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-cha2-8336",
         "group": "install",
@@ -11575,6 +11649,14 @@
         },
         "base": "baru fonem ㄔㄚ2 x0.9 / derau py-r-sh 120ms / bersuara 0.47s / nada x1.2",
         "stage": "baru",
+        "strict": {
+          "x1": "啥?",
+          "x3": "茶?茶?茶?",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -11594,7 +11676,7 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.81
         },
-        "candidates": 472
+        "candidates": 1
       }
     },
     "rd-ping2-82f9": {
@@ -12178,12 +12260,11 @@
       }
     },
     "b2-rd-dao4-9053": {
-      "pitchSource": null,
       "path": "b2-rd-dao4-9053.mp3",
       "durationSec": 0.75,
       "transcript": "到",
       "ok": true,
-      "attempts": 12,
+      "attempts": 1,
       "check": "exact",
       "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.33s / nada tetap",
       "hanzi": "道",
@@ -12202,8 +12283,9 @@
         "frames": 32
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-dao4-9053",
         "group": "install",
@@ -12262,6 +12344,14 @@
         },
         "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.33s / nada tetap",
         "stage": "baru",
+        "strict": {
+          "x1": "到",
+          "x3": "到。到。到。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -12280,7 +12370,7 @@
           "c_dropToEnd": 9.54,
           "c_earlyRise": 0.0
         },
-        "candidates": 12
+        "candidates": 1
       }
     },
     "cp-hao3": {
@@ -12475,12 +12565,11 @@
       }
     },
     "b2-cp-nan2": {
-      "pitchSource": null,
       "path": "b2-cp-nan2.mp3",
       "durationSec": 0.93,
       "transcript": "男。",
       "ok": true,
-      "attempts": 12,
+      "attempts": 1,
       "check": "exact",
       "variant": "stage B2: file cp-nan2 / tanpa ubah desis / bersuara 0.52s / nada x0.8",
       "hanzi": "男",
@@ -12499,8 +12588,9 @@
         "frames": 52
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "cp-nan2",
         "group": "install",
@@ -12559,6 +12649,14 @@
         },
         "base": "file cp-nan2 / tanpa ubah desis / bersuara 0.52s / nada x0.8",
         "stage": "lama",
+        "strict": {
+          "x1": "男。",
+          "x3": "内。内。内。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -12577,18 +12675,17 @@
           "c_dropToEnd": 0.67,
           "c_earlyRise": 0.0
         },
-        "candidates": 12
+        "candidates": 1
       }
     },
     "b2-cp-guo2": {
-      "pitchSource": null,
       "path": "b2-cp-guo2.mp3",
-      "durationSec": 0.96,
-      "transcript": "GOOD! | x3: 过。过。过。",
-      "ok": true,
-      "attempts": 12,
-      "check": "sound(x3)+f0",
-      "variant": "stage B2: file cp-guo2 / tanpa ubah desis / bersuara 0.49s / nada x1.0",
+      "durationSec": 0.9,
+      "transcript": "Google | x3: 国。国。国。",
+      "ok": false,
+      "attempts": 48,
+      "check": "exact(x3)",
+      "variant": "stage B2: baru frame lambat (frame X，X，X。 -> first, speed 0.9) / tanpa ubah desis / bersuara 0.43s / nada x1.0",
       "hanzi": "国",
       "pinyin": "guó",
       "checkVersion": 4,
@@ -12596,17 +12693,18 @@
       "toneTarget": 2,
       "toneDetected": 2,
       "f0": {
-        "s": 1.2,
-        "e": 5.26,
-        "mn": 1.2,
-        "mx": 5.67,
-        "pmn": 0.03,
-        "mean": 2.8,
-        "frames": 50
+        "s": 1.3,
+        "e": 4.85,
+        "mn": 1.19,
+        "mx": 5.43,
+        "pmn": 0.2,
+        "mean": 2.41,
+        "frames": 52
       },
-      "reason": null,
+      "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "cp-guo2",
         "group": "install",
@@ -12620,25 +12718,25 @@
           "noPrevoice": true,
           "status": true,
           "whisper": true,
-          "han": true,
+          "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 15,
-          "total": 0.511,
-          "voiced": 0.496,
+          "fric": 100,
+          "total": 0.528,
+          "voiced": 0.427,
           "prevoice": 0.0,
-          "lufs": -16.1,
-          "c_range": 6.37,
-          "c_fall": 0.63,
-          "c_rise": 6.74,
+          "lufs": -16.0,
+          "c_range": 6.36,
+          "c_fall": 0.77,
+          "c_rise": 6.81,
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.0
         },
         "contour": [
-          94.7,
-          94.4,
+          94.8,
+          94.5,
           94.3,
           94.1,
           94.1,
@@ -12647,25 +12745,33 @@
           94.3,
           94.5,
           94.8,
-          95.2,
+          95.1,
           95.5,
           96.0,
           96.6,
-          97.5,
+          97.6,
           98.3,
           99.0,
-          99.6,
+          99.5,
           100.0,
           100.5,
-          100.8
+          100.9
         ],
         "info": {
           "extraRemoved": 0,
-          "stretch": 2.386,
+          "stretch": 1.901,
           "toneSpan": 1.0
         },
-        "base": "file cp-guo2 / tanpa ubah desis / bersuara 0.49s / nada x1.0",
-        "stage": "lama",
+        "base": "baru frame lambat (frame X，X，X。 -> first, speed 0.9) / tanpa ubah desis / bersuara 0.43s / nada x1.0",
+        "stage": "baru",
+        "strict": {
+          "x1": "Google",
+          "x3": "国。国。国。",
+          "han1": 0,
+          "han3": 3,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -12684,7 +12790,7 @@
           "c_dropToEnd": 2.06,
           "c_earlyRise": 0.0
         },
-        "candidates": 12
+        "candidates": 48
       }
     },
     "cp-wen4": {
@@ -20424,32 +20530,32 @@
       }
     },
     "b2-py-i-j": {
-      "pitchSource": null,
       "path": "b2-py-i-j.mp3",
-      "durationSec": 0.82,
-      "transcript": "继续。",
+      "durationSec": 0.87,
+      "transcript": "See you. | x3: 词词词 || prompt 0b: 练习 | x3: 四声练习。 || tanpa prompt: See you | x3: See you!",
       "ok": false,
       "attempts": 128,
-      "check": "sound+f0",
-      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 78ms / bersuara 0.38s / nada tetap",
+      "check": "none",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 78ms / bersuara 0.44s / nada tetap",
       "hanzi": "鸡",
       "pinyin": "jī",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.25,
-        "e": 3.32,
-        "mn": 3.03,
-        "mx": 4.35,
-        "pmn": 0.96,
-        "mean": 4.03,
-        "frames": 39
+        "s": 4.27,
+        "e": 3.33,
+        "mn": 3.02,
+        "mx": 4.34,
+        "pmn": 0.97,
+        "mean": 4.04,
+        "frames": 44
       },
-      "reason": "cek B2 gagal: han",
+      "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-j",
         "group": "install",
@@ -20462,55 +20568,63 @@
           "noClick": true,
           "fricGoal": true,
           "status": true,
-          "whisper": true,
+          "whisper": false,
           "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
           "fric": 77,
-          "total": 0.466,
-          "voiced": 0.388,
+          "total": 0.516,
+          "voiced": 0.438,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 1.67,
-          "c_fall": 2.23,
-          "c_rise": 0.7,
-          "c_dropToEnd": 1.53,
+          "c_range": 1.76,
+          "c_fall": 2.14,
+          "c_rise": 0.58,
+          "c_dropToEnd": 1.56,
           "c_earlyRise": 0.0
         },
         "contour": [
           98.6,
-          97.8,
-          97.8,
+          97.4,
           97.9,
-          98.0,
+          98.1,
           98.1,
           98.2,
           98.2,
-          98.3,
+          98.2,
           98.3,
           98.2,
           98.2,
+          98.1,
           98.0,
           97.9,
-          97.8,
+          97.7,
           97.5,
           97.2,
-          96.6,
-          96.4,
-          97.4,
+          96.5,
+          96.5,
+          97.6,
           97.1
         ],
         "info": {
           "extraRemoved": 100,
           "consonantAt": 0.267,
-          "noiseBeforeMs": 31,
+          "noiseBeforeMs": 33,
           "noiseTargetMs": 78,
-          "stretch": 1.899
+          "stretch": 2.236
         },
-        "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 78ms / bersuara 0.38s / nada tetap",
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 78ms / bersuara 0.44s / nada tetap",
         "stage": "baru",
+        "strict": {
+          "x1": "See you.",
+          "x3": "词词词",
+          "han1": 0,
+          "han3": 3,
+          "hanOk": false,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -20534,32 +20648,32 @@
       }
     },
     "b2-py-i-x": {
-      "pitchSource": null,
       "path": "b2-py-i-x.mp3",
-      "durationSec": 0.86,
-      "transcript": "C。 | x3: C。C。C。 || prompt 0b: 练习。",
+      "durationSec": 0.81,
+      "transcript": "字幕由 Amara.org 社区 | x3: 7、7、7 || prompt 0b: 七声练习。 | x3: 七七七 || tanpa prompt: 起 | x3: 七七七",
       "ok": false,
       "attempts": 126,
-      "check": "sound+f0(prompt 0b)",
-      "variant": "stage B2: file py-i-x / desis sendiri 150ms / bersuara 0.37s / nada tetap",
+      "check": "none",
+      "variant": "stage B2: file py-i-x / derau py-r-q 150ms / bersuara 0.31s / nada tetap",
       "hanzi": "西",
       "pinyin": "xī",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.79,
-        "e": 4.97,
+        "s": 4.8,
+        "e": 4.95,
         "mn": 4.79,
-        "mx": 5.01,
-        "pmn": 0.12,
-        "mean": 4.85,
-        "frames": 37
+        "mx": 4.96,
+        "pmn": 0.24,
+        "mean": 4.84,
+        "frames": 32
       },
-      "reason": "cek B2 gagal: han",
+      "reason": "bunyi: transkrip tidak berbunyi 'xi'; cek B2 gagal: whisper",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-x",
         "group": "install",
@@ -20571,55 +20685,63 @@
           "single": true,
           "noClick": true,
           "status": true,
-          "whisper": true,
-          "han": false,
+          "whisper": false,
+          "han": true,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 147,
-          "total": 0.512,
-          "voiced": 0.364,
+          "fric": 145,
+          "total": 0.459,
+          "voiced": 0.312,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 0.32,
-          "c_fall": 0.31,
-          "c_rise": 0.38,
-          "c_dropToEnd": 0.04,
-          "c_earlyRise": 0.0
+          "c_range": 0.33,
+          "c_fall": 0.0,
+          "c_rise": 0.23,
+          "c_dropToEnd": 0.27,
+          "c_earlyRise": 0.19
         },
         "contour": [
+          98.7,
+          98.9,
+          98.8,
+          98.9,
+          98.9,
+          98.9,
+          98.9,
+          98.9,
+          98.8,
+          98.9,
+          98.9,
+          98.9,
+          98.9,
+          98.9,
+          99.0,
+          99.0,
           99.1,
-          98.9,
-          98.8,
-          98.8,
-          98.9,
-          98.8,
-          98.9,
-          98.8,
-          98.9,
-          98.9,
-          98.9,
-          98.9,
-          98.9,
-          99.0,
-          99.0,
-          99.0,
-          99.0,
           99.1,
           99.2,
           99.2,
-          99.2
+          98.9
         ],
         "info": {
           "extraRemoved": 210,
           "consonantAt": 0.362,
-          "noiseBeforeMs": 47,
+          "donorNoiseMs": 146,
           "noiseTargetMs": 150,
-          "stretch": 1.624
+          "stretch": 1.37
         },
-        "base": "file py-i-x / desis sendiri 150ms / bersuara 0.37s / nada tetap",
+        "base": "file py-i-x / derau py-r-q 150ms / bersuara 0.31s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "七。",
+          "x3": "7、7、7",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -20643,14 +20765,13 @@
       }
     },
     "b2-py-f-in": {
-      "pitchSource": null,
       "path": "b2-py-f-in.mp3",
-      "durationSec": 0.82,
+      "durationSec": 0.88,
       "transcript": "先。 | x3: 先。先。先。 || prompt 0b: 先。 | x3: 先。先。先。 || tanpa prompt: 先 | x3: 先先先",
       "ok": false,
-      "attempts": 78,
+      "attempts": 84,
       "check": "none",
-      "variant": "stage B2: file py-f-in / desis sendiri 150ms / bersuara 0.31s / nada tetap",
+      "variant": "stage B2: file py-f-in / desis sendiri 150ms / bersuara 0.37s / nada tetap",
       "hanzi": "新",
       "pinyin": "xīn",
       "checkVersion": 4,
@@ -20658,17 +20779,18 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.92,
-        "e": 5.01,
+        "s": 4.93,
+        "e": 5.04,
         "mn": 4.9,
-        "mx": 5.11,
-        "pmn": 0.33,
-        "mean": 4.93,
-        "frames": 32
+        "mx": 5.22,
+        "pmn": 0.36,
+        "mean": 4.94,
+        "frames": 37
       },
       "reason": "bunyi: transkrip tidak berbunyi 'xin'; cek B2 gagal: whisper",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-f-in",
         "group": "install",
@@ -20686,24 +20808,24 @@
         },
         "after": {
           "extra": 0,
-          "fric": 145,
-          "total": 0.461,
-          "voiced": 0.316,
+          "fric": 146,
+          "total": 0.515,
+          "voiced": 0.369,
           "prevoice": 0.0,
-          "lufs": -16.0,
-          "c_range": 0.72,
+          "lufs": -16.2,
+          "c_range": 0.69,
           "c_fall": 0.0,
-          "c_rise": 0.86,
+          "c_rise": 0.83,
           "c_dropToEnd": 0.0,
-          "c_earlyRise": 0.19
+          "c_earlyRise": 0.2
         },
         "contour": [
           98.9,
           99.0,
+          99.0,
+          99.0,
+          99.0,
           99.1,
-          99.0,
-          99.0,
-          99.0,
           99.0,
           99.0,
           99.0,
@@ -20725,10 +20847,18 @@
           "consonantAt": 0.338,
           "noiseBeforeMs": 69,
           "noiseTargetMs": 150,
-          "stretch": 1.367
+          "stretch": 1.647
         },
-        "base": "file py-f-in / desis sendiri 150ms / bersuara 0.31s / nada tetap",
+        "base": "file py-f-in / desis sendiri 150ms / bersuara 0.37s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "先。",
+          "x3": "先。先。先。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -20748,36 +20878,36 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.21
         },
-        "candidates": 78
+        "candidates": 84
       }
     },
     "b2-rd-han4-6c49": {
-      "pitchSource": null,
       "path": "b2-rd-han4-6c49.mp3",
-      "durationSec": 0.75,
-      "transcript": "看。 | x3: 看。 || prompt 0b: 看。 | x3: 看。 || tanpa prompt: 看! | x3: 看 看 看",
-      "ok": false,
+      "durationSec": 0.74,
+      "transcript": "哼。 | x3: 汉。汉。汉。",
+      "ok": true,
       "attempts": 44,
-      "check": "none",
-      "variant": "stage B2: file rd-han4-6c49 / tanpa ubah desis / bersuara 0.37s / nada tetap",
+      "check": "exact(x3)",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.30s / nada x0.8",
       "hanzi": "汉",
       "pinyin": "hàn",
       "checkVersion": 4,
-      "sound": false,
+      "sound": true,
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.02,
-        "e": 0.29,
-        "mn": 0.18,
-        "mx": 5.55,
-        "pmn": 0.75,
-        "mean": 2.1,
-        "frames": 36
+        "s": 3.81,
+        "e": 0.97,
+        "mn": 0.72,
+        "mx": 4.14,
+        "pmn": 1.0,
+        "mean": 2.3,
+        "frames": 27
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'han'; cek B2 gagal: whisper",
+      "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-han4-6c49",
         "group": "install",
@@ -20789,53 +20919,61 @@
           "single": true,
           "noClick": true,
           "status": true,
-          "whisper": false,
+          "whisper": true,
           "han": true,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 29,
-          "total": 0.397,
-          "voiced": 0.368,
-          "prevoice": 0.0,
-          "lufs": -16.0,
-          "c_range": 8.08,
-          "c_fall": 8.1,
-          "c_rise": 2.92,
-          "c_dropToEnd": 5.18,
+          "fric": 88,
+          "total": 0.396,
+          "voiced": 0.298,
+          "prevoice": 6.0,
+          "lufs": -16.2,
+          "c_range": 5.9,
+          "c_fall": 6.59,
+          "c_rise": 0.0,
+          "c_dropToEnd": 6.59,
           "c_earlyRise": 0.0
         },
         "contour": [
-          100.8,
-          100.8,
-          100.5,
-          100.4,
-          100.1,
-          99.5,
+          98.9,
           98.8,
-          97.7,
-          96.8,
-          96.1,
+          98.6,
+          98.3,
+          97.9,
+          97.6,
+          97.2,
+          96.7,
+          96.4,
+          96.0,
+          95.7,
           95.3,
-          94.6,
-          93.8,
-          93.1,
-          92.7,
-          92.7,
-          92.8,
-          93.2,
-          94.1,
           95.0,
-          95.7
+          94.7,
+          94.4,
+          94.0,
+          93.8,
+          93.6,
+          93.0,
+          92.9,
+          92.3
         ],
         "info": {
-          "extraRemoved": 170,
-          "consonantAt": 0.362,
-          "stretch": 1.397
+          "extraRemoved": 0,
+          "stretch": 1.133,
+          "toneSpan": 0.8
         },
-        "base": "file rd-han4-6c49 / tanpa ubah desis / bersuara 0.37s / nada tetap",
-        "stage": "lama",
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.30s / nada x0.8",
+        "stage": "baru",
+        "strict": {
+          "x1": "哼。",
+          "x3": "汉。汉。汉。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -20858,14 +20996,13 @@
       }
     },
     "b2-rd-zen3-600e": {
-      "pitchSource": null,
       "path": "b2-rd-zen3-600e.mp3",
-      "durationSec": 0.95,
-      "transcript": "正。 | x3: 正。正。正。 || prompt 0b: 字幕志愿者 杨茜 | x3: 正。正。正。 || tanpa prompt: 讚! | x3: 讚讚讚",
+      "durationSec": 0.92,
+      "transcript": "声音。 | x3: 声音。声音。声音。 || prompt 0b: 三声。 | x3: 三声练习 || tanpa prompt: 三 | x3: 三三三",
       "ok": false,
-      "attempts": 428,
+      "attempts": 108,
       "check": "none",
-      "variant": "stage B2: baru plain (plain, speed 1.0) / desis sendiri 66ms / bersuara 0.50s / nada tetap",
+      "variant": "stage B2: file rd-zen3-600e / derau py-r-s 78ms / bersuara 0.50s / nada x0.8",
       "hanzi": "怎",
       "pinyin": "zěn",
       "checkVersion": 4,
@@ -20873,17 +21010,18 @@
       "toneTarget": 3,
       "toneDetected": 3,
       "f0": {
-        "s": 2.55,
-        "e": 1.65,
-        "mn": 1.55,
-        "mx": 2.88,
-        "pmn": 0.79,
-        "mean": 1.93,
-        "frames": 50
+        "s": 1.82,
+        "e": 0.77,
+        "mn": 0.23,
+        "mx": 2.28,
+        "pmn": 0.47,
+        "mean": 0.75,
+        "frames": 49
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'zen'; cek B2 gagal: whisper",
+      "reason": "bunyi: transkrip tidak berbunyi 'zen'; cek B2 gagal: whisper, han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-zen3-600e",
         "group": "install",
@@ -20897,53 +21035,63 @@
           "fricGoal": true,
           "status": true,
           "whisper": false,
-          "han": true,
+          "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 77,
-          "total": 0.578,
-          "voiced": 0.495,
-          "prevoice": 5.0,
-          "lufs": -16.1,
-          "c_range": 3.69,
-          "c_fall": 6.27,
-          "c_rise": 1.8,
-          "c_dropToEnd": 4.47,
+          "fric": 76,
+          "total": 0.572,
+          "voiced": 0.489,
+          "prevoice": 0.0,
+          "lufs": -16.0,
+          "c_range": 3.6,
+          "c_fall": 3.78,
+          "c_rise": 2.9,
+          "c_dropToEnd": 0.88,
           "c_earlyRise": 0.0
         },
         "contour": [
-          100.8,
-          98.2,
-          97.2,
-          96.8,
+          96.6,
           96.4,
-          96.1,
-          95.7,
-          95.4,
-          95.2,
-          95.1,
-          95.0,
-          94.8,
-          94.7,
-          94.6,
-          94.6,
-          94.5,
-          94.6,
-          94.8,
-          95.3,
+          96.2,
           95.9,
-          96.3
+          95.5,
+          95.0,
+          94.5,
+          93.9,
+          93.3,
+          93.0,
+          92.8,
+          92.8,
+          92.8,
+          92.8,
+          92.9,
+          93.0,
+          93.2,
+          93.7,
+          94.4,
+          95.0,
+          95.7
         ],
         "info": {
-          "extraRemoved": 0,
-          "noiseBeforeMs": 77,
-          "noiseTargetMs": 66,
-          "stretch": 2.551
+          "extraRemoved": 160,
+          "consonantAt": 0.305,
+          "donorNoiseMs": 74,
+          "noiseTargetMs": 78,
+          "stretch": 2.069,
+          "toneSpan": 0.8
         },
-        "base": "baru plain (plain, speed 1.0) / desis sendiri 66ms / bersuara 0.50s / nada tetap",
-        "stage": "baru",
+        "base": "file rd-zen3-600e / derau py-r-s 78ms / bersuara 0.50s / nada x0.8",
+        "stage": "lama",
+        "strict": {
+          "x1": "中文字幕由 Amara.org 社",
+          "x3": "声音。声音。声音。",
+          "han1": 6,
+          "han3": 6,
+          "hanOk": false,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -20964,16 +21112,15 @@
           "c_dropToEnd": 0.08,
           "c_earlyRise": 0.09
         },
-        "candidates": 428
+        "candidates": 108
       }
     },
     "b2-ph-nimenhao": {
-      "pitchSource": null,
       "path": "b2-ph-nimenhao.mp3",
       "durationSec": 0.95,
       "transcript": "你们好。",
       "ok": true,
-      "attempts": 16,
+      "attempts": 1,
       "check": "text",
       "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / edit kata panjang x1.0",
       "hanzi": "你们好",
@@ -20984,8 +21131,9 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "ph-nimenhao",
         "group": "install",
@@ -21127,24 +21275,31 @@
         },
         "base": "baru frame (frame X，X。 -> first, speed 1.0) / edit kata panjang x1.0",
         "stage": "baru",
+        "strict": {
+          "x1": "你们好。",
+          "x3": "你们好。你们好。你们好。",
+          "han1": 3,
+          "han3": 9,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
           "total": 0.447,
           "lufs": -16.1
         },
-        "candidates": 16
+        "candidates": 1
       }
     },
     "b2-py-i-zh": {
-      "pitchSource": null,
       "path": "b2-py-i-zh.mp3",
       "durationSec": 0.96,
-      "transcript": "许致。",
+      "transcript": "寻思。 | x3: 七只。七只。七只。",
       "ok": false,
       "attempts": 93,
-      "check": "sound+f0",
-      "variant": "stage B2: file py-i-zh / derau py-r-sh 95ms / panjang tetap / nada tetap",
+      "check": "sound(x3)+f0",
+      "variant": "stage B2: file py-i-zh / derau py-r-ch 81ms / panjang tetap / nada tetap",
       "hanzi": "知",
       "pinyin": "zhī",
       "checkVersion": 4,
@@ -21152,17 +21307,18 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.79,
+        "s": 4.8,
         "e": 4.86,
-        "mn": 4.76,
+        "mn": 4.75,
         "mx": 4.93,
         "pmn": 0.0,
-        "mean": 4.82,
+        "mean": 4.83,
         "frames": 36
       },
       "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-zh",
         "group": "install",
@@ -21181,24 +21337,24 @@
         },
         "after": {
           "extra": 0,
-          "fric": 80,
-          "total": 0.449,
-          "voiced": 0.359,
-          "prevoice": 17.0,
+          "fric": 74,
+          "total": 0.448,
+          "voiced": 0.358,
+          "prevoice": 23.0,
           "lufs": -16.0,
-          "c_range": 0.43,
+          "c_range": 0.38,
           "c_fall": 0.0,
-          "c_rise": 0.72,
-          "c_dropToEnd": 0.05,
-          "c_earlyRise": 0.54
+          "c_rise": 0.42,
+          "c_dropToEnd": 0.1,
+          "c_earlyRise": 0.26
         },
         "contour": [
-          98.4,
           98.7,
           98.7,
+          98.7,
           98.8,
           98.8,
-          98.8,
+          98.9,
           98.9,
           98.9,
           99.0,
@@ -21211,17 +21367,25 @@
           98.9,
           98.9,
           99.0,
-          99.0,
+          99.1,
           99.2,
           99.1
         ],
         "info": {
           "extraRemoved": 0,
-          "donorNoiseMs": 90,
-          "noiseTargetMs": 95
+          "donorNoiseMs": 77,
+          "noiseTargetMs": 81
         },
-        "base": "file py-i-zh / derau py-r-sh 95ms / panjang tetap / nada tetap",
+        "base": "file py-i-zh / derau py-r-ch 81ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "寻思。",
+          "x3": "七只。七只。七只。",
+          "han1": 2,
+          "han3": 6,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21243,14 +21407,13 @@
       }
     },
     "b2-py-i-q": {
-      "pitchSource": null,
       "path": "b2-py-i-q.mp3",
-      "durationSec": 0.81,
-      "transcript": "词。 | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 七声练习。 | x3: 起立起立起立",
+      "durationSec": 0.87,
+      "transcript": "谢谢。 | x3: 起点。起点。起点。",
       "ok": false,
       "attempts": 126,
-      "check": "sound(x3)+f0(prompt 0b)",
-      "variant": "stage B2: file py-i-q / derau py-r-q 185ms / bersuara 0.28s / nada tetap",
+      "check": "sound(x3)+f0",
+      "variant": "stage B2: file py-i-q / desis sendiri 185ms / bersuara 0.33s / nada tetap",
       "hanzi": "七",
       "pinyin": "qī",
       "checkVersion": 4,
@@ -21258,17 +21421,18 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 3.91,
-        "e": 3.83,
-        "mn": 3.52,
-        "mx": 4.14,
-        "pmn": 0.79,
-        "mean": 3.94,
-        "frames": 28
+        "s": 3.92,
+        "e": 3.81,
+        "mn": 3.39,
+        "mx": 4.16,
+        "pmn": 0.77,
+        "mean": 3.91,
+        "frames": 33
       },
       "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-q",
         "group": "install",
@@ -21287,48 +21451,56 @@
         },
         "after": {
           "extra": 0,
-          "fric": 182,
-          "total": 0.459,
-          "voiced": 0.275,
+          "fric": 181,
+          "total": 0.518,
+          "voiced": 0.336,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 1.37,
-          "c_fall": 1.63,
-          "c_rise": 0.24,
-          "c_dropToEnd": 1.39,
-          "c_earlyRise": 0.4
+          "c_range": 1.23,
+          "c_fall": 1.8,
+          "c_rise": 0.46,
+          "c_dropToEnd": 1.34,
+          "c_earlyRise": 0.0
         },
         "contour": [
-          98.0,
-          98.4,
-          98.4,
-          97.7,
-          97.7,
-          97.7,
-          97.7,
-          97.8,
-          97.8,
-          97.9,
-          98.0,
-          98.0,
-          97.9,
-          97.7,
-          97.3,
-          96.8,
-          97.3,
+          98.5,
           98.3,
+          97.8,
+          97.6,
+          97.7,
+          97.7,
+          97.7,
+          97.8,
+          97.8,
+          97.9,
           98.0,
+          98.0,
+          97.9,
+          97.7,
+          97.1,
+          96.7,
+          97.4,
+          98.4,
+          97.8,
           97.2,
-          97.0
+          97.2
         ],
         "info": {
           "extraRemoved": 0,
-          "donorNoiseMs": 181,
+          "noiseBeforeMs": 79,
           "noiseTargetMs": 185,
-          "stretch": 1.483
+          "stretch": 1.83
         },
-        "base": "file py-i-q / derau py-r-q 185ms / bersuara 0.28s / nada tetap",
+        "base": "file py-i-q / desis sendiri 185ms / bersuara 0.33s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "谢谢。",
+          "x3": "起点。起点。起点。",
+          "han1": 2,
+          "han3": 6,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21351,12 +21523,11 @@
       }
     },
     "b2-tn-ma4": {
-      "pitchSource": null,
       "path": "b2-tn-ma4.mp3",
       "durationSec": 0.76,
       "transcript": "吗?",
       "ok": true,
-      "attempts": 24,
+      "attempts": 1,
       "check": "sound+f0",
       "variant": "stage B2: file tn3-ma4 / tanpa ubah desis / bersuara 0.40s / nada tetap",
       "hanzi": "骂",
@@ -21375,8 +21546,9 @@
         "frames": 40
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "tn-ma4",
         "group": "install",
@@ -21434,6 +21606,14 @@
         },
         "base": "file tn3-ma4 / tanpa ubah desis / bersuara 0.40s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "吗?",
+          "x3": "马。马。马。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "PERLU TELINGA",
           "why": [
@@ -21451,14 +21631,13 @@
           "c_dropToEnd": 4.18,
           "c_earlyRise": 2.87
         },
-        "candidates": 24
+        "candidates": 1
       }
     },
     "b2-py-r-j": {
-      "pitchSource": null,
       "path": "b2-py-r-j.mp3",
       "durationSec": 1.16,
-      "transcript": "本歌曲来自〖云上工作 | x3: VVVVV || prompt 0b: 四声练习 | x3: 五一 五一 五一 || tanpa prompt: 福利 | x3: 福利福利福利",
+      "transcript": "三、四、三、二、一。 | x3: VVVVV || prompt 0b: 四声练习 | x3: 五一 五一 五一 || tanpa prompt: 蜂蜜 | x3: 福利福利福利",
       "ok": false,
       "attempts": 36,
       "check": "none",
@@ -21479,8 +21658,9 @@
         "frames": 73
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-r-j",
         "group": "ronde6",
@@ -21540,6 +21720,14 @@
         },
         "base": "file py-r-j / derau py-r-q 78ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "蜂蜜。",
+          "x3": "VVVVV",
+          "han1": 2,
+          "han3": 0,
+          "hanOk": false,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21561,12 +21749,11 @@
       }
     },
     "b2-py-r-zh": {
-      "pitchSource": null,
       "path": "b2-py-r-zh.mp3",
       "durationSec": 1.1,
-      "transcript": " | x3: 其实。其实。其实。 || prompt 0b: 请不吝点赞 订� | x3: 七日。七日。七日。 || tanpa prompt: 中文字幕志愿 | x3: 七日七日七日",
+      "transcript": " | x3: 其实。其实。其实。 || prompt 0b: 亲爱的亲爱的。 | x3: 七日。七日。七日。 || tanpa prompt: 中文字幕由 Amara | x3: 七日七日七日",
       "ok": false,
-      "attempts": 32,
+      "attempts": 34,
       "check": "none",
       "variant": "stage B2: file py-r-zh / derau py-r-ch 95ms / panjang tetap / nada tetap",
       "hanzi": "知",
@@ -21585,8 +21772,9 @@
         "frames": 65
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zhi'; cek B2 gagal: whisper, han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-r-zh",
         "group": "ronde6",
@@ -21646,6 +21834,14 @@
         },
         "base": "file py-r-zh / derau py-r-ch 95ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "",
+          "x3": "其实。其实。其实。",
+          "han1": 0,
+          "han3": 6,
+          "hanOk": false,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21663,16 +21859,15 @@
           "c_dropToEnd": 0.33,
           "c_earlyRise": 0.0
         },
-        "candidates": 32
+        "candidates": 34
       }
     },
     "b2-tn2-tang3": {
-      "pitchSource": null,
       "path": "b2-tn2-tang3.mp3",
       "durationSec": 0.93,
       "transcript": "糖。",
       "ok": true,
-      "attempts": 312,
+      "attempts": 1,
       "check": "sound+f0",
       "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.49s / nada x1.2",
       "hanzi": "躺",
@@ -21691,8 +21886,9 @@
         "frames": 48
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "tn2-tang3",
         "group": "ronde6",
@@ -21754,6 +21950,14 @@
         },
         "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.49s / nada x1.2",
         "stage": "baru",
+        "strict": {
+          "x1": "糖。",
+          "x3": "腾。腾。腾。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21773,36 +21977,36 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.0
         },
-        "candidates": 312
+        "candidates": 1
       }
     },
     "b2-rd-ji1-673a": {
-      "pitchSource": null,
       "path": "b2-rd-ji1-673a.mp3",
-      "durationSec": 0.87,
-      "transcript": "C。 | x3: T。T。T。 || prompt 0b: 七声练习。 | x3: 四声练习。 || tanpa prompt: C | x3: 雞雞雞",
-      "ok": true,
-      "attempts": 21,
-      "check": "exact(x3)(tanpa prompt)",
-      "variant": "stage B2: file rd-ji1-673a / desis sendiri 61ms / bersuara 0.46s / nada tetap",
+      "durationSec": 0.82,
+      "transcript": "See you. | x3: See you! || prompt 0b: 谢谢。 | x3: 四声练习 || tanpa prompt: See you | x3: See you!",
+      "ok": false,
+      "attempts": 120,
+      "check": "none",
+      "variant": "stage B2: baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 72ms / bersuara 0.39s / nada tetap",
       "hanzi": "机",
       "pinyin": "jī",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.79,
-        "e": 4.93,
-        "mn": 4.76,
-        "mx": 4.96,
-        "pmn": 0.19,
-        "mean": 4.82,
-        "frames": 46
+        "s": 4.24,
+        "e": 3.27,
+        "mn": 2.91,
+        "mx": 4.33,
+        "pmn": 0.96,
+        "mean": 4.01,
+        "frames": 39
       },
-      "reason": null,
+      "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-ji1-673a",
         "group": "ronde6",
@@ -21815,55 +22019,63 @@
           "noClick": true,
           "fricGoal": true,
           "status": true,
-          "whisper": true,
-          "han": true,
+          "whisper": false,
+          "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 58,
-          "total": 0.514,
-          "voiced": 0.455,
+          "fric": 73,
+          "total": 0.462,
+          "voiced": 0.388,
           "prevoice": 0.0,
-          "lufs": -16.1,
-          "c_range": 0.32,
-          "c_fall": 0.07,
-          "c_rise": 0.3,
-          "c_dropToEnd": 0.05,
-          "c_earlyRise": 0.05
+          "lufs": -15.9,
+          "c_range": 1.79,
+          "c_fall": 2.3,
+          "c_rise": 0.64,
+          "c_dropToEnd": 1.66,
+          "c_earlyRise": 0.0
         },
         "contour": [
-          98.8,
-          98.8,
-          98.8,
-          98.8,
-          98.9,
-          98.9,
-          98.8,
-          98.8,
-          98.8,
-          98.8,
-          98.8,
-          98.8,
-          98.8,
-          98.9,
-          98.9,
-          99.0,
-          99.0,
-          99.1,
-          99.1,
-          99.1,
-          99.1
+          98.6,
+          98.1,
+          97.8,
+          98.0,
+          98.1,
+          98.1,
+          98.2,
+          98.2,
+          98.2,
+          98.2,
+          98.2,
+          98.2,
+          98.1,
+          97.9,
+          97.7,
+          97.4,
+          97.1,
+          96.5,
+          96.3,
+          97.2,
+          96.9
         ],
         "info": {
-          "extraRemoved": 190,
-          "consonantAt": 0.358,
-          "noiseBeforeMs": 47,
-          "noiseTargetMs": 61,
-          "stretch": 2.252
+          "extraRemoved": 100,
+          "consonantAt": 0.266,
+          "noiseBeforeMs": 32,
+          "noiseTargetMs": 72,
+          "stretch": 1.943
         },
-        "base": "file rd-ji1-673a / desis sendiri 61ms / bersuara 0.46s / nada tetap",
-        "stage": "lama",
+        "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 72ms / bersuara 0.39s / nada tetap",
+        "stage": "baru",
+        "strict": {
+          "x1": "See you.",
+          "x3": "See you!",
+          "han1": 0,
+          "han3": 0,
+          "hanOk": false,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21883,36 +22095,36 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.07
         },
-        "candidates": 21
+        "candidates": 120
       }
     },
     "b2-ph-n1": {
-      "pitchSource": null,
       "path": "b2-ph-n1.mp3",
-      "durationSec": 0.87,
-      "transcript": "音乐。 | x3: 耶。耶。耶。 || prompt 0b: 一。",
-      "ok": true,
-      "attempts": 18,
-      "check": "exact(prompt 0b)",
-      "variant": "stage B2: file ph-n1 / tanpa ubah desis / bersuara 0.49s / nada x1.0",
+      "durationSec": 0.81,
+      "transcript": "耶。 | x3: 耶。耶。耶。 || prompt 0b: 耶。 | x3: 耶。耶。耶。 || tanpa prompt: 耶! | x3: 耶耶耶",
+      "ok": false,
+      "attempts": 48,
+      "check": "none",
+      "variant": "stage B2: file sd-yi / tanpa ubah desis / bersuara 0.43s / nada x1.0",
       "hanzi": "一",
       "pinyin": "yī",
       "checkVersion": 4,
-      "sound": true,
+      "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
         "s": 3.61,
-        "e": 3.6,
+        "e": 3.61,
         "mn": 3.59,
-        "mx": 3.61,
-        "pmn": 0.85,
-        "mean": 3.61,
-        "frames": 49
+        "mx": 3.62,
+        "pmn": 0.55,
+        "mean": 3.6,
+        "frames": 43
       },
-      "reason": null,
+      "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek B2 gagal: whisper",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "ph-n1",
         "group": "ronde6",
@@ -21924,27 +22136,31 @@
           "single": true,
           "noClick": true,
           "status": true,
-          "whisper": true,
+          "whisper": false,
           "han": true,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 20,
-          "total": 0.514,
-          "voiced": 0.492,
+          "fric": 19,
+          "total": 0.458,
+          "voiced": 0.437,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 0.07,
-          "c_fall": 0.17,
+          "c_range": 0.05,
+          "c_fall": 0.06,
           "c_rise": 0.0,
-          "c_dropToEnd": 0.17,
-          "c_earlyRise": 0.05
+          "c_dropToEnd": 0.06,
+          "c_earlyRise": 0.0
         },
         "contour": [
           97.3,
           97.3,
           97.3,
+          97.2,
+          97.3,
+          97.3,
+          97.3,
           97.3,
           97.3,
           97.3,
@@ -21957,20 +22173,24 @@
           97.3,
           97.3,
           97.3,
-          97.3,
-          97.3,
-          97.3,
-          97.2,
           97.3,
           97.2
         ],
         "info": {
           "extraRemoved": 0,
-          "stretch": 1.424,
+          "stretch": 1.246,
           "toneSpan": 1.0
         },
-        "base": "file ph-n1 / tanpa ubah desis / bersuara 0.49s / nada x1.0",
+        "base": "file sd-yi / tanpa ubah desis / bersuara 0.43s / nada x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "耶。",
+          "x3": "耶。耶。耶。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": false
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -21988,13 +22208,12 @@
           "c_dropToEnd": 2.82,
           "c_earlyRise": 3.18
         },
-        "candidates": 18
+        "candidates": 48
       }
     },
     "b2-ph-zaoshanghao": {
-      "pitchSource": null,
       "path": "b2-ph-zaoshanghao.mp3",
-      "durationSec": 1.11,
+      "durationSec": 1.1,
       "transcript": "早上好。",
       "ok": false,
       "attempts": 16,
@@ -22008,8 +22227,9 @@
       "toneDetected": null,
       "f0": null,
       "reason": "cek B2 gagal: zaoRendah",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "ph-zaoshanghao",
         "group": "ronde6",
@@ -22024,7 +22244,7 @@
         },
         "after": {
           "total": 0.736,
-          "lufs": -16.2,
+          "lufs": -16.1,
           "syllables": [
             {
               "t": [
@@ -22033,30 +22253,30 @@
               ],
               "voiced": 0.06,
               "st": [
-                94.6,
                 94.4,
-                94.3,
+                94.2,
                 94.0,
-                93.7,
-                93.6,
+                93.8,
                 93.5,
+                93.4,
                 93.3,
                 93.1,
                 93.0,
-                93.0
+                92.9,
+                92.9
               ],
-              "mean": 93.68,
-              "range": 1.49,
-              "span": 1.59,
-              "fall": 1.59,
+              "mean": 93.51,
+              "range": 1.34,
+              "span": 1.45,
+              "fall": 1.45,
               "rise": 0.0,
-              "dropToEnd": 1.59,
+              "dropToEnd": 1.45,
               "earlyRise": 0.0,
               "endRise": 0.0,
               "posMin": 1.0,
               "posMax": 0.0,
-              "start": 94.58,
-              "end": 92.99
+              "start": 94.38,
+              "end": 92.93
             },
             {
               "t": [
@@ -22065,62 +22285,62 @@
               ],
               "voiced": 0.27,
               "st": [
-                92.5,
+                92.8,
                 92.7,
-                92.7,
-                92.7,
+                92.8,
                 92.7,
                 92.7,
                 92.6,
                 92.4,
+                92.5,
                 92.4,
-                92.3,
+                92.4,
                 92.3
               ],
               "mean": 92.57,
-              "range": 0.39,
-              "span": 0.41,
-              "fall": 0.41,
+              "range": 0.47,
+              "span": 0.55,
+              "fall": 0.55,
               "rise": 0.0,
-              "dropToEnd": 0.41,
-              "earlyRise": 0.2,
+              "dropToEnd": 0.55,
+              "earlyRise": 0.0,
               "endRise": 0.0,
               "posMin": 1.0,
-              "posMax": 0.2,
-              "start": 92.55,
-              "end": 92.33
+              "posMax": 0.0,
+              "start": 92.84,
+              "end": 92.29
             },
             {
               "t": [
                 0.57,
-                0.94
+                0.93
               ],
-              "voiced": 0.25,
+              "voiced": 0.26,
               "st": [
-                95.0,
-                92.4,
+                95.1,
+                92.5,
                 92.1,
                 92.0,
                 91.9,
                 91.9,
                 91.9,
-                92.1,
-                92.8,
+                92.0,
+                92.7,
                 93.4,
-                94.2
+                94.1
               ],
-              "mean": 92.62,
-              "range": 2.7,
-              "span": 3.1,
-              "fall": 3.1,
-              "rise": 2.3,
-              "dropToEnd": 0.81,
+              "mean": 92.6,
+              "range": 2.69,
+              "span": 3.17,
+              "fall": 3.17,
+              "rise": 2.22,
+              "dropToEnd": 0.95,
               "earlyRise": 0.0,
               "endRise": 1.4,
               "posMin": 0.6,
               "posMax": 0.0,
-              "start": 95.0,
-              "end": 94.2
+              "start": 95.06,
+              "end": 94.11
             }
           ]
         },
@@ -22150,6 +22370,14 @@
         },
         "base": "file ph-zaoshanghao / edit kata panjang x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "早上好。",
+          "x3": "早上好 早上好 早上好",
+          "han1": 3,
+          "han3": 9,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
@@ -22160,12 +22388,11 @@
       }
     },
     "b2-tn-n-haoma": {
-      "pitchSource": null,
       "path": "b2-tn-n-haoma.mp3",
       "durationSec": 0.72,
       "transcript": "好吗?",
       "ok": true,
-      "attempts": 4,
+      "attempts": 1,
       "check": "text",
       "variant": "stage B2: file tn-n-haoma / edit kata panjang x1.0",
       "hanzi": "好吗",
@@ -22176,8 +22403,9 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "tn-n-haoma",
         "group": "ronde6",
@@ -22282,21 +22510,28 @@
         },
         "base": "file tn-n-haoma / edit kata panjang x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "好吗?",
+          "x3": "童话。童话。童话。",
+          "han1": 2,
+          "han3": 6,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
           "total": 0.456,
           "lufs": -16.1
         },
-        "candidates": 4
+        "candidates": 1
       }
     },
     "b2-sd-buyao": {
-      "pitchSource": null,
       "path": "b2-sd-buyao.mp3",
       "durationSec": 0.74,
       "transcript": "不要。",
-      "ok": true,
+      "ok": false,
       "attempts": 8,
       "check": "text",
       "variant": "stage B2: baru plain (plain, speed 1.0) / edit kata panjang x1.0",
@@ -22307,9 +22542,10 @@
       "toneTarget": null,
       "toneDetected": null,
       "f0": null,
-      "reason": null,
+      "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "sd-buyao",
         "group": "ronde6",
@@ -22321,75 +22557,75 @@
           "buNaik": true,
           "yaoTurun": true,
           "whisper": true,
-          "han": true
+          "han": false
         },
         "after": {
-          "total": 0.326,
-          "lufs": -16.0,
+          "total": 0.327,
+          "lufs": -16.1,
           "syllables": [
             {
               "t": [
                 0.17,
-                0.35
+                0.34
               ],
               "voiced": 0.15,
               "st": [
                 94.3,
                 94.4,
-                94.6,
-                95.0,
-                95.7,
-                96.5,
-                97.3,
-                98.0,
-                98.6,
-                98.9,
-                99.1
+                94.5,
+                94.8,
+                95.4,
+                96.2,
+                97.1,
+                97.8,
+                98.5,
+                98.8,
+                99.0
               ],
-              "mean": 96.58,
-              "range": 4.66,
-              "span": 4.83,
+              "mean": 96.42,
+              "range": 4.58,
+              "span": 4.74,
               "fall": 0.0,
-              "rise": 4.83,
+              "rise": 4.74,
               "dropToEnd": 0.0,
-              "earlyRise": 0.64,
-              "endRise": 0.55,
+              "earlyRise": 0.55,
+              "endRise": 0.54,
               "posMin": 0.0,
               "posMax": 1.0,
-              "start": 94.32,
-              "end": 99.15
+              "start": 94.27,
+              "end": 99.0
             },
             {
               "t": [
-                0.35,
+                0.34,
                 0.57
               ],
-              "voiced": 0.18,
+              "voiced": 0.16,
               "st": [
-                99.2,
-                98.8,
-                98.3,
-                97.8,
-                97.3,
+                99.3,
+                99.0,
+                98.5,
+                98.1,
+                97.7,
+                97.2,
                 96.8,
-                96.3,
-                95.8,
-                95.3,
-                94.6,
-                93.6
+                96.4,
+                95.9,
+                95.5,
+                95.2
               ],
-              "mean": 96.73,
-              "range": 4.88,
-              "span": 5.55,
-              "fall": 5.55,
+              "mean": 97.24,
+              "range": 3.76,
+              "span": 4.05,
+              "fall": 4.05,
               "rise": 0.0,
-              "dropToEnd": 5.55,
+              "dropToEnd": 4.05,
               "earlyRise": 0.0,
               "endRise": 0.0,
               "posMin": 1.0,
               "posMax": 0.0,
-              "start": 99.19,
-              "end": 93.64
+              "start": 99.27,
+              "end": 95.22
             }
           ]
         },
@@ -22408,6 +22644,14 @@
         },
         "base": "baru plain (plain, speed 1.0) / edit kata panjang x1.0",
         "stage": "baru",
+        "strict": {
+          "x1": "不要。",
+          "x3": "不要。",
+          "han1": 2,
+          "han3": 2,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
@@ -22418,12 +22662,11 @@
       }
     },
     "b2-sd-yinian": {
-      "pitchSource": null,
       "path": "b2-sd-yinian.mp3",
       "durationSec": 0.85,
       "transcript": "一年。",
       "ok": true,
-      "attempts": 2,
+      "attempts": 1,
       "check": "text",
       "variant": "stage B2: file sd-yinian / edit kata panjang x1.0",
       "hanzi": "一年",
@@ -22434,8 +22677,9 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "sd-yinian",
         "group": "ronde6",
@@ -22533,24 +22777,31 @@
         },
         "base": "file sd-yinian / edit kata panjang x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "一年。",
+          "x3": "音量。音量。音量",
+          "han1": 2,
+          "han3": 6,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
           "total": 0.446,
           "lufs": -16.0
         },
-        "candidates": 2
+        "candidates": 1
       }
     },
     "b2-py-f-ve": {
-      "pitchSource": null,
       "path": "b2-py-f-ve.mp3",
-      "durationSec": 0.75,
-      "transcript": "热。 | x3: 对。对。对。 || prompt 0b: 热。 | x3: 练习。 || tanpa prompt: 耶! | x3: 月 月 月",
+      "durationSec": 0.8,
+      "transcript": "嘘。 | x3: 月。月。月。",
       "ok": true,
       "attempts": 12,
-      "check": "exact(x3)(tanpa prompt)",
-      "variant": "stage B2: file py-f-ve / tanpa ubah desis / bersuara 0.40s / nada x0.8",
+      "check": "exact(x3)",
+      "variant": "stage B2: file py-f-ve / tanpa ubah desis / bersuara 0.45s / nada x1.0",
       "hanzi": "月",
       "pinyin": "yuè",
       "checkVersion": 4,
@@ -22558,17 +22809,18 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 4.21,
-        "e": 0.98,
-        "mn": 0.6,
-        "mx": 4.54,
+        "s": 4.57,
+        "e": 0.46,
+        "mn": 0.05,
+        "mx": 4.93,
         "pmn": 1.0,
-        "mean": 2.5,
-        "frames": 41
+        "mean": 2.4,
+        "frames": 45
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-f-ve",
         "group": "ronde6",
@@ -22587,47 +22839,55 @@
         "after": {
           "extra": 0,
           "fric": 2,
-          "total": 0.399,
-          "voiced": 0.397,
+          "total": 0.447,
+          "voiced": 0.445,
           "prevoice": 0.0,
           "lufs": -16.0,
-          "c_range": 6.23,
-          "c_fall": 6.59,
+          "c_range": 7.85,
+          "c_fall": 8.13,
           "c_rise": 0.0,
-          "c_dropToEnd": 6.59,
-          "c_earlyRise": 0.0
+          "c_dropToEnd": 8.13,
+          "c_earlyRise": 0.05
         },
         "contour": [
-          99.2,
-          99.2,
+          99.8,
+          99.8,
+          99.7,
+          99.5,
           99.1,
-          98.9,
           98.7,
-          98.3,
-          97.9,
-          97.4,
+          98.1,
+          97.6,
           97.0,
           96.5,
-          96.0,
-          95.7,
-          95.3,
+          95.9,
+          95.4,
           95.0,
           94.6,
-          94.2,
-          94.0,
-          93.5,
+          94.1,
+          93.6,
           93.2,
-          92.9,
-          92.6
+          92.8,
+          92.3,
+          91.9,
+          91.7
         ],
         "info": {
           "extraRemoved": 240,
           "consonantAt": 0.375,
-          "stretch": 1.809,
-          "toneSpan": 0.8
+          "stretch": 2.055,
+          "toneSpan": 1.0
         },
-        "base": "file py-f-ve / tanpa ubah desis / bersuara 0.40s / nada x0.8",
+        "base": "file py-f-ve / tanpa ubah desis / bersuara 0.45s / nada x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "热。",
+          "x3": "月。月。月。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
@@ -22647,12 +22907,11 @@
       }
     },
     "b2-rd-xie4-8c22": {
-      "pitchSource": null,
       "path": "b2-rd-xie4-8c22.mp3",
       "durationSec": 0.76,
       "transcript": "接。",
       "ok": true,
-      "attempts": 84,
+      "attempts": 1,
       "check": "sound+f0",
       "variant": "stage B2: file rd-xie4-8c22 / desis sendiri 150ms / bersuara 0.24s / nada tetap",
       "hanzi": "谢",
@@ -22671,8 +22930,9 @@
         "frames": 25
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-xie4-8c22",
         "group": "ronde6",
@@ -22732,6 +22992,14 @@
         },
         "base": "file rd-xie4-8c22 / desis sendiri 150ms / bersuara 0.24s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "接。",
+          "x3": "谢。谢。谢。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "LOLOS",
           "why": [],
@@ -22747,16 +23015,15 @@
           "c_dropToEnd": 7.14,
           "c_earlyRise": 0.0
         },
-        "candidates": 84
+        "candidates": 1
       }
     },
     "b2-rd-zhu4-4f4f": {
-      "pitchSource": null,
       "path": "b2-rd-zhu4-4f4f.mp3",
       "durationSec": 0.81,
-      "transcript": "注。",
+      "transcript": "助。",
       "ok": true,
-      "attempts": 84,
+      "attempts": 1,
       "check": "exact",
       "variant": "stage B2: file rd-zhu4-4f4f / desis sendiri 95ms / bersuara 0.30s / nada x1.0",
       "hanzi": "住",
@@ -22775,8 +23042,9 @@
         "frames": 29
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-zhu4-4f4f",
         "group": "ronde6",
@@ -22838,6 +23106,14 @@
         },
         "base": "file rd-zhu4-4f4f / desis sendiri 95ms / bersuara 0.30s / nada x1.0",
         "stage": "lama",
+        "strict": {
+          "x1": "助。",
+          "x3": "助。助。助。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -22855,36 +23131,36 @@
           "c_dropToEnd": 5.66,
           "c_earlyRise": 0.0
         },
-        "candidates": 84
+        "candidates": 1
       }
     },
     "b2-py-i-s": {
-      "pitchSource": null,
       "path": "b2-py-i-s.mp3",
-      "durationSec": 0.9,
+      "durationSec": 0.87,
       "transcript": "嘶。",
-      "ok": true,
-      "attempts": 15,
+      "ok": false,
+      "attempts": 120,
       "check": "exact",
-      "variant": "stage B2: file py-i-s / derau py-r3-c 130ms / bersuara 0.34s / nada tetap",
+      "variant": "stage B2: baru fonem ㄙㄭ1 x0.9 / desis sendiri 130ms / bersuara 0.38s / nada tetap",
       "hanzi": "思",
       "pinyin": "sī",
       "checkVersion": 4,
       "sound": true,
       "toneTarget": 1,
-      "toneDetected": 1,
+      "toneDetected": 0,
       "f0": {
-        "s": 4.17,
-        "e": 4.05,
-        "mn": 3.86,
-        "mx": 4.39,
-        "pmn": 1.0,
-        "mean": 4.23,
-        "frames": 34
+        "s": 2.37,
+        "e": 2.2,
+        "mn": 2.09,
+        "mx": 2.4,
+        "pmn": 0.31,
+        "mean": 2.22,
+        "frames": 38
       },
-      "reason": null,
+      "reason": "cek B2 gagal: tone",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-i-s",
         "group": "ronde6",
@@ -22898,52 +23174,60 @@
           "status": true,
           "whisper": true,
           "han": true,
-          "tone": true
+          "tone": false
         },
         "after": {
           "extra": 0,
-          "fric": 122,
-          "total": 0.458,
-          "voiced": 0.335,
-          "prevoice": 0.0,
+          "fric": 126,
+          "total": 0.508,
+          "voiced": 0.381,
+          "prevoice": 1.0,
           "lufs": -16.0,
-          "c_range": 0.8,
-          "c_fall": 0.84,
-          "c_rise": 0.04,
-          "c_dropToEnd": 0.8,
-          "c_earlyRise": 0.11
+          "c_range": 1.57,
+          "c_fall": 2.83,
+          "c_rise": 1.6,
+          "c_dropToEnd": 1.23,
+          "c_earlyRise": 0.0
         },
         "contour": [
           98.1,
-          98.1,
-          98.1,
-          97.9,
-          98.0,
-          98.0,
-          98.1,
-          98.2,
-          98.1,
-          98.2,
-          98.2,
-          98.3,
-          98.3,
-          98.3,
-          98.2,
-          98.1,
-          97.9,
-          97.7,
-          97.6,
-          97.5,
-          97.5
+          96.0,
+          95.7,
+          95.7,
+          95.7,
+          95.7,
+          95.5,
+          95.4,
+          95.3,
+          95.3,
+          95.3,
+          95.3,
+          95.4,
+          95.5,
+          95.6,
+          95.6,
+          95.3,
+          95.4,
+          95.8,
+          96.2,
+          96.9
         ],
         "info": {
           "extraRemoved": 0,
-          "donorNoiseMs": 126,
+          "noiseBeforeMs": 147,
           "noiseTargetMs": 130,
-          "stretch": 1.406
+          "stretch": 1.915
         },
-        "base": "file py-i-s / derau py-r3-c 130ms / bersuara 0.34s / nada tetap",
-        "stage": "lama",
+        "base": "baru fonem ㄙㄭ1 x0.9 / desis sendiri 130ms / bersuara 0.38s / nada tetap",
+        "stage": "baru",
+        "strict": {
+          "x1": "嘶。",
+          "x3": "随。随。随。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "SALAH",
           "why": [
@@ -22962,18 +23246,17 @@
           "c_dropToEnd": 1.0,
           "c_earlyRise": 0.0
         },
-        "candidates": 15
+        "candidates": 120
       }
     },
     "b2-py-r-s": {
-      "pitchSource": null,
       "path": "b2-py-r-s.mp3",
-      "durationSec": 1.31,
+      "durationSec": 1.3,
       "transcript": "嘶。",
       "ok": true,
       "attempts": 7,
       "check": "exact",
-      "variant": "stage B2: file py-r-s / desis sendiri 130ms / panjang tetap / nada tetap",
+      "variant": "stage B2: file py-r-s / derau py-r-s 130ms / panjang tetap / nada tetap",
       "hanzi": "思",
       "pinyin": "sī",
       "checkVersion": 4,
@@ -22981,17 +23264,18 @@
       "toneTarget": 1,
       "toneDetected": 1,
       "f0": {
-        "s": 4.63,
+        "s": 4.62,
         "e": 4.62,
-        "mn": 4.61,
+        "mn": 4.6,
         "mx": 4.63,
-        "pmn": 0.82,
+        "pmn": 0.18,
         "mean": 4.62,
         "frames": 82
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-r-s",
         "group": "ronde6",
@@ -23009,34 +23293,34 @@
         },
         "after": {
           "extra": 0,
-          "fric": 127,
-          "total": 0.904,
-          "voiced": 0.77,
+          "fric": 122,
+          "total": 0.898,
+          "voiced": 0.769,
           "prevoice": 0.0,
           "lufs": -16.0,
           "c_range": 0.07,
-          "c_fall": 0.15,
-          "c_rise": 0.06,
-          "c_dropToEnd": 0.09,
+          "c_fall": 0.31,
+          "c_rise": 0.07,
+          "c_dropToEnd": 0.24,
           "c_earlyRise": 0.0
         },
         "contour": [
-          98.8,
+          98.9,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
+          98.6,
           98.6,
           98.7,
           98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.6,
-          98.7,
-          98.7,
           98.6,
           98.6,
           98.6,
@@ -23045,11 +23329,19 @@
         ],
         "info": {
           "extraRemoved": 0,
-          "noiseBeforeMs": 85,
+          "donorNoiseMs": 126,
           "noiseTargetMs": 130
         },
-        "base": "file py-r-s / desis sendiri 130ms / panjang tetap / nada tetap",
+        "base": "file py-r-s / derau py-r-s 130ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "嘶。",
+          "x3": "水。水。水。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "PERLU TELINGA",
           "why": [
@@ -23071,12 +23363,11 @@
       }
     },
     "b2-py-r-sh": {
-      "pitchSource": null,
       "path": "b2-py-r-sh.mp3",
       "durationSec": 1.24,
       "transcript": "声音。 | x3: 是。是。是。",
-      "ok": true,
-      "attempts": 7,
+      "ok": false,
+      "attempts": 42,
       "check": "sound(x3)+f0",
       "variant": "stage B2: file py-r-sh / derau py-r-sh 150ms / panjang tetap / nada tetap",
       "hanzi": "诗",
@@ -23094,9 +23385,10 @@
         "mean": 4.62,
         "frames": 74
       },
-      "reason": null,
+      "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "py-r-sh",
         "group": "ronde6",
@@ -23109,7 +23401,7 @@
           "noClick": true,
           "status": true,
           "whisper": true,
-          "han": true,
+          "han": false,
           "tone": true
         },
         "after": {
@@ -23155,6 +23447,14 @@
         },
         "base": "file py-r-sh / derau py-r-sh 150ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "声音。",
+          "x3": "是。是。是。",
+          "han1": 2,
+          "han3": 3,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "PERLU TELINGA",
           "why": [
@@ -23172,7 +23472,7 @@
           "c_dropToEnd": 0.0,
           "c_earlyRise": 0.2
         },
-        "candidates": 7
+        "candidates": 42
       }
     },
     "b2-ph-n4": {
@@ -23282,12 +23582,11 @@
       }
     },
     "b2-rd-shuo1-8bf4": {
-      "pitchSource": null,
       "path": "b2-rd-shuo1-8bf4.mp3",
       "durationSec": 0.91,
       "transcript": "说。",
       "ok": true,
-      "attempts": 21,
+      "attempts": 1,
       "check": "exact",
       "variant": "stage B2: file rd-shuo1-8bf4 / desis sendiri 150ms / bersuara 0.37s / nada tetap",
       "hanzi": "说",
@@ -23306,8 +23605,9 @@
         "frames": 36
       },
       "reason": null,
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "rd-shuo1-8bf4",
         "group": "ronde6",
@@ -23367,6 +23667,14 @@
         },
         "base": "file rd-shuo1-8bf4 / desis sendiri 150ms / bersuara 0.37s / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "说。",
+          "x3": "说。说。说。",
+          "han1": 1,
+          "han3": 3,
+          "hanOk": true,
+          "sound": true
+        },
         "before": {
           "status": "PERLU TELINGA",
           "why": [
@@ -23386,7 +23694,7 @@
           "c_dropToEnd": 2.78,
           "c_earlyRise": 0.0
         },
-        "candidates": 21
+        "candidates": 1
       }
     },
     "py-s-a": {

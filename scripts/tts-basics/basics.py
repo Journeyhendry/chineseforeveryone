@@ -1666,7 +1666,7 @@ def b2_word_checks(word: str, m: dict) -> dict:
     if len(syl) != n or any(not s.get("voiced") for s in syl):
         return {"syllables": False}
     out = {"syllables": True}
-    mean_all = float(np.mean([s["mean"] for s in syl]))
+    mean_all = sum(float(s["mean"]) for s in syl) / len(syl)
     if word == "nimenhao":
         out["ringanPendek"] = syl[1]["voiced"] <= 0.14
         out["hao3Utuh"] = syl[2]["voiced"] >= 0.12

@@ -253,12 +253,13 @@ describe('basics.json · audio & pinyin', () => {
 })
 
 describe('basics.json · bunyi huruf awal (task 0b)', () => {
+  const RONDE5_HURUF: Record<string, string> = { z: 'py-r3-z', c: 'py-r3-c' }
   const vowel: Record<string, string> = { b: 'o', p: 'o', m: 'o', f: 'o', d: 'e', t: 'e', n: 'e', l: 'e', g: 'e', k: 'e', h: 'e', j: 'i', q: 'i', x: 'i', zh: 'i', ch: 'i', sh: 'i', r: 'i', z: 'i', c: 'i', s: 'i', y: 'i', w: 'u' }
   it('tiap bunyi awal punya bacaan nada 1 sesuai cara guru (bō pō mō fō dē ... yī wū), audioId baru py-r-*', () => {
     for (const i of data.pinyin.initials) {
       const r = i.reading
       expect(r, i.sound).toBeDefined()
-      expect(r!.audioId).toBe(`py-r-${i.sound}`)
+      expect(r!.audioId).toBe(RONDE5_HURUF[i.sound] ?? `py-r-${i.sound}`) // z & c: ronde 5 (keputusan pemilik 2026-12-09)
       expect(syllableTone(r!.pinyin), i.sound).toBe(1)
       expect(base(r!.pinyin), i.sound).toBe(i.sound === 'y' ? 'yi' : i.sound === 'w' ? 'wu' : i.sound + vowel[i.sound])
       expect(i.audioId, i.sound).toBe(`py-i-${i.sound}`) // contoh kata lama tetap
@@ -281,8 +282,8 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
     expect(teachItem(ma3, () => true).audioId).toBe('tn4-ma3')
     expect(teachItem(ma3, (i) => i.audioId.startsWith('tn-')).audioId).toBe('tn-ma3')
   })
-  it('contoh nada punya versi mengajar dengan huruf dan pinyin yang sama (ma3/ba1/ba3 tn4-*, ma/ba/yi lain tn3-*, tang tn2-*)', () => {
-    const TN4 = new Set(['tn-ma3', 'tn-ba1', 'tn-ba3']) // task 0c ronde 5 dipasang (keputusan pemilik 2026-12-09)
+  it('contoh nada punya versi mengajar dengan huruf dan pinyin yang sama (ma3/ba1/ba2/ba3 tn4-*, ma/ba/yi lain tn3-*, tang tn2-*)', () => {
+    const TN4 = new Set(['tn-ma3', 'tn-ba1', 'tn-ba3', 'tn-ba2']) // task 0c dipasang (ronde 4: 马 八 把; ronde 5: 拔)
     for (const set of data.tones.sets)
       for (const it of set.items) {
         const prefix = TN4.has(it.audioId) ? 'tn4-' : /^tn-(ma|ba|yi)/.test(it.audioId) ? 'tn3-' : 'tn2-'
@@ -316,8 +317,8 @@ describe('basics.json · ronde 4 ChineseFor.Us (task 0c, hanya halaman uji denga
       expect(['huruf', 'akhiran', 'nada', 'bandel'], r.audioId).toContain(r.kind)
     }
   })
-  it('hanya 5 file yang disetujui pemilik dipasang di situs; sisanya tetap di halaman uji dengar', () => {
-    const adopted = new Set(['py-r3-f-ang', 'py-r3-f-er', 'tn4-ma3', 'tn4-ba1', 'tn4-ba3'])
+  it('hanya file yang disetujui pemilik (ronde 4: 5, ronde 5: 6) dipasang di situs; sisanya tetap di halaman uji dengar', () => {
+    const adopted = new Set(['py-r3-f-ang', 'py-r3-f-er', 'tn4-ma3', 'tn4-ba1', 'tn4-ba3', 'py-r3-z', 'py-r3-c', 'py-r3-f-i', 'py-r3-f-ong', 'py-r3-f-vn', 'tn4-ba2'])
     const wired = JSON.stringify({ ...data, review: undefined })
     for (const r of r3) expect(wired.includes(`"${r.audioId}"`), r.audioId).toBe(adopted.has(r.audioId))
   })

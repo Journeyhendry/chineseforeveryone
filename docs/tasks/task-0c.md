@@ -46,3 +46,29 @@ Pemilik tidak sanggup mendengar 53 pasangan; planner memutus berdasarkan aturan 
 5. **Stage C (aturan dua pengecek):** suku kata lolos bila Whisper ATAU Paraformer mengenali; bila keduanya gagal tanpa sepakat pada bunyi lain yang sama = kelemahan pengecek (beri tanda, tampilkan); bila keduanya sepakat pada bunyi lain yang sama = sembunyikan/buat ulang TANPA file sambungan (12 file: kei ken chua qia huang qun cuan lo she sen cou kua; 7 di antaranya file sambungan). Target ≥ 97 % (406/418). Ambang 96,3 % tidak dilonggarkan untuk kata biasa. Setelah itu gabung ke main dan lanjut stage D.
 6. **Perbaikan teknis (stage B2, sebelum atau bersama C):** (a) setelan `teach0.8`/batas rentang di `scripts/tts-basics/round3.py` yang menahan nada 2 datar di +6,0 st dan ujung datar di −1,0 st; (b) desis j dan zh lemah (7–13 ms; penutur asli ±65–80 ms) pada `py-r-j`, `py-r-zh`, `tn4-ji1`: buat versi baru TANPA menimpa yang disetujui; masuk bagian "Ronde 5" jika sudah ada, kalau belum bagian berikutnya.
 7. Pemeriksa tidak bisa mendengar; semua ini ukuran mesin. Relawan penutur asli (ide parkir) paling berguna untuk 10 butir poin 4.
+
+## Ronde 5 · hasil dengar pemilik (2026-12-09)
+Halaman `samples-tone.html` bagian 8, 10 butir Sekarang / Baru. Hasil pemilik:
+
+| Butir | Sekarang → Baru | Hasil | Tindakan |
+|---|---|---|---|
+| 资 zī | `py-r-z` (situs) → `py-r3-z` | Baru | dipasang (reading huruf z) |
+| 雌 cī | `py-r-c` → `py-r3-c` | Baru | dipasang (reading huruf c) |
+| 衣 yī | `py-f-i` → `py-r3-f-i` | Baru | dipasang (akhiran i) |
+| 中 zhōng | `py-f-ong` → `py-r3-f-ong` | Baru | dipasang (akhiran ong) |
+| 云 yún | `py-f-vn` → `py-r3-f-vn` | Baru | dipasang (akhiran ün) |
+| 拔 bá | `tn3-ba2` → `tn4-ba2` | Baru | dipasang (teach nada 2) |
+| 五 wǔ | `tn4-wu3` vs suara sekarang | Sekarang | tetap suara sekarang |
+| 躺 tǎng | `tn2-tang3` → `tn4-tang3` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+| 机 jī | `rd-ji1-673a` → `tn4-ji1` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+| 椅 yǐ | `tn3-yi3` → `tn4-yi3` | tidak dipilih ("aneh suaranya") | tetap suara sekarang |
+
+Ringkasan: 6 Baru, 1 Sekarang, 0 sama, 3 tidak dipilih. 躺 机 椅 menjadi kandidat untuk penutur asli sukarelawan.
+
+Perubahan teknis:
+- `data/basics/basics.json`: 6 audioId diganti (teach untuk 拔, reading untuk 资 雌, akhiran untuk 衣 中 云). Tidak ada file mp3 yang dihapus.
+- `public/audio/basics/manifest.json`: `py-r3-z` dan `py-r3-f-vn` gagal cek Whisper (`ok: false`), jadi situs tidak akan memutarnya tanpa persetujuan. Pemilik sudah memilih Baru, maka keduanya diberi `ownerApproved: 2026-12-09`. Cara ini sama dengan `py-r-j` (ronde 0b).
+- `data/basics/question-bank.json` dibangkitkan ulang (`npm run build:question-bank`), 269 soal Tahap 0; soal dengar untuk 资 dan 云 kini memakai file baru.
+- `src/lib/basics.test.ts`: daftar file yang dipasang (11 = 5 ronde 4 + 6 ronde 5), penanda `tn4-*` untuk 拔, dan pengecualian bunyi huruf z/c.
+
+Catatan: halaman uji dengar sebelumnya memberi label "Sekarang" untuk 资 dengan `py-r2-z`, sedangkan situs memakai `py-r-z`. `py-r-z` tidak lolos cek dan tidak diberi persetujuan, jadi situs sebelumnya memakai suara perangkat untuk 资. Setelah perubahan ini situs memutar `py-r3-z`.

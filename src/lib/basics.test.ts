@@ -362,7 +362,8 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
       if (!f.ok) expect(listed.has(i.audioId), i.audioId).toBe(true)
     }
     // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
-    expect(manifest.whisper.total).toBe(items.length + syllables.syllables.length)
+    // butir ronde 4 yang terpasang muncul dua kali di basics.json (satu audioId = satu item di manifest)
+    expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
   })
 })
 

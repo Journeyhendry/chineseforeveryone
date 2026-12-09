@@ -69,6 +69,8 @@ def test_real_manifest_verdicts_match_stored_checkers():
         pf = f["checkers"]["paraformer"]
         want = f["syllable"]["syllable"] if "syllable" in f else aid[5:]
         v, _, _ = C.classify(want, free, pf)
+        if aid in C.OWNER_LISTED and v == "checkerWeak":
+            v = "suspect"  # daftar pemilik (enforce_owner_list)
         assert v == f["verdict"], (aid, v, f["verdict"])
         n += 1
     assert n >= 0

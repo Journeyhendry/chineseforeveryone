@@ -1,8 +1,8 @@
 {
-  "version": 16,
+  "version": 17,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-09T03:45:13Z",
+  "generatedAt": "2026-12-09T03:58:32Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -35,27 +35,27 @@
         "other": 0
       },
       "checkerWeak": [
-        "py-s-chua",
-        "py-s-cou",
-        "py-s-cuan",
         "py-s-ei",
         "py-s-en",
         "py-s-eng",
-        "py-s-kei",
-        "py-s-ken",
-        "py-s-kua",
-        "py-s-lo",
         "py-s-miu",
         "py-s-nou",
         "py-s-o",
         "py-s-rua",
-        "py-s-sen",
         "py-s-seng",
-        "py-s-she",
         "py-s-tei"
       ],
       "suspect": [
-        "py-s-den"
+        "py-s-chua",
+        "py-s-cou",
+        "py-s-cuan",
+        "py-s-den",
+        "py-s-kei",
+        "py-s-ken",
+        "py-s-kua",
+        "py-s-lo",
+        "py-s-sen",
+        "py-s-she"
       ],
       "failed": [
         "py-s-chua",
@@ -27766,7 +27766,7 @@
         "mean": 3.76,
         "frames": 86
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "lu",
@@ -27779,8 +27779,7 @@
           "yi"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -30471,7 +30470,7 @@
         "mean": 4.62,
         "frames": 66
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "kai"
@@ -30479,8 +30478,7 @@
         "paraformer": "k",
         "paraformerSyllables": []
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -30755,7 +30753,7 @@
         "mean": 4.62,
         "frames": 62
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "ge",
@@ -30764,8 +30762,7 @@
         "paraformer": "",
         "paraformerSyllables": []
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -31040,7 +31037,7 @@
         "mean": 4.52,
         "frames": 84
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "ai",
@@ -31062,8 +31059,7 @@
           "ge"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -36566,7 +36562,7 @@
         "mean": 4.62,
         "frames": 60
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "zhe",
@@ -36582,8 +36578,7 @@
           "yue"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -36913,7 +36908,7 @@
         "mean": 4.63,
         "frames": 68
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "shi",
@@ -36928,8 +36923,7 @@
           "zhei"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -40068,7 +40062,7 @@
         "mean": 4.62,
         "frames": 68
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "tong",
@@ -40080,8 +40074,7 @@
           "chun"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -40522,7 +40515,7 @@
         "mean": 4.63,
         "frames": 64
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "dui",
@@ -40533,8 +40526,7 @@
         "paraformer": "",
         "paraformerSyllables": []
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,
@@ -41080,7 +41072,7 @@
         "mean": 3.39,
         "frames": 65
       },
-      "reason": "bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
       "checkers": {
         "whisper": [
           "ze"
@@ -41090,8 +41082,7 @@
           "zhen"
         ]
       },
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "syllVersion": 1,
       "syllCheck": 9,
       "gate": null,

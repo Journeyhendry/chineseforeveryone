@@ -17,27 +17,27 @@
         "other": 0
       },
       "checkerWeak": [
-        "py-s-chua",
-        "py-s-cou",
-        "py-s-cuan",
         "py-s-ei",
         "py-s-en",
         "py-s-eng",
-        "py-s-kei",
-        "py-s-ken",
-        "py-s-kua",
-        "py-s-lo",
         "py-s-miu",
         "py-s-nou",
         "py-s-o",
         "py-s-rua",
-        "py-s-sen",
         "py-s-seng",
-        "py-s-she",
         "py-s-tei"
       ],
       "suspect": [
-        "py-s-den"
+        "py-s-chua",
+        "py-s-cou",
+        "py-s-cuan",
+        "py-s-den",
+        "py-s-kei",
+        "py-s-ken",
+        "py-s-kua",
+        "py-s-lo",
+        "py-s-sen",
+        "py-s-she"
       ],
       "failed": [
         "py-s-chua",
@@ -479,12 +479,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'lo'; cek suku kata gagal: whisper",
       "attempts": 36,
       "pitchNote": null,
       "file": "py-s-lo.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "lu",
@@ -506,12 +505,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'kei'; cek suku kata gagal: whisper",
       "attempts": 40,
       "pitchNote": null,
       "file": "py-s-kei.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "kai"
@@ -528,12 +526,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'ken'; cek suku kata gagal: whisper",
       "attempts": 22,
       "pitchNote": null,
       "file": "py-s-ken.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "ge",
@@ -551,12 +548,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'kua'; cek suku kata gagal: whisper",
       "attempts": 21,
       "pitchNote": null,
       "file": "py-s-kua.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "ai",
@@ -587,12 +583,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'chua'; cek suku kata gagal: whisper",
       "attempts": 18,
       "pitchNote": null,
       "file": "py-s-chua.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "zhe",
@@ -617,12 +612,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'she'; cek suku kata gagal: whisper",
       "attempts": 16,
       "pitchNote": null,
       "file": "py-s-she.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "shi",
@@ -674,12 +668,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'cou'; cek suku kata gagal: whisper",
       "attempts": 34,
       "pitchNote": null,
       "file": "py-s-cou.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "tong",
@@ -700,12 +693,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'cuan'; cek suku kata gagal: whisper",
       "attempts": 29,
       "pitchNote": null,
       "file": "py-s-cuan.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "dui",
@@ -725,12 +717,11 @@
       "sound": false,
       "toneTarget": 1,
       "toneDetected": 1,
-      "reason": "bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
+      "reason": "daftar pemilik 2026-12-09: wajib lolos pengecek; bunyi: transkrip tidak berbunyi 'sen'; cek suku kata gagal: whisper",
       "attempts": 31,
       "pitchNote": null,
       "file": "py-s-sen.mp3",
-      "verdict": "checkerWeak",
-      "checkerWeak": true,
+      "verdict": "suspect",
       "checkers": {
         "whisper": [
           "ze"

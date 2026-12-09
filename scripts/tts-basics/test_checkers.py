@@ -74,6 +74,16 @@ def test_real_manifest_verdicts_match_stored_checkers():
     assert n >= 0
 
 
+def test_owner_list_checker_weak_becomes_suspect():
+    weak = {"ok": False, "verdict": "checkerWeak", "checkerWeak": True, "reason": "x", "checkers": {"whisper": [], "paraformer": ""}}
+    e = C.enforce_owner_list("py-s-kei", weak)
+    assert e["verdict"] == "suspect" and "checkerWeak" not in e and "wajib lolos pengecek" in e["reason"]
+    assert C.enforce_owner_list("py-s-ei", weak) is weak  # tidak di daftar
+    ok = {"ok": True, "verdict": "ok"}
+    assert C.enforce_owner_list("py-s-qia", ok) is ok  # lolos gerbang: tetap
+    assert len(C.OWNER_LISTED) == 12
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):

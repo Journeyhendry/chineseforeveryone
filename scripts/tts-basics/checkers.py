@@ -49,3 +49,19 @@ def classify(target: str, whisper_transcript: str, paraformer_text: str) -> tupl
     w, p = heard_syllables(whisper_transcript), heard_syllables(paraformer_text)
     verdict = "suspect" if (w & p) - {t} else "checkerWeak"
     return verdict, sorted(w), sorted(p)
+
+
+# Keputusan pemilik 2026-12-09: 12 suku kata yang kedua pengecek dengar sebagai bunyi lain. Untuk ini checkerWeak TIDAK
+# boleh: hanya diputar bila lolos satu gerbang (whisper / latin / paraformer / forced); selain itu suspect (disembunyikan).
+OWNER_LISTED = {f"py-s-{s}" for s in "kei ken chua qia huang qun cuan lo she sen cou kua".split()}
+OWNER_REASON = "daftar pemilik 2026-12-09: wajib lolos pengecek"
+
+
+def enforce_owner_list(audio_id: str, entry: dict) -> dict:
+    """Entri manifest `checkerWeak` untuk suku kata daftar pemilik -> `suspect` (tanpa checkerWeak). Selain itu tak berubah."""
+    if audio_id not in OWNER_LISTED or not (entry.get("checkerWeak") or entry.get("verdict") == "checkerWeak") or entry.get("ok"):
+        return entry
+    out = {k: v for k, v in entry.items() if k != "checkerWeak"}
+    out["verdict"] = "suspect"
+    out["reason"] = f"{OWNER_REASON}; {entry.get('reason') or ''}".strip("; ")
+    return out

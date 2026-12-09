@@ -2496,6 +2496,7 @@ def finalize(args, items, voice, old, result):
         if p.name not in keep:
             p.unlink()
 
+    files = {aid: ck.enforce_owner_list(aid, f) for aid, f in files.items()}  # daftar pemilik: checkerWeak tidak boleh
     for aid, day in OWNER_APPROVED.items():  # persetujuan telinga pemilik (lihat OWNER_APPROVED)
         if aid in files:
             files[aid] = {**files[aid], "ownerApproved": day}

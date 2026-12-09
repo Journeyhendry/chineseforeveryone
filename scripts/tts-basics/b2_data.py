@@ -39,9 +39,11 @@ def nodes(node, found: dict | None = None, skip_review: bool = True):
 
 def build(d: dict) -> list[dict]:
     site = nodes(d)
+    prev = {e["audioId"]: e for e in d.get("review", {}).get("b2", [])}
     out = []
     for aid, spec in b2.SPECS.items():
-        n = site[spec["old"]][0]
+        # sesudah --install, id lama sudah tidak ada di situs: pakai huruf + pinyin dari catatan sebelumnya
+        n = (site.get(spec["old"]) or site.get(aid) or [prev.get(aid)])[0]
         out.append({"audioId": aid, "hanzi": n["hanzi"], "pinyin": n["pinyin"], "replaces": spec["old"], "group": spec["group"],
                     "kind": spec["role"], "note": spec["note"]})
     return out

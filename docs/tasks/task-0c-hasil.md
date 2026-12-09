@@ -303,3 +303,62 @@ Pilihan untuk pemilik: (1) terima 94,3 % (24 tombol suara itu disembunyikan, sta
 - `checkerWeak` berarti "pengecek tidak setuju" bukan "sudah benar"; telinga pemilik/relawan tetap yang menentukan. `tei` dan `nou` (checkerWeak, file sambungan) tidak ada di daftar 12, tidak diubah.
 - `den` tetap `suspect` (Whisper dan Paraformer sama-sama dengar deng): disembunyikan oleh situs (stage D).
 - Pembersihan otomatis di `finalize` sempat menghapus file lama yang tidak ada lagi di daftar item setelah pemasangan ronde 5 (`py-f-ang`, `py-f-er`, `tn3-ba1`, `tn3-ba3`, `tn3-ma3`), padahal halaman uji dengar masih merujuknya. File dan entri manifest dipulihkan dan `finalize` kini mempertahankan entri lolos yang tidak lagi ada di daftar.
+
+
+## 8. Stage B2 (2026-12-09, Sonnet; run 48230127921 + 48234398752, commit bot 355a172 dan 4427e9b)
+
+Alat ukur baru: `scripts/tts-basics/measure_b2.py` (uji: `test_b2.py`). Pemeriksaan baru di `basics.py` (mode `b2`): jumlah huruf Whisper satu kali jalan = jumlah suku kata (x3 = 3 kali), tidak ada bunyi bersuara >= 60 ms sebelum konsonan awal, ditambah syarat lama (bunyi Whisper, nada F0, -16 LUFS +-1, tanpa klik). Nada 2 di `round2.py` kini naik sampai ujung (`voiced_end`); nada 1/3/4 tidak berubah (diuji di `test_round3.py`). File lama tidak diubah dan tidak dihapus. Suara tetap P3 (Kokoro); tidak ada rekaman ChineseFor.Us/AliMiMi/asli di repo.
+
+Hasil: 13 dipasang di situs, 16 hanya di Ronde 6, 10 gagal (39 butir). Penukaran file yang sudah ada (tanpa audio baru): `ph-nihao` -> `sd-nihao`, `tn-ba1` -> `tn4-ba1`, `tn-ba3` -> `tn4-ba3`, `tn-ba4` -> `tn3-ba4`. Catatan konsep huruf b d g j zh z q (dan pasangan p t k ch) diperbarui (ID+EN); penjelasan nada 1-4, nada netral, 3+3, 不, 一 tidak berubah.
+
+Kolom "Sebelum"/"Sesudah": status dari measure_b2 dan angka (bunyi bersuara tambahan sebelum konsonan, panjang desis, panjang total). Hanya butir yang lolos pemeriksaan baru DAN yang sebelumnya SALAH dipasang; butir yang sebelumnya LOLOS/PERLU TELINGA hanya ke Ronde 6. Tahap "lama" = diperbaiki dari file lama; "baru" = dari sintesis Kokoro baru.
+
+| Id lama -> baru | Sebelum | Sesudah | Whisper (transkrip) | LUFS | Hasil |
+|---|---|---|---|---|---|
+| `cp-guo2` -> `b2-cp-guo2` | SALAH: ekstra 0 ms, desis 22 ms, total 0.253 dtk | LOLOS: ekstra 0 ms, desis 15 ms, total 0.511 dtk | GOOD! | x3: 过。过。过。 (satu huruf: 3 dari 3 x 1) | -16.1 | dipasang |
+| `cp-nan2` -> `b2-cp-nan2` | SALAH: ekstra 0 ms, desis 6 ms, total 0.348 dtk | LOLOS: ekstra 0 ms, desis 10 ms, total 0.522 dtk | 男。 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `ph-n1` -> `b2-ph-n1` | SALAH: ekstra 0 ms, desis 22 ms, total 0.381 dtk | LOLOS: ekstra 0 ms, desis 20 ms, total 0.514 dtk | 音乐。 | x3: 耶。耶。耶。 || prompt 0b: 一。 (satu huruf: 4 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `ph-n4` -> `b2-ph-n4` | PERLU TELINGA: ekstra 0 ms, desis 14 ms, total 0.287 dtk | LOLOS: ekstra 0 ms, desis 120 ms, total 0.451 dtk | 数字。 | x3: sus. sus. sus. || prompt 0b: 四声练习 | x3: 四声练习。 || tanpa prompt: 四 (satu huruf: 5 dari 3 x 1) | -16.1 | Ronde 6 (bagian 9) |
+| `ph-nimenhao` -> `b2-ph-nimenhao` | LOLOS: ekstra None ms, desis None ms, total 0.447 dtk | LOLOS: ekstra None ms, desis None ms, total 0.271 dtk | 你们好。 (satu huruf: 0 dari 3 x 3) | -16.2 | Ronde 6 (bagian 9) |
+| `ph-zaoshanghao` -> `b2-ph-zaoshanghao` | LOLOS: ekstra None ms, desis None ms, total 0.721 dtk | LOLOS: ekstra None ms, desis None ms, total 0.736 dtk | 早上好。 (satu huruf: 0 dari 3 x 3) | -16.2 | GAGAL: cek B2 gagal: zaoRendah |
+| `py-f-en` -> `b2-py-f-en` | SALAH: ekstra 150 ms, desis 28 ms, total 0.308 dtk | LOLOS: ekstra 0 ms, desis 101 ms, total 0.574 dtk | 哼。 | x3: 很。很。很。 (satu huruf: 3 dari 3 x 1) | -16.0 | dipasang |
+| `py-f-in` -> `b2-py-f-in` | SALAH: ekstra 210 ms, desis 39 ms, total 0.28 dtk | LOLOS: ekstra 0 ms, desis 145 ms, total 0.461 dtk | 先。 | x3: 先。先。先。 || prompt 0b: 先。 | x3: 先。先。先。 || tanpa prompt: 先 | x3: 先先先 (satu huruf: 3 dari 3 x 1) | -16.0 | GAGAL: bunyi: transkrip tidak berbunyi 'xin'; cek B2 gagal: whisper |
+| `py-f-ve` -> `b2-py-f-ve` | LOLOS: ekstra 0 ms, desis 1 ms, total 0.439 dtk | LOLOS: ekstra 0 ms, desis 2 ms, total 0.399 dtk | 热。 | x3: 对。对。对。 || prompt 0b: 热。 | x3: 练习。 || tanpa prompt: 耶! | x3: 月 月 月 (satu huruf: 3 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `py-i-b` -> `b2-py-i-b` | SALAH: ekstra 90 ms, desis 1 ms, total 0.288 dtk | LOLOS: ekstra 0 ms, desis 1 ms, total 0.46 dtk | 吧。 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `py-i-j` -> `b2-py-i-j` | SALAH: ekstra 190 ms, desis 38 ms, total 0.266 dtk | LOLOS: ekstra 0 ms, desis 77 ms, total 0.466 dtk | 继续。 (satu huruf: 0 dari 3 x 1) | -16.0 | GAGAL: cek B2 gagal: han |
+| `py-i-m` -> `b2-py-i-m` | SALAH: ekstra 0 ms, desis 1 ms, total 0.242 dtk | LOLOS: ekstra 0 ms, desis 2 ms, total 0.459 dtk | 摸。 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `py-i-q` -> `b2-py-i-q` | SALAH: ekstra 0 ms, desis 79 ms, total 0.282 dtk | LOLOS: ekstra 0 ms, desis 182 ms, total 0.459 dtk | 词。 | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 七声练习。 | x3: 起立起立起立 (satu huruf: 6 dari 3 x 1) | -16.0 | GAGAL: cek B2 gagal: han |
+| `py-i-s` -> `b2-py-i-s` | SALAH: ekstra 0 ms, desis 13 ms, total 0.269 dtk | LOLOS: ekstra 0 ms, desis 122 ms, total 0.458 dtk | 嘶。 (satu huruf: 0 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `py-i-sh` -> `b2-py-i-sh` | SALAH: ekstra 180 ms, desis 54 ms, total 0.296 dtk | LOLOS: ekstra 0 ms, desis 145 ms, total 0.39 dtk | 是。 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `py-i-x` -> `b2-py-i-x` | SALAH: ekstra 210 ms, desis 32 ms, total 0.274 dtk | LOLOS: ekstra 0 ms, desis 147 ms, total 0.512 dtk | C。 | x3: C。C。C。 || prompt 0b: 练习。 (satu huruf: 2 dari 3 x 1) | -16.0 | GAGAL: cek B2 gagal: han |
+| `py-i-z` -> `b2-py-i-z` | SALAH: ekstra 110 ms, desis 29 ms, total 0.25 dtk | LOLOS: ekstra 0 ms, desis 67 ms, total 0.463 dtk | 嘶。 | x3: 字。字。字。 (satu huruf: 3 dari 3 x 1) | -16.0 | dipasang |
+| `py-i-zh` -> `b2-py-i-zh` | SALAH: ekstra 0 ms, desis 2 ms, total 0.374 dtk | LOLOS: ekstra 0 ms, desis 80 ms, total 0.449 dtk | 许致。 (satu huruf: 0 dari 3 x 1) | -16.0 | GAGAL: cek B2 gagal: han |
+| `py-r-j` -> `b2-py-r-j` | SALAH: ekstra 0 ms, desis 0 ms, total 0.753 dtk | LOLOS: ekstra 0 ms, desis 72 ms, total 0.803 dtk | 本歌曲来自〖云上工作 | x3: VVVVV || prompt 0b: 四声练习 | x3: 五一 五一 五一 || tanpa prompt: 福利 | x3: 福利福利福利 (satu huruf: 6 dari 3 x 1) | -16.2 | GAGAL: bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han |
+| `py-r-s` -> `b2-py-r-s` | PERLU TELINGA: ekstra 0 ms, desis 85 ms, total 0.864 dtk | LOLOS: ekstra 0 ms, desis 127 ms, total 0.904 dtk | 嘶。 (satu huruf: 0 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `py-r-sh` -> `b2-py-r-sh` | PERLU TELINGA: ekstra 0 ms, desis 69 ms, total 0.817 dtk | LOLOS: ekstra 0 ms, desis 140 ms, total 0.887 dtk | 声音。 | x3: 是。是。是。 (satu huruf: 3 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `py-r-zh` -> `b2-py-r-zh` | SALAH: ekstra 0 ms, desis -3 ms, total 0.653 dtk | LOLOS: ekstra 0 ms, desis 88 ms, total 0.743 dtk |  | x3: 其实。其实。其实。 || prompt 0b: 请不吝点赞 订� | x3: 七日。七日。七日。 || tanpa prompt: 中文字幕志愿 | x3: 七日七日七日 (satu huruf: 6 dari 3 x 1) | -16.0 | GAGAL: bunyi: transkrip tidak berbunyi 'zhi'; cek B2 gagal: whisper, han |
+| `rd-cha2-8336` -> `b2-rd-cha2-8336` | SALAH: ekstra 140 ms, desis 23 ms, total 0.346 dtk | LOLOS: ekstra 0 ms, desis 119 ms, total 0.592 dtk | 啥? | x3: 茶?茶?茶? (satu huruf: 3 dari 3 x 1) | -16.1 | dipasang |
+| `rd-chi1-5403` -> `b2-rd-chi1-5403` | SALAH: ekstra 180 ms, desis 34 ms, total 0.25 dtk | LOLOS: ekstra 0 ms, desis 117 ms, total 0.455 dtk | 吃。 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `rd-dao4-9053` -> `b2-rd-dao4-9053` | SALAH: ekstra 90 ms, desis 1 ms, total 0.278 dtk | LOLOS: ekstra 0 ms, desis 57 ms, total 0.399 dtk | 到 (satu huruf: 0 dari 3 x 1) | -16.0 | dipasang |
+| `rd-han4-6c49` -> `b2-rd-han4-6c49` | SALAH: ekstra 170 ms, desis 31 ms, total 0.31 dtk | LOLOS: ekstra 0 ms, desis 29 ms, total 0.397 dtk | 看。 | x3: 看。 || prompt 0b: 看。 | x3: 看。 || tanpa prompt: 看! | x3: 看 看 看 (satu huruf: 3 dari 3 x 1) | -16.0 | GAGAL: bunyi: transkrip tidak berbunyi 'han'; cek B2 gagal: whisper |
+| `rd-ji1-673a` -> `b2-rd-ji1-673a` | SALAH: ekstra 190 ms, desis 38 ms, total 0.266 dtk | LOLOS: ekstra 0 ms, desis 58 ms, total 0.514 dtk | C。 | x3: T。T。T。 || prompt 0b: 七声练习。 | x3: 四声练习。 || tanpa prompt: C | x3: 雞雞雞 (satu huruf: 3 dari 3 x 1) | -16.1 | Ronde 6 (bagian 9) |
+| `rd-jie3-59d0` -> `b2-rd-jie3-59d0` | SALAH: ekstra 200 ms, desis 25 ms, total 0.316 dtk | LOLOS: ekstra 0 ms, desis 78 ms, total 0.575 dtk | 继续。 | x3: 姐。姐。姐。 (satu huruf: 3 dari 3 x 1) | -16.0 | dipasang |
+| `rd-shuo1-8bf4` -> `b2-rd-shuo1-8bf4` | PERLU TELINGA: ekstra 0 ms, desis 59 ms, total 0.286 dtk | LOLOS: ekstra 0 ms, desis 148 ms, total 0.506 dtk | 说。 (satu huruf: 0 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `rd-xie4-8c22` -> `b2-rd-xie4-8c22` | LOLOS: ekstra 0 ms, desis 139 ms, total 0.361 dtk | LOLOS: ekstra 0 ms, desis 146 ms, total 0.4 dtk | 接。 (satu huruf: 0 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `rd-zen3-600e` -> `b2-rd-zen3-600e` | SALAH: ekstra 160 ms, desis 31 ms, total 0.296 dtk | LOLOS: ekstra 0 ms, desis 77 ms, total 0.578 dtk | 正。 | x3: 正。正。正。 || prompt 0b: 字幕志愿者 杨茜 | x3: 正。正。正。 || tanpa prompt: 讚! | x3: 讚讚讚 (satu huruf: 3 dari 3 x 1) | -16.1 | GAGAL: bunyi: transkrip tidak berbunyi 'zen'; cek B2 gagal: whisper |
+| `rd-zhao3-627e` -> `b2-rd-zhao3-627e` | SALAH: ekstra 170 ms, desis 2 ms, total 0.314 dtk | LOLOS: ekstra 0 ms, desis 89 ms, total 0.638 dtk | 招。 (satu huruf: 0 dari 3 x 1) | -15.9 | dipasang |
+| `rd-zhu4-4f4f` -> `b2-rd-zhu4-4f4f` | SALAH: ekstra 0 ms, desis 34 ms, total 0.321 dtk | LOLOS: ekstra 0 ms, desis 95 ms, total 0.445 dtk | 注。 (satu huruf: 0 dari 3 x 1) | -16.0 | Ronde 6 (bagian 9) |
+| `sd-buyao` -> `b2-sd-buyao` | LOLOS: ekstra None ms, desis None ms, total 0.328 dtk | LOLOS: ekstra None ms, desis None ms, total 0.326 dtk | 不要。 (satu huruf: 0 dari 3 x 2) | -16.0 | Ronde 6 (bagian 9) |
+| `sd-yinian` -> `b2-sd-yinian` | LOLOS: ekstra None ms, desis None ms, total 0.446 dtk | LOLOS: ekstra None ms, desis None ms, total 0.503 dtk | 一年。 (satu huruf: 0 dari 3 x 2) | -16.0 | Ronde 6 (bagian 9) |
+| `tn-ma4` -> `b2-tn-ma4` | PERLU TELINGA: ekstra 0 ms, desis -1 ms, total 0.335 dtk | LOLOS: ekstra 0 ms, desis 2 ms, total 0.4 dtk | 吗? (satu huruf: 0 dari 3 x 1) | -16.1 | Ronde 6 (bagian 9) |
+| `tn-n-haoma` -> `b2-tn-n-haoma` | LOLOS: ekstra None ms, desis None ms, total 0.456 dtk | LOLOS: ekstra None ms, desis None ms, total 0.377 dtk | 好吗? (satu huruf: 0 dari 3 x 2) | -16.2 | Ronde 6 (bagian 9) |
+| `tn-tang3` -> `b2-tn-tang3` | SALAH: ekstra 90 ms, desis 0 ms, total 0.33 dtk | LOLOS: ekstra 0 ms, desis 99 ms, total 0.657 dtk | 腾音。 | x3: 通。通。通。 || prompt 0b: 腾音 | x3: 腾。腾。 || tanpa prompt: 湯 (satu huruf: 3 dari 3 x 1) | -16.1 | dipasang |
+| `tn2-tang3` -> `b2-tn2-tang3` | SALAH: ekstra 80 ms, desis 1 ms, total 0.33 dtk | LOLOS: ekstra 0 ms, desis 100 ms, total 0.581 dtk | 糖。 (satu huruf: 0 dari 3 x 1) | -16.1 | Ronde 6 (bagian 9) |
+
+Gagal (file lama tetap dipakai, file b2 tidak dipasang dan tidak ditawarkan sebagai "Baru"): lihat kolom Hasil. Penyebab umum: Whisper large-v3 satu kali jalan mendengar suku kata lain atau jumlah huruf tidak sama dengan jumlah suku kata (desis j/q/x/zh/zhi terdengar sebagai suku kata lain meski ukurannya sudah LOLOS). Kandidat per butir sudah dibatasi (8 ke Whisper); percobaan lanjutan di luar rencana stage B2.
+
+Catatan di luar daftar: 坡 (`py-i-p`), `tn-ba2`, `tn-tang3`/`tn2-tang3` ikut terdeteksi punya bunyi tambahan oleh alat ukur; hanya yang ada di PRD dikerjakan (`tn-tang3`, `tn2-tang3` ada di daftar; `py-i-p` dan `tn-ba2` tidak).
+
+### Pengukuran semua file yang dipakai situs (laporan saja, gerbang a)
+
+Perintah: `python scripts/tts-basics/measure_b2.py --site`. Setelah perubahan stage B2 (203 butir bersuara): LOLOS 118, PERLU TELINGA 49, SALAH 36. Sebelum perubahan (208 butir): LOLOS 106, PERLU TELINGA 49, SALAH 53. Bentuk nada dan panjang suku kata dihitung per file; angka ini ukuran mesin, bukan pengganti telinga pemilik.

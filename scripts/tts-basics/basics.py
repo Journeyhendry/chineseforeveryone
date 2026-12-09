@@ -2486,10 +2486,10 @@ def finalize(args, items, voice, old, result):
     out = Path(args.out)
     manifest_path = out / "manifest.json"
     # Item yang tidak ada lagi di daftar (mis. file lama sebelum pemasangan ronde 5; masih dirujuk halaman uji dengar):
-    # entri dan file lolosnya dipertahankan, tidak dihapus.
+    # entri dan filenya dipertahankan, tidak dihapus (bukan item: tidak masuk audio-issues.json).
     item_ids = {i["audioId"] for i in items}
     for aid, f in (old or {}).get("files", {}).items():
-        if aid not in files and aid not in item_ids and aid not in pending and f.get("ok") and (out / f["path"]).exists():
+        if aid not in files and aid not in item_ids and aid not in pending and (out / f["path"]).exists():
             files[aid] = f
     keep = {f["path"] for f in files.values()} | {"manifest.json"}
     for p in out.iterdir():
@@ -2499,7 +2499,7 @@ def finalize(args, items, voice, old, result):
     for aid, day in OWNER_APPROVED.items():  # persetujuan telinga pemilik (lihat OWNER_APPROVED)
         if aid in files:
             files[aid] = {**files[aid], "ownerApproved": day}
-    passed = sum(1 for f in files.values() if f["ok"])
+    passed = sum(1 for a, f in files.items() if f["ok"] and a in item_ids)
     now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     unchanged = (old is not None and old.get("files") == files and old.get("scriptVersion") == SCRIPT_VERSION
                  and old.get("pending", []) == pending)
@@ -2543,7 +2543,7 @@ def finalize(args, items, voice, old, result):
                "toneDetected": f.get("toneDetected"), "reason": f.get("reason"), "attempts": f["attempts"],
                "pitchNote": f.get("pitchNote"), "file": f["path"],
                **{k: f[k] for k in ("verdict", "checkerWeak", "checkers") if k in f}}
-              for aid, f in files.items() if not f["ok"] and aid not in pending]
+              for aid, f in files.items() if not f["ok"] and aid not in pending and aid in by_id]
     issues += [{"audioId": i["audioId"], "hanzi": i["hanzi"], "pinyin": i["pinyin"], "transcript": None,
                 "sound": None, "toneTarget": None, "toneDetected": None, "reason": "tidak ada file (sintesis gagal)",
                 "attempts": 3, "file": None}

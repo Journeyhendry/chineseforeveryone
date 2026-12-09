@@ -44001,6 +44001,58 @@
         "candidates": 28
       },
       "ownerApproved": "2026-12-02"
+    },
+    "py-r-z": {
+      "pitchSource": "standard",
+      "path": "py-r-z.mp3",
+      "durationSec": 1.11,
+      "transcript": "音乐。 | x3: 变多变多变多 || prompt 0b: 叮咚。 | x3: 拼音四声练习。 || tanpa prompt: 叮咚 | x3: 叮噹 叮噹 叮噹",
+      "ok": false,
+      "attempts": 38,
+      "check": "none",
+      "variant": "fonem ㄗㄭ1, speed 0.85 + metode A (nada 1 didatarkan) + desis tengah vokal dimampatkan",
+      "hanzi": "资",
+      "pinyin": "zī",
+      "checkVersion": 4,
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "f0": {
+        "s": 4.62,
+        "e": 4.63,
+        "mn": 4.62,
+        "mx": 4.64,
+        "pmn": 0.33,
+        "mean": 4.62,
+        "frames": 76
+      },
+      "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek 0b gagal: whisper",
+      "shapeVersion": 5,
+      "reading": {
+        "initial": "z",
+        "targetSec": 0.76,
+        "voicedSec": 0.757,
+        "baseVoicedSec": 0.451,
+        "stretch": 2.268,
+        "protectSec": 0.03,
+        "squeezedSec": 0.08,
+        "dipFillDb": 7.2,
+        "vot": 0.0078,
+        "baseVot": 0.0016,
+        "prevoiced": false,
+        "voicedRuns": 1,
+        "peaks": 1,
+        "f0Hz": 298.1,
+        "rangeSt": 0.11,
+        "checks": {
+          "whisper": false,
+          "tone1": true,
+          "duration": true,
+          "single": true,
+          "noClick": true,
+          "vot": true
+        }
+      }
     }
   }
 }

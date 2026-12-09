@@ -3,8 +3,8 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 638,
-    "total": 674,
+    "passed": 663,
+    "total": 713,
     "syllables": {
       "total": 418,
       "passed": 399,
@@ -62,7 +62,13 @@
       ]
     }
   },
-  "pending": [],
+  "pending": [
+    "b2-ph-nimenhao",
+    "b2-ph-zaoshanghao",
+    "b2-tn-n-haoma",
+    "b2-sd-buyao",
+    "b2-sd-yinian"
+  ],
   "items": [
     {
       "audioId": "py-r-j",
@@ -284,6 +290,123 @@
       "attempts": 18,
       "pitchNote": null,
       "file": "tn4-ji1.mp3"
+    },
+    {
+      "audioId": "b2-py-i-j",
+      "hanzi": "鸡",
+      "pinyin": "jī",
+      "transcript": "继续。",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek B2 gagal: han",
+      "attempts": 128,
+      "pitchNote": null,
+      "file": "b2-py-i-j.mp3"
+    },
+    {
+      "audioId": "b2-py-i-x",
+      "hanzi": "西",
+      "pinyin": "xī",
+      "transcript": "C。 | x3: C。C。C。 || prompt 0b: 练习。",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek B2 gagal: han",
+      "attempts": 126,
+      "pitchNote": null,
+      "file": "b2-py-i-x.mp3"
+    },
+    {
+      "audioId": "b2-py-f-in",
+      "hanzi": "新",
+      "pinyin": "xīn",
+      "transcript": "先。 | x3: 先。先。先。 || prompt 0b: 先。 | x3: 先。先。先。 || tanpa prompt: 先 | x3: 先先先",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'xin'; cek B2 gagal: whisper",
+      "attempts": 78,
+      "pitchNote": null,
+      "file": "b2-py-f-in.mp3"
+    },
+    {
+      "audioId": "b2-rd-han4-6c49",
+      "hanzi": "汉",
+      "pinyin": "hàn",
+      "transcript": "看。 | x3: 看。 || prompt 0b: 看。 | x3: 看。 || tanpa prompt: 看! | x3: 看 看 看",
+      "sound": false,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "reason": "bunyi: transkrip tidak berbunyi 'han'; cek B2 gagal: whisper",
+      "attempts": 44,
+      "pitchNote": null,
+      "file": "b2-rd-han4-6c49.mp3"
+    },
+    {
+      "audioId": "b2-rd-zen3-600e",
+      "hanzi": "怎",
+      "pinyin": "zěn",
+      "transcript": "正。 | x3: 正。正。正。 || prompt 0b: 字幕志愿者 杨茜 | x3: 正。正。正。 || tanpa prompt: 讚! | x3: 讚讚讚",
+      "sound": false,
+      "toneTarget": 3,
+      "toneDetected": 3,
+      "reason": "bunyi: transkrip tidak berbunyi 'zen'; cek B2 gagal: whisper",
+      "attempts": 428,
+      "pitchNote": null,
+      "file": "b2-rd-zen3-600e.mp3"
+    },
+    {
+      "audioId": "b2-py-i-zh",
+      "hanzi": "知",
+      "pinyin": "zhī",
+      "transcript": "许致。",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek B2 gagal: han",
+      "attempts": 93,
+      "pitchNote": null,
+      "file": "b2-py-i-zh.mp3"
+    },
+    {
+      "audioId": "b2-py-i-q",
+      "hanzi": "七",
+      "pinyin": "qī",
+      "transcript": "词。 | x3: 中文字幕志愿者 李宗盛 || prompt 0b: 七声练习。 | x3: 起立起立起立",
+      "sound": true,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "cek B2 gagal: han",
+      "attempts": 126,
+      "pitchNote": null,
+      "file": "b2-py-i-q.mp3"
+    },
+    {
+      "audioId": "b2-py-r-j",
+      "hanzi": "基",
+      "pinyin": "jī",
+      "transcript": "本歌曲来自〖云上工作 | x3: VVVVV || prompt 0b: 四声练习 | x3: 五一 五一 五一 || tanpa prompt: 福利 | x3: 福利福利福利",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
+      "attempts": 36,
+      "pitchNote": null,
+      "file": "b2-py-r-j.mp3"
+    },
+    {
+      "audioId": "b2-py-r-zh",
+      "hanzi": "知",
+      "pinyin": "zhī",
+      "transcript": " | x3: 其实。其实。其实。 || prompt 0b: 请不吝点赞 订� | x3: 七日。七日。七日。 || tanpa prompt: 中文字幕志愿 | x3: 七日七日七日",
+      "sound": false,
+      "toneTarget": 1,
+      "toneDetected": 1,
+      "reason": "bunyi: transkrip tidak berbunyi 'zhi'; cek B2 gagal: whisper, han",
+      "attempts": 32,
+      "pitchNote": null,
+      "file": "b2-py-r-zh.mp3"
     },
     {
       "audioId": "py-s-o",

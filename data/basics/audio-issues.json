@@ -3,7 +3,7 @@
   "note": "Dibuat oleh scripts/tts-basics/basics.py. File tetap dipakai situs (suara terbaik dari 3 percobaan), tetapi belum lolos cek otomatis (Whisper + nada F0); alasan per item.",
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 641,
+    "passed": 640,
     "total": 695,
     "syllables": {
       "total": 418,
@@ -62,9 +62,7 @@
       ]
     }
   },
-  "pending": [
-    "b2-ph-n4"
-  ],
+  "pending": [],
   "items": [
     {
       "audioId": "py-r-j",
@@ -520,6 +518,19 @@
       "attempts": 42,
       "pitchNote": null,
       "file": "b2-py-r-sh.mp3"
+    },
+    {
+      "audioId": "b2-ph-n4",
+      "hanzi": "四",
+      "pinyin": "sì",
+      "transcript": "四。",
+      "sound": true,
+      "toneTarget": 4,
+      "toneDetected": 4,
+      "reason": "cek B2 gagal: han",
+      "attempts": 118,
+      "pitchNote": null,
+      "file": "b2-ph-n4.mp3"
     },
     {
       "audioId": "py-s-o",

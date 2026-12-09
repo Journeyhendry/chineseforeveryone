@@ -1,8 +1,8 @@
 {
-  "version": 20,
+  "version": 21,
   "scriptVersion": 5,
   "checkVersion": 4,
-  "generatedAt": "2026-12-09T06:28:50Z",
+  "generatedAt": "2026-12-09T06:45:00Z",
   "voice": {
     "code": "P3",
     "model": "Kokoro-82M v1.1-zh",
@@ -21,7 +21,7 @@
   },
   "whisper": {
     "model": "faster-whisper large-v3",
-    "passed": 641,
+    "passed": 640,
     "total": 695,
     "syllables": {
       "total": 418,
@@ -111,10 +111,8 @@
     },
     "notFixed": 0
   },
-  "complete": false,
-  "pending": [
-    "b2-ph-n4"
-  ],
+  "complete": true,
+  "pending": [],
   "tuning": {
     "task": "4c",
     "replaced": 117,
@@ -122,6 +120,7 @@
   },
   "files": {
     "b2-py-i-b": {
+      "pitchSource": null,
       "path": "b2-py-i-b.mp3",
       "durationSec": 0.81,
       "transcript": "吧。",
@@ -145,7 +144,6 @@
         "frames": 46
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -366,6 +364,7 @@
       }
     },
     "b2-py-i-m": {
+      "pitchSource": null,
       "path": "b2-py-i-m.mp3",
       "durationSec": 0.81,
       "transcript": "摸。",
@@ -389,7 +388,6 @@
         "frames": 44
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -1859,6 +1857,7 @@
       }
     },
     "b2-py-i-sh": {
+      "pitchSource": null,
       "path": "b2-py-i-sh.mp3",
       "durationSec": 0.88,
       "transcript": "虚。 | x3: 是。是。是。",
@@ -1882,7 +1881,6 @@
         "frames": 36
       },
       "reason": "nada: F0 terdeteksi tidak jelas, target nada 1; cek B2 gagal: tone",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -2134,6 +2132,7 @@
       "ownerApproved": "2026-12-02"
     },
     "b2-py-i-z": {
+      "pitchSource": null,
       "path": "b2-py-i-z.mp3",
       "durationSec": 0.81,
       "transcript": "嘶。 | x3: 分。分。分。 || prompt 0b: 三声。 | x3: 四声练习 || tanpa prompt: 嘶 | x3: 分分分",
@@ -2157,7 +2156,6 @@
         "frames": 38
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zi'; cek B2 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -3908,6 +3906,7 @@
       }
     },
     "b2-py-f-en": {
+      "pitchSource": null,
       "path": "b2-py-f-en.mp3",
       "durationSec": 0.92,
       "transcript": "哼。 | x3: 很。很。很。",
@@ -3931,7 +3930,6 @@
         "frames": 47
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -8486,6 +8484,7 @@
       }
     },
     "b2-tn-tang3": {
+      "pitchSource": null,
       "path": "b2-tn-tang3.mp3",
       "durationSec": 1.0,
       "transcript": "腾。 | x3: tongue。 || prompt 0b: 腾。 | x3: 汤。汤。汤。",
@@ -8509,7 +8508,6 @@
         "frames": 54
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -9983,6 +9981,7 @@
       "reason": null
     },
     "b2-rd-chi1-5403": {
+      "pitchSource": null,
       "path": "b2-rd-chi1-5403.mp3",
       "durationSec": 0.81,
       "transcript": "吃。",
@@ -10006,7 +10005,6 @@
         "frames": 34
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -10292,6 +10290,7 @@
       }
     },
     "b2-rd-jie3-59d0": {
+      "pitchSource": null,
       "path": "b2-rd-jie3-59d0.mp3",
       "durationSec": 0.93,
       "transcript": "继续。 | x3: 姐。姐。姐。",
@@ -10315,7 +10314,6 @@
         "frames": 49
       },
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -11059,6 +11057,7 @@
       }
     },
     "b2-rd-zhao3-627e": {
+      "pitchSource": null,
       "path": "b2-rd-zhao3-627e.mp3",
       "durationSec": 0.99,
       "transcript": "招。",
@@ -11082,7 +11081,6 @@
         "frames": 53
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -11562,6 +11560,7 @@
       }
     },
     "b2-rd-cha2-8336": {
+      "pitchSource": null,
       "path": "b2-rd-cha2-8336.mp3",
       "durationSec": 0.94,
       "transcript": "啥? | x3: 茶?茶?茶?",
@@ -11585,7 +11584,6 @@
         "frames": 41
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -12260,6 +12258,7 @@
       }
     },
     "b2-rd-dao4-9053": {
+      "pitchSource": null,
       "path": "b2-rd-dao4-9053.mp3",
       "durationSec": 0.75,
       "transcript": "到",
@@ -12283,7 +12282,6 @@
         "frames": 32
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -12565,6 +12563,7 @@
       }
     },
     "b2-cp-nan2": {
+      "pitchSource": null,
       "path": "b2-cp-nan2.mp3",
       "durationSec": 0.93,
       "transcript": "男。",
@@ -12588,7 +12587,6 @@
         "frames": 52
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -12679,6 +12677,7 @@
       }
     },
     "b2-cp-guo2": {
+      "pitchSource": null,
       "path": "b2-cp-guo2.mp3",
       "durationSec": 0.9,
       "transcript": "Google | x3: 国。国。国。",
@@ -12702,7 +12701,6 @@
         "frames": 52
       },
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -20530,6 +20528,7 @@
       }
     },
     "b2-py-i-j": {
+      "pitchSource": null,
       "path": "b2-py-i-j.mp3",
       "durationSec": 0.87,
       "transcript": "See you. | x3: 词词词 || prompt 0b: 练习 | x3: 四声练习。 || tanpa prompt: See you | x3: See you!",
@@ -20553,7 +20552,6 @@
         "frames": 44
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -20648,6 +20646,7 @@
       }
     },
     "b2-py-i-x": {
+      "pitchSource": null,
       "path": "b2-py-i-x.mp3",
       "durationSec": 0.81,
       "transcript": "字幕由 Amara.org 社区 | x3: 7、7、7 || prompt 0b: 七声练习。 | x3: 七七七 || tanpa prompt: 起 | x3: 七七七",
@@ -20671,7 +20670,6 @@
         "frames": 32
       },
       "reason": "bunyi: transkrip tidak berbunyi 'xi'; cek B2 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -20765,6 +20763,7 @@
       }
     },
     "b2-py-f-in": {
+      "pitchSource": null,
       "path": "b2-py-f-in.mp3",
       "durationSec": 0.88,
       "transcript": "先。 | x3: 先。先。先。 || prompt 0b: 先。 | x3: 先。先。先。 || tanpa prompt: 先 | x3: 先先先",
@@ -20788,7 +20787,6 @@
         "frames": 37
       },
       "reason": "bunyi: transkrip tidak berbunyi 'xin'; cek B2 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -20882,6 +20880,7 @@
       }
     },
     "b2-rd-han4-6c49": {
+      "pitchSource": null,
       "path": "b2-rd-han4-6c49.mp3",
       "durationSec": 0.74,
       "transcript": "哼。 | x3: 汉。汉。汉。",
@@ -20905,7 +20904,6 @@
         "frames": 27
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -20996,6 +20994,7 @@
       }
     },
     "b2-rd-zen3-600e": {
+      "pitchSource": null,
       "path": "b2-rd-zen3-600e.mp3",
       "durationSec": 0.92,
       "transcript": "声音。 | x3: 声音。声音。声音。 || prompt 0b: 三声。 | x3: 三声练习 || tanpa prompt: 三 | x3: 三三三",
@@ -21019,7 +21018,6 @@
         "frames": 49
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zen'; cek B2 gagal: whisper, han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21116,6 +21114,7 @@
       }
     },
     "b2-ph-nimenhao": {
+      "pitchSource": null,
       "path": "b2-ph-nimenhao.mp3",
       "durationSec": 0.95,
       "transcript": "你们好。",
@@ -21131,7 +21130,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21293,6 +21291,7 @@
       }
     },
     "b2-py-i-zh": {
+      "pitchSource": null,
       "path": "b2-py-i-zh.mp3",
       "durationSec": 0.96,
       "transcript": "寻思。 | x3: 七只。七只。七只。",
@@ -21316,7 +21315,6 @@
         "frames": 36
       },
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21407,6 +21405,7 @@
       }
     },
     "b2-py-i-q": {
+      "pitchSource": null,
       "path": "b2-py-i-q.mp3",
       "durationSec": 0.87,
       "transcript": "谢谢。 | x3: 起点。起点。起点。",
@@ -21430,7 +21429,6 @@
         "frames": 33
       },
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21523,6 +21521,7 @@
       }
     },
     "b2-tn-ma4": {
+      "pitchSource": null,
       "path": "b2-tn-ma4.mp3",
       "durationSec": 0.76,
       "transcript": "吗?",
@@ -21546,7 +21545,6 @@
         "frames": 40
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21635,6 +21633,7 @@
       }
     },
     "b2-py-r-j": {
+      "pitchSource": null,
       "path": "b2-py-r-j.mp3",
       "durationSec": 1.16,
       "transcript": "三、四、三、二、一。 | x3: VVVVV || prompt 0b: 四声练习 | x3: 五一 五一 五一 || tanpa prompt: 蜂蜜 | x3: 福利福利福利",
@@ -21658,7 +21657,6 @@
         "frames": 73
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21749,6 +21747,7 @@
       }
     },
     "b2-py-r-zh": {
+      "pitchSource": null,
       "path": "b2-py-r-zh.mp3",
       "durationSec": 1.1,
       "transcript": " | x3: 其实。其实。其实。 || prompt 0b: 亲爱的亲爱的。 | x3: 七日。七日。七日。 || tanpa prompt: 中文字幕由 Amara | x3: 七日七日七日",
@@ -21772,7 +21771,6 @@
         "frames": 65
       },
       "reason": "bunyi: transkrip tidak berbunyi 'zhi'; cek B2 gagal: whisper, han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21863,6 +21861,7 @@
       }
     },
     "b2-tn2-tang3": {
+      "pitchSource": null,
       "path": "b2-tn2-tang3.mp3",
       "durationSec": 0.93,
       "transcript": "糖。",
@@ -21886,7 +21885,6 @@
         "frames": 48
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -21981,6 +21979,7 @@
       }
     },
     "b2-rd-ji1-673a": {
+      "pitchSource": null,
       "path": "b2-rd-ji1-673a.mp3",
       "durationSec": 0.82,
       "transcript": "See you. | x3: See you! || prompt 0b: 谢谢。 | x3: 四声练习 || tanpa prompt: See you | x3: See you!",
@@ -22004,7 +22003,6 @@
         "frames": 39
       },
       "reason": "bunyi: transkrip tidak berbunyi 'ji'; cek B2 gagal: whisper, han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22099,6 +22097,7 @@
       }
     },
     "b2-ph-n1": {
+      "pitchSource": null,
       "path": "b2-ph-n1.mp3",
       "durationSec": 0.81,
       "transcript": "耶。 | x3: 耶。耶。耶。 || prompt 0b: 耶。 | x3: 耶。耶。耶。 || tanpa prompt: 耶! | x3: 耶耶耶",
@@ -22122,7 +22121,6 @@
         "frames": 43
       },
       "reason": "bunyi: transkrip tidak berbunyi 'yi'; cek B2 gagal: whisper",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22212,6 +22210,7 @@
       }
     },
     "b2-ph-zaoshanghao": {
+      "pitchSource": null,
       "path": "b2-ph-zaoshanghao.mp3",
       "durationSec": 1.1,
       "transcript": "早上好。",
@@ -22227,7 +22226,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": "cek B2 gagal: zaoRendah",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22388,6 +22386,7 @@
       }
     },
     "b2-tn-n-haoma": {
+      "pitchSource": null,
       "path": "b2-tn-n-haoma.mp3",
       "durationSec": 0.72,
       "transcript": "好吗?",
@@ -22403,7 +22402,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22528,6 +22526,7 @@
       }
     },
     "b2-sd-buyao": {
+      "pitchSource": null,
       "path": "b2-sd-buyao.mp3",
       "durationSec": 0.74,
       "transcript": "不要。",
@@ -22543,7 +22542,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22662,6 +22660,7 @@
       }
     },
     "b2-sd-yinian": {
+      "pitchSource": null,
       "path": "b2-sd-yinian.mp3",
       "durationSec": 0.85,
       "transcript": "一年。",
@@ -22677,7 +22676,6 @@
       "toneDetected": null,
       "f0": null,
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22795,6 +22793,7 @@
       }
     },
     "b2-py-f-ve": {
+      "pitchSource": null,
       "path": "b2-py-f-ve.mp3",
       "durationSec": 0.8,
       "transcript": "嘘。 | x3: 月。月。月。",
@@ -22818,7 +22817,6 @@
         "frames": 45
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -22907,6 +22905,7 @@
       }
     },
     "b2-rd-xie4-8c22": {
+      "pitchSource": null,
       "path": "b2-rd-xie4-8c22.mp3",
       "durationSec": 0.76,
       "transcript": "接。",
@@ -22930,7 +22929,6 @@
         "frames": 25
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -23019,6 +23017,7 @@
       }
     },
     "b2-rd-zhu4-4f4f": {
+      "pitchSource": null,
       "path": "b2-rd-zhu4-4f4f.mp3",
       "durationSec": 0.81,
       "transcript": "助。",
@@ -23042,7 +23041,6 @@
         "frames": 29
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -23135,6 +23133,7 @@
       }
     },
     "b2-py-i-s": {
+      "pitchSource": null,
       "path": "b2-py-i-s.mp3",
       "durationSec": 0.87,
       "transcript": "嘶。",
@@ -23158,7 +23157,6 @@
         "frames": 38
       },
       "reason": "cek B2 gagal: tone",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -23250,6 +23248,7 @@
       }
     },
     "b2-py-r-s": {
+      "pitchSource": null,
       "path": "b2-py-r-s.mp3",
       "durationSec": 1.3,
       "transcript": "嘶。",
@@ -23273,7 +23272,6 @@
         "frames": 82
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -23363,6 +23361,7 @@
       }
     },
     "b2-py-r-sh": {
+      "pitchSource": null,
       "path": "b2-py-r-sh.mp3",
       "durationSec": 1.24,
       "transcript": "声音。 | x3: 是。是。是。",
@@ -23386,7 +23385,6 @@
         "frames": 74
       },
       "reason": "cek B2 gagal: han",
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {
@@ -23476,14 +23474,13 @@
       }
     },
     "b2-ph-n4": {
-      "pitchSource": null,
       "path": "b2-ph-n4.mp3",
-      "durationSec": 0.88,
-      "transcript": "数字。 | x3: sus. sus. sus. || prompt 0b: 四声练习 | x3: 四声练习。 || tanpa prompt: 四",
-      "ok": true,
-      "attempts": 13,
-      "check": "exact(tanpa prompt)",
-      "variant": "stage B2: file ph-n4 / derau py-r3-c 130ms / bersuara 0.32s / nada tetap",
+      "durationSec": 0.83,
+      "transcript": "四。",
+      "ok": false,
+      "attempts": 118,
+      "check": "exact",
+      "variant": "stage B2: file ph-n4 / derau py-r3-c 130ms / panjang tetap / nada tetap",
       "hanzi": "四",
       "pinyin": "sì",
       "checkVersion": 4,
@@ -23491,17 +23488,18 @@
       "toneTarget": 4,
       "toneDetected": 4,
       "f0": {
-        "s": 5.74,
-        "e": 0.5,
-        "mn": 0.27,
-        "mx": 6.09,
+        "s": 6.0,
+        "e": 0.36,
+        "mn": 0.2,
+        "mx": 6.16,
         "pmn": 1.0,
-        "mean": 2.82,
-        "frames": 33
+        "mean": 2.87,
+        "frames": 28
       },
-      "reason": null,
+      "reason": "cek B2 gagal: han",
+      "pitchSource": null,
       "shapeVersion": 1,
-      "b2Check": 1,
+      "b2Check": 2,
       "b2": {
         "old": "ph-n4",
         "group": "ronde6",
@@ -23514,53 +23512,60 @@
           "noClick": true,
           "status": true,
           "whisper": true,
-          "han": true,
+          "han": false,
           "tone": true
         },
         "after": {
           "extra": 0,
-          "fric": 120,
-          "total": 0.451,
-          "voiced": 0.326,
-          "prevoice": 2.0,
-          "lufs": -16.1,
-          "c_range": 8.3,
-          "c_fall": 8.69,
+          "fric": 119,
+          "total": 0.393,
+          "voiced": 0.269,
+          "prevoice": 3.0,
+          "lufs": -16.0,
+          "c_range": 8.28,
+          "c_fall": 8.3,
           "c_rise": 0.0,
-          "c_dropToEnd": 8.69,
-          "c_earlyRise": 0.19
+          "c_dropToEnd": 8.3,
+          "c_earlyRise": 0.2
         },
         "contour": [
           100.7,
           100.9,
           100.9,
-          100.7,
+          100.8,
           100.6,
-          100.2,
-          99.7,
-          99.0,
-          98.0,
-          97.1,
-          96.2,
-          95.4,
-          94.7,
+          100.4,
+          99.9,
+          99.2,
+          98.3,
+          97.3,
+          96.3,
+          95.5,
+          94.8,
           94.2,
           93.8,
-          93.5,
+          93.4,
           93.2,
           92.9,
-          92.8,
+          92.7,
           92.6,
-          92.2
+          92.6
         ],
         "info": {
           "extraRemoved": 0,
           "donorNoiseMs": 126,
-          "noiseTargetMs": 130,
-          "stretch": 1.249
+          "noiseTargetMs": 130
         },
-        "base": "file ph-n4 / derau py-r3-c 130ms / bersuara 0.32s / nada tetap",
+        "base": "file ph-n4 / derau py-r3-c 130ms / panjang tetap / nada tetap",
         "stage": "lama",
+        "strict": {
+          "x1": "四。",
+          "x3": "sus, sus, sus",
+          "han1": 1,
+          "han3": 0,
+          "hanOk": false,
+          "sound": true
+        },
         "before": {
           "status": "PERLU TELINGA",
           "why": [
@@ -23578,10 +23583,11 @@
           "c_dropToEnd": 8.31,
           "c_earlyRise": 0.01
         },
-        "candidates": 13
+        "candidates": 118
       }
     },
     "b2-rd-shuo1-8bf4": {
+      "pitchSource": null,
       "path": "b2-rd-shuo1-8bf4.mp3",
       "durationSec": 0.91,
       "transcript": "说。",
@@ -23605,7 +23611,6 @@
         "frames": 36
       },
       "reason": null,
-      "pitchSource": null,
       "shapeVersion": 1,
       "b2Check": 2,
       "b2": {

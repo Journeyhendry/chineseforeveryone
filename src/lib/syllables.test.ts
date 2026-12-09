@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../../data/basics/basics.json'
 import file from '../../data/basics/syllables.json'
-import { checkSyllables, spellSyllable, syllableAudioId, type SyllablesFile } from './syllables'
+import { checkCheckerWeak, checkSyllables, spellSyllable, syllableAudioId, type SyllablesFile } from './syllables'
 import type { BasicsData } from './basics'
 
 const basics = raw as unknown as BasicsData
@@ -84,5 +84,19 @@ describe('data/basics/syllables.json', () => {
     expect([by.get('yu')?.initial, by.get('yu')?.final]).toEqual(['y', 'ü'])
     expect([by.get('er')?.initial, by.get('er')?.final]).toEqual(['', 'er'])
     expect(readFileSync(new URL('../../data/basics/syllables.json', import.meta.url), 'utf8').endsWith('\n')).toBe(true)
+  })
+})
+
+describe('checkCheckerWeak (aturan dua pengecek)', () => {
+  const weak = { ok: false, verdict: 'checkerWeak', checkerWeak: true, checkers: { whisper: ['san'], paraformer: '三' } }
+  it('sah: checkerWeak pada py-s dengan transkrip kedua pengecek', () => {
+    expect(checkCheckerWeak({ 'py-s-ei': weak, 'py-f-ua': weak, 'py-s-ma': { ok: true } })).toEqual([])
+  })
+  it('galat: bukan py-s/py-f, tanpa transkrip, atau bersama ok', () => {
+    expect(checkCheckerWeak({ 'tn4-ma3': weak }).some((e) => e.includes('hanya boleh'))).toBe(true)
+    expect(checkCheckerWeak({ 'py-s-ei': { ...weak, checkers: undefined } }).some((e) => e.includes('transkrip'))).toBe(true)
+    expect(checkCheckerWeak({ 'py-s-ei': { ...weak, checkers: { whisper: [] } } }).some((e) => e.includes('transkrip'))).toBe(true)
+    expect(checkCheckerWeak({ 'py-s-ei': { ...weak, ok: true } }).some((e) => e.includes('ok: true'))).toBe(true)
+    expect(checkCheckerWeak({ 'py-s-ei': { ok: false, checkerWeak: true } }).length).toBeGreaterThan(0)
   })
 })

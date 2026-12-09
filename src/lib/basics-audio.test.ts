@@ -26,6 +26,21 @@ describe('audioFileMap', () => {
     expect([...m.keys()]).toEqual(['py-r-j'])
   })
 
+  it('playable: ok / ownerApproved / checkerWeak diputar; suspect dan gagal tidak', () => {
+    expect(playable({ ok: true })).toBe(true)
+    expect(playable({ ok: false, ownerApproved: '2026-12-02' })).toBe(true)
+    expect(playable({ ok: false, verdict: 'checkerWeak', checkerWeak: true } as never)).toBe(true)
+    expect(playable({ ok: false, verdict: 'suspect' } as never)).toBe(false)
+    expect(playable({ ok: false })).toBe(false)
+    const m = audioFileMap({
+      files: {
+        'py-s-ca': { path: 'py-s-ca.mp3', ok: false, checkerWeak: true },
+        'py-s-kei': { path: 'py-s-kei.mp3', ok: false, verdict: 'suspect' },
+      },
+    })
+    expect([...m.keys()]).toEqual(['py-s-ca'])
+  })
+
   it('id/path tidak aman atau manifest rusak diabaikan', () => {
     expect(audioFileMap(null).size).toBe(0)
     expect(audioFileMap({ files: 'x' }).size).toBe(0)
@@ -34,7 +49,7 @@ describe('audioFileMap', () => {
 
   it('manifest nyata: tidak ada file gagal yang masuk peta', () => {
     const raw = JSON.parse(readFileSync(new URL('../../public/audio/basics/manifest.json', import.meta.url), 'utf8')) as {
-      files: Record<string, { ok: boolean; ownerApproved?: string }>
+      files: Record<string, { ok: boolean; ownerApproved?: string; checkerWeak?: boolean }>
     }
     const m = audioFileMap(raw)
     for (const [id, f] of Object.entries(raw.files)) expect(m.has(id), id).toBe(playable(f))
@@ -42,7 +57,7 @@ describe('audioFileMap', () => {
 
   it('manifest nyata: bunyi huruf j dan r disetujui pemilik 2026-12-02 dan diputar; z belum', () => {
     const raw = JSON.parse(readFileSync(new URL('../../public/audio/basics/manifest.json', import.meta.url), 'utf8')) as {
-      files: Record<string, { ok: boolean; ownerApproved?: string }>
+      files: Record<string, { ok: boolean; ownerApproved?: string; checkerWeak?: boolean }>
     }
     const m = audioFileMap(raw)
     expect(raw.files['py-r-j']?.ownerApproved).toBe('2026-12-02')

@@ -13,7 +13,7 @@ import { buildMiniLessons, checkMiniLessons, formatMiniLessons, type MiniLessons
 import { buildBasicsBank, checkBasicsBank, type BasicsBankFile } from '../src/lib/basics-bank.ts'
 import { bankStats, buildQuestionBank, checkQuestionBank, formatQuestionBank, type QuestionBankFile } from '../src/lib/question-bank.ts'
 import { BASICS_BANK, bankUrl, HSK1_BANK, loadBankInput, loadBasicsBankInput } from './question-bank-input.ts'
-import { checkSyllables, type SyllablesFile } from '../src/lib/syllables.ts'
+import { checkCheckerWeak, checkSyllables, type SyllablesFile } from '../src/lib/syllables.ts'
 import type { BasicsData } from '../src/lib/basics.ts'
 import { fileUrl, loadWordSentencesInput, WORD_SENTENCES, WORD_SENTENCES_REPORT, WORD_SENTENCES_REVIEW } from './word-sentences-input.ts'
 
@@ -158,6 +158,7 @@ if (existsSync(fileUrl(WORD_SENTENCES))) {
   const manifestFiles = existsSync(new URL('public/audio/basics/manifest.json', root)) ? Object.keys(read<{ files: Record<string, unknown> }>('public/audio/basics/manifest.json').files) : []
   const issues = read<{ items: { audioId: string }[] }>('data/basics/audio-issues.json').items.map((i) => i.audioId)
   errors.push(...checkSyllables(syl, basics.pinyin.initials.map((i) => i.sound), basics.pinyin.finals.map((f) => f.sound), new Set(manifestFiles), new Set(issues)))
+  if (existsSync(new URL('public/audio/basics/manifest.json', root))) errors.push(...checkCheckerWeak(read<{ files: Record<string, unknown> }>('public/audio/basics/manifest.json').files))
   console.log(`syllables: ${syl.syllables.length} suku kata checked (${basics.pinyin.finals.length} akhiran, ${basics.pinyin.initials.length} awalan)`)
 }
 // Pelajaran kecil (task 11): tiap kata tepat satu pelajaran milik unitnya, 3-5 pelajaran per unit, 3-4 kata, dan file

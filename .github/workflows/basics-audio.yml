@@ -110,6 +110,7 @@ jobs:
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_round2.py
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_round3.py
           "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_syllables.py
+          "$RUNNER_TEMP/venv/bin/python" scripts/tts-basics/test_checkers.py
 
       - name: Synthesize, check, write manifest
         id: synth

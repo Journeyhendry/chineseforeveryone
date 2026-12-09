@@ -2,9 +2,13 @@
 const SAFE_ID = /^[a-z0-9-]{1,48}$/
 const SAFE_PATH = /^[a-z0-9-]{1,48}\.mp3$/
 
-/** File boleh diputar: lolos cek otomatis (`ok: true`) ATAU disetujui telinga pemilik (`ownerApproved`: tanggal). */
-export const playable = (f: { ok?: unknown; ownerApproved?: unknown }) =>
-  f.ok === true || (typeof f.ownerApproved === 'string' && f.ownerApproved.length > 0)
+/**
+ * File boleh diputar: lolos cek otomatis (`ok: true`), disetujui telinga pemilik (`ownerApproved`: tanggal), ATAU
+ * `checkerWeak: true` (suku kata tabel yang gagal Whisper dan Paraformer tanpa sepakat pada bunyi lain: kelemahan
+ * pengecek, diputar dengan tanda). `verdict: "suspect"` (kedua pengecek sepakat mendengar bunyi lain) tidak diputar.
+ */
+export const playable = (f: { ok?: unknown; ownerApproved?: unknown; checkerWeak?: unknown }) =>
+  f.ok === true || f.checkerWeak === true || (typeof f.ownerApproved === 'string' && f.ownerApproved.length > 0)
 
 /**
  * Ambil hanya entri yang aman dipakai sebagai URL DAN boleh diputar (lolos cek otomatis, atau disetujui pemilik).
@@ -19,7 +23,7 @@ export function audioFileMap(raw: unknown): Map<string, string> {
   for (const [id, f] of Object.entries(files as Record<string, unknown>)) {
     if (typeof f !== 'object' || f === null) continue
     const { path } = f as { path?: unknown }
-    if (playable(f as { ok?: unknown; ownerApproved?: unknown }) && SAFE_ID.test(id) && typeof path === 'string' && SAFE_PATH.test(path)) out.set(id, path)
+    if (playable(f as { ok?: unknown; ownerApproved?: unknown; checkerWeak?: unknown }) && SAFE_ID.test(id) && typeof path === 'string' && SAFE_PATH.test(path)) out.set(id, path)
   }
   return out
 }

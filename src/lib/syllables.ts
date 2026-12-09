@@ -82,3 +82,22 @@ export function checkSyllables(file: SyllablesFile, initials: string[], finals: 
   }
   return errors
 }
+
+/**
+ * Aturan dua pengecek (task 0c stage C ronde 2): `checkerWeak` hanya pada py-s-* / py-f-* dan wajib punya transkrip
+ * kedua pengecek (`checkers.whisper` daftar bunyi, `checkers.paraformer` teks); tidak boleh bersama `ok: true` atau
+ * `verdict: "suspect"`.
+ */
+export function checkCheckerWeak(files: Record<string, unknown>): string[] {
+  const errors: string[] = []
+  for (const [id, raw] of Object.entries(files)) {
+    const f = raw as { ok?: unknown; checkerWeak?: unknown; verdict?: unknown; checkers?: { whisper?: unknown; paraformer?: unknown } }
+    if (f.checkerWeak === undefined && f.verdict !== 'checkerWeak') continue
+    const where = `manifest ${id}`
+    if (!/^py-[sf]-/.test(id)) errors.push(`${where}: checkerWeak hanya boleh pada py-s-* / py-f-*`)
+    if (f.checkerWeak !== true || f.verdict !== 'checkerWeak') errors.push(`${where}: checkerWeak harus true dan verdict "checkerWeak"`)
+    if (f.ok === true) errors.push(`${where}: checkerWeak tidak boleh bersama ok: true`)
+    if (!Array.isArray(f.checkers?.whisper) || typeof f.checkers?.paraformer !== 'string') errors.push(`${where}: checkerWeak wajib punya transkrip kedua pengecek (checkers.whisper + checkers.paraformer)`)
+  }
+  return errors
+}

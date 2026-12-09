@@ -259,3 +259,44 @@ Setelah putaran perbaikan 1–6 oleh Opus (manifest versi 15): suku kata lolos *
 Sesuai BUILD_PLAN §2.6 (Opus gagal lebih dari 2×) stage C dihentikan dan **belum digabung ke main**.
 Masih gagal Whisper (24): ca, cang, chua, cou, cuan, den, ei, en, eng, huang, kei, ken, kua, lo, miu, nou, o, qia, qun, rua, sen, seng, she, tei — kebanyakan suku kata tanpa kata umum yang memang sulit dikenali Whisper bila diucapkan sendiri.
 Pilihan untuk pemilik: (1) terima 94,3 % (24 tombol suara itu disembunyikan, stage D lanjut); (2) pemilik mendengar 24 file itu dan menyetujui yang benar (cara j/r di 0b); (3) coba lagi dengan cara lain.
+
+## 7. Stage C ronde 2: aturan dua pengecek (2026-12-09, Sonnet; run 48219685173, commit bot 0420b12)
+
+**Aturan:** suku kata lolos bila Whisper ATAU Paraformer mengenali. Bila keduanya gagal: kedua pengecek sepakat mendengar bunyi lain yang sama = `suspect` (kemungkinan salah ucap, TIDAK diputar); selain itu = `checkerWeak` (kelemahan pengecek, DIPUTAR dan diberi tanda). Transkrip dengan lebih dari 3 huruf Han (kalimat acak) diabaikan. Kode: `scripts/tts-basics/checkers.py` + `check_syllable` di `basics.py`; tes `test_checkers.py`; situs memutar `checkerWeak` (`playable()`); `check:data` memeriksa `checkerWeak`. Versi pengecek (`SYLL_CHECK`) 8 -> 9, versi manifest naik. Run pertama (48219212438) gagal karena 5 butir ronde 5 yang terpasang muncul dua kali di `basics.json` (audioId kembar); diperbaiki jadi satu item.
+
+**24 suku kata yang gagal Whisper** (klasifikasi file lama sebelum dibuat ulang; "dengar" = bunyi dari huruf di transkrip):
+
+| suku kata | Whisper dengar | Paraformer dengar | klasifikasi file lama | dibuat ulang? | hasil akhir |
+|---|---|---|---|---|---|
+| ca | - | 擦 | lolos (Paraformer) | tidak (file lama dipakai) | lolos Paraformer |
+| cang | san | san | suspect | ya (tanpa sambungan) | lolos Paraformer |
+| chua | peng/shuang/zhuai/zhuan/zhuang | zhuan | suspect | ya (tanpa sambungan) | checkerWeak |
+| cou | hao/san/xiao/zao | chan/hou | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| cuan | ai/an/zuo | zun | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| den | de/deng/dong/tong | deng/ding | suspect | ya (tanpa sambungan) | suspect |
+| ei | - | - | checkerWeak | tidak (file lama dipakai) | checkerWeak |
+| en | wen/wo | - | checkerWeak | tidak (file lama dipakai) | checkerWeak |
+| eng | fang/pu | n/ng | checkerWeak | tidak (file lama dipakai) | checkerWeak |
+| huang | huan/ying | huan/ying | suspect | ya (tanpa sambungan) | lolos Whisper |
+| kei | hei/mo/mu | hei | suspect | ya (tanpa sambungan) | checkerWeak |
+| ken | heng/hng/kang/keng/kong | - | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| kua | ku/wu | n/ng | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| lo | er/lu/ma/mi/mo/yin | - | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| miu | hao/miao/niu | niu | suspect | ya (tanpa sambungan) | checkerWeak |
+| nou | lu/nao/yin | - | checkerWeak | tidak (file lama dipakai) | checkerWeak |
+| o | xi/yi/yu | yu | suspect | ya (tanpa sambungan) | checkerWeak |
+| qia | cha/jie/ju/sha/xie/xu/zu | cha/jie/sha/xie | suspect | ya (tanpa sambungan) | lolos Whisper |
+| qun | juan/lian/quan/xi/zhong | juan/quan | suspect | ya (tanpa sambungan) | lolos Paraformer |
+| rua | lu/re/ruan/ruo/yin | ruan | suspect | ya (tanpa sambungan) | checkerWeak |
+| sen | shi/ze/zi | zhen | checkerWeak | ya (tanpa sambungan) | checkerWeak |
+| seng | qing/sheng/yin | sheng | suspect | ya (tanpa sambungan) | checkerWeak |
+| she | lian/shi/ti/xi/xiao/xiu/xu | shi/ti | suspect | ya (tanpa sambungan) | checkerWeak |
+| tei | bai | - | checkerWeak | tidak (file lama dipakai) | checkerWeak |
+
+**Hitungan akhir 418 file baru (411 suku kata + 7 akhiran):** 399 lolos (ok), 18 checkerWeak (diputar, bertanda), 1 suspect (`den`, disembunyikan) = **417/418 bisa dipakai (99,8 %)**, target 406. Whisper bebas/latin/paraformer/forced pada yang lolos: 387 / 6 / 4 / 2. Semua 418 file -16 LUFS +-1 (nada 1 datar, tanpa klik). 12 suku kata daftar pemilik: kini lolos `qia` `huang` (Whisper) dan `qun` (Paraformer); checkerWeak `kei ken chua cuan lo she sen cou kua`; tidak satu pun berasal dari sambungan. File yang sudah lolos tidak berubah (hanya 24 entri manifest berubah; file mp3 yang berubah hanya yang dibuat ulang).
+
+**Catatan jujur:**
+- Klasifikasi file lama: dari 12 daftar pemilik, 6 `suspect` (kei chua qia huang qun she) dan 6 `checkerWeak` (ken cuan lo sen cou kua): selisih 6, lebih dari batas 2. Sebabnya aturan "dua pengecek sepakat pada bunyi mana pun", termasuk bacaan lain huruf berulang (heteronim), dan transkrip Whisper bisa berisi banyak huruf berbeda. `ca` lolos lewat Paraformer; `cang` file lama `suspect` (keduanya dengar san) tetapi versi baru lolos lewat Paraformer.
+- `checkerWeak` berarti "pengecek tidak setuju" bukan "sudah benar"; telinga pemilik/relawan tetap yang menentukan. `tei` dan `nou` (checkerWeak, file sambungan) tidak ada di daftar 12, tidak diubah.
+- `den` tetap `suspect` (Whisper dan Paraformer sama-sama dengar deng): disembunyikan oleh situs (stage D).
+- Pembersihan otomatis menghapus file lama yang tidak dipakai lagi setelah pemasangan ronde 5 (`py-f-ang`, `py-f-er`, `tn3-ba1`, `tn3-ba3`, `tn3-ma3`); masih ada di riwayat git.

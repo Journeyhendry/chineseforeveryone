@@ -57,6 +57,7 @@ function onlyHskWords(text: string): boolean {
 }
 
 const items = audioItems(data)
+const siteItems = audioItems({ ...data, review: undefined }) // tanpa review (uji dengar): audioId di sana boleh sama dengan yang sudah dipasang
 
 describe('basics.json · struktur', () => {
   it('23 bunyi awal sesuai daftar', () => {
@@ -213,7 +214,7 @@ describe('basics.json · struktur', () => {
 describe('basics.json · audio & pinyin', () => {
   it('audioId unik dan aman untuk nama file', () => {
     expect(items.length).toBeGreaterThan(100)
-    expect(new Set(items.map((i) => i.audioId)).size).toBe(items.length)
+    expect(new Set(siteItems.map((i) => i.audioId)).size).toBe(siteItems.length)
     for (const i of items) expect(i.audioId).toMatch(/^[a-z0-9-]{1,48}$/)
   })
 
@@ -278,13 +279,14 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
     expect(readingGapMs(0.6)).toBe(2500)
     expect(readingGapMs(0.75)).toBe(2000)
     const ma3 = data.tones.sets[0].items[2]
-    expect(teachItem(ma3, () => true).audioId).toBe('tn3-ma3')
+    expect(teachItem(ma3, () => true).audioId).toBe('tn4-ma3')
     expect(teachItem(ma3, (i) => i.audioId.startsWith('tn-')).audioId).toBe('tn-ma3')
   })
-  it('contoh nada punya versi mengajar dengan huruf dan pinyin yang sama (ma/ba/yi tn3-*, tang tn2-*)', () => {
+  it('contoh nada punya versi mengajar dengan huruf dan pinyin yang sama (ma3/ba1/ba3 tn4-*, ma/ba/yi lain tn3-*, tang tn2-*)', () => {
+    const TN4 = new Set(['tn-ma3', 'tn-ba1', 'tn-ba3']) // task 0c ronde 5 dipasang (keputusan pemilik 2026-12-09)
     for (const set of data.tones.sets)
       for (const it of set.items) {
-        const prefix = /^tn-(ma|ba|yi)/.test(it.audioId) ? 'tn3-' : 'tn2-'
+        const prefix = TN4.has(it.audioId) ? 'tn4-' : /^tn-(ma|ba|yi)/.test(it.audioId) ? 'tn3-' : 'tn2-'
         expect(it.teach, it.audioId).toEqual({ audioId: it.audioId.replace(/^tn-/, prefix), hanzi: it.hanzi, pinyin: it.pinyin })
       }
   })
@@ -315,9 +317,10 @@ describe('basics.json · ronde 4 ChineseFor.Us (task 0c, hanya halaman uji denga
       expect(['huruf', 'akhiran', 'nada', 'bandel'], r.audioId).toContain(r.kind)
     }
   })
-  it('file baru tidak dipasang di situs (tidak ada di luar review.round3), sampai pemilik mendengar', () => {
+  it('hanya 5 file yang disetujui pemilik dipasang di situs; sisanya tetap di halaman uji dengar', () => {
+    const adopted = new Set(['py-r3-f-ang', 'py-r3-f-er', 'tn4-ma3', 'tn4-ba1', 'tn4-ba3'])
     const wired = JSON.stringify({ ...data, review: undefined })
-    for (const r of r3) expect(wired.includes(`"${r.audioId}"`), r.audioId).toBe(false)
+    for (const r of r3) expect(wired.includes(`"${r.audioId}"`), r.audioId).toBe(adopted.has(r.audioId))
   })
 })
 

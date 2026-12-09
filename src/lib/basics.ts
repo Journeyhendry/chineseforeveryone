@@ -194,7 +194,7 @@ export function initialSequence(item: SoundItem, hasFile: (i: AudioItem) => bool
 /** Jeda sebelum contoh kata pada kecepatan putar `rate` (pelan = file sama diputar lebih lambat). */
 export const readingGapMs = (rate: number) => Math.round(READING_GAP_MS / Math.max(0.25, rate))
 
-/** Contoh nada yang diputar (task 0b): versi mengajar (`tn3-*` untuk ma/ba/yi, `tn2-*` untuk tang) bila filenya ada, selain itu file lama. */
+/** Contoh nada yang diputar (task 0b/0c): versi mengajar (`tn4-*`/`tn3-*` untuk ma/ba/yi, `tn2-*` untuk tang) bila filenya ada, selain itu file lama. */
 export const teachItem = (it: ToneSetItem, hasFile: (i: AudioItem) => boolean): AudioItem =>
   it.teach && hasFile(it.teach) ? it.teach : it
 

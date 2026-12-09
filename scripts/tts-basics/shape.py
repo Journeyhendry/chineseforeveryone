@@ -514,10 +514,13 @@ def vowel_spans(x: np.ndarray, sr: int, initial: str) -> list[tuple[float, float
 
 
 def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = None,
-                  flat_st: float | None = None, squeeze: bool = False) -> tuple[np.ndarray, dict]:
+                  flat_st: float | None = None, squeeze: bool = False, hold: float = 0.0) -> tuple[np.ndarray, dict]:
     """Regang hanya vokal sampai panjang bersuara = target (2 putaran: hitung lalu koreksi dengan ukur).
     flat_st: bila diisi, nada didatarkan di tinggi ini (semiton, 12*log2 Hz) -> metode A nada 1.
-    squeeze: bagian vokal yang berdesis/melembah (noisy_spans) dimampatkan, sisanya diregang lebih."""
+    squeeze: bagian vokal yang berdesis/melembah (noisy_spans) dimampatkan, sisanya diregang lebih.
+    hold: `hold` detik terakhir bagian bersuara tidak diregang (faktor 1): ekor vokal / bunyi sengau akhir tetap
+    sepanjang aslinya, yang diregang hanya bagian tengah vokal (stage C: ekor yang diregang terdengar seperti
+    bunyi luncur, mis. ba -> bai)."""
     target = target_sec(initial) if target is None else target
     protect = PROTECT[initial_class(initial)]
     m0 = measure(x, sr)
@@ -538,8 +541,9 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
                     hi = k
             pts = squeeze_points(t_on, t_off, protect, k, spans, end=len(x) / sr)
         else:
-            k = stretch_factor(t_off - t_on, protect, want)
-            pts = duration_points(t_on, t_off, protect, k, end=len(x) / sr)
+            h = max(0.0, min(hold, (t_off - t_on - protect) / 2))
+            k = stretch_factor(t_off - t_on - h, protect, want - h)
+            pts = duration_points(t_on, t_off - h, protect, k, end=len(x) / sr)
         contour = None
         if flat_st is not None:
             contour = (t_on, t_off, np.full(8, flat_st))
@@ -551,7 +555,7 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
             cut = m0["soundStart"]
         y = splice(x, y, cut, sr)
         # lembah kenyaringan di vokal yang diregang diratakan (sampai 60 ms sebelum akhir bersuara: ekor tetap turun)
-        new_off = (t_on + stretched_length(pts, t_on, t_off)) if spans else (t_on + protect + (t_off - t_on - protect) * k)
+        new_off = (t_on + stretched_length(pts, t_on, t_off)) if spans else (t_on + protect + (t_off - h - t_on - protect) * k + h)
         filled, dip_gain = fill_dips(y, sr, t_on + protect, new_off - 0.06)
         if clicks(filled * (0.75 / max(1e-9, np.abs(filled).max()))):
             dip_gain = 0.0  # perataan menimbulkan klik: biarkan apa adanya
@@ -563,8 +567,78 @@ def stretch_vowel(x: np.ndarray, sr: int, initial: str, target: float | None = N
         want = want + (target - got)
     info = {"protectSec": protect, "factor": round(k, 3), "voicedBefore": m0["voicedSec"], "dipFillDb": round(dip_gain, 1),
             "consonantSec": round(max(0.0, t_on - m0["burst"]), 4),
-            "squeezedSec": round(sum(b - a for a, b in spans), 3)}
+            "squeezedSec": round(sum(b - a for a, b in spans), 3), "holdSec": round(hold, 3)}
     return y, info
+
+
+# --------------------------------------------------------------------------
+# Stage C (task 0c): variasi kandidat suku kata yang gagal Whisper karena warna vokal / konsonan lemah
+# --------------------------------------------------------------------------
+
+def trim_tail(x: np.ndarray, sr: int, keep: float, fade: float = 0.05) -> np.ndarray:
+    """Potong ekor bagian bersuara: simpan `keep` (0..1) bagian bersuara pertama, ekor dipudarkan (cosinus, `fade` detik)
+    lalu senyap; panjang file tetap. Untuk vokal akhir tunggal (a, o, e, u, ...) yang di ujungnya meluncur ke bunyi lain
+    (mis. a -> ai, u -> uo)."""
+    m = measure(x, sr)
+    if not m.get("voicedSec"):
+        raise RuntimeError("tidak ada bagian bersuara")
+    t_on, t_off = m["voicedStart"], m["voicedEnd"]
+    cut = t_on + max(0.0, min(1.0, keep)) * (t_off - t_on)
+    if cut - t_on < fade + 0.05:
+        raise ValueError("bagian bersuara terlalu pendek untuk dipotong")
+    c, f = int(cut * sr), int(fade * sr)
+    y = np.asarray(x, dtype=float).copy()
+    y[c - f:c] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+    y[c:] = 0.0
+    return y
+
+
+def drift_keep(x: np.ndarray, sr: int, min_keep: float = 0.5, max_keep: float = 0.92, f2_hz: float = 250.0,
+               f1_hz: float = 150.0) -> float | None:
+    """Bagian bersuara yang warna vokalnya masih tetap: formant F1/F2 (Praat Burg, 10 ms) dibandingkan median bagian
+    25-55 %; titik pertama setelah separuh bagian bersuara yang menyimpang > f2_hz (F2) atau > f1_hz (F1) selama
+    >= 3 bingkai berturut-turut = awal luncuran. Hasil: fraksi bagian bersuara yang disimpan (untuk trim_tail), atau
+    None bila tidak ada luncuran."""
+    import parselmouth
+
+    m = measure(x, sr)
+    if not m.get("voicedSec"):
+        return None
+    t_on, t_off = m["voicedStart"], m["voicedEnd"]
+    snd = parselmouth.Sound(np.asarray(x, dtype=float), sampling_frequency=sr)
+    fm = snd.to_formant_burg(time_step=0.01, max_number_of_formants=5, maximum_formant=5500)
+    ts = np.arange(t_on + 0.02, t_off - 0.01, 0.01)
+    if len(ts) < 12:
+        return None
+    f1 = np.array([fm.get_value_at_time(1, t) for t in ts])
+    f2 = np.array([fm.get_value_at_time(2, t) for t in ts])
+    pos = (ts - t_on) / (t_off - t_on)
+    mid = (pos >= 0.25) & (pos <= 0.55)
+    r1, r2 = np.nanmedian(f1[mid]), np.nanmedian(f2[mid])
+    if not (np.isfinite(r1) and np.isfinite(r2)):
+        return None
+    off = (np.abs(f2 - r2) > f2_hz) | (np.abs(f1 - r1) > f1_hz)
+    off &= pos > 0.5
+    run = 0
+    for i, bad in enumerate(off):
+        run = run + 1 if bad else 0
+        if run >= 3:
+            return float(min(max_keep, max(min_keep, pos[i - 2] - 0.02)))
+    return None
+
+
+def boost_consonant(x: np.ndarray, sr: int, db: float = 6.0, ramp: float = 0.01) -> np.ndarray:
+    """Konsonan awal (awal bunyi sampai awal getaran suara: letupan/hembusan/desis) dikeraskan `db` dB, tepi `ramp`
+    detik; vokal tidak berubah. Untuk c ch q s sh x yang terdengar lemah (mis. cong -> song, she -> re)."""
+    m = measure(x, sr)
+    if not m.get("voicedSec"):
+        raise RuntimeError("tidak ada bagian bersuara")
+    a, b = m["soundStart"], m["voicedStart"]
+    if b - a < 0.02:
+        raise ValueError("konsonan terlalu pendek")
+    t = np.arange(len(x)) / sr
+    g_db = np.interp(t, [0, max(0.0, a - ramp), a, max(a, b - ramp), b, t[-1] + 1], [0, 0, db, db, 0, 0])
+    return np.asarray(x, dtype=float) * 10 ** (g_db / 20)
 
 
 # --------------------------------------------------------------------------
@@ -659,3 +733,88 @@ def reshape_tone(x: np.ndarray, sr: int, tone: int, ref: tuple[float, float],
     y = manipulate(x, sr, None, (t0, t1, target))
     return y, {"voicedStart": round(t0, 3), "voicedEnd": round(t1, 3),
                "targetSt": [round(float(v), 2) for v in target[::4]]}
+
+
+def splice_cv(cons_src: np.ndarray, vowel_src: np.ndarray, sr: int = SR, fade: float = 0.004) -> np.ndarray:
+    """Gabung bagian konsonan `cons_src` (awal file sampai awal getaran suara: senyap, letupan, hembusan/desis) dengan
+    bagian bersuara `vowel_src` (dari awal getaran suara sampai akhir file), silang `fade` detik. Keduanya suara P3
+    yang sama (mis. konsonan dari suku kata lain yang lolos Whisper dengan awalan sama)."""
+    mc, mv = measure(cons_src, sr), measure(vowel_src, sr)
+    if not mc.get("voicedSec") or not mv.get("voicedSec"):
+        raise RuntimeError("tidak ada bagian bersuara")
+    c, v, f = int(mc["voicedStart"] * sr), int(mv["voicedStart"] * sr), int(fade * sr)
+    if c < 2 * f or len(vowel_src) - v < 2 * f:
+        raise ValueError("bagian terlalu pendek untuk digabung")
+    head, tail = np.asarray(cons_src[:c], dtype=float), np.asarray(vowel_src[v:], dtype=float)
+    w = np.linspace(0.0, 1.0, f)
+    return np.concatenate([head[:-f], head[-f:] * (1 - w) + tail[:f] * w, tail[f:]])
+
+
+def trim_head(x: np.ndarray, sr: int, cut: float = 0.04, fade: float = 0.015) -> np.ndarray:
+    """Buang `cut` detik pertama bagian bersuara (awal tanpa konsonan yang terdengar seperti luncuran w/l/y), awal baru
+    dipudar-masukkan `fade` detik; senyap di depan tetap. Untuk suku kata tanpa awalan (a, o, e, en, ...)."""
+    m = measure(x, sr)
+    if not m.get("voicedSec") or m["voicedSec"] < cut + 0.15:
+        raise ValueError("bagian bersuara terlalu pendek")
+    a, b, f = int(m["voicedStart"] * sr), int((m["voicedStart"] + cut) * sr), int(fade * sr)
+    x = np.asarray(x, dtype=float)
+    tail = x[b:].copy()
+    tail[:f] *= 0.5 * (1 - np.cos(np.linspace(0, np.pi, f)))
+    return np.concatenate([np.zeros(a), tail])
+
+
+def sonorant_boundary(x: np.ndarray, sr: int = SR, span: float = 0.16) -> float:
+    """Batas bunyi sengau/samping/r awal (m n l r) -> vokal: kenaikan tercepat perbandingan energi 500-3000 Hz terhadap
+    < 500 Hz (bingkai 10 ms, langkah 5 ms; vokal punya F1/F2 di pita atas, bunyi sengau tidak) di antara 20 ms dan `span`
+    detik setelah awal bersuara; bila kenaikan < 3 dB: awal bersuara + 60 ms."""
+    m = measure(x, sr)
+    if not m.get("voicedSec"):
+        raise RuntimeError("tidak ada bagian bersuara")
+    t_on = m["voicedStart"]
+    x = np.asarray(x, dtype=float)
+    hi, lo = lowpass(highpass(x, sr, 500.0), sr, 3000.0), lowpass(x, sr, 500.0)
+    hop, win = int(0.005 * sr), int(0.01 * sr)
+    ts = np.arange(t_on + 0.02, min(m["voicedEnd"] - 0.05, t_on + span), hop / sr)
+    if len(ts) < 6:
+        return t_on + 0.06
+    r = np.array([10 * np.log10((np.mean(hi[int(t * sr):int(t * sr) + win] ** 2) + 1e-12)
+                                / (np.mean(lo[int(t * sr):int(t * sr) + win] ** 2) + 1e-12)) for t in ts])
+    rise = r[3:] - r[:-3]
+    k = int(np.argmax(rise))
+    if rise[k] < 3.0:
+        return t_on + 0.06
+    return float(ts[k] + 1.5 * hop / sr + win / (2 * sr))
+
+
+def splice_at(cons_src: np.ndarray, t_cons: float, vowel_src: np.ndarray, t_vowel: float, sr: int = SR,
+              fade: float = 0.01) -> np.ndarray:
+    """cons_src sampai t_cons (detik) lalu vowel_src mulai t_vowel, silang `fade` detik (untuk awalan bersuara m n l r)."""
+    c, v, f = int(t_cons * sr), int(t_vowel * sr), int(fade * sr)
+    if c < 2 * f or len(vowel_src) - v < 2 * f:
+        raise ValueError("bagian terlalu pendek untuk digabung")
+    head, tail = np.asarray(cons_src[:c], dtype=float), np.asarray(vowel_src[v:], dtype=float)
+    w = np.linspace(0.0, 1.0, f)
+    return np.concatenate([head[:-f], head[-f:] * (1 - w) + tail[:f] * w, tail[f:]])
+
+
+def cut_word(x: np.ndarray, sr: int, pos: int, fade_out: float = 0.025, fade_in: float = 0.004) -> np.ndarray:
+    """Ambil suku kata ke-`pos` (0 = pertama, 1 = kedua) dari kata dua suku kata yang batasnya celah tak bersuara
+    (suku kata kedua berawalan letupan/desis tak bersuara): pos 0 = sampai akhir bagian bersuara pertama + 15 ms
+    (dipudarkan), pos 1 = mulai 10 ms setelah akhir bagian bersuara pertama (konsonan suku kata kedua ikut)."""
+    x = np.asarray(x, dtype=float)
+    xs, f0 = f0_track(x, sr)
+    runs = voiced_runs(f0, min_frames=20, gap=4)
+    if len(runs) < 2:
+        raise ValueError(f"kata tidak terbagi dua bagian bersuara ({len(runs)})")
+    end0 = float(xs[runs[0][1] - 1]) + STEP / 2
+    if pos == 0:
+        c, f = int((end0 + 0.015) * sr), int(fade_out * sr)
+        y = x[:c].copy()
+        y[-f:] *= 0.5 * (1 + np.cos(np.linspace(0, np.pi, f)))
+        return np.concatenate([y, np.zeros(int(0.1 * sr))])
+    start1 = float(xs[runs[1][0]])
+    a = int(min(end0 + 0.01, start1 - 0.005) * sr)
+    y = x[a:].copy()
+    f = int(fade_in * sr)
+    y[:f] *= np.linspace(0, 1, f)
+    return np.concatenate([np.zeros(int(0.1 * sr)), y])

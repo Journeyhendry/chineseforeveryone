@@ -2,6 +2,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import raw from '../../data/basics/basics.json'
+import syllables from '../../data/basics/syllables.json'
 import words from '../../data/hsk1/words.json'
 import fontChars from '../assets/fonts/lxgw-wenkai-chars.json'
 import { audioItems, basicsChars, BASICS_PARTS, changedSyllables, initialSequence, isBasicsPart, nextPart, readingGapMs, READING_GAP_MS, teachItem, type BasicsData } from './basics'
@@ -65,10 +66,10 @@ describe('basics.json · struktur', () => {
     )
   })
 
-  it('minimal 24 bunyi akhir, termasuk yang wajib', () => {
+  it('35 bunyi akhir, termasuk 28 lama dan 7 baru (task 0c)', () => {
     const finals = data.pinyin.finals.map((f) => f.sound)
-    expect(finals.length).toBeGreaterThanOrEqual(24)
-    for (const f of 'a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong'.split(' ')) expect(finals).toContain(f)
+    expect(finals.length).toBe(35)
+    for (const f of 'a o e i u ü ai ei ui ao ou iu ie üe er an en in un ün ang eng ing ong uo ia ian iao ua uai uan üan iang uang iong'.split(' ')) expect(finals).toContain(f)
     expect(new Set(finals).size).toBe(finals.length)
   })
 
@@ -360,7 +361,9 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
       expect(statSync(file).size, f.path).toBeGreaterThan(1024)
       if (!f.ok) expect(listed.has(i.audioId), i.audioId).toBe(true)
     }
-    expect(manifest.whisper.total).toBe(items.length)
+    // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
+    // butir ronde 4 yang terpasang muncul dua kali di basics.json (satu audioId = satu item di manifest)
+    expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
   })
 })
 

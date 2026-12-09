@@ -164,6 +164,70 @@ def test_stretch_squeeze_noisy_middle():
     assert info0["squeezedSec"] == 0
 
 
+def own_rng(fn):
+    """Tes stage C memakai derau sendiri: urutan acak RNG bersama untuk tes lain tetap sama."""
+    def run():
+        state = RNG.bit_generator.state
+        try:
+            fn()
+        finally:
+            RNG.bit_generator.state = state
+    run.__name__ = fn.__name__
+    return run
+
+
+@own_rng
+def test_stretch_hold_keeps_tail():
+    """hold: ekor bagian bersuara tidak diregang; panjang bersuara tetap tepat target."""
+    x = syllable(0.02, 0.25)
+    y, info = S.stretch_vowel(x, SR, "b", target=0.53, hold=0.06)
+    m = S.measure(y)
+    assert abs(m["voicedSec"] - 0.53) <= 0.02, (m, info)
+    assert info["holdSec"] == 0.06
+    _, info0 = S.stretch_vowel(x, SR, "b", target=0.53)
+    assert info["factor"] > info0["factor"], (info, info0)  # bagian yang diregang lebih pendek -> faktor lebih besar
+
+
+@own_rng
+def test_trim_tail_and_boost():
+    x = syllable(0.07, 0.3)
+    m0 = S.measure(x)
+    y = S.trim_tail(x, SR, 0.7)
+    m = S.measure(y)
+    assert len(y) == len(x)
+    assert abs(m["voicedSec"] - 0.7 * m0["voicedSec"]) <= 0.04, (m0, m)
+    assert np.all(y[int(m["voicedEnd"] * SR) + int(0.02 * SR):] == 0)
+    z = S.boost_consonant(x, SR, 6.0)
+    a, b = int(m0["soundStart"] * SR) + int(0.012 * SR), int(m0["voicedStart"] * SR) - int(0.012 * SR)
+    assert b > a
+    assert np.allclose(z[a:b], x[a:b] * 10 ** (6 / 20))
+    v = int((m0["voicedStart"] + 0.02) * SR)
+    assert np.allclose(z[v:], x[v:])
+
+
+def test_drift_keep():
+    steady = np.concatenate([sil(0.15), vowel(0.4, 280.0), sil(0.15)])
+    assert S.drift_keep(steady, SR) is None
+    # vokal yang di ujungnya berubah warna (F1 turun, F2 naik: a -> i): luncuran terdeteksi di bagian akhir
+    n = int(0.4 * SR)
+    a = vowel(0.4, 280.0)
+    t = np.arange(n) / SR
+    pulses = np.diff(np.floor(np.cumsum(np.full(n, 280.0)) / SR), prepend=0.0)
+    i_like = np.zeros(n)
+    for fc, bw in ((300, 80), (2300, 120), (3000, 160)):
+        r = np.exp(-np.pi * bw / SR)
+        th = 2 * np.pi * fc / SR
+        out = np.zeros(n)
+        for i in range(n):
+            out[i] = pulses[i] + 2 * r * np.cos(th) * (out[i - 1] if i else 0) - r * r * (out[i - 2] if i > 1 else 0)
+        i_like += out
+    i_like *= 0.3 / np.abs(i_like).max()
+    w = np.clip((t / 0.4 - 0.7) / 0.1, 0, 1)
+    glide = np.concatenate([sil(0.15), a * (1 - w) + i_like * w * np.where(t > 0.36, np.linspace(1, 0, n), 1), sil(0.15)])
+    k = S.drift_keep(glide, SR)
+    assert k is not None and 0.5 <= k <= 0.85, k
+
+
 def test_teach_shapes_on_target():
     ref = (93.83, 99.13)  # rentang P3 di manifest Tahap 0
     for tone in (1, 2, 3, 4):

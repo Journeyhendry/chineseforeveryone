@@ -37,6 +37,15 @@ Urutan:
 5. Laporan angka `docs/tasks/task-0c-hasil.md` (sebelum/sesudah per file, siapa yang lolos gerbang).
 Acceptance stage B: py-r3-z ada & lolos gerbang (atau alasan gagal terukur), tabel perbandingan lengkap, file baru hanya untuk beda nyata, semua file baru lolos Whisper/−16 LUFS, versi manifest naik, bagian 7 halaman uji dengar jalan (skrip tanpa galat di browser), tidak ada audio/video ChineseFor.Us di repo (`git ls-files`), `npm run typecheck && lint && test && build && check:data` hijau.
 
+## Stage C · rencana kerja (sesi terjadwal 2026-12-07, cabang `task-0c`, Sonnet; diperiksa Opus)
+Tujuan: data + audio saja (tampilan tabel/latihan baru = stage D). Situs tidak boleh rusak: bagian Pinyin yang ada otomatis menampilkan 35 bunyi akhir.
+1. **7 bunyi akhir baru** di `data/basics/basics.json` → `pinyin.finals`: ua, uai, uan, üan, iang, uang, iong (urutan masuk akal, mis. ua/uo/uai… setelah kelompok u; ia/ian/iang/iao/iong… kelompok i; üan setelah üe/ün). Format sama dengan yang ada (`sound`, `group`, `audioId: py-f-<sound>` (ü ditulis `v` di id bila id lama begitu), `hanzi` contoh umum nada 1 bila ada (mis. 花 huā? — pilih huruf yang dikenal/HSK 1 bila bisa: 话/花, 快, 晚/玩, 远/元, 两/想, 黄/忘, 用/熊), `pinyin`, `meaning` ID+EN, `distractors` 3 yang mirip tetapi beda). Tes `basics.test.ts` diperbarui (35 akhiran).
+2. **Tabel suku kata** `data/basics/syllables.json` dibuat oleh skrip yang bisa diulang (`scripts/tts-basics/syllables.py` atau `scripts/build-syllables.ts`; daftar baku diambil dari pypinyin — mis. kumpulkan semua bacaan dari `pypinyin.pinyin_dict`, buang tanda nada, saring hanya yang terurai jadi salah satu dari 23 awalan (+ tanpa awalan, termasuk y/w) × 35 akhiran baku; buang seruan/bacaan tak baku: m, n, ng, hm, hng, ê, dll.). Hasil diharapkan ±395–415 suku kata. Tiap entri: `syllable` (pinyin tanpa nada, ü pakai ü; ditulis sesuai aturan ejaan: yi, wu, yu, ju/qu/xu, yue, …), `initial` ("" bila tanpa awalan), `final` (akhiran baku, mis. "you" → final "iu", "wen" → "un", "ju" → "ü"), `audioId: py-s-<syllable dgn ü→v>`, `hanzi` contoh (huruf paling umum untuk suku kata itu, nada apa pun, utamakan HSK 1/umum; boleh kosong bila tidak ada huruf umum), `tone` contoh audio = 1. Catat jumlah & yang dibuang di laporan.
+3. **Audio P3** untuk 7 akhiran baru dan semua suku kata tabel (dibaca nada 1, seperti tabel ChineseFor.Us), lewat jalur yang ada `scripts/tts-basics/basics.py` + `.github/workflows/basics-audio.yml` (TANPA jalur kedua; tambahkan pembacaan `syllables.json` ke daftar item dan path pemicu workflow). Untuk suku kata tanpa huruf nada 1, pakai masukan fonem (`synth_ps`) seperti bunyi huruf 0b. Panjang mengikuti rujukan `data/reference/chinesefor-us.json` bila ada (suku kata/akhiran sama, nada 1), selain itu ±0,55–0,8 dtk. Gerbang: Whisper (cocok bunyi/pinyin tanpa nada, seperti bunyi huruf 0b) **≥ 96,3 % dari file baru**, nada 1 datar menurut pengecek nada, −16 LUFS ±1, mono 64 kbps. Yang gagal tetap disimpan tetapi dicatat di `data/basics/audio-issues.json` (stage D menandai/menyembunyikan tombolnya). File lama tidak ditimpa. Versi manifest naik.
+4. `npm run build:question-bank` bila bank Tahap 0 berubah karena akhiran baru; `check:data` memeriksa `syllables.json` (jumlah 395–415, unik, terurai benar, tiap audioId ada di manifest atau di audio-issues).
+5. Laporan `docs/tasks/task-0c-hasil.md` bagian "Stage C": jumlah suku kata, daftar dibuang, angka Whisper/LUFS, daftar gagal.
+Acceptance stage C: 35 akhiran; syllables.json valid & dibuat ulang sama persis oleh skrip; audio semua item baru ada & Whisper ≥ 96,3 %; `git ls-files` tanpa audio ChineseFor.Us; `npm ci && npm run typecheck && npm run lint && npm test && npm run build && npm run check:data` hijau; bagian Pinyin di browser menampilkan 35 akhiran tanpa galat, tanpa scroll samping 375 px.
+
 ## KEPUTUSAN PEMILIK 2026-12-09 ("setuju" atas rencana planner; rincian pemeriksa: `docs/tasks/task-0c-rekomendasi-ronde4.md`)
 Pemilik tidak sanggup mendengar 53 pasangan; planner memutus berdasarkan aturan kepercayaan yang disetujui pemilik: (1) literatur → bentuk & rentang, (2) banyak penutur asli → ukuran tengah, (3) ChineseFor.Us/AliMiMi hanya pembanding, (4) bila tidak sepakat → telinga pemilik.
 1. **Tempo:** bunyi huruf tetap seperti yang disetujui di 0b (diperlambat sesuai guru). Bunyi akhir & contoh nada memakai tempo penutur asli biasa (nada 1 ≈0,45, 2 ≈0,52, 3 ≈0,60, 4 ≈0,40 dtk; hembusan t ≈98, c/ch ≈143, q ≈189, x ≈197, p ≈80–100 ms).
@@ -46,6 +55,34 @@ Pemilik tidak sanggup mendengar 53 pasangan; planner memutus berdasarkan aturan 
 5. **Stage C (aturan dua pengecek):** suku kata lolos bila Whisper ATAU Paraformer mengenali; bila keduanya gagal tanpa sepakat pada bunyi lain yang sama = kelemahan pengecek (beri tanda, tampilkan); bila keduanya sepakat pada bunyi lain yang sama = sembunyikan/buat ulang TANPA file sambungan (12 file: kei ken chua qia huang qun cuan lo she sen cou kua; 7 di antaranya file sambungan). Target ≥ 97 % (406/418). Ambang 96,3 % tidak dilonggarkan untuk kata biasa. Setelah itu gabung ke main dan lanjut stage D.
 6. **Perbaikan teknis (stage B2, sebelum atau bersama C):** (a) setelan `teach0.8`/batas rentang di `scripts/tts-basics/round3.py` yang menahan nada 2 datar di +6,0 st dan ujung datar di −1,0 st; (b) desis j dan zh lemah (7–13 ms; penutur asli ±65–80 ms) pada `py-r-j`, `py-r-zh`, `tn4-ji1`: buat versi baru TANPA menimpa yang disetujui; masuk bagian "Ronde 5" jika sudah ada, kalau belum bagian berikutnya.
 7. Pemeriksa tidak bisa mendengar; semua ini ukuran mesin. Relawan penutur asli (ide parkir) paling berguna untuk 10 butir poin 4.
+
+## Stage C ronde 2 · aturan dua pengecek (sesi terjadwal 2026-12-09, cabang `task-0c`, Sonnet; diperiksa Opus)
+Dasar: KEPUTUSAN PEMILIK 2026-12-09 poin 5. Cabang `task-0c` sudah digabung dengan `main` (5 file terpasang + halaman Ronde 5 ikut).
+
+**Tujuan:** 24 suku kata yang gagal Whisper (bagian 6 di `task-0c-hasil.md`) diputus dengan aturan dua pengecek, 12 yang "salah ucap" dibuat ulang tanpa sambungan, lalu stage C digabung ke main.
+
+**Scope**
+1. `scripts/tts-basics/basics.py`, hanya untuk item suku kata (`py-s-*`) dan 7 akhiran baru (`py-f-*` yang dibuat `make_syllable`):
+   a. Paraformer dijalankan setiap kali Whisper (transkripsi bebas) gagal — tidak lagi hanya bila transkrip tanpa huruf Han. Lolos bila Paraformer mengenali suku kata target (`sound_hits` yang ada) → `gate: "paraformer"`.
+   b. Bila Whisper DAN Paraformer gagal: hitung bunyi yang didengar tiap pengecek = bacaan tanpa nada (pypinyin, heteronim) dari huruf Han di transkrip bebasnya; transkrip dengan > 3 huruf Han (kalimat acak, mis. "请不吝点赞") diabaikan. Bila ada bunyi ≠ target yang didengar KEDUA pengecek → `verdict: "suspect"` (kemungkinan salah ucap: TIDAK diputar). Selain itu → `verdict: "checkerWeak"` (kelemahan pengecek: DIPUTAR, diberi tanda). Simpan di entri manifest: `checkers: {whisper: [...bunyi], paraformer: "teks", paraformerSyllables: [...]}`, `verdict`, dan `checkerWeak: true` bila checkerWeak.
+   c. 12 suku kata `kei ken chua qia huang qun cuan lo she sen cou kua` dibuat ulang TANPA dasar sambungan (`syll_splice_bases` dilewati untuk item ini; juga jangan pilih kandidat berlabel "sambungan"). Hasil barunya diputus dengan aturan a/b.
+   d. Item suku kata lain yang gagal: cek ulang file yang ADA dengan aturan a/b dulu; hanya bila hasilnya `suspect` boleh dibuat ulang (tanpa sambungan). File yang sudah lolos (`ok: true`) tidak disentuh (byte sama).
+   e. Kenaikan versi pengecek (`SYLL_CHECK`/manifest `version` naik) supaya hanya item gagal yang diproses ulang; semua lain dilewati.
+2. `src/lib/basics-audio-files.ts` `playable()`: juga `checkerWeak === true` → boleh diputar. Tes unit baru (ok / ownerApproved / checkerWeak / suspect).
+3. `data/basics/audio-issues.json`: item checkerWeak tetap tercatat dengan `checkerWeak: true` + transkrip kedua pengecek (stage D memberi tanda di tombol); item suspect tercatat dengan `verdict: "suspect"`.
+4. `scripts/check-data.ts`: `checkerWeak` hanya boleh pada `py-s-*`/`py-f-*` dan wajib punya transkrip kedua pengecek.
+5. Workflow `basics-audio.yml` yang ada dijalankan di cabang (push), tunggu selesai, tarik commit bot. Tanpa jalur kedua.
+6. Laporan `docs/tasks/task-0c-hasil.md` bagian 7: tabel 24 suku kata (Whisper dengar, Paraformer dengar, verdict, dibuat ulang?, lolos?), hitungan akhir.
+
+**Out of scope:** tampilan/tanda di layar (stage D), subset font, stage B2 (setelan round3 + desis j/zh), mengubah file yang disetujui pemilik, menurunkan ambang 96,3 % untuk kata HSK.
+
+**Acceptance criteria**
+- Bisa dipakai (ok ATAU checkerWeak) ≥ 406/418 (≥ 97 %); yang `suspect` tidak diputar situs.
+- Sebelum pembuatan ulang, klasifikasi file lama cocok dengan daftar pemilik: 12 file daftar = suspect (boleh selisih ≤ 2, dijelaskan), `ca`/`cang` lolos lewat Paraformer.
+- Tidak ada file `py-s-*` yang lolos sebelumnya berubah byte; tidak ada file dari daftar 12 yang berasal dari sambungan.
+- Whisper/LUFS/nada 1 tetap jadi gerbang; −16 LUFS ±1 semua file baru; versi manifest naik.
+- `npm ci && npm run typecheck && npm run lint && npm test && npm run build && npm run check:data` hijau; `python -m pytest scripts/tts-basics` (tes yang ada) hijau.
+- `git ls-files` tanpa audio/video ChineseFor.Us.
 
 ## Ronde 5 · hasil dengar pemilik (2026-12-09)
 Halaman `samples-tone.html` bagian 8, 10 butir Sekarang / Baru. Hasil pemilik:

@@ -584,6 +584,14 @@ def main():
     work.mkdir(parents=True, exist_ok=True)
 
     items = audio_items(json.loads(DATA.read_text(encoding="utf-8"))) + syllable_items()
+    # Butir ronde 4 yang sudah dipasang (task 0c ronde 5) muncul dua kali di basics.json (bagian pemasangan + review.round3):
+    # sama audioId, sama huruf dan pinyin -> satu item (yang pertama).
+    firsts: dict[str, dict] = {}
+    for i in items:
+        if i["audioId"] in firsts and (firsts[i["audioId"]]["hanzi"], firsts[i["audioId"]]["pinyin"]) != (i["hanzi"], i["pinyin"]):
+            sys.exit(f"audioId sama dengan teks beda: {i['audioId']}")
+        firsts.setdefault(i["audioId"], i)
+    items = list(firsts.values())
     ids = [i["audioId"] for i in items]
     if len(set(ids)) != len(ids):
         sys.exit("audioId ganda di basics.json / syllables.json")

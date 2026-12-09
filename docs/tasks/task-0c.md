@@ -72,3 +72,15 @@ Perubahan teknis:
 - `src/lib/basics.test.ts`: daftar file yang dipasang (11 = 5 ronde 4 + 6 ronde 5), penanda `tn4-*` untuk 拔, dan pengecualian bunyi huruf z/c.
 
 Catatan: halaman uji dengar sebelumnya memberi label "Sekarang" untuk 资 dengan `py-r2-z`, sedangkan situs memakai `py-r-z`. `py-r-z` tidak lolos cek dan tidak diberi persetujuan, jadi situs sebelumnya memakai suara perangkat untuk 资. Setelah perubahan ini situs memutar `py-r3-z`.
+
+## Daftar kerja dari cek Opus (DISETUJUI pemilik 2026-12-09)
+Laporan pemeriksaan semua suara Tahap 0: `docs/tasks/task-0c-cek-opus-semua.md`. Urutan kerja yang disetujui pemilik (salinan dari PROGRESS.md):
+1. 11 file berbunyi tambahan sebelum konsonan (鸡/机 西 诗 很 新 吃 茶 汉 姐 怎) + 你好 di bagian Salam (nada 你 harus naik) + 你们好 (durasi 们/好).
+2. Dengung sebelum b/d (八/把/爸/道 di soal tn-*; pakai file contoh ajar yang sudah lolos bila paling sederhana).
+3. Desis/hembusan: j/zh/z (资 知 py-r-zh py-r-j 找), 躺 dan 机 (butuh versi ketiga), 七 (q).
+4. 骂 男 国 摸 dibuat ulang; 骂 turun ±7-9 st; 衣/一 datar; 椅 harus turun-naik.
+5. Perbaiki teks konsep b d g / j zh z (beda hembusan, bukan getar; b≈p "pagi", j≈c "cari"; q bukan "c di cium"). Penjelasan nada 1-4, nada ringan, 3+3/不/一 sudah benar, jangan diubah.
+6. Aturan gerbang baru: jumlah huruf transkrip Whisper harus sama dengan jumlah suku kata (cegah bunyi tambahan lolos).
+7. Final hilang masuk stage D: ua uai uan üan iang uang iong + ueng; metode kurang: pasangan hembusan b/p, pasangan nada dua suku kata, z/zh, -n/-ng, letak tanda nada, 儿化.
+Lalu: pemilik mendengar 10 butir (早上好, 一/衣, 椅 di soal, 好吗, 不要, 拔 di soal, 忙 di radikal, 一年, nada 4 naik-dulu 月 谢 住 汉, desis pendek 思 诗 四 说) — kirim sebagai halaman "Ronde 6" bentuk seperti Ronde 5.
+Aturan tetap: file lolos/dipilih pemilik tidak ditimpa; hanya pasang yang terbukti lebih baik; pemilik mendengar sebelum dipasang bila ragu; tidak ada audio asli ChineseFor.Us di repo.

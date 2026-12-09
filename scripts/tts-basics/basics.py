@@ -193,7 +193,7 @@ SYLL_ALT_CHARS = 8     # huruf lain bernada 1 (G2P sama dengan fonem) sebagai da
 # B2_CHECK naik bila aturan berubah (file b2 gagal dengan aturan lama dicoba lagi); file lain tidak disentuh.
 B2_PREFIX = b2m.B2_PREFIX
 B2_VERSION = 1
-B2_CHECK = 1
+B2_CHECK = 2
 B2_MAX_WHISPER = 8    # kandidat paling banyak yang dicek Whisper per tahap
 B2_FRESH = ((1, "plain"), (4, "frame"), (5, "frame lambat"))  # percobaan make_raw sebagai dasar baru (tahap 2)
 ZB_PREFIXES = (READ_PREFIX, TEACH_PREFIX) + R2_PREFIXES + R3_PREFIXES + (SYLL_PREFIX, B2_PREFIX)
@@ -1711,13 +1711,40 @@ def b2_eval(mp3: Path, it: dict, spec: dict, ini: str, tone: int | None, lufs: f
     return {"m": m, "status": st, "why": why, "checks": checks, "lufs": lufs}
 
 
+def b2_strict(checker, mp3: Path, it: dict, tmp: Path, reading: bool) -> dict:
+    """Gerbang ketat B2 (koreksi koordinator 2026-12-09): file diputar sekali DAN diulang 3x, keduanya selalu dijalankan
+    (prompt standar). Syarat: jumlah huruf Han sekali-putar = jumlah suku kata DAN x3 = 3x; suku kata target (tanpa nada)
+    terdengar di sekali-putar ATAU di x3 (satu aturan untuk semua). Cara baca huruf (reading) boleh ditulis Latin = pinyin."""
+    h, py = it["hanzi"], it["pinyin"]
+    n = len(HAN.findall(h))
+    x1 = checker.transcribe(mp3, h, 2 * len(h) + 8, None)
+    rep = tmp / "b2-repeat.wav"
+    ms.run(["ffmpeg", "-y", "-v", "error", "-i", str(mp3), "-filter_complex",
+            "[0:a]apad=pad_dur=0.6,asplit=3[a][b][c];[a][b][c]concat=n=3:v=0:a=1", str(rep)])
+    x3 = checker.transcribe(rep, h, 24, None)
+    g1, g3 = checker.norm(x1), checker.norm(x3)
+    han1, han3 = len(HAN.findall(g1)), len(HAN.findall(g3))
+    lat1 = n == 1 and reading and checker.latin_ok(g1, py)
+    lat3 = n == 1 and reading and checker.latin_ok(g3, py, repeat=True)
+    han_ok = (han1 == n or lat1) and (han3 == 3 * n or lat3)
+    if n == 1:
+        sound = (checker.exact_ok(g1, py) or checker.sound_ok(g1, py) or checker.latin_ok(g1, py)
+                 or checker.exact_ok(g3, py, 2, 8) or checker.sound_ok_x3(g3, py) or lat3)
+    else:
+        want = checker.norm(h)
+        sound = g1 == want or g3 == want * 3
+    return {"x1": x1, "x3": x3, "han1": han1, "han3": han3, "hanOk": bool(han_ok), "sound": bool(sound)}
+
+
 def b2_whisper(checker, c: dict, it: dict, tmp: Path, reading: bool) -> dict:
-    """Cek Whisper + nada pada kandidat c (diisi: res, checks.whisper/han/tone)."""
+    """Cek Whisper + nada pada kandidat c (diisi: res, checks.whisper/han/tone, strict)."""
     res = check0b(checker, c["mp3"], it, tmp)
     n = len(HAN.findall(it["hanzi"]))
+    st = b2_strict(checker, c["mp3"], it, tmp, reading)
     c["res"] = res
-    c["checks"]["whisper"] = bool(res["ok"] if n != 1 else res["sound"] or res["ok"])
-    c["checks"]["han"] = han_gate(checker, res, n, reading)
+    c["strict"] = st
+    c["checks"]["whisper"] = st["sound"]
+    c["checks"]["han"] = st["hanOk"]
     if n == 1 and res["toneTarget"] in (1, 2, 3, 4):
         c["checks"]["tone"] = res["toneDetected"] == res["toneTarget"]
     return res
@@ -1774,6 +1801,26 @@ def make_b2(it, out, tmp, checker, tts, old_files, ref, entry, log_res) -> dict 
     seen: set[str] = set()
     t_start = time.monotonic()
     stages = ["lama", "baru"]
+    # Ronde koreksi (B2_CHECK 2): file b2 yang sudah ada dinilai ulang dengan gerbang ketat; yang lolos dipertahankan
+    # (byte sama), selain itu dicari ulang seperti biasa.
+    prev = old_files.get(aid)
+    if prev and (out / prev["path"]).exists() and (prev.get("b2") or {}).get("info") is not None:
+        pm = out / prev["path"]
+        try:
+            pev = b2_eval(pm, it, spec, ini, tone)
+            pc = {"label": (prev["b2"].get("base") or "file lama"), "mp3": pm, "ev": pev, "checks": dict(pev["checks"]),
+                  "info": prev["b2"].get("info"), "rank": (0,), "stage": prev["b2"].get("stage", "lama")}
+            if all(pc["checks"].values()):
+                res = b2_whisper(checker, pc, it, tmp, reading)
+                log_res(aid, it, "b2 nilai ulang file yang ada", res)
+                log(f"[b2] {aid}: nilai ulang ketat {pc['strict']} {pc['checks']}")
+                if all(pc["checks"].values()):
+                    best = ((True, len(pc["checks"]), (0,)), pc)
+                    all_cands.append(pc)
+        except Exception as e:  # noqa: BLE001
+            log(f"[b2] {aid} nilai ulang gagal: {type(e).__name__}: {e}")
+    if best is not None:
+        stages = []
     for stage in stages:
         bases: list[tuple[str, Path]] = []
         if stage == "lama":
@@ -1870,7 +1917,7 @@ def make_b2(it, out, tmp, checker, tts, old_files, ref, entry, log_res) -> dict 
         "reason": None if ok else ("; ".join([c["res"]["reason"] or ""] + [f"cek B2 gagal: {', '.join(failed)}"])).strip("; "),
         "b2": {"old": old_id, "group": spec["group"], "status": c["ev"]["status"], "why": c["ev"]["why"], "checks": c["checks"],
                "after": {k: m.get(k) for k in keep if k in m} | ({"syllables": m.get("syllables")} if n != 1 else {}),
-               "contour": m.get("contour"), "info": c["info"], "base": c["label"], "stage": c["stage"],
+               "contour": m.get("contour"), "info": c["info"], "base": c["label"], "stage": c["stage"], "strict": c.get("strict"),
                "before": None if before is None else {"status": before["status"], "why": before["why"],
                                                         **{k: before["m"].get(k) for k in keep if k in before["m"]}},
                "candidates": len(all_cands)},

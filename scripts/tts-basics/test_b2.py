@@ -152,3 +152,30 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def _strict(x1: str, x3: str, hanzi: str, pinyin: str, reading: bool = False):
+    import basics as BS
+    from opencc import OpenCC
+    from pypinyin import Style, pinyin as pyin
+
+    ck = BS.Checker.__new__(BS.Checker)
+    ck.t2s = OpenCC("t2s")
+    ck.readings = lambda ch: set(pyin(ch, style=Style.TONE, heteronym=True)[0])
+    ck.sounds = lambda ch: {BS.toneless(r) for r in ck.readings(ch)}
+    outs = iter([x1, x3])
+    ck.transcribe = lambda *a, **k: next(outs)
+    BS.ms.run = lambda *a, **k: None
+    return BS.b2_strict(ck, Path("x.mp3"), {"hanzi": hanzi, "pinyin": pinyin}, Path("/tmp"), reading)
+
+
+def test_b2_strict_gate_both_passes():
+    # koreksi koordinator: sekali-putar harus 1 huruf DAN x3 harus 3 huruf; bunyi target di salah satu
+    assert _strict("过。", "过。过。过。", "国", "guó")["hanOk"]
+    assert not _strict("GOOD!", "过。过。过。", "国", "guó")["hanOk"]        # x1 0 huruf Han
+    assert not _strict("继续。", "姐。姐。姐。", "姐", "jiě")["hanOk"]        # x1 2 huruf
+    assert not _strict("腾音。", "通。通。通。", "躺", "tǎng")["sound"]       # tidak ada tang
+    assert _strict("嘶。", "字。字。字。", "资", "zī")["sound"]               # x3 mendengar zi
+    assert _strict("哼。", "很。很。很。", "很", "hěn")["sound"]
+    assert not _strict("哼。", "哼。哼。哼。", "很", "hěn")["sound"]
+    assert _strict("Bo", "bo bo bo", "波", "bō", reading=True)["hanOk"]

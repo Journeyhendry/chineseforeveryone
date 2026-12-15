@@ -28,6 +28,7 @@ import hashlib
 import io
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -51,6 +52,7 @@ FONT_DIR = SRC_DIR / 'assets' / 'fonts'
 CSS_OUT = SRC_DIR / 'styles' / 'fonts.css'
 DATA_DIR = REPO / 'data' / 'hsk1'
 BASICS_FILE = REPO / 'data' / 'basics' / 'basics.json'
+SYLLABLES_FILE = REPO / 'data' / 'basics' / 'syllables.json'
 LICENSE_OUT = REPO / 'public' / 'fonts' / 'LXGW-WenKai-OFL.txt'
 
 # Tanda baca Mandarin umum yang dipakai di core.
@@ -75,8 +77,10 @@ def collect_requested() -> tuple[set[str], set[str]]:
     extra: set[str] = set()
     for path in sorted(DATA_DIR.glob('*.json')):
         extra |= han_chars(path.read_text(encoding='utf-8'))
-    # Tahap 0 (task 0): hanya basics.json (audio-issues.json berisi transkrip Whisper, tidak tampil).
+    # Tahap 0 (task 0 + 0c stage D): basics.json dan syllables.json (audio-issues.json berisi transkrip Whisper, tidak tampil).
     extra |= han_chars(BASICS_FILE.read_text(encoding='utf-8'))
+    if SYLLABLES_FILE.is_file():
+        extra |= han_chars(SYLLABLES_FILE.read_text(encoding='utf-8'))
     for path in sorted(SRC_DIR.rglob('*')):
         if not path.is_file():
             continue
@@ -94,8 +98,9 @@ def collect_requested() -> tuple[set[str], set[str]]:
 
 def fetch_package(workdir: Path) -> Path:
     """Unduh paket dengan npm, cocokkan integrity, ekstrak. Kembalikan folder paket."""
+    npm_bin = shutil.which('npm') or 'npm'
     subprocess.run(
-        ['npm', 'pack', PACKAGE_SPEC, '--pack-destination', str(workdir)],
+        [npm_bin, 'pack', PACKAGE_SPEC, '--pack-destination', str(workdir)],
         cwd=workdir,
         check=True,
         capture_output=True,
@@ -201,7 +206,7 @@ def write_css(faces: list[tuple[str, int, str, str]]) -> None:
         '   Jangan diedit manual. Font: LXGW WenKai, lisensi SIL OFL 1.1 '
         '(public/fonts/LXGW-WenKai-OFL.txt). */\n'
     )
-    CSS_OUT.write_text(header + '\n'.join(blocks), encoding='utf-8')
+    CSS_OUT.write_text(header + '\n'.join(blocks), encoding='utf-8', newline='\n')
 
 
 def main() -> None:
@@ -266,7 +271,7 @@ def main() -> None:
         'missing': missing,
     }
     (FONT_DIR / 'lxgw-wenkai-chars.json').write_text(
-        json.dumps(chars_json, ensure_ascii=False, indent=2) + '\n', encoding='utf-8'
+        json.dumps(chars_json, ensure_ascii=False, indent=2) + '\n', encoding='utf-8', newline='\n'
     )
     print(f'core {len(core)} huruf, extra {len(extra)} huruf, missing {len(missing)}: {"".join(missing)}')
 

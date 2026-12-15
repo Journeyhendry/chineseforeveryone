@@ -2,8 +2,8 @@
   "version": 1,
   "pinyin": {
     "intro": {
-      "id": "Pinyin adalah cara menulis bunyi Mandarin dengan huruf Latin. Satu suku kata = bunyi awal + bunyi akhir + nada. Contoh: mā = m + a + nada 1.",
-      "en": "Pinyin writes Mandarin sounds with Latin letters. One syllable = initial + final + tone. Example: mā = m + a + tone 1."
+      "id": "Pinyin adalah cara menulis bunyi Mandarin dengan huruf Latin. Satu suku kata = bunyi awal (boleh kosong, mis. ā, ài, ān) + bunyi akhir + nada. Contoh: mā = m + a + nada 1.",
+      "en": "Pinyin writes Mandarin sounds with Latin letters. One syllable = initial (optional, e.g. ā, ài, ān) + final + tone. Example: mā = m + a + tone 1."
     },
     "initials": [
       {
@@ -261,8 +261,8 @@
           "fā"
         ],
         "note": {
-          "id": "Bunyi dari tenggorokan, sedikit serak (seperti \"kh\" ringan).",
-          "en": "Made in the throat, a little rough (like a soft \"kh\")."
+          "id": "Dibuat di pangkal lidah dekat langit-langit belakang, sedikit serak (seperti \"kh\" ringan).",
+          "en": "Made at the back of the tongue near the soft palate, slightly breathy (like a soft \"kh\")."
         }
       },
       {
@@ -615,8 +615,8 @@
           "ér"
         ],
         "note": {
-          "id": "Bukan \"e\" seperti di \"enak\". Mulut setengah terbuka, lidah ke belakang: mirip \"ê\" di \"emas\" yang ditarik ke belakang.",
-          "en": "Not \"e\" as in \"bed\". Mouth half open, tongue pulled back: close to \"u\" in \"but\", said further back."
+          "id": "Bukan \"e\" seperti di \"enak\". Mulut setengah terbuka, lidah ditarik ke belakang: seperti \"ê\" pepet di \"emas\" dengan lidah lebih ke belakang.",
+          "en": "Not \"e\" as in \"bed\". Mouth half open, tongue pulled back: like Indonesian schwa (\"e\" in \"emas\") or \"u\" in \"but\" with the tongue pulled back."
         }
       },
       {
@@ -1240,8 +1240,8 @@
           "en": "Tone 3 · dipping"
         },
         "desc": {
-          "id": "Turun ke bawah lalu naik sedikit. Di tengah kalimat biasanya hanya terdengar rendah.",
-          "en": "Dips low, then rises a little. In the middle of a sentence it usually stays low."
+          "id": "Nada paling rendah dan paling panjang: turun ke bawah lalu naik sedikit. Di depan nada 1, 2, 4, atau ringan, biasanya hanya turun-rendah (setengah nada 3).",
+          "en": "The lowest and longest tone: dips low, then rises a little. Before tone 1, 2, 4, or neutral, it usually only dips low (half tone 3)."
         }
       },
       {
@@ -1899,6 +1899,10 @@
             "meaning": {
               "id": "satu (buah)",
               "en": "one (of something)"
+            },
+            "note": {
+              "id": "个 aslinya gè (nada 4), jadi 一 berubah menjadi yí walau 个 sering dibaca ringan.",
+              "en": "个 is originally gè (tone 4), so 一 changes to yí even when 个 is pronounced neutral."
             }
           },
           {

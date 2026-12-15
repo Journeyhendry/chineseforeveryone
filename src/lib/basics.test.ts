@@ -337,6 +337,11 @@ describe('basics · huruf, coretan, font', () => {
     const covered = new Set([...fontChars.core, ...fontChars.extra, ...fontChars.missing])
     expect(chars.filter((c) => !covered.has(c))).toEqual([])
   })
+  it('setiap huruf contoh di tabel suku kata (syllables.json) ada di subset font WenKai', () => {
+    const covered = new Set([...fontChars.core, ...fontChars.extra, ...fontChars.missing])
+    const sylChars = [...new Set(syllables.syllables.map((s) => s.hanzi).filter(Boolean))]
+    expect(sylChars.filter((c) => !covered.has(c))).toEqual([])
+  })
 })
 
 describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {

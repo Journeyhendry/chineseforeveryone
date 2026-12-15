@@ -1,6 +1,7 @@
 // Tahap 0 · Dasar: bentuk data data/basics/basics.json + fungsi bantu murni.
 // Data dimuat lewat import() dinamis supaya tidak ikut bundle utama.
 import type { Bilingual } from './lesson-types.ts'
+import type { SyllablesFile } from './syllables.ts'
 
 export const BASICS_PARTS = ['pinyin', 'nada', 'perubahan-nada', 'coretan', 'radikal', 'ungkapan'] as const
 export type BasicsPart = (typeof BASICS_PARTS)[number]
@@ -61,6 +62,7 @@ export interface SandhiExample extends AudioItem {
   /** Suku kata yang (bisa) berubah. */
   focus: number
   meaning: Bilingual
+  note?: Bilingual
 }
 
 export interface SandhiRule {
@@ -174,6 +176,7 @@ export function basicsChars(data: BasicsData): string[] {
 }
 
 let cache: Promise<BasicsData> | null = null
+let sylCache: Promise<SyllablesFile> | null = null
 
 export function loadBasics(): Promise<BasicsData> {
   if (!cache) {
@@ -181,6 +184,15 @@ export function loadBasics(): Promise<BasicsData> {
     cache.catch(() => (cache = null))
   }
   return cache
+}
+
+/** Muat tabel suku kata baku Tahap 0 (data/basics/syllables.json) secara malas. */
+export function loadSyllables(): Promise<SyllablesFile> {
+  if (!sylCache) {
+    sylCache = import('../../data/basics/syllables.json').then((m) => m.default as unknown as SyllablesFile)
+    sylCache.catch(() => (sylCache = null))
+  }
+  return sylCache
 }
 
 /** Jeda (ms, kecepatan 1) antara bunyi huruf dan contoh kata: file `py-r-*` +-1,0-1,3 dtk termasuk jeda sunyi. */

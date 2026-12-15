@@ -66,7 +66,10 @@ export function SandhiPart({ data }: { data: BasicsData }) {
                     </span>
                     {changed.size === 0 ? <span className="badge">{t('basics.sandhi.noChange')}</span> : null}
                   </div>
-                  <span className="sandhi-meaning">{ex.meaning[lang]}</span>
+                  <span className="sandhi-meaning">
+                    {ex.meaning[lang]}
+                    {ex.note ? <small className="sandhi-note">{ex.note[lang]}</small> : null}
+                  </span>
                   <PlayIconButton item={ex} label={`${ex.hanzi} ${ex.spoken.join(' ')}`} />
                 </li>
               )

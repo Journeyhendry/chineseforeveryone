@@ -27,3 +27,35 @@ export function audioFileMap(raw: unknown): Map<string, string> {
   }
   return out
 }
+
+/** Kumpulan audioId yang diputar dengan tanda "pengecek ragu" (`checkerWeak: true`). */
+export function checkerWeakSet(raw: unknown): Set<string> {
+  const out = new Set<string>()
+  if (typeof raw !== 'object' || raw === null) return out
+  const files = (raw as { files?: unknown }).files
+  if (typeof files !== 'object' || files === null) return out
+  for (const [id, f] of Object.entries(files as Record<string, unknown>)) {
+    if (typeof f !== 'object' || f === null) continue
+    const entry = f as { checkerWeak?: unknown; ok?: unknown; path?: unknown }
+    if (entry.checkerWeak === true && entry.ok !== true && SAFE_ID.test(id) && typeof entry.path === 'string' && SAFE_PATH.test(entry.path)) {
+      out.add(id)
+    }
+  }
+  return out
+}
+
+/** Durasi (detik) tiap file audio yang aman di manifest. */
+export function audioDurationMap(raw: unknown): Map<string, number> {
+  const out = new Map<string, number>()
+  if (typeof raw !== 'object' || raw === null) return out
+  const files = (raw as { files?: unknown }).files
+  if (typeof files !== 'object' || files === null) return out
+  for (const [id, f] of Object.entries(files as Record<string, unknown>)) {
+    if (typeof f !== 'object' || f === null) continue
+    const { durationSec } = f as { durationSec?: unknown }
+    if (SAFE_ID.test(id) && typeof durationSec === 'number' && Number.isFinite(durationSec) && durationSec > 0) {
+      out.set(id, durationSec)
+    }
+  }
+  return out
+}

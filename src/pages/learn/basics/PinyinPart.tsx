@@ -5,6 +5,8 @@ import { useSettings } from '../../../lib/settings-context'
 import { TonePinyin } from '../parts'
 import { useInitialPlayer } from './audio'
 import { AudioNote, SoundTile } from './common'
+import { ListenRepeatCard, MinimalPairsCard, PinyinGuidesCard } from './PinyinExtras'
+import { SyllableTable } from './SyllableTable'
 
 const INITIAL_GROUPS = ['lips', 'tongueTip', 'throat', 'flat', 'curled', 'teeth', 'semi'] as const
 const FINAL_GROUPS = ['simple', 'compound', 'nasal'] as const
@@ -63,6 +65,10 @@ export function PinyinPart({ data }: { data: BasicsData }) {
         items={p.finals}
         groups={FINAL_GROUPS.map((g) => ({ id: g, label: t(`basics.pinyin.group.${g}`) }))}
       />
+      <SyllableTable finals={p.finals.map((f) => f.sound)} />
+      <ListenRepeatCard />
+      <MinimalPairsCard />
+      <PinyinGuidesCard />
     </>
   )
 }

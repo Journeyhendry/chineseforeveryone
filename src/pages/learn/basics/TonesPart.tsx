@@ -6,6 +6,7 @@ import { useSettings } from '../../../lib/settings-context'
 import { ToneHanzi, TonePinyin } from '../parts'
 import { useBasicsAudio, useSequence } from './audio'
 import { AudioNote, SoundTile, ToneContour } from './common'
+import { TonePairs } from './TonePairs'
 
 export function TonesPart({ data }: { data: BasicsData }) {
   const t = useT()
@@ -114,6 +115,8 @@ export function TonesPart({ data }: { data: BasicsData }) {
           ))}
         </ul>
       </section>
+
+      <TonePairs />
     </>
   )
 }

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { audioFileMap, playable } from './basics-audio'
+import { audioDurationMap, audioFileMap, checkerWeakSet, playable } from './basics-audio'
 
 describe('audioFileMap', () => {
   it('hanya file yang lolos cek (ok: true) yang dipakai; yang gagal -> suara perangkat', () => {
@@ -65,5 +65,27 @@ describe('audioFileMap', () => {
     expect(m.has('py-r-j') && m.has('py-r-r')).toBe(true)
     expect(raw.files['py-r-z']?.ownerApproved).toBeUndefined()
     expect(m.has('py-r-z')).toBe(raw.files['py-r-z']?.ok === true)
+  })
+
+  it('checkerWeakSet hanya memuat 9 suku kata checkerWeak dan bukan suspect/ok', () => {
+    const raw = JSON.parse(readFileSync(new URL('../../public/audio/basics/manifest.json', import.meta.url), 'utf8')) as {
+      files: Record<string, { ok: boolean; checkerWeak?: boolean; verdict?: string }>
+    }
+    const weak = checkerWeakSet(raw)
+    expect([...weak].sort()).toEqual([
+      'py-s-ei',
+      'py-s-en',
+      'py-s-eng',
+      'py-s-miu',
+      'py-s-nou',
+      'py-s-o',
+      'py-s-rua',
+      'py-s-seng',
+      'py-s-tei',
+    ])
+    expect(weak.has('py-s-den')).toBe(false)
+    expect(weak.has('py-s-ba')).toBe(false)
+    const durs = audioDurationMap(raw)
+    expect((durs.get('py-s-ba') ?? 0) > 0).toBe(true)
   })
 })

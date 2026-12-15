@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { playFile, SLOW_RATE, stopAudio } from '../../../lib/audio'
-import { basicsAudioUrl, loadBasicsAudio } from '../../../lib/basics-audio'
+import { basicsAudioUrl, loadBasicsAudioInfo, type BasicsAudioInfo } from '../../../lib/basics-audio'
 import { initialSequence, readingGapMs, type AudioItem, type SoundItem } from '../../../lib/basics'
 import { useSettings } from '../../../lib/settings-context'
 import { useAudio } from '../hooks'
@@ -10,29 +10,42 @@ import { useAudio } from '../hooks'
 export type AudioSource = 'file' | 'device' | null
 
 // Manifest dimuat sekali untuk semua komponen (supaya fungsi play tidak berganti setelah tampil).
-let audioMap: Map<string, string> | null = null
+let audioInfo: BasicsAudioInfo | null = null
 const audioSubs = new Set<() => void>()
-function subscribeAudioMap(cb: () => void) {
+function subscribeAudioInfo(cb: () => void) {
   audioSubs.add(cb)
-  if (!audioMap) {
-    void loadBasicsAudio().then((m) => {
-      if (audioMap) return
-      audioMap = m
+  if (!audioInfo) {
+    void loadBasicsAudioInfo().then((info) => {
+      if (audioInfo) return
+      audioInfo = info
       audioSubs.forEach((f) => f())
     })
   }
   return () => audioSubs.delete(cb)
 }
-const getAudioMap = () => audioMap
+const getAudioInfo = () => audioInfo
 
 /** Suara Tahap 0: file mp3 P3 bila ada di manifest, selain itu suara perangkat (cadangan). */
 export function useBasicsAudio() {
-  const map = useSyncExternalStore(subscribeAudioMap, getAudioMap, getAudioMap)
+  const info = useSyncExternalStore(subscribeAudioInfo, getAudioInfo, getAudioInfo)
+  const map = info?.files ?? null
   const { available: device, play: speakDevice } = useAudio()
   const { settings } = useSettings()
   const source = useCallback(
     (item: AudioItem): AudioSource => (map?.has(item.audioId) ? 'file' : device ? 'device' : null),
     [map, device],
+  )
+  const hasFileId = useCallback((audioId: string) => Boolean(map?.has(audioId)), [map])
+  const isCheckerWeak = useCallback((audioId: string) => Boolean(info?.checkerWeak.has(audioId)), [info])
+  const durationSec = useCallback((audioId: string) => info?.durations.get(audioId) ?? 0.75, [info])
+  const playId = useCallback(
+    (audioId: string, slow = false): boolean => {
+      const path = map?.get(audioId)
+      if (!path) return false
+      void playFile(basicsAudioUrl(path), { rate: slow ? SLOW_RATE : settings.voiceSpeed })
+      return true
+    },
+    [map, settings.voiceSpeed],
   )
   const play = useCallback(
     (item: AudioItem, slow = false): boolean => {
@@ -46,7 +59,7 @@ export function useBasicsAudio() {
     [map, speakDevice, settings.voiceSpeed],
   )
   const has = useCallback((item: AudioItem) => source(item) !== null, [source])
-  return { ready: map !== null, source, play, has }
+  return { ready: info !== null, source, play, playId, has, hasFileId, isCheckerWeak, durationSec }
 }
 
 /** Putar beberapa item berurutan (jeda tetap); berhenti saat komponen hilang. */

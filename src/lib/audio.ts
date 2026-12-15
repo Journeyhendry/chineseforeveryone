@@ -5,7 +5,9 @@
 // bundel awal. API lama tetap ada: audioAvailable, speak, stopAudio, onAudioChange, waitForAudio,
 // SLOW_RATE, AUDIO_SOURCE.
 
-export const SLOW_RATE = 0.6
+// Standar Audio v2: pelambatan memakai file normal bersih dengan preservesPitch = true (0,78x),
+// menghindari artefak suku kata hantu (yīn/wū) dari sintesis speed=0.75.
+export const SLOW_RATE = 0.78
 /** 'files' setelah indeks file suara berhasil dimuat; sebelum itu 'device'. */
 export let AUDIO_SOURCE: 'device' | 'files' = 'device'
 

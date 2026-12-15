@@ -214,8 +214,8 @@ describe('basics.json · struktur', () => {
 describe('basics.json · audio & pinyin', () => {
   it('audioId unik dan aman untuk nama file', () => {
     expect(items.length).toBeGreaterThan(100)
-    // satu file dipakai dua tempat dengan sengaja (task 0c stage B2): 你好 (sd-nihao), 八 (tn4-ba1 dan b2-py-i-b untuk 八 di huruf b), 把 (tn4-ba3), 爸 (tn3-ba4)
-    expect(siteItems.length - new Set(siteItems.map((i) => i.audioId)).size).toBe(5)
+    // satu file dipakai dua tempat dengan sengaja (task 0c stage B2 + Ronde 6): 你好 (sd-nihao), 八 (tn4-ba1 dan b2-py-i-b), 拔 (tn4-ba2), 把 (tn4-ba3), 爸 (tn3-ba4)
+    expect(siteItems.length - new Set(siteItems.map((i) => i.audioId)).size).toBe(6)
     for (const i of items) expect(i.audioId).toMatch(/^[a-z0-9-]{1,48}$/)
   })
 
@@ -291,7 +291,8 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
       for (const it of set.items) {
         const id = it.audioId.replace(/^b2-/, '') // task 0c stage B2: b2-tn-* = contoh nada yang dibuat ulang
         const prefix = TN4.has(id) ? 'tn4-' : /^tn-(ma|ba|yi)/.test(id) ? 'tn3-' : 'tn2-'
-        expect(it.teach, it.audioId).toEqual({ audioId: id.replace(/^tn-/, prefix), hanzi: it.hanzi, pinyin: it.pinyin })
+        const teachId = id === 'tn-tang3' ? 'b2-tn2-tang3' : id.replace(/^tn-/, prefix)
+        expect(it.teach, it.audioId).toEqual({ audioId: teachId, hanzi: it.hanzi, pinyin: it.pinyin })
       }
   })
   it.skipIf(!existsSync(new URL('public/audio/basics/manifest.json', root)))(

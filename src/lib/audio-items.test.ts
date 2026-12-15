@@ -151,6 +151,7 @@ describe.skipIf(!manifest)('audio manifest (hanya bila audio sudah dibuat)', () 
     for (const t of [...Object.values(idx.P3), ...Object.values(idx.L3), ...Object.values(idx.slow)]) {
       expect(existsSync(new URL(`${t}.mp3`, AUDIO)), t).toBe(true)
     }
+    expect(Object.keys(idx.slow)).toEqual([])
     for (const w of words) expect(idx.P3[w.hanzi] ?? '', w.hanzi).not.toBe('')
   })
 })

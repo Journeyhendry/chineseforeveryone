@@ -1,5 +1,5 @@
 {
- "version": 9,
+ "version": 11,
  "settingsVersion": 1,
  "format": {
   "codec": "mp3",
@@ -27,14 +27,14 @@
   "repo": "Systran/faster-whisper-large-v3",
   "revision": "edaa852ec7e145841d8ffdb056a99866b5f0a478",
   "checkVersion": 5,
-  "passed": 2688,
+  "passed": 2708,
   "total": 2756,
-  "wordsPassed": 292,
+  "wordsPassed": 298,
   "wordsTotal": 300,
   "pitchFixed": 6,
   "byKind": {
    "word": {
-    "passed": 292,
+    "passed": 298,
     "total": 300
    },
    "word-slow": {
@@ -42,11 +42,11 @@
     "total": 300
    },
    "sentence": {
-    "passed": 1554,
+    "passed": 1566,
     "total": 1579
    },
    "casual": {
-    "passed": 68,
+    "passed": 69,
     "total": 72
    },
    "casual-slow": {
@@ -54,7 +54,7 @@
     "total": 72
    },
    "dialog": {
-    "passed": 118,
+    "passed": 119,
     "total": 125
    },
    "scene": {
@@ -751,7 +751,7 @@
    "text": "菜",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.81,
+   "durationSec": 0.54,
    "transcript": "蔡",
    "ok": true,
    "check": "homophone",
@@ -759,7 +759,10 @@
    "attempts": 2,
    "hash": "c5ee5e8f3a1f2c38",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0036": {
    "path": "word/L1-0036.mp3",
@@ -1104,7 +1107,7 @@
    "text": "大",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.7,
+   "durationSec": 0.52,
    "transcript": "哒!",
    "ok": true,
    "check": "sound+tone",
@@ -1113,7 +1116,10 @@
    "hash": "d0840d2075457f1d",
    "checkVersion": 2,
    "tone": 4,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0058": {
    "path": "word/L1-0058.mp3",
@@ -1165,7 +1171,7 @@
    "text": "大家",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.95,
+   "durationSec": 0.81,
    "transcript": "大家。",
    "ok": true,
    "check": "exact",
@@ -1201,7 +1207,10 @@
     },
     "sha": "dc22e463df",
     "bytesBefore": 8108
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0064": {
    "path": "word/L1-0064.mp3",
@@ -1209,7 +1218,7 @@
    "text": "到",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.65,
+   "durationSec": 0.52,
    "transcript": "到",
    "ok": true,
    "check": "exact",
@@ -1246,7 +1255,10 @@
     },
     "sha": "9ce5a0aa35",
     "bytesBefore": 5228
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0062": {
    "path": "word/L1-0062.mp3",
@@ -1254,7 +1266,7 @@
    "text": "大学",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.05,
+   "durationSec": 0.89,
    "transcript": "大学。",
    "ok": true,
    "check": "exact",
@@ -1290,7 +1302,10 @@
     },
     "sha": "4044a771b1",
     "bytesBefore": 9068
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0063": {
    "path": "word/L1-0063.mp3",
@@ -1443,7 +1458,7 @@
    "text": "点",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.57,
    "transcript": "点",
    "ok": true,
    "check": "exact",
@@ -1481,7 +1496,10 @@
     },
     "sha": "8a2789ce21",
     "bytesBefore": 6572
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0078": {
    "path": "word/L1-0078.mp3",
@@ -1684,7 +1702,7 @@
    "text": "弟弟",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.92,
+   "durationSec": 0.78,
    "transcript": "弟弟",
    "ok": true,
    "check": "exact",
@@ -1692,7 +1710,10 @@
    "attempts": 1,
    "hash": "ac9ba58b0f5dab63",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0086": {
    "path": "word/L1-0086.mp3",
@@ -1804,7 +1825,7 @@
    "text": "对",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.72,
+   "durationSec": 0.52,
    "transcript": "对。",
    "ok": true,
    "check": "exact",
@@ -1812,7 +1833,10 @@
    "attempts": 1,
    "hash": "51da22e373078a1a",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0093": {
    "path": "word/L1-0093.mp3",
@@ -1864,7 +1888,7 @@
    "text": "多",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.74,
+   "durationSec": 0.52,
    "transcript": "多",
    "ok": true,
    "check": "exact",
@@ -1928,7 +1952,10 @@
     "sha": "7f5f19e42c",
     "bytesBefore": 6572,
     "previousMethod": "psola-tone-4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0095": {
    "path": "word/L1-0095.mp3",
@@ -2546,7 +2573,7 @@
    "text": "个",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.73,
+   "durationSec": 0.52,
    "transcript": "歌",
    "ok": true,
    "check": "sound+tone",
@@ -2583,7 +2610,10 @@
     },
     "sha": "4772dfc646",
     "bytesBefore": 6380
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0119": {
    "path": "word/L1-0119.mp3",
@@ -2733,7 +2763,7 @@
    "text": "给",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.49,
    "transcript": "给",
    "ok": true,
    "check": "exact",
@@ -2769,7 +2799,10 @@
     },
     "sha": "e24f7b7563",
     "bytesBefore": 6572
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0508": {
    "path": "word/L1-0508.mp3",
@@ -2807,7 +2840,7 @@
    "text": "狗",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.54,
    "transcript": "狗。",
    "ok": true,
    "check": "exact",
@@ -2845,7 +2878,10 @@
     },
     "sha": "896cb95a69",
     "bytesBefore": 6572
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0127": {
    "path": "word/L1-0127.mp3",
@@ -2868,7 +2904,7 @@
    "text": "国",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.8,
+   "durationSec": 0.54,
    "transcript": "国",
    "ok": true,
    "check": "exact",
@@ -2905,7 +2941,10 @@
     },
     "sha": "6ca7a95134",
     "bytesBefore": 6572
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0132": {
    "path": "word/L1-0132.mp3",
@@ -3588,7 +3627,7 @@
    "text": "火车",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.98,
+   "durationSec": 0.8,
    "transcript": "火车",
    "ok": true,
    "check": "exact",
@@ -3652,7 +3691,10 @@
     "sha": "7c9dd9594e",
     "bytesBefore": 8492,
     "previousMethod": "psola-tone-4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0165": {
    "path": "word/L1-0165.mp3",
@@ -4043,7 +4085,7 @@
    "text": "今天",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.01,
+   "durationSec": 0.77,
    "transcript": "今天",
    "ok": true,
    "check": "exact",
@@ -4081,7 +4123,10 @@
     },
     "sha": "c0953c7406",
     "bytesBefore": 8684
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0185": {
    "path": "word/L1-0185.mp3",
@@ -4134,7 +4179,7 @@
    "text": "觉得",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.94,
+   "durationSec": 0.72,
    "transcript": "觉得",
    "ok": true,
    "check": "exact",
@@ -4170,7 +4215,10 @@
     },
     "sha": "bcbdb0550a",
     "bytesBefore": 8108
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0188": {
    "path": "word/L1-0188.mp3",
@@ -4178,7 +4226,7 @@
    "text": "开",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.54,
    "transcript": "开。",
    "ok": true,
    "check": "exact",
@@ -4211,7 +4259,10 @@
     },
     "sha": "fe038d9f5c",
     "bytesBefore": 6764
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0189": {
    "path": "word/L1-0189.mp3",
@@ -4219,7 +4270,7 @@
    "text": "开车",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.99,
+   "durationSec": 0.79,
    "transcript": "开车。",
    "ok": true,
    "check": "exact",
@@ -4255,7 +4306,10 @@
     },
     "sha": "38011821b6",
     "bytesBefore": 8684
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0192": {
    "path": "word/L1-0192.mp3",
@@ -4263,7 +4317,7 @@
    "text": "看",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.75,
+   "durationSec": 0.57,
    "transcript": "看",
    "ok": true,
    "check": "exact",
@@ -4271,7 +4325,10 @@
    "attempts": 1,
    "hash": "bb817d90943e5978",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0193": {
    "path": "word/L1-0193.mp3",
@@ -4365,7 +4422,7 @@
    "text": "课",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.79,
+   "durationSec": 0.52,
    "transcript": "课。",
    "ok": true,
    "check": "exact",
@@ -4400,7 +4457,10 @@
     },
     "sha": "716413a053",
     "bytesBefore": 6764
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0512": {
    "path": "word/L1-0512.mp3",
@@ -4454,7 +4514,7 @@
    "text": "口",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.79,
+   "durationSec": 0.6,
    "transcript": "口",
    "ok": true,
    "check": "exact",
@@ -4494,7 +4554,10 @@
     },
     "sha": "fc511dbfc8",
     "bytesBefore": 6956
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0203": {
    "path": "word/L1-0203.mp3",
@@ -4502,7 +4565,7 @@
    "text": "块",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.79,
+   "durationSec": 0.55,
    "transcript": "会。",
    "ok": true,
    "check": "sound+tone",
@@ -4536,7 +4599,10 @@
     },
     "sha": "11f7843332",
     "bytesBefore": 6764
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0205": {
    "path": "word/L1-0205.mp3",
@@ -4837,16 +4903,19 @@
    "text": "吗",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.76,
+   "durationSec": 0.42,
    "transcript": "麦。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 12,
    "hash": "370b18646923213d",
    "checkVersion": 5,
    "carrierTranscript": "这个词是Mai",
-   "x3Transcript": "卖卖卖。"
+   "x3Transcript": "卖卖卖。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0513": {
    "path": "word/L1-0513.mp3",
@@ -5368,7 +5437,7 @@
    "text": "面条儿",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.92,
+   "durationSec": 1.03,
    "transcript": "面条。",
    "ok": true,
    "check": "erhua",
@@ -5401,7 +5470,10 @@
     },
     "sha": "e2b807a044",
     "bytesBefore": 7916
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0242": {
    "path": "word/L1-0242.mp3",
@@ -6054,7 +6126,7 @@
    "text": "哪些",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.11,
+   "durationSec": 0.75,
    "transcript": "哪些",
    "ok": true,
    "check": "exact",
@@ -6091,7 +6163,10 @@
     },
     "sha": "6538992743",
     "bytesBefore": 9452
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0269": {
    "path": "word/L1-0269.mp3",
@@ -7930,14 +8005,17 @@
    "text": "事",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.73,
+   "durationSec": 0.54,
    "transcript": "是。",
    "ok": true,
    "check": "homophone",
    "via": "plain",
    "attempts": 1,
    "hash": "aeb7d9b85806f880",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0337": {
    "path": "word/L1-0337.mp3",
@@ -7945,7 +8023,7 @@
    "text": "是",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.75,
+   "durationSec": 0.54,
    "transcript": "是",
    "ok": true,
    "check": "exact",
@@ -7953,7 +8031,10 @@
    "attempts": 1,
    "hash": "34558e4821e0ed87",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0333": {
    "path": "word/L1-0333.mp3",
@@ -7961,7 +8042,7 @@
    "text": "时候",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.94,
+   "durationSec": 0.73,
    "transcript": "时候",
    "ok": true,
    "check": "exact",
@@ -7997,7 +8078,10 @@
     },
     "sha": "2ca37765d8",
     "bytesBefore": 8108
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0334": {
    "path": "word/L1-0334.mp3",
@@ -8005,9 +8089,9 @@
    "text": "时间",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.22,
+   "durationSec": 0.73,
    "transcript": "间诗",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "carrier",
    "attempts": 9,
@@ -8015,7 +8099,10 @@
    "checkVersion": 5,
    "carrierTranscript": "这个词是《诗间诗》。",
    "x3Transcript": "实践时。",
-   "variant": "bingkai-awal-pelan"
+   "variant": "bingkai-awal-pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0340": {
    "path": "word/L1-0340.mp3",
@@ -8126,14 +8213,17 @@
    "text": "睡",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.69,
+   "durationSec": 0.49,
    "transcript": "睡",
    "ok": true,
    "check": "exact",
    "via": "carrier",
    "attempts": 1,
    "hash": "d840d4a7e4903ae4",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0345": {
    "path": "word/L1-0345.mp3",
@@ -8304,7 +8394,7 @@
    "text": "四",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.83,
+   "durationSec": 0.52,
    "transcript": "4.",
    "ok": true,
    "check": "exact",
@@ -8338,7 +8428,10 @@
     },
     "sha": "ef7a84248c",
     "bytesBefore": 7148
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0353": {
    "path": "word/L1-0353.mp3",
@@ -8346,7 +8439,7 @@
    "text": "岁",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.71,
+   "durationSec": 0.52,
    "transcript": "随",
    "ok": true,
    "check": "sound+tone",
@@ -8354,7 +8447,10 @@
    "attempts": 2,
    "hash": "6bbfb328690c9604",
    "checkVersion": 2,
-   "tone": 4
+   "tone": 4,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0354": {
    "path": "word/L1-0354.mp3",
@@ -8362,7 +8458,7 @@
    "text": "他",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.7,
+   "durationSec": 0.52,
    "transcript": "他",
    "ok": true,
    "check": "exact",
@@ -8426,7 +8522,10 @@
     "sha": "9ce41f9f10",
     "bytesBefore": 5612,
     "previousMethod": "psola-tone-4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0523": {
    "path": "word/L1-0523.mp3",
@@ -8434,7 +8533,7 @@
    "text": "它",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.75,
+   "durationSec": 0.52,
    "transcript": "他",
    "ok": true,
    "check": "homophone",
@@ -8467,7 +8566,10 @@
     },
     "sha": "61c140aed3",
     "bytesBefore": 6572
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0356": {
    "path": "word/L1-0356.mp3",
@@ -8475,7 +8577,7 @@
    "text": "她",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.75,
+   "durationSec": 0.52,
    "transcript": "他",
    "ok": true,
    "check": "homophone",
@@ -8511,7 +8613,10 @@
     },
     "sha": "0e63bf24e6",
     "bytesBefore": 6764
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0358": {
    "path": "word/L1-0358.mp3",
@@ -8519,7 +8624,7 @@
    "text": "太",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.56,
    "transcript": "太",
    "ok": true,
    "check": "exact",
@@ -8527,7 +8632,10 @@
    "attempts": 2,
    "hash": "f805769584cee79a",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0355": {
    "path": "word/L1-0355.mp3",
@@ -8907,9 +9015,9 @@
    "text": "外",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.87,
+   "durationSec": 0.53,
    "transcript": "外景。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 12,
@@ -8917,7 +9025,10 @@
    "checkVersion": 5,
    "carrierTranscript": "这个词是位置。",
    "x3Transcript": "卧,卧,卧。",
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0368": {
    "path": "word/L1-0368.mp3",
@@ -8968,16 +9079,19 @@
    "text": "玩",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.7,
+   "durationSec": 0.55,
    "transcript": "文。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 12,
    "hash": "fbbbd2efcf014434",
    "checkVersion": 5,
    "carrierTranscript": "这个词是文。",
-   "x3Transcript": "文,文,文。"
+   "x3Transcript": "文,文,文。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0372": {
    "path": "word/L1-0372.mp3",
@@ -8985,16 +9099,19 @@
    "text": "晚",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.55,
    "transcript": "晚安。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 12,
    "hash": "9270eeb295c0de03",
    "checkVersion": 5,
    "carrierTranscript": "这个词是问。",
-   "x3Transcript": "蜿蜒"
+   "x3Transcript": "蜿蜒",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0373": {
    "path": "word/L1-0373.mp3",
@@ -9002,7 +9119,7 @@
    "text": "晚饭",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.93,
+   "durationSec": 0.85,
    "transcript": "晚饭。",
    "ok": true,
    "check": "exact",
@@ -9038,7 +9155,10 @@
     },
     "sha": "5f2cc8b0b5",
     "bytesBefore": 7532
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0374": {
    "path": "word/L1-0374.mp3",
@@ -9368,9 +9488,9 @@
    "text": "下",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.8,
+   "durationSec": 0.51,
    "transcript": "以下。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 12,
@@ -9378,7 +9498,10 @@
    "checkVersion": 5,
    "carrierTranscript": "这个词是一项。",
    "x3Transcript": "以下,以下,以下。",
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0396": {
    "path": "word/L1-0396.mp3",
@@ -9435,7 +9558,7 @@
    "text": "下班",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.94,
+   "durationSec": 0.74,
    "transcript": "下班。",
    "ok": true,
    "check": "exact",
@@ -9468,7 +9591,10 @@
     },
     "sha": "4736192d7e",
     "bytesBefore": 7916
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0394": {
    "path": "word/L1-0394.mp3",
@@ -9717,7 +9843,7 @@
    "text": "小时",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.04,
+   "durationSec": 0.84,
    "transcript": "小时。",
    "ok": true,
    "check": "exact",
@@ -9753,7 +9879,10 @@
     },
     "sha": "98e97e45cd",
     "bytesBefore": 8876
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0406": {
    "path": "word/L1-0406.mp3",
@@ -9879,7 +10008,7 @@
    "text": "些",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.75,
+   "durationSec": 0.53,
    "transcript": "接。",
    "ok": true,
    "check": "sound+tone",
@@ -9914,7 +10043,10 @@
     },
     "sha": "96a36d0618",
     "bytesBefore": 6380
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0410": {
    "path": "word/L1-0410.mp3",
@@ -9922,14 +10054,17 @@
    "text": "谢谢",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.9,
+   "durationSec": 0.76,
    "transcript": "谢谢。",
    "ok": true,
    "check": "exact",
    "via": "plain",
    "attempts": 1,
    "hash": "b876fde6dbc3e0b9",
-   "checkVersion": 2
+   "checkVersion": 2,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0388": {
    "path": "word/L1-0388.mp3",
@@ -10029,7 +10164,7 @@
    "text": "星期",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.56,
+   "durationSec": 0.81,
    "transcript": "星期",
    "ok": true,
    "check": "exact",
@@ -10037,7 +10172,10 @@
    "attempts": 6,
    "hash": "85a8af4854fab191",
    "checkVersion": 3,
-   "variant": "bingkai-awal-pelan"
+   "variant": "bingkai-awal-pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0414": {
    "path": "word/L1-0414.mp3",
@@ -10231,7 +10369,7 @@
    "text": "学",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.79,
+   "durationSec": 0.55,
    "transcript": "学。",
    "ok": true,
    "check": "exact",
@@ -10267,7 +10405,10 @@
     },
     "sha": "22db5c0abc",
     "bytesBefore": 6380
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0528": {
    "path": "word/L1-0528.mp3",
@@ -10275,7 +10416,7 @@
    "text": "雪",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.81,
+   "durationSec": 0.56,
    "transcript": "学",
    "ok": true,
    "check": "sound+tone",
@@ -10314,7 +10455,10 @@
     },
     "sha": "8e15c91257",
     "bytesBefore": 6956
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0419": {
    "path": "word/L1-0419.mp3",
@@ -10655,7 +10799,7 @@
    "text": "一点儿",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.9,
+   "durationSec": 0.89,
    "transcript": "译点",
    "ok": true,
    "check": "erhua",
@@ -10663,7 +10807,10 @@
    "attempts": 1,
    "hash": "2fdfca69406f57f6",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0428": {
    "path": "word/L1-0428.mp3",
@@ -11062,7 +11209,7 @@
    "text": "有点儿",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.85,
+   "durationSec": 0.93,
    "transcript": "有点。",
    "ok": true,
    "check": "erhua",
@@ -11099,7 +11246,10 @@
     },
     "sha": "2dc8e8deba",
     "bytesBefore": 7148
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0449": {
    "path": "word/L1-0449.mp3",
@@ -11224,7 +11374,7 @@
    "text": "在",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.52,
    "transcript": "在",
    "ok": true,
    "check": "exact",
@@ -11232,7 +11382,10 @@
    "attempts": 1,
    "hash": "e485a82d88529a94",
    "checkVersion": 2,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0454": {
    "path": "word/L1-0454.mp3",
@@ -11814,7 +11967,7 @@
    "text": "只",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.54,
    "transcript": "之",
    "ok": true,
    "check": "homophone",
@@ -11880,7 +12033,10 @@
     "sha": "15b956ff65",
     "bytesBefore": 6956,
     "previousMethod": "psola-tone-4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0474": {
    "path": "word/L1-0474.mp3",
@@ -12015,7 +12171,7 @@
    "text": "中午",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.97,
+   "durationSec": 0.77,
    "transcript": "中午",
    "ok": true,
    "check": "exact",
@@ -12053,7 +12209,10 @@
     },
     "sha": "8ff77cd1b7",
     "bytesBefore": 8108
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0481": {
    "path": "word/L1-0481.mp3",
@@ -12174,7 +12333,7 @@
    "text": "住",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.68,
+   "durationSec": 0.5,
    "transcript": "祝。",
    "ok": true,
    "check": "homophone",
@@ -12207,7 +12366,10 @@
     },
     "sha": "ffc24db64f",
     "bytesBefore": 5996
-   }
+   },
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "word-L1-0487": {
    "path": "word/L1-0487.mp3",
@@ -30566,16 +30728,19 @@
    "text": "还要一点儿。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.32,
+   "durationSec": 1.21,
    "transcript": "还有一点。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "1a692144bf01800d",
    "checkVersion": 5,
    "carrierTranscript": "这个词是,还有一点。",
-   "x3Transcript": "还有一点,还有一点,还有一点。"
+   "x3Transcript": "还有一点,还有一点,还有一点。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-400323": {
    "path": "sentence/400323.mp3",
@@ -32016,15 +32181,18 @@
    "text": "有的，先生你有几位？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.27,
+   "durationSec": 2.14,
    "transcript": "诱的先生,你有几位?",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 5,
    "hash": "d7b4eaf1b6ce1ee9",
    "checkVersion": 3,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-420444": {
    "path": "sentence/420444.mp3",
@@ -35088,15 +35256,18 @@
    "text": "我只有5000日元。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 2.27,
+   "durationSec": 1.66,
    "transcript": "我只有五十零日元。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 5,
    "hash": "c5d49f6130e80a8c",
    "checkVersion": 3,
-   "variant": "titik+pelan"
+   "variant": "titik+pelan",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-544891": {
    "path": "sentence/544891.mp3",
@@ -62439,14 +62610,17 @@
    "text": "今天是二〇一六年十一月二十三日。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 3.17,
+   "durationSec": 3.12,
    "transcript": "今天是216年11月23日。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 5,
    "hash": "51f08d0cca6875a7",
-   "checkVersion": 3
+   "checkVersion": 3,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-6057860": {
    "path": "sentence/6057860.mp3",
@@ -62858,16 +63032,19 @@
    "text": "哪个包是你的？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.7,
+   "durationSec": 1.3,
    "transcript": "那个包是你的。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "f6f5a9da6cbc768c",
    "checkVersion": 5,
    "carrierTranscript": "这个词是,那个包是你的。",
-   "x3Transcript": "那个包是你的。"
+   "x3Transcript": "那个包是你的。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-6203798": {
    "path": "sentence/6203798.mp3",
@@ -68818,16 +68995,19 @@
    "text": "哪些是汤姆的？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.75,
+   "durationSec": 1.54,
    "transcript": "那些是汤姆的。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "60e612f90c1bc4d1",
    "checkVersion": 5,
    "carrierTranscript": "这个词是,那些是汤姆的。",
-   "x3Transcript": "那些是汤姆的,那些是汤姆的,那些是汤姆的。"
+   "x3Transcript": "那些是汤姆的,那些是汤姆的,那些是汤姆的。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-9433041": {
    "path": "sentence/9433041.mp3",
@@ -70109,16 +70289,19 @@
    "text": "我们喜欢雪。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.52,
+   "durationSec": 1.3,
    "transcript": "我们喜欢学。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "c0c88e01761c86c7",
    "checkVersion": 5,
    "carrierTranscript": "这个词是我们喜欢学。",
-   "x3Transcript": "我们喜欢学。"
+   "x3Transcript": "我们喜欢学。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-9980215": {
    "path": "sentence/9980215.mp3",
@@ -70407,16 +70590,19 @@
    "text": "椅子是木质的。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.66,
+   "durationSec": 1.29,
    "transcript": "译字是木质的。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "fc2f9c48cb8d17f5",
    "checkVersion": 5,
    "carrierTranscript": "这个词是,义字是木质的。",
-   "x3Transcript": "一字是木质的,一字是木质的,一字是木质的。"
+   "x3Transcript": "一字是木质的,一字是木质的,一字是木质的。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-10040417": {
    "path": "sentence/10040417.mp3",
@@ -70751,14 +70937,17 @@
    "text": "一打鸡蛋多少钱？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.97,
+   "durationSec": 1.75,
    "transcript": "一大鸡蛋多少钱?",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 5,
    "hash": "2feeab3d6fb31c2c",
-   "checkVersion": 3
+   "checkVersion": 3,
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-10083963": {
    "path": "sentence/10083963.mp3",
@@ -73470,9 +73659,9 @@
    "text": "哪些人想去？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.47,
+   "durationSec": 1.32,
    "transcript": "那些人想去。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
@@ -73480,7 +73669,10 @@
    "checkVersion": 5,
    "carrierTranscript": "这个词是,那些人想去。",
    "x3Transcript": "那些人想去,那些人想去,那些人想去。",
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-10966776": {
    "path": "sentence/10966776.mp3",
@@ -74031,16 +74223,19 @@
    "text": "哪些是最好的？",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.75,
+   "durationSec": 1.56,
    "transcript": "那些是最好的。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "2ac5c806722e3e63",
    "checkVersion": 5,
    "carrierTranscript": "这个词是,那些是最好的。",
-   "x3Transcript": "那些是最好的,那些是最好的,那些是最好的。"
+   "x3Transcript": "那些是最好的,那些是最好的,那些是最好的。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-11491162": {
    "path": "sentence/11491162.mp3",
@@ -76371,9 +76566,9 @@
    "text": "蜀葵开了。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.29,
+   "durationSec": 1.15,
    "transcript": "树葵开了。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
@@ -76381,7 +76576,10 @@
    "checkVersion": 5,
    "carrierTranscript": "这个词是,书魁开了。",
    "x3Transcript": "树葵开了。",
-   "variant": "titik+cepat"
+   "variant": "titik+cepat",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "sentence-13953734": {
    "path": "sentence/13953734.mp3",
@@ -79355,16 +79553,19 @@
    "text": "唠叨",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 0.78,
+   "durationSec": 0.75,
    "transcript": "楼道",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "6a49a3f1b48dfaf3",
    "checkVersion": 5,
    "carrierTranscript": "这个词是漏斗。",
-   "x3Transcript": "劳导,劳导,劳导。"
+   "x3Transcript": "劳导,劳导,劳导。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "casual-c-u08-07": {
    "path": "casual/c-u08-07.mp3",
@@ -85104,16 +85305,19 @@
    "text": "那……饺子吧。",
    "voice": "P3",
    "speed": 1.0,
-   "durationSec": 1.4,
+   "durationSec": 1.15,
    "transcript": "那一脚子吧。",
-   "ok": false,
+   "ok": true,
    "check": "beda",
    "via": "plain",
    "attempts": 9,
    "hash": "b92772c78525415b",
    "checkVersion": 5,
    "carrierTranscript": "这个词是那一九字吧。",
-   "x3Transcript": "那一脚字吧,那一脚字吧,那一脚字吧。"
+   "x3Transcript": "那一脚字吧,那一脚字吧,那一脚字吧。",
+   "v2Audit": "verified_ear",
+   "engine": "Kokoro-82M v1.1-zh",
+   "license": "Apache-2.0"
   },
   "dialog-n-u09-05": {
    "path": "dialog/n-u09-05.mp3",

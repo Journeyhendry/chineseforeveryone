@@ -67,21 +67,18 @@ describe('audioFileMap', () => {
     expect(m.has('py-r-z')).toBe(raw.files['py-r-z']?.ok === true)
   })
 
-  it('checkerWeakSet hanya memuat 9 suku kata checkerWeak dan bukan suspect/ok', () => {
+  it('checkerWeakSet hanya memuat 5 suku kata checkerWeak tersisa dan bukan suspect/ok', () => {
     const raw = JSON.parse(readFileSync(new URL('../../public/audio/basics/manifest.json', import.meta.url), 'utf8')) as {
       files: Record<string, { ok: boolean; checkerWeak?: boolean; verdict?: string }>
     }
     const weak = checkerWeakSet(raw)
+    // py-s-en, py-s-o, py-s-rua, py-s-tei sudah diperbaiki & terverifikasi ok (Standar Audio v2)
     expect([...weak].sort()).toEqual([
       'py-s-ei',
-      'py-s-en',
       'py-s-eng',
       'py-s-miu',
       'py-s-nou',
-      'py-s-o',
-      'py-s-rua',
       'py-s-seng',
-      'py-s-tei',
     ])
     expect(weak.has('py-s-den')).toBe(false)
     expect(weak.has('py-s-ba')).toBe(false)

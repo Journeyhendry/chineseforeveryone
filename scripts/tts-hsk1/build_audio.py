@@ -763,9 +763,8 @@ def cmd_merge(args):
     for it in sorted((i for i in items if i["key"] in files and i["kind"] in order), key=lambda i: order[i["kind"]]):
         tbl = idx[it["voice"]]
         tbl.setdefault(it["text"], mp3_rel(it)[:-4])
-    for it in items:
-        if it["kind"] in ("word-slow", "casual-slow") and it["key"] in files:
-            idx["slow"].setdefault(it["text"], mp3_rel(it)[:-4])
+    # Standar Audio v2: tombol Lambat memutar file normal bersih dengan playbackRate=0.78 (preservesPitch=true),
+    # bukan word-slow/casual-slow speed=0.75 yang terbukti menimbulkan suku kata hantu (yīn/wū).
     dump_json(AUDIO_DIR / "index.json", idx, indent=None)
 
     issues = [issue_entry(it["key"], files[it["key"]]) for it in items if it["key"] in files and not files[it["key"]]["ok"]]

@@ -6,6 +6,7 @@ import { stripTones } from '../../../lib/pinyin'
 import { starsFor } from '../../../lib/progress'
 import { toneMark } from '../../../lib/quiz'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { isInteractiveTarget, useAudio, useHotkeys } from '../hooks'
 import { TonePinyin } from '../parts'
 import { meaningShort } from '../text'
@@ -72,8 +73,10 @@ function ToneQuestionView({ q, data, picked, last, onChoose, onNext }: { q: Tone
   }, [available, play, q.hanzi])
 
   useEffect(() => {
-    if (answered) nextBtn.current?.focus()
-  }, [answered])
+    if (!answered) return
+    nextBtn.current?.focus()
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
+  }, [answered, right, settings.soundEffects])
 
   useHotkeys((e) => {
     if (/^[1-4]$/.test(e.key)) {

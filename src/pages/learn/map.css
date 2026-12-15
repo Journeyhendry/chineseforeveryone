@@ -214,6 +214,17 @@
   font-weight: 700;
 }
 
+.continue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn-jump {
+  margin-top: 0;
+}
+
 .btn-continue {
   flex: 0 1 auto;
   gap: var(--space-2);

@@ -4,6 +4,7 @@ import { buildLexicon, buildSentenceGame, collectSentences, isSentenceCorrect, p
 import { useT } from '../../../i18n/context'
 import { starsFor } from '../../../lib/progress'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { isInteractiveTarget, useAudio, useHotkeys, useWordBank } from '../hooks'
 import { Badge, LoadState, MachineTag } from '../parts'
 import { tatoebaUrl } from '../text'
@@ -122,6 +123,7 @@ export function SentenceQuestionView({ q, last, onDone }: { q: SentenceQuestion;
     }
     const right = isSentenceCorrect(s, answer)
     setChecked(right)
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
     if (available) play(s.cmn)
   }
 

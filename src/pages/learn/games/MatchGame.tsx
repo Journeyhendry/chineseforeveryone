@@ -3,6 +3,7 @@ import { CheckIcon, CloseIcon, SpeakerIcon } from '../../../components/icons'
 import { buildMatchRound, elapsed, formatTime, matchDone, MATCH_PAIRS, matchStars, selectCard, startMatch, type MatchMode, type MatchState, type Side } from '../../../games/match'
 import { useT } from '../../../i18n/context'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { useAudio } from '../hooks'
 import { ToneHanzi } from '../parts'
 import { meaningShort } from '../text'
@@ -95,12 +96,14 @@ function MatchBoard({ play, info, data, unitName, onFinish, initial }: GameProps
     if (next === s) return
     setNow(at)
     if (next.matched.length > s.matched.length) {
+      playSfx('correct', settings.soundEffects)
       const w = words.get(id)!
       setStatus(`${t('game.jodohkan.ok')} ${w.hanzi} = ${meaningShort(w, lang)}`)
       // Fokus ke kartu kiri pertama yang belum cocok, supaya keyboard tidak tersangkut di kartu terkunci.
       const nextLeft = round.left.find((x) => !next.matched.includes(x))
       if (nextLeft) board.current?.querySelector<HTMLButtonElement>(`[data-side="left"][data-id="${nextLeft}"]`)?.focus()
     } else if (next.mistakes > s.mistakes) {
+      playSfx('wrong', settings.soundEffects)
       setStatus(t('game.jodohkan.no'))
     }
     setS(next)

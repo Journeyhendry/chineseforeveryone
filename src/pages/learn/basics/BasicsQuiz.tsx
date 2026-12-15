@@ -4,6 +4,7 @@ import { useT } from '../../../i18n/context'
 import type { BChoice, BQuestion } from '../../../lib/basics-quiz'
 import type { Bilingual } from '../../../lib/lesson-types'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { isInteractiveTarget, useFocusOnChange, useHotkeys } from '../hooks'
 import { LessonBar, TonePinyin } from '../parts'
 import { SyllableRow } from './SandhiPart'
@@ -117,8 +118,9 @@ function BQuestionView(props: {
   useEffect(() => {
     if (!answered) return
     nextBtn.current?.focus()
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
     if (!right && audio) play(audio)
-  }, [answered, right, audio, play])
+  }, [answered, right, audio, play, settings.soundEffects])
 
   useHotkeys((e) => {
     if (/^[1-9]$/.test(e.key)) {

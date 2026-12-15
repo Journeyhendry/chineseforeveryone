@@ -3,6 +3,7 @@ import { useT } from '../../../i18n/context'
 import { teachItem, type AudioItem, type BasicsData } from '../../../lib/basics'
 import { syllableTone } from '../../../lib/pinyin'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { ToneHanzi, TonePinyin } from '../parts'
 import { useBasicsAudio, useSequence } from './audio'
 import { AudioNote, SoundTile, ToneContour } from './common'
@@ -10,7 +11,8 @@ import { TonePairs } from './TonePairs'
 
 export function TonesPart({ data }: { data: BasicsData }) {
   const t = useT()
-  const lang = useSettings().settings.lang
+  const { settings } = useSettings()
+  const lang = settings.lang
   const d = data.tones
   const audio = useBasicsAudio()
   const seq = useSequence(audio.play)
@@ -116,7 +118,7 @@ export function TonesPart({ data }: { data: BasicsData }) {
         </ul>
       </section>
 
-      <TonePairs />
+      <TonePairs onQuizAnswer={(ok) => playSfx(ok ? 'correct' : 'wrong', settings.soundEffects)} />
     </>
   )
 }

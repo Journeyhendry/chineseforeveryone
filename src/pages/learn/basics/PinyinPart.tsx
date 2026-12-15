@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useT } from '../../../i18n/context'
 import type { AudioItem, BasicsData, SoundItem } from '../../../lib/basics'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { TonePinyin } from '../parts'
 import { useInitialPlayer } from './audio'
 import { AudioNote, SoundTile } from './common'
@@ -13,7 +14,8 @@ const FINAL_GROUPS = ['simple', 'compound', 'nasal'] as const
 
 export function PinyinPart({ data }: { data: BasicsData }) {
   const t = useT()
-  const lang = useSettings().settings.lang
+  const { settings } = useSettings()
+  const lang = settings.lang
   const p = data.pinyin
   return (
     <>
@@ -67,7 +69,7 @@ export function PinyinPart({ data }: { data: BasicsData }) {
       />
       <SyllableTable finals={p.finals.map((f) => f.sound)} />
       <ListenRepeatCard />
-      <MinimalPairsCard />
+      <MinimalPairsCard onQuizAnswer={(ok) => playSfx(ok ? 'correct' : 'wrong', settings.soundEffects)} />
       <PinyinGuidesCard />
     </>
   )

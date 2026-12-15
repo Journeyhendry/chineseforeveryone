@@ -1,6 +1,6 @@
 // Peta belajar (task 11 stage D): jalur berliku. Tiap unit = titik pelajaran (0–3 bintang) + titik ujian;
 // titik aktif menonjol; tombol "Lanjut belajar" selalu ke langkah berikutnya (lib/path.ts).
-import { useRef, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, type ReactNode } from 'react'
 import { ArrowRightIcon, CheckIcon, FlameIcon, LockIcon, StarIcon } from '../../components/icons'
 import { useT, type TFunction } from '../../i18n/context'
 import { formatLongDate } from '../../lib/dates'
@@ -37,8 +37,28 @@ export function MapScreen({ index }: { index: LessonIndex }) {
   const hasTracked = known ? trackedCount(progress, known) > 0 : false
   const dueCount = known ? dueWords(progress, today, known).length : 0
   const h1 = useRef<HTMLHeadingElement>(null)
+  const pathRef = useRef<HTMLOListElement>(null)
+  const didAutoScroll = useRef(false)
   useDocumentTitle(t('page.learn.title'))
   useFocusOnChange(h1, 'map')
+
+  const scrollToActive = useCallback((focus = false) => {
+    const root = pathRef.current
+    if (!root) return
+    const target = root.querySelector<HTMLElement>('.path-step.is-current, .path-unit.is-active')
+    if (!target) return
+    const reduced = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    target.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' })
+    if (focus) target.querySelector<HTMLElement>('a.dot, a')?.focus({ preventScroll: true })
+  }, [])
+
+  // Bila pengguna sudah punya progres (bukan baru mulai di Unit 1 Pelajaran 1), gulir otomatis ke posisi aktif sekali.
+  useEffect(() => {
+    if (didAutoScroll.current || fresh || next.kind === 'done') return
+    didAutoScroll.current = true
+    const id = window.requestAnimationFrame(() => scrollToActive(false))
+    return () => window.cancelAnimationFrame(id)
+  }, [fresh, next.kind, scrollToActive])
 
   return (
     <div className="learn-map">
@@ -70,13 +90,13 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 
       <div className="map-layout">
         <div className="map-main">
-          <ContinueBar step={next} units={units} lang={lang} fresh={fresh} />
+          <ContinueBar step={next} units={units} lang={lang} fresh={fresh} onJump={() => scrollToActive(true)} />
           <BasicsMapCard />
           <section className="card unit-path-card" aria-labelledby="path-title">
             <h2 id="path-title" className="sr-only">
               {t('learn.map.pathLabel')}
             </h2>
-            <ol className="path">
+            <ol className="path" ref={pathRef}>
               {path.map((up) => (
                 <UnitRow key={up.unit.id} up={up} lang={lang} />
               ))}
@@ -119,7 +139,7 @@ function stepHref(step: NextStep): string {
   return hrefFor('ulang')
 }
 
-function ContinueBar({ step, units, lang, fresh }: { step: NextStep; units: LessonUnitInfo[]; lang: Lang; fresh: boolean }) {
+function ContinueBar({ step, units, lang, fresh, onJump }: { step: NextStep; units: LessonUnitInfo[]; lang: Lang; fresh: boolean; onJump: () => void }) {
   const t = useT()
   const unit = step.kind === 'done' || step.kind === 'level' ? undefined : units.find((u) => u.id === step.unitId)
   const what =
@@ -141,10 +161,17 @@ function ContinueBar({ step, units, lang, fresh }: { step: NextStep; units: Less
           {unit ? <span className="continue-unit">{unit.title[lang]}</span> : null}
         </p>
       </div>
-      <a className="btn btn-big btn-continue" href={stepHref(step)}>
-        <span>{step.kind === 'done' ? t('learn.map.reviewGo') : fresh ? t('learn.map.start') : t('learn.map.continue')}</span>
-        <ArrowRightIcon />
-      </a>
+      <div className="continue-actions">
+        {step.kind !== 'done' ? (
+          <button type="button" className="btn btn-white btn-small btn-jump" onClick={onJump}>
+            {t('learn.map.jumpToActive')}
+          </button>
+        ) : null}
+        <a className="btn btn-big btn-continue" href={stepHref(step)}>
+          <span>{step.kind === 'done' ? t('learn.map.reviewGo') : fresh ? t('learn.map.start') : t('learn.map.continue')}</span>
+          <ArrowRightIcon />
+        </a>
+      </div>
     </section>
   )
 }

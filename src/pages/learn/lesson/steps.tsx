@@ -9,6 +9,7 @@ import type { Voice } from '../../../lib/audio'
 import type { PracticeKind, PracticeStep, StepOutcome } from '../../../lib/lesson-flow'
 import type { LessonWord, Speaker } from '../../../lib/lessons'
 import { useSettings } from '../../../lib/settings-context'
+import { playSfx } from '../../../lib/sfx'
 import { SentenceQuestionView } from '../games/SentenceGame'
 import { isInteractiveTarget, useAudio, useFocusOnChange, useHotkeys, useReducedMotion } from '../hooks'
 import { SpeakButton, ToneHanzi, TonePinyin } from '../parts'
@@ -134,11 +135,13 @@ export function MatchStep({ step, words, last, onDone }: StepProps & { step: Ste
     const next = selectCard(s, side, id, clock())
     if (next === s) return
     if (next.matched.length > s.matched.length) {
+      playSfx('correct', settings.soundEffects)
       const w = words.get(id)!
       setStatus(`${t('game.jodohkan.ok')} ${w.hanzi} = ${meaningShort(w, lang)}`)
       const nextLeft = round.left.find((x) => !next.matched.includes(x))
       if (nextLeft) board.current?.querySelector<HTMLButtonElement>(`[data-side="left"][data-id="${nextLeft}"]`)?.focus()
     } else if (next.mistakes > s.mistakes) {
+      playSfx('wrong', settings.soundEffects)
       setStatus(t('game.jodohkan.no'))
     }
     setS(next)
@@ -289,8 +292,9 @@ export function WriteStep({ step, word, last, onDone }: StepProps & { step: Step
   useEffect(() => {
     if (!finished) return
     nextBtn.current?.focus()
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
     if (available) play(word.hanzi)
-  }, [finished, available, play, word.hanzi])
+  }, [finished, right, available, play, word.hanzi, settings.soundEffects])
 
   const next = () => mistakes !== null && onDone(right ? 'right' : 'wrong')
   useHotkeys((e) => {
@@ -377,8 +381,9 @@ export function DialogStep({ step, speakers, last, onDone }: StepProps & { step:
   useEffect(() => {
     if (!answered) return
     nextBtn.current?.focus()
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
     if (available) play(reply.hanzi, false, replyVoice)
-  }, [answered, available, play, reply.hanzi, replyVoice])
+  }, [answered, right, available, play, reply.hanzi, replyVoice, settings.soundEffects])
 
   const choose = (c: number) => {
     if (picked === null && c >= 0 && c < step.choices.length) setPicked(c)

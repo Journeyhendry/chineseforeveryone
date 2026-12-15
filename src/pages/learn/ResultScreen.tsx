@@ -1,7 +1,8 @@
-import { useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { useT } from '../../i18n/context'
 import type { LessonWord } from '../../lib/lessons'
 import { useSettings } from '../../lib/settings-context'
+import { playSfx } from '../../lib/sfx'
 import type { QuizResult } from './QuizRunner'
 import { useFocusOnChange } from './hooks'
 import { StarIcon } from '../../components/icons'
@@ -34,7 +35,13 @@ export function ResultScreen({
   const t = useT()
   const { settings } = useSettings()
   const h1 = useRef<HTMLHeadingElement>(null)
+  const chimePlayed = useRef(false)
   useFocusOnChange(h1, 'result', true)
+  useEffect(() => {
+    if (chimePlayed.current) return
+    chimePlayed.current = true
+    if ((stars === null || stars >= 1) && result.correct > 0) playSfx('complete', settings.soundEffects)
+  }, [stars, result.correct, settings.soundEffects])
   const wrong =
     wrongItems ??
     result.wrong

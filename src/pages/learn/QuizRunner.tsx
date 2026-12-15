@@ -5,6 +5,7 @@ import type { LessonWord } from '../../lib/lessons'
 import { stripTones } from '../../lib/pinyin'
 import type { Choice, Question } from '../../lib/quiz'
 import { useSettings } from '../../lib/settings-context'
+import { playSfx } from '../../lib/sfx'
 import { isInteractiveTarget, useAudio, useFocusOnChange, useHotkeys } from './hooks'
 import { LessonBar, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
@@ -119,12 +120,13 @@ export function QuestionView(props: {
     if (listen && available) play(word.hanzi)
   }, [listen, available, play, word.hanzi])
 
-  // Setelah menjawab: fokus ke tombol Lanjut; salah -> putar suara jawaban benar.
+  // Setelah menjawab: fokus ke tombol Lanjut; efek suara; salah -> putar suara jawaban benar.
   useEffect(() => {
     if (!answered) return
     nextBtn.current?.focus()
+    playSfx(right ? 'correct' : 'wrong', settings.soundEffects)
     if (!right && available) play(word.hanzi)
-  }, [answered, right, available, play, word.hanzi])
+  }, [answered, right, available, play, word.hanzi, settings.soundEffects])
 
   useHotkeys((e) => {
     if (/^[1-9]$/.test(e.key)) {

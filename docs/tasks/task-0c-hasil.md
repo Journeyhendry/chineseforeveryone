@@ -362,3 +362,13 @@ Catatan di luar daftar: 坡 (`py-i-p`), `tn-ba2`, `tn-tang3`/`tn2-tang3` ikut te
 ### Pengukuran semua file yang dipakai situs (laporan saja, gerbang a)
 
 Perintah: `python scripts/tts-basics/measure_b2.py --site`. Setelah perubahan stage B2 (203 butir bersuara): LOLOS 118, PERLU TELINGA 49, SALAH 36. Sebelum perubahan (208 butir): LOLOS 106, PERLU TELINGA 49, SALAH 53. Bentuk nada dan panjang suku kata dihitung per file; angka ini ukuran mesin, bukan pengganti telinga pemilik.
+
+### Penyelarasan akhir pasca-gerbang ketat (commit `a7ddef5` / `7455dc3` / `d10c76a`, 2026-12-15)
+
+Commit `a7ddef5` memperketat gerbang B2 (jumlah huruf x1 dan x3 + suku kata target terdengar) lalu bot memperbarui `manifest.json` di `7455dc3` dan `d10c76a`, namun sesi sebelumnya berhenti sebelum menyelaraskan `basics.json`, bank soal, dan halaman Ronde 6. Penyelarasan akhir terhadap `manifest.json` (`d10c76a`):
+
+- **4 file dikembalikan ke audio lama** karena `ok: false` setelah gerbang diperketat: `b2-cp-guo2` (国, gagal `han`), `b2-py-i-sh` (诗, gagal `tone`), `b2-py-i-z` (资, gagal `whisper`), `b2-rd-jie3-59d0` (姐, gagal `han`).
+- **1 file baru dipasang** karena `ok: true` setelah pembuatan ulang `7455dc3`: `b2-rd-han4-6c49` (汉, `rd-han4-6c49` → `b2-rd-han4-6c49`).
+- **Total terpasang di situs (semua `ok: true` di manifest):** **10 suara baru B2** (`b2-cp-nan2`, `b2-py-f-en`, `b2-py-i-b` [huruf b + angka 8], `b2-py-i-m`, `b2-rd-cha2-8336`, `b2-rd-chi1-5403`, `b2-rd-dao4-9053`, `b2-rd-han4-6c49`, `b2-rd-zhao3-627e`, `b2-tn-tang3`) + **4 penukaran file yang sudah ada** (`ph-nihao`→`sd-nihao`, `tn-ba1`→`tn4-ba1`, `tn-ba3`→`tn4-ba3`, `tn-ba4`→`tn3-ba4`).
+- **Halaman Ronde 6 (`public/samples-tone.html` bagian 9):** diperbarui dengan `scripts/tts-basics/b2_page.py` — Bagian A & B hanya menawarkan tombol "Baru" untuk kandidat yang `ok: true`, dan **Bagian C** ditambahkan memuat seluruh 10 suara baru + 4 penukaran agar pemilik dapat mendengar langsung dan meminta pengembalian bila tidak cocok.
+- **Keputusan pemilik (2026-12-15):** utang-atik suara bandel lewat mesin dihentikan; sisanya diputuskan telinga pemilik lewat Ronde 6 (atau relawan penutur asli di v2).

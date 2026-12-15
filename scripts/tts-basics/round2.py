@@ -273,12 +273,21 @@ def teach2_contour(tone: int, ref: tuple[float, float], strength: float = 1.0, n
     return mid + strength * pchip(px, pv, np.linspace(0, 1, n))
 
 
+def voiced_end(s: dict, tone: int) -> float:
+    """Akhir bagian yang diberi kontur nada. Nada 1/3/4: sampai `vowelEnd` + 20 ms (seperti ronde 2). Nada 2 (task 0c stage
+    B2a): sampai akhir bagian bersuara (`voiceOff`): bila vokal diregang, `vowelEnd` bisa 60-80 ms sebelum bagian bersuara
+    berakhir dan nada tertahan datar di puncak (+5,6 st) di ekor, padahal nada 2 harus naik sampai akhir."""
+    if tone == 2:
+        return max(s["vowelOn"] + 0.08, s["voiceOff"] - 0.005)
+    return min(s["voiceOff"], s["vowelEnd"] + 0.02)
+
+
 def retune(y: np.ndarray, initial: str, vowel: str, tone: int, ref: tuple[float, float], strength: float = 1.0,
            target_voiced: float = TARGET_VOICED, sr: int = SR) -> tuple[np.ndarray, dict]:
     """Pasang kontur ronde 2 di vokal (bunyi m / dengung memegang nada awal) + regang vokal sampai bagian bersuara
     ~target_voiced (paling banyak x MAX_STRETCH; tidak dipendekkan). Bagian sebelum awal vokal disalin persis."""
     s = segment(y, initial, vowel, sr)
-    v0, v1 = s["vowelOn"], min(s["voiceOff"], s["vowelEnd"] + 0.02)
+    v0, v1 = s["vowelOn"], voiced_end(s, tone)
     on = s["voiceOn"] if initial not in ("z", "c", "s") else s["vowelOn"]
     cur = v1 - on
     k = 1.0

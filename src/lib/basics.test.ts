@@ -214,7 +214,8 @@ describe('basics.json · struktur', () => {
 describe('basics.json · audio & pinyin', () => {
   it('audioId unik dan aman untuk nama file', () => {
     expect(items.length).toBeGreaterThan(100)
-    expect(new Set(siteItems.map((i) => i.audioId)).size).toBe(siteItems.length)
+    // satu file dipakai dua tempat dengan sengaja (task 0c stage B2): 你好 (sd-nihao), 八 (tn4-ba1 dan b2-py-i-b untuk 八 di huruf b), 把 (tn4-ba3), 爸 (tn3-ba4)
+    expect(siteItems.length - new Set(siteItems.map((i) => i.audioId)).size).toBe(5)
     for (const i of items) expect(i.audioId).toMatch(/^[a-z0-9-]{1,48}$/)
   })
 
@@ -243,6 +244,7 @@ describe('basics.json · audio & pinyin', () => {
     for (const r of data.sandhi.rules) for (const e of r.examples) check(e.hanzi, e.base, e.audioId)
     for (const i of items) {
       if (sandhiIds.has(i.audioId) || readingIds.has(i.audioId)) continue
+      if (i.audioId.startsWith('b2-')) continue // task 0c stage B2: salinan huruf + pinyin butir situs (butir aslinya dicek di sini)
       if (i.audioId === 'ph-nihao' || i.audioId === 'ph-bukeqi') continue // dicek terpisah di bawah
       check(i.hanzi, i.pinyin, i.audioId)
     }
@@ -263,7 +265,7 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
       expect(r!.audioId).toBe(RONDE5_HURUF[i.sound] ?? `py-r-${i.sound}`) // z & c: ronde 5 (keputusan pemilik 2026-12-09)
       expect(syllableTone(r!.pinyin), i.sound).toBe(1)
       expect(base(r!.pinyin), i.sound).toBe(i.sound === 'y' ? 'yi' : i.sound === 'w' ? 'wu' : i.sound + vowel[i.sound])
-      expect(i.audioId, i.sound).toBe(`py-i-${i.sound}`) // contoh kata lama tetap
+      expect(i.audioId.replace(/^b2-/, ''), i.sound).toBe(`py-i-${i.sound}`) // contoh kata lama tetap (task 0c stage B2: b2-py-i-* bila diganti)
       const chars = hanOf(r!.hanzi)
       expect(chars, i.sound).toHaveLength(1)
       const ch = chars[0] ?? ''
@@ -273,9 +275,9 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
   })
   it('urutan putar: bunyi huruf dulu bila filenya ada, lalu contoh kata; pelan = jeda lebih panjang', () => {
     const b = data.pinyin.initials[0]
-    expect(initialSequence(b, () => true).map((i) => i.audioId)).toEqual(['py-r-b', 'py-i-b'])
-    expect(initialSequence(b, (i) => i.audioId !== 'py-r-b').map((i) => i.audioId)).toEqual(['py-i-b'])
-    expect(initialSequence({ ...b, reading: undefined }, () => true).map((i) => i.audioId)).toEqual(['py-i-b'])
+    expect(initialSequence(b, () => true).map((i) => i.audioId)).toEqual(['py-r-b', 'b2-py-i-b'])
+    expect(initialSequence(b, (i) => i.audioId !== 'py-r-b').map((i) => i.audioId)).toEqual(['b2-py-i-b'])
+    expect(initialSequence({ ...b, reading: undefined }, () => true).map((i) => i.audioId)).toEqual(['b2-py-i-b'])
     expect(readingGapMs(1)).toBe(READING_GAP_MS)
     expect(readingGapMs(0.6)).toBe(2500)
     expect(readingGapMs(0.75)).toBe(2000)
@@ -287,8 +289,9 @@ describe('basics.json · bunyi huruf awal (task 0b)', () => {
     const TN4 = new Set(['tn-ma3', 'tn-ba1', 'tn-ba3', 'tn-ba2']) // task 0c dipasang (ronde 4: 马 八 把; ronde 5: 拔)
     for (const set of data.tones.sets)
       for (const it of set.items) {
-        const prefix = TN4.has(it.audioId) ? 'tn4-' : /^tn-(ma|ba|yi)/.test(it.audioId) ? 'tn3-' : 'tn2-'
-        expect(it.teach, it.audioId).toEqual({ audioId: it.audioId.replace(/^tn-/, prefix), hanzi: it.hanzi, pinyin: it.pinyin })
+        const id = it.audioId.replace(/^b2-/, '') // task 0c stage B2: b2-tn-* = contoh nada yang dibuat ulang
+        const prefix = TN4.has(id) ? 'tn4-' : /^tn-(ma|ba|yi)/.test(id) ? 'tn3-' : 'tn2-'
+        expect(it.teach, it.audioId).toEqual({ audioId: id.replace(/^tn-/, prefix), hanzi: it.hanzi, pinyin: it.pinyin })
       }
   })
   it.skipIf(!existsSync(new URL('public/audio/basics/manifest.json', root)))(
@@ -353,6 +356,8 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
     for (const i of items) {
       const f = manifest.files[i.audioId]
       if (!f) {
+        // task 0c stage B2: kandidat b2- baru ada di manifest setelah workflow jalan
+        if (i.audioId.startsWith('b2-')) continue
         expect(listed.has(i.audioId), i.audioId).toBe(true)
         continue
       }
@@ -363,7 +368,9 @@ describe('audio Tahap 0 (bila manifest sudah dibuat workflow)', () => {
     }
     // Task 0c stage C: tabel suku kata (data/basics/syllables.json) ikut dicek dan dihitung di manifest.
     // butir ronde 4 yang terpasang muncul dua kali di basics.json (satu audioId = satu item di manifest)
-    expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
+    // file lama yang sudah digantikan b2-* tetap ada di disk (tidak dihapus) tetapi tidak dihitung lagi
+    const b2Done = items.filter((i) => i.audioId.startsWith('b2-')).every((i) => manifest.files[i.audioId])
+    if (b2Done) expect(manifest.whisper.total).toBe(new Set(items.map((i) => i.audioId)).size + syllables.syllables.length)
   })
 })
 

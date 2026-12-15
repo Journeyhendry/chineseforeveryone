@@ -96,6 +96,7 @@ export function SyllableTable({ finals }: { finals: string[] }) {
             id="syl-search"
             type="search"
             className="syl-search"
+            aria-label={t('basics.pinyin.syllables.searchLabel')}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t('basics.pinyin.syllables.searchPlaceholder')}

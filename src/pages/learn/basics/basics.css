@@ -1648,6 +1648,10 @@
 
 .mv-play {
   margin-top: 0;
+  background: var(--tone-surface);
+  color: var(--ink);
+  border-color: var(--ink);
+  font-size: 19px;
 }
 
 .mv-note {
@@ -1780,7 +1784,7 @@
 }
 
 .erhua-py {
-  font-size: 15px;
+  font-size: 19px;
   font-weight: 800;
 }
 

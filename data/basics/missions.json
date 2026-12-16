@@ -24,14 +24,14 @@
         {
           "kind": "sound",
           "title": { "id": "6 Vokal Dasar: a · o · e · i · u · ü", "en": "6 Simple Vowels: a · o · e · i · u · ü" },
-          "body": { "id": "Perhatikan 'e' (mirip 'eu' Sunda, agak ke belakang) dan 'ü' (bibir bulat seperti 'u', lidah mengucap 'i').", "en": "Watch 'e' (unrounded back vowel) and 'ü' (round your lips for 'u' while saying 'i')." },
+          "body": { "id": "Semua 6 vokal dasar diputar dalam Nada 1 datar agar bunyinya jernih. Perhatikan 'e' (mirip 'eu' agak ke belakang) dan 'ü' (bibir bulat seperti 'u', lidah mengucap 'i').", "en": "All 6 simple vowels are spoken in clear flat Tone 1. Watch 'e' (unrounded back vowel) and 'ü' (round your lips for 'u' while saying 'i')." },
           "items": [
-            { "audioId": "py-f-a", "sound": "a", "hanzi": "阿", "pinyin": "ā", "label": { "id": "seperti 'a' jelas", "en": "open 'a'" } },
-            { "audioId": "py-s-o", "sound": "o", "hanzi": "哦", "pinyin": "ō", "label": { "id": "bibir bulat 'o'", "en": "rounded 'o'" } },
-            { "audioId": "py-f-e", "sound": "e", "hanzi": "鹅", "pinyin": "é", "label": { "id": "mirip 'eu' agak dalam", "en": "unrounded back 'e'" } },
-            { "audioId": "py-r3-f-i", "sound": "i", "hanzi": "衣", "pinyin": "yī", "label": { "id": "seperti 'i' tersenyum", "en": "smiling 'ee'" } },
-            { "audioId": "py-f-u", "sound": "u", "hanzi": "五", "pinyin": "wǔ", "label": { "id": "bibir maju bulat 'u'", "en": "rounded 'oo'" } },
-            { "audioId": "py-f-v", "sound": "ü", "hanzi": "鱼", "pinyin": "yú", "label": { "id": "bibir 'u' + lidah 'i'", "en": "'u' lips + 'ee' tongue" } }
+            { "audioId": "py-s-a", "sound": "a", "hanzi": "阿", "pinyin": "ā", "label": { "id": "seperti 'a' terbuka (nada 1)", "en": "open 'a' (tone 1)" } },
+            { "audioId": "py-s-o", "sound": "o", "hanzi": "哦", "pinyin": "ō", "label": { "id": "bibir bulat 'o' (nada 1)", "en": "rounded 'o' (tone 1)" } },
+            { "audioId": "py-s-e", "sound": "e", "hanzi": "", "pinyin": "ē", "label": { "id": "mirip 'eu' agak dalam (nada 1)", "en": "unrounded back 'e' (tone 1)" } },
+            { "audioId": "py-s-yi", "sound": "i", "hanzi": "衣", "pinyin": "yī", "label": { "id": "seperti 'i' tersenyum (nada 1)", "en": "smiling 'ee' (tone 1)" } },
+            { "audioId": "py-s-wu", "sound": "u", "hanzi": "屋", "pinyin": "wū", "label": { "id": "bibir maju bulat 'u' (nada 1)", "en": "rounded 'oo' (tone 1)" } },
+            { "audioId": "py-s-yu", "sound": "ü", "hanzi": "迂", "pinyin": "yū", "label": { "id": "bibir 'u' + lidah 'i' (nada 1)", "en": "'u' lips + 'ee' tongue (tone 1)" } }
           ]
         },
         {
@@ -50,7 +50,7 @@
         { "kind": "tone-pick", "audioId": "tn4-ma3", "hanzi": "马", "pinyin": "mǎ", "answer": 3 },
         { "kind": "tone-pick", "audioId": "tn3-ma4", "hanzi": "骂", "pinyin": "mà", "answer": 4 },
         { "kind": "tone-pick", "audioId": "tn3-ma2", "hanzi": "麻", "pinyin": "má", "answer": 2 },
-        { "kind": "listen-pick", "audioId": "py-f-v", "answer": "yú", "options": ["yú", "wǔ", "yī", "é"] },
+        { "kind": "listen-pick", "audioId": "py-s-yu", "answer": "yū", "options": ["yū", "wū", "yī", "ē"] },
         { "kind": "meaning-pick", "audioId": "sd-nihao", "hanzi": "你好", "pinyin": "ní hǎo", "answer": { "id": "Halo", "en": "Hello" }, "options": [{ "id": "Halo", "en": "Hello" }, { "id": "Terima kasih", "en": "Thank you" }, { "id": "Sampai jumpa", "en": "Goodbye" }, { "id": "Ayah", "en": "Dad" }] }
       ],
       "tip": {
@@ -74,8 +74,8 @@
           "body": { "id": "Pegang tisu di depan mulut: saat bilang 'b' (seperti 'p' di pagi tanpa angin), tisu diam; saat bilang 'p', tisu langsung terbang oleh hembusan kuat!", "en": "Hold a tissue in front of your mouth: 'b' keeps it still, 'p' blows it away with a strong puff!" },
           "items": [
             { "audioId": "py-r-b", "sound": "b → bō", "wordAudioId": "b2-py-i-b", "hanzi": "八", "pinyin": "bā", "label": { "id": "tanpa hembusan · delapan", "en": "no puff · eight" } },
-            { "audioId": "py-r-p", "sound": "p → pō", "wordAudioId": "py-i-p", "hanzi": "坡", "pinyin": "pō", "label": { "id": "hembusan kuat · lereng", "en": "strong puff · slope" } },
-            { "audioId": "py-r-m", "sound": "m → mō", "wordAudioId": "b2-py-i-m", "hanzi": "摸", "pinyin": "mō", "label": { "id": "sama seperti 'm' · meraba", "en": "like 'm' · to touch" } },
+            { "audioId": "py-r-p", "sound": "p → pō", "wordAudioId": "py-s-pa", "hanzi": "趴", "pinyin": "pā", "label": { "id": "hembusan kuat · tengkurap", "en": "strong puff · lie prone" } },
+            { "audioId": "py-r-m", "sound": "m → mō", "wordAudioId": "tn3-ma1", "hanzi": "妈", "pinyin": "mā", "label": { "id": "sama seperti 'm' · ibu", "en": "like 'm' · mom" } },
             { "audioId": "py-r-f", "sound": "f → fō", "wordAudioId": "py-i-f", "hanzi": "发", "pinyin": "fā", "label": { "id": "sama seperti 'f' · mengirim", "en": "like 'f' · to send" } }
           ]
         },

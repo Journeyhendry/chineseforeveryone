@@ -49,8 +49,9 @@ Dokumen ini menetapkan standar resmi produksi, perbaikan, dan pemeriksaan audio 
 
 ---
 
-## 5. Catatan Pembaruan — Reset Total Audio Tahap 0 (2026-12-16)
+## 5. Catatan Pembaruan — Penutur Asli Manusia untuk Suku Kata Tunggal Tahap 0 (2026-12-16)
 
-- Seluruh 194 berkas Tahap 0 aktif yang masih membawa artefak Praat PSOLA lama / `donor_noise` (182 berkas `basics.json` + 12 suku kata `py-s-*` yang sebelumnya `checkerWeak`/`suspect`) telah dibuat ulang 100% dengan `Kokoro-82M v1.1-zh` murni (`pred_dur` kalimat pembawa `"请听，X。"` dan jangkar Nada 1 `"妈。X。啊。"`), **0% PSOLA**, **0% `donor_noise`**, **100% Apache-2.0**.
-- Seluruh 194 berkas lolos L1 DSP (`-16,0 ± 1,0 LUFS`, `≤ -1,5 dBTP`, `24 kHz mono MP3 64 kbps`, 0 outlier) dan **100% lolos audit dengar multimodal + cek telinga langsung**.
-- Total suku kata Pinyin aktif di Lab Pinyin meningkat dari 401/411 menjadi **411/411 (100% aktif, 0 `checkerWeak`, 0 `suspect`, 0 gagal)**.
+- Hasil uji dengar pemilik menemukan keterbatasan mendasar TTS percakapan (`Kokoro-82M`) pada suku kata tunggal terisolasi (Nada 2–4 terlalu mirip secara F0, vokal `ō` terpotong, hembusan `b/p/m/f` kurang tegas).
+- Atas persetujuan pemilik, seluruh **687 berkas 1 suku kata Tahap 0** (249/249 item tunggal `basics.json` + 410/411 suku kata tabel Pinyin `py-s-*` + ID cadangan Misi 1–8) diganti dengan rekaman studio **penutur asli wanita Chen Wang** dari [Audio-CMN (`hugolpz/audio-cmn`, commit `3b48e380`, CC BY-SA 4.0)](https://github.com/hugolpz/audio-cmn), dimaster seragam ke `-16,0 ± 1,0 LUFS` (`≤ -1,5 dBTP`, `24 kHz mono MP3 64 kbps`) dengan atribusi penuh di `CREDITS.md` & `#/sumber`.
+- Frasa multi-suku kata Tahap 0 (`sd-*`, `ph-*`, `tn-n-*`), `py-s-len`, serta seluruh materi HSK 1 tetap memakai `Kokoro-82M v1.1-zh` P3/L3 bersih (Apache-2.0).
+- **Verifikasi F0 objektif + audit dengar berurutan:** Nada 1 (`~305 Hz` datar), Nada 2 (`205→323 Hz` naik tegas), Nada 3 (`mǎ/bǎ/yǐ/tǎng` turun dalam `122–154 Hz`, `557–888 ms`), Nada 4 (`300→203 Hz` jatuh tegas tanpa pantulan), serta kontras aspirasi `b/p` (+127 ms), `d/t` (+63 ms), `g/k` (+44 ms), `j/q` (+82 ms), `z/c` (+150 ms) semuanya lulus mutlak.

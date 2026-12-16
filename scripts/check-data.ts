@@ -14,6 +14,8 @@ import { buildBasicsBank, checkBasicsBank, type BasicsBankFile } from '../src/li
 import { bankStats, buildQuestionBank, checkQuestionBank, formatQuestionBank, type QuestionBankFile } from '../src/lib/question-bank.ts'
 import { BASICS_BANK, bankUrl, HSK1_BANK, loadBankInput, loadBasicsBankInput } from './question-bank-input.ts'
 import { checkCheckerWeak, checkSyllables, type SyllablesFile } from '../src/lib/syllables.ts'
+import { checkBasicsMissions, type BasicsMissionsFile, type CultureTipsFile } from '../src/lib/basics-missions.ts'
+import { audioFileMap } from '../src/lib/basics-audio-files.ts'
 import type { BasicsData } from '../src/lib/basics.ts'
 import { fileUrl, loadWordSentencesInput, WORD_SENTENCES, WORD_SENTENCES_REPORT, WORD_SENTENCES_REVIEW } from './word-sentences-input.ts'
 
@@ -160,6 +162,21 @@ if (existsSync(fileUrl(WORD_SENTENCES))) {
   errors.push(...checkSyllables(syl, basics.pinyin.initials.map((i) => i.sound), basics.pinyin.finals.map((f) => f.sound), new Set(manifestFiles), new Set(issues)))
   if (existsSync(new URL('public/audio/basics/manifest.json', root))) errors.push(...checkCheckerWeak(read<{ files: Record<string, unknown> }>('public/audio/basics/manifest.json').files))
   console.log(`syllables: ${syl.syllables.length} suku kata checked (${basics.pinyin.finals.length} akhiran, ${basics.pinyin.initials.length} awalan)`)
+}
+// 8 Misi Mini Tahap 0 & 21 Tips Budaya HSK 1
+{
+  const missions = read<BasicsMissionsFile>('data/basics/missions.json')
+  const manifestRaw = read<unknown>('public/audio/basics/manifest.json')
+  const playableIds = new Set(audioFileMap(manifestRaw).keys())
+  errors.push(...checkBasicsMissions(missions, playableIds))
+  const tips = read<CultureTipsFile>('data/hsk1/culture-tips.json')
+  for (const u of data.units) {
+    const tip = tips.tips[u.id]
+    if (!tip || !tip.title.id.trim() || !tip.title.en.trim() || !tip.body.id.trim() || !tip.body.en.trim()) {
+      errors.push(`data/hsk1/culture-tips.json: tip untuk ${u.id} tidak lengkap`)
+    }
+  }
+  console.log(`Tahap 0 missions: ${missions.missions.length} missions checked; culture tips: ${Object.keys(tips.tips).length} units checked`)
 }
 // Pelajaran kecil (task 11): tiap kata tepat satu pelajaran milik unitnya, 3-5 pelajaran per unit, 3-4 kata, dan file
 // sama dengan hasil build ulang (unit `manual` disalin apa adanya).

@@ -28,7 +28,13 @@ export function LearnPage() {
   const route = parseLearnRoute(useRoute().segments)
   const index = useResource('index', loadIndex)
   if (route.screen === 'notfound') return <LearnNotFound />
-  if (route.screen === 'basics' || route.screen === 'basics-part' || route.screen === 'basics-practice') {
+  if (
+    route.screen === 'basics' ||
+    route.screen === 'basics-part' ||
+    route.screen === 'basics-practice' ||
+    route.screen === 'basics-mission' ||
+    route.screen === 'basics-lab'
+  ) {
     return (
       <Suspense fallback={<LoadState status="loading" retry={() => {}} />}>
         <BasicsRoute route={route} />

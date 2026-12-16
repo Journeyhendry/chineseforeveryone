@@ -8,7 +8,8 @@
 // - Di unit terbuka yang belum tuntas: pelajaran 1 terbuka; pelajaran n+1 terbuka setelah pelajaran n selesai
 //   (>= 1 bintang); ujian terbuka setelah semua pelajaran unit itu selesai (atau bila ujian pernah dicoba).
 // - Unit terkunci: semua pelajaran dan ujiannya terkunci (bisa dibuka lewat tes loncat).
-import { isExamPassed, isLessonDone, isLevelPassed, isUnitDone, isUnitGold, isUnitUnlocked, type Progress, type Stars, type UnitRef } from './progress.ts'
+import { isBasicsMissionDone, isExamPassed, isLessonDone, isLevelPassed, isUnitDone, isUnitGold, isUnitUnlocked, type Progress, type Stars, type UnitRef } from './progress.ts'
+import { BASICS_MISSION_IDS, type BasicsMissionId } from './basics-missions.ts'
 import type { LessonIndex } from './mini-lessons.ts'
 
 export type ClearedBy = 'exam' | 'legacy' | 'skip'
@@ -40,6 +41,7 @@ export interface UnitPath<T extends UnitRef = UnitRef> {
 }
 
 export type NextStep =
+  | { kind: 'basics-mission'; missionId: BasicsMissionId; n: number }
   | { kind: 'lesson'; unitId: string; n: number; lessonId: string }
   | { kind: 'exam'; unitId: string }
   /** Semua unit HSK 1 tuntas, ujian kelulusan HSK 1 belum lulus (stage E). */
@@ -89,6 +91,10 @@ export function canOpenExam(p: Progress, unit: UnitRef, units: readonly UnitRef[
  * (bila belum lulus), lalu done.
  */
 export function nextStep(p: Progress, units: readonly UnitRef[], lessons: LessonIndex): NextStep {
+  if (p.onboarded === 'zero') {
+    const mi = BASICS_MISSION_IDS.findIndex((id) => !isBasicsMissionDone(p, id))
+    if (mi >= 0) return { kind: 'basics-mission', missionId: BASICS_MISSION_IDS[mi], n: mi + 1 }
+  }
   for (const u of byOrder(units)) {
     if (isUnitCleared(p, u)) continue
     if (!isUnitUnlocked(u, [...units], p)) return { kind: 'done' }

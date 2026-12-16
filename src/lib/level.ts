@@ -10,7 +10,7 @@ import { BASICS_PARTS, type BasicsPart } from './basics.ts'
 import type { BasicsBankQuestion } from './basics-bank.ts'
 import { order, pickBalanced, shuffleChoices } from './exam.ts'
 import { isUnitCleared } from './path.ts'
-import { isBasicsDone, isLevelPassed, type LevelId, type Progress, type UnitRef } from './progress.ts'
+import { allBasicsMissionsDone, isBasicsDone, isLevelPassed, type LevelId, type Progress, type UnitRef } from './progress.ts'
 import type { BankQuestion } from './question-bank.ts'
 import { mulberry32 } from './quiz.ts'
 
@@ -32,8 +32,9 @@ export function hsk1Remaining<T extends UnitRef>(p: Progress, units: readonly T[
   return [...units].sort((a, b) => a.order - b.order).filter((u) => !isUnitCleared(p, u))
 }
 
-/** Bagian Tahap 0 yang belum selesai (urut). Kosong = ujian level Tahap 0 terbuka. */
-export const basicsRemaining = (p: Progress): BasicsPart[] => BASICS_PARTS.filter((part) => !isBasicsDone(p, part))
+/** Bagian Tahap 0 yang belum selesai (urut). Kosong = ujian level Tahap 0 terbuka (juga terbuka bila semua 8 misi selesai). */
+export const basicsRemaining = (p: Progress): BasicsPart[] =>
+  allBasicsMissionsDone(p) ? [] : BASICS_PARTS.filter((part) => !isBasicsDone(p, part))
 
 export function isLevelOpen(p: Progress, level: LevelId, units: readonly UnitRef[]): boolean {
   return level === 'basics' ? basicsRemaining(p).length === 0 : units.length > 0 && hsk1Remaining(p, units).length === 0

@@ -8,7 +8,7 @@ import { currentStreak, dueWords, trackedCount } from '../../lib/leitner'
 import type { LessonIndex, LessonUnitInfo } from '../../lib/lessons'
 import { buildPath, nextStep, type ExamDot, type LessonDot, type NextStep, type UnitPath } from '../../lib/path'
 import { hsk1Remaining, levelState } from '../../lib/level'
-import { doneCount, MINI_LESSON_INDEX, type Progress } from '../../lib/progress'
+import { basicsDoneCount, basicsMissionsDoneCount, doneCount, MINI_LESSON_INDEX, type Progress } from '../../lib/progress'
 import { hrefFor, learnHref } from '../../lib/router'
 import type { Lang } from '../../lib/settings'
 import { useSettings } from '../../lib/settings-context'
@@ -16,6 +16,7 @@ import { useDocumentTitle, useFocusOnChange, useProgress, useToday, useWordBank 
 import { BasicsMapCard } from './basics/MapCard'
 import { LevelBadge } from './level/LevelBadge'
 import { GoldBadge, Stars } from './parts'
+import { WelcomeCard } from './WelcomeCard'
 import '../review/review.css'
 import './map.css'
 
@@ -28,6 +29,7 @@ export function MapScreen({ index }: { index: LessonIndex }) {
   const path = buildPath(progress, units, MINI_LESSON_INDEX)
   const next = nextStep(progress, units, MINI_LESSON_INDEX)
   const fresh = Object.keys(progress.lessons ?? {}).length === 0 && doneCount(units, progress) === 0 && !progress.skipUnlockedThrough
+  const showWelcome = fresh && !progress.onboarded && basicsMissionsDoneCount(progress) === 0 && basicsDoneCount(progress) === 0
   const done = doneCount(units, progress)
   const bank = useWordBank()
   const today = useToday()
@@ -90,6 +92,7 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 
       <div className="map-layout">
         <div className="map-main">
+          {showWelcome ? <WelcomeCard /> : null}
           <ContinueBar step={next} units={units} lang={lang} fresh={fresh} onJump={() => scrollToActive(true)} />
           <BasicsMapCard />
           <section className="card unit-path-card" aria-labelledby="path-title">
@@ -133,6 +136,7 @@ export function MapScreen({ index }: { index: LessonIndex }) {
 // ---------- tombol lanjut ----------
 
 function stepHref(step: NextStep): string {
+  if (step.kind === 'basics-mission') return learnHref({ screen: 'basics-mission', n: step.n })
   if (step.kind === 'lesson') return learnHref({ screen: 'lesson', unitId: step.unitId, n: step.n })
   if (step.kind === 'exam') return learnHref({ screen: 'practice', unitId: step.unitId })
   if (step.kind === 'level') return learnHref({ screen: 'level', level: step.level })
@@ -141,15 +145,20 @@ function stepHref(step: NextStep): string {
 
 function ContinueBar({ step, units, lang, fresh, onJump }: { step: NextStep; units: LessonUnitInfo[]; lang: Lang; fresh: boolean; onJump: () => void }) {
   const t = useT()
-  const unit = step.kind === 'done' || step.kind === 'level' ? undefined : units.find((u) => u.id === step.unitId)
+  const unit =
+    step.kind === 'done' || step.kind === 'level' || step.kind === 'basics-mission'
+      ? undefined
+      : units.find((u) => u.id === step.unitId)
   const what =
-    step.kind === 'lesson' && unit
-      ? t('learn.map.nextLesson', { u: unit.order, n: step.n })
-      : step.kind === 'exam' && unit
-        ? t('learn.map.nextExam', { u: unit.order })
-        : step.kind === 'level'
-          ? t('learn.map.nextLevel')
-          : t('learn.map.allDone')
+    step.kind === 'basics-mission'
+      ? t('learn.map.nextBasicsMission', { n: step.n })
+      : step.kind === 'lesson' && unit
+        ? t('learn.map.nextLesson', { u: unit.order, n: step.n })
+        : step.kind === 'exam' && unit
+          ? t('learn.map.nextExam', { u: unit.order })
+          : step.kind === 'level'
+            ? t('learn.map.nextLevel')
+            : t('learn.map.allDone')
   return (
     <section className="continue-bar" aria-labelledby="continue-title">
       <div className="continue-text">

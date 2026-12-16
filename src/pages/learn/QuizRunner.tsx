@@ -7,6 +7,7 @@ import type { Choice, Question } from '../../lib/quiz'
 import { useSettings } from '../../lib/settings-context'
 import { playSfx } from '../../lib/sfx'
 import { isInteractiveTarget, useAudio, useFocusOnChange, useHotkeys } from './hooks'
+import { ComboBadge } from './ComboBadge'
 import { LessonBar, ToneHanzi, TonePinyin } from './parts'
 import { meaningShort } from './text'
 
@@ -36,6 +37,7 @@ export function QuizRunner(props: Props) {
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [correct, setCorrect] = useState(0)
+  const [combo, setCombo] = useState(0)
   const [wrong, setWrong] = useState<string[]>([])
   const [answers, setAnswers] = useState<QuizResult['answers']>([])
   const total = props.questions.length
@@ -45,8 +47,13 @@ export function QuizRunner(props: Props) {
     if (picked !== null || c < 0 || c >= q.choices.length) return
     setPicked(c)
     setAnswers((a) => [...a, { wordId: q.wordId, correct: c === q.answer }])
-    if (c === q.answer) setCorrect((n) => n + 1)
-    else setWrong((w) => (w.includes(q.wordId) ? w : [...w, q.wordId]))
+    if (c === q.answer) {
+      setCorrect((n) => n + 1)
+      setCombo((s) => s + 1)
+    } else {
+      setCombo(0)
+      setWrong((w) => (w.includes(q.wordId) ? w : [...w, q.wordId]))
+    }
   }
   const next = () => {
     if (picked === null) return
@@ -69,6 +76,11 @@ export function QuizRunner(props: Props) {
         max={total}
         barLabel={t('learn.quiz.progress')}
       />
+      {combo >= 2 ? (
+        <div className="quiz-combo-bar">
+          <ComboBadge streak={combo} />
+        </div>
+      ) : null}
       <QuestionView
         key={`${props.session}:${i}`}
         focusKey={`${props.session}:${i}`}

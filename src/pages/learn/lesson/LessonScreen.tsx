@@ -14,7 +14,10 @@ import { learnHref } from '../../../lib/router'
 import { useSettings } from '../../../lib/settings-context'
 import { closingGame } from '../../../games/kinds'
 import { buildLexicon } from '../../../games/sentence'
-import { go, isInteractiveTarget, updateProgress, useAudio, useDocumentTitle, useFocusOnChange, useHotkeys, useProgress, useWordBank } from '../hooks'
+import { loadCultureTips } from '../../../lib/basics-missions'
+import { ComboBadge } from '../ComboBadge'
+import { CultureTipCard } from '../CultureTipCard'
+import { go, isInteractiveTarget, updateProgress, useAudio, useDocumentTitle, useFocusOnChange, useHotkeys, useProgress, useResource, useWordBank } from '../hooks'
 import { LessonBar, LoadState } from '../parts'
 import { ResultScreen } from '../ResultScreen'
 import { loadSceneIndex } from '../scene-loader'
@@ -53,6 +56,7 @@ function LessonRunner({ info, data, lesson, lessonCount, attempt, onRestart }: P
   // Ulangi (attempt > 0) langsung ke latihan; kenalan kata tetap bisa dibaca lewat halaman unit.
   const [phase, setPhase] = useState<Phase>(attempt > 0 ? { kind: 'practice' } : { kind: 'intro', i: 0 })
   const [flow, setFlow] = useState<FlowState | null>(null)
+  const [combo, setCombo] = useState(0)
   const lessonName = `${t('learn.unitNo', { n: info.order })} · ${t('lesson.title', { n: lesson.order })}`
   useDocumentTitle(`${phase.kind === 'summary' ? t('lesson.summary.screen') : t('lesson.title', { n: lesson.order })} · ${info.title[settings.lang]}`)
 
@@ -126,6 +130,7 @@ function LessonRunner({ info, data, lesson, lessonCount, attempt, onRestart }: P
     if (!flow) return <LoadState status="loading" retry={() => {}} />
     const step = flow.steps[flow.pos]
     const done = (o: StepOutcome) => {
+      setCombo((c) => (o === 'right' ? c + 1 : 0))
       const next = advance(flow, o)
       setFlow(next)
       if (flowDone(next)) setPhase({ kind: 'summary' })
@@ -135,6 +140,11 @@ function LessonRunner({ info, data, lesson, lessonCount, attempt, onRestart }: P
     return (
       <div className="learn-lesson">
         {bar}
+        {combo >= 2 ? (
+          <div className="quiz-combo-bar">
+            <ComboBadge streak={combo} />
+          </div>
+        ) : null}
         <PracticeStepView key={step.id} step={step} words={unitWords} data={data} last={last} onDone={done} />
       </div>
     )
@@ -234,6 +244,8 @@ function Summary({ info, lesson, lessonCount, flow, words, onRestart }: { info: 
 
   const who = FAMILY[(info.order + lesson.order) % FAMILY.length]
   const name = t(`lesson.char.${who}`)
+  const tips = useResource('culture-tips', loadCultureTips)
+  const unitTip = tips.status === 'ready' ? tips.data.tips[info.id] : undefined
   const unitHref = learnHref({ screen: 'unit', unitId: info.id })
   const hasNext = lesson.order < lessonCount
   // Pelajaran terakhir -> ujian unit (terbuka karena semua pelajaran selesai), kecuali ujian sudah lulus.
@@ -283,6 +295,7 @@ function Summary({ info, lesson, lessonCount, flow, words, onRestart }: { info: 
           </a>
         ) : null}
       </ResultScreen>
+      {unitTip ? <CultureTipCard tip={unitTip} /> : null}
     </div>
   )
 }

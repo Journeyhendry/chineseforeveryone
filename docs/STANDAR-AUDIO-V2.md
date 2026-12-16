@@ -46,3 +46,11 @@ Dokumen ini menetapkan standar resmi produksi, perbaikan, dan pemeriksaan audio 
   - **L1:** Cek sinyal DSP otomatis (LUFS, True Peak, durasi, bebas klik, batas hening).
   - **L3:** **Audit dengar multimodal Antigravity 100%** pada setiap berkas yang diperbaiki (tidak pernah mengandalkan Whisper saja).
   - **L4:** Uji dengar akhir oleh pemilik sebelum penutupan ronde.
+
+---
+
+## 5. Catatan Pembaruan — Reset Total Audio Tahap 0 (2026-12-16)
+
+- Seluruh 194 berkas Tahap 0 aktif yang masih membawa artefak Praat PSOLA lama / `donor_noise` (182 berkas `basics.json` + 12 suku kata `py-s-*` yang sebelumnya `checkerWeak`/`suspect`) telah dibuat ulang 100% dengan `Kokoro-82M v1.1-zh` murni (`pred_dur` kalimat pembawa `"请听，X。"` dan jangkar Nada 1 `"妈。X。啊。"`), **0% PSOLA**, **0% `donor_noise`**, **100% Apache-2.0**.
+- Seluruh 194 berkas lolos L1 DSP (`-16,0 ± 1,0 LUFS`, `≤ -1,5 dBTP`, `24 kHz mono MP3 64 kbps`, 0 outlier) dan **100% lolos audit dengar multimodal + cek telinga langsung**.
+- Total suku kata Pinyin aktif di Lab Pinyin meningkat dari 401/411 menjadi **411/411 (100% aktif, 0 `checkerWeak`, 0 `suspect`, 0 gagal)**.

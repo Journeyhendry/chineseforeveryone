@@ -6,6 +6,7 @@ import type { Bilingual } from '../../../lib/lesson-types'
 import { useSettings } from '../../../lib/settings-context'
 import { playSfx } from '../../../lib/sfx'
 import { isInteractiveTarget, useFocusOnChange, useHotkeys } from '../hooks'
+import { ComboBadge } from '../ComboBadge'
 import { LessonBar, TonePinyin } from '../parts'
 import { SyllableRow } from './SandhiPart'
 import { useBasicsAudio } from './audio'
@@ -30,6 +31,7 @@ export function BasicsQuizRunner(props: {
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [correct, setCorrect] = useState(0)
+  const [combo, setCombo] = useState(0)
   const [wrong, setWrong] = useState<BQuestion[]>([])
   const total = props.questions.length
   const q = props.questions[i]
@@ -37,8 +39,13 @@ export function BasicsQuizRunner(props: {
   const choose = (c: number) => {
     if (picked !== null || c < 0 || c >= q.choices.length) return
     setPicked(c)
-    if (c === q.answer) setCorrect((n) => n + 1)
-    else setWrong((w) => [...w, q])
+    if (c === q.answer) {
+      setCorrect((n) => n + 1)
+      setCombo((s) => s + 1)
+    } else {
+      setCombo(0)
+      setWrong((w) => [...w, q])
+    }
   }
   const next = () => {
     if (picked === null) return
@@ -61,6 +68,11 @@ export function BasicsQuizRunner(props: {
         max={total}
         barLabel={t('learn.quiz.progress')}
       />
+      {combo >= 2 ? (
+        <div className="quiz-combo-bar">
+          <ComboBadge streak={combo} />
+        </div>
+      ) : null}
       <BQuestionView
         key={`${props.session}:${i}`}
         focusKey={`${props.session}:${i}`}

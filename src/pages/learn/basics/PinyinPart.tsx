@@ -1,13 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { SpeakerIcon } from '../../../components/icons'
 import { useT } from '../../../i18n/context'
 import type { AudioItem, BasicsData, SoundItem } from '../../../lib/basics'
+import { learnHref } from '../../../lib/router'
 import { useSettings } from '../../../lib/settings-context'
-import { playSfx } from '../../../lib/sfx'
 import { TonePinyin } from '../parts'
-import { useInitialPlayer } from './audio'
+import { useBasicsAudio } from './audio'
 import { AudioNote, SoundTile } from './common'
-import { ListenRepeatCard, MinimalPairsCard, PinyinGuidesCard } from './PinyinExtras'
-import { SyllableTable } from './SyllableTable'
 
 const INITIAL_GROUPS = ['lips', 'tongueTip', 'throat', 'flat', 'curled', 'teeth', 'semi'] as const
 const FINAL_GROUPS = ['simple', 'compound', 'nasal'] as const
@@ -67,10 +66,18 @@ export function PinyinPart({ data }: { data: BasicsData }) {
         items={p.finals}
         groups={FINAL_GROUPS.map((g) => ({ id: g, label: t(`basics.pinyin.group.${g}`) }))}
       />
-      <SyllableTable finals={p.finals.map((f) => f.sound)} />
-      <ListenRepeatCard />
-      <MinimalPairsCard onQuizAnswer={(ok) => playSfx(ok ? 'correct' : 'wrong', settings.soundEffects)} />
-      <PinyinGuidesCard />
+
+      <section className="card card-soft" aria-labelledby="py-lab-link">
+        <h2 id="py-lab-link" className="card-title">
+          {t('basics.lab.title')}
+        </h2>
+        <p className="muted">{t('basics.lab.desc')}</p>
+        <p>
+          <a className="btn btn-purple" href={learnHref({ screen: 'basics-lab' })}>
+            {t('basics.lab.openBtn')}
+          </a>
+        </p>
+      </section>
     </>
   )
 }
@@ -88,19 +95,31 @@ function SoundTable({
   hint: string
   items: SoundItem[]
   groups: { id: string; label: string }[]
-  /** Bunyi awal (task 0b): kartu memutar bunyi huruf (bō) lalu contoh kata (八 bā); ada tombol "Pelan". */
+  /** Bunyi awal: 1 klik = 1 bunyi bersih (tombol bunyi huruf bō dan contoh kata 八 bā dipisah). */
   withReading?: boolean
 }) {
   const t = useT()
   const lang = useSettings().settings.lang
   const notes = items.filter((i) => i.note)
-  const playInitial = useInitialPlayer()
+  const { play } = useBasicsAudio()
   const [slow, setSlow] = useState(false)
-  const label = (s: SoundItem) => {
-    const word = `${s.hanzi} ${s.pinyin}`
-    if (!withReading || !s.reading) return `${s.sound}: ${word}`
-    return `${s.sound}: ${t('basics.pinyin.readingLabel', { reading: s.reading.pinyin, word })}${slow ? ` (${t('learn.audio.slow')})` : ''}`
+  const [playingId, setPlayingId] = useState<string | null>(null)
+  const timer = useRef<number | null>(null)
+
+  useEffect(
+    () => () => {
+      if (timer.current !== null) window.clearTimeout(timer.current)
+    },
+    [],
+  )
+
+  const trigger = (item: AudioItem) => {
+    play(item, slow)
+    setPlayingId(item.audioId)
+    if (timer.current !== null) window.clearTimeout(timer.current)
+    timer.current = window.setTimeout(() => setPlayingId(null), 900)
   }
+
   return (
     <section className="card" aria-labelledby={id}>
       <h2 id={id} className="card-title">
@@ -124,28 +143,62 @@ function SoundTable({
             <ul className="sound-grid">
               {list.map((s) => (
                 <li key={s.audioId}>
-                  <SoundTile
-                    item={s}
-                    label={label(s)}
-                    className="sound-tile-pinyin"
-                    playItem={withReading ? () => playInitial(s, slow) : undefined}
-                  >
-                    <span className="sound-big" lang="zh-Latn-pinyin">
-                      {s.sound}
-                    </span>
-                    {withReading && s.reading ? <ReadingLine reading={s.reading} /> : null}
-                    <span className="sound-example">
-                      <span lang="zh-CN" className="hanzi">
-                        {s.hanzi}
-                      </span>{' '}
-                      <TonePinyin pinyin={s.pinyin} />
-                    </span>
-                    {s.note ? (
-                      <span className="sound-flag" aria-hidden="true">
-                        !
+                  {withReading && s.reading ? (
+                    <div className="sound-tile sound-tile-pinyin sound-tile-split tone-box">
+                      {s.note ? (
+                        <span className="sound-flag" aria-hidden="true">
+                          !
+                        </span>
+                      ) : null}
+                      <button
+                        type="button"
+                        className={`sound-split-btn sound-split-read${playingId === s.reading.audioId ? ' is-playing' : ''}`}
+                        aria-label={`${s.sound}: ${s.reading.pinyin}${slow ? ` (${t('learn.audio.slow')})` : ''}`}
+                        onClick={() => trigger(s.reading!)}
+                      >
+                        <span className="sound-big" lang="zh-Latn-pinyin">
+                          {s.sound}
+                        </span>
+                        <ReadingLine reading={s.reading} />
+                        <SpeakerIcon />
+                      </button>
+                      <button
+                        type="button"
+                        className={`sound-split-btn sound-split-word${playingId === s.audioId ? ' is-playing' : ''}`}
+                        aria-label={`${s.hanzi} ${s.pinyin}${slow ? ` (${t('learn.audio.slow')})` : ''}`}
+                        onClick={() => trigger(s)}
+                      >
+                        <span className="sound-example">
+                          <span lang="zh-CN" className="hanzi">
+                            {s.hanzi}
+                          </span>{' '}
+                          <TonePinyin pinyin={s.pinyin} />
+                        </span>
+                        <SpeakerIcon />
+                      </button>
+                    </div>
+                  ) : (
+                    <SoundTile
+                      item={s}
+                      label={`${s.sound}: ${s.hanzi} ${s.pinyin}`}
+                      className="sound-tile-pinyin"
+                    >
+                      <span className="sound-big" lang="zh-Latn-pinyin">
+                        {s.sound}
                       </span>
-                    ) : null}
-                  </SoundTile>
+                      <span className="sound-example">
+                        <span lang="zh-CN" className="hanzi">
+                          {s.hanzi}
+                        </span>{' '}
+                        <TonePinyin pinyin={s.pinyin} />
+                      </span>
+                      {s.note ? (
+                        <span className="sound-flag" aria-hidden="true">
+                          !
+                        </span>
+                      ) : null}
+                    </SoundTile>
+                  )}
                 </li>
               ))}
             </ul>

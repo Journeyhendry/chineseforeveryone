@@ -1,0 +1,387 @@
+{
+  "version": 1,
+  "missions": [
+    {
+      "id": "m1",
+      "order": 1,
+      "part": "nada",
+      "minutes": 3,
+      "badge": "声",
+      "title": { "id": "4 Nada & Vokal Pertama", "en": "4 Tones & First Vowels" },
+      "subtitle": { "id": "Kunci paling penting di Mandarin: beda tinggi nada = beda arti! Langsung ucapkan kata pertamamu.", "en": "The #1 key to Mandarin: pitch changes meaning! Speak your very first words right away." },
+      "cards": [
+        {
+          "kind": "tone",
+          "title": { "id": "4 Nada Utama + Nada Ringan", "en": "4 Main Tones + Neutral Tone" },
+          "body": { "id": "Coba tekan tiap tombol di bawah — dengarkan bedanya 1 suku kata 'ma' bisa berarti Ibu, Rami, Kuda, atau Marah!", "en": "Tap each button below — hear how one syllable 'ma' means Mom, Hemp, Horse, or Scold!" },
+          "items": [
+            { "audioId": "tn3-ma1", "hanzi": "妈", "pinyin": "mā", "label": { "id": "Nada 1 · datar tinggi · ibu", "en": "Tone 1 · high flat · mom" } },
+            { "audioId": "tn3-ma2", "hanzi": "麻", "pinyin": "má", "label": { "id": "Nada 2 · naik bertanya · rami", "en": "Tone 2 · rising · hemp" } },
+            { "audioId": "tn4-ma3", "hanzi": "马", "pinyin": "mǎ", "label": { "id": "Nada 3 · turun rendah lalu naik · kuda", "en": "Tone 3 · low dip · horse" } },
+            { "audioId": "tn3-ma4", "hanzi": "骂", "pinyin": "mà", "label": { "id": "Nada 4 · jatuh tegas · memarahi", "en": "Tone 4 · sharp fall · scold" } }
+          ]
+        },
+        {
+          "kind": "sound",
+          "title": { "id": "6 Vokal Dasar: a · o · e · i · u · ü", "en": "6 Simple Vowels: a · o · e · i · u · ü" },
+          "body": { "id": "Perhatikan 'e' (mirip 'eu' Sunda, agak ke belakang) dan 'ü' (bibir bulat seperti 'u', lidah mengucap 'i').", "en": "Watch 'e' (unrounded back vowel) and 'ü' (round your lips for 'u' while saying 'i')." },
+          "items": [
+            { "audioId": "py-f-a", "sound": "a", "hanzi": "阿", "pinyin": "ā", "label": { "id": "seperti 'a' jelas", "en": "open 'a'" } },
+            { "audioId": "py-s-o", "sound": "o", "hanzi": "哦", "pinyin": "ō", "label": { "id": "bibir bulat 'o'", "en": "rounded 'o'" } },
+            { "audioId": "py-f-e", "sound": "e", "hanzi": "鹅", "pinyin": "é", "label": { "id": "mirip 'eu' agak dalam", "en": "unrounded back 'e'" } },
+            { "audioId": "py-r3-f-i", "sound": "i", "hanzi": "衣", "pinyin": "yī", "label": { "id": "seperti 'i' tersenyum", "en": "smiling 'ee'" } },
+            { "audioId": "py-f-u", "sound": "u", "hanzi": "五", "pinyin": "wǔ", "label": { "id": "bibir maju bulat 'u'", "en": "rounded 'oo'" } },
+            { "audioId": "py-f-v", "sound": "ü", "hanzi": "鱼", "pinyin": "yú", "label": { "id": "bibir 'u' + lidah 'i'", "en": "'u' lips + 'ee' tongue" } }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "title": { "id": "Kata Nyata Pertamamu!", "en": "Your Very First Real Words!" },
+          "body": { "id": "Dengar dan tirukan 3 kata pertama yang langsung bisa dipakai hari ini.", "en": "Listen and repeat 3 real words you can use right away today." },
+          "items": [
+            { "audioId": "sd-nihao", "hanzi": "你好", "pinyin": "ní hǎo", "label": { "id": "Halo!", "en": "Hello!" } },
+            { "audioId": "tn-n-baba", "hanzi": "爸爸", "pinyin": "bàba", "label": { "id": "Ayah (nada 4 + ringan)", "en": "Dad (tone 4 + neutral)" } },
+            { "audioId": "tn-n-haoma", "hanzi": "好吗", "pinyin": "hǎoma", "label": { "id": "Baik / boleh? (nada 3 + ringan)", "en": "Okay? (tone 3 + neutral)" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "tone-pick", "audioId": "tn3-ma1", "hanzi": "妈", "pinyin": "mā", "answer": 1 },
+        { "kind": "tone-pick", "audioId": "tn4-ma3", "hanzi": "马", "pinyin": "mǎ", "answer": 3 },
+        { "kind": "tone-pick", "audioId": "tn3-ma4", "hanzi": "骂", "pinyin": "mà", "answer": 4 },
+        { "kind": "tone-pick", "audioId": "tn3-ma2", "hanzi": "麻", "pinyin": "má", "answer": 2 },
+        { "kind": "listen-pick", "audioId": "py-f-v", "answer": "yú", "options": ["yú", "wǔ", "yī", "é"] },
+        { "kind": "meaning-pick", "audioId": "sd-nihao", "hanzi": "你好", "pinyin": "ní hǎo", "answer": { "id": "Halo", "en": "Hello" }, "options": [{ "id": "Halo", "en": "Hello" }, { "id": "Terima kasih", "en": "Thank you" }, { "id": "Sampai jumpa", "en": "Goodbye" }, { "id": "Ayah", "en": "Dad" }] }
+      ],
+      "tip": {
+        "who": "mama",
+        "title": { "id": "Kenapa nada sangat penting?", "en": "Why do tones matter so much?" },
+        "body": { "id": "Dalam bahasa Indonesia, nada hanya menunjukkan emosi. Di Mandarin, nada adalah bagian dari arti kata — salah nada bisa mengubah 'ibu' (mā) menjadi 'kuda' (mǎ)!", "en": "In many languages pitch shows emotion, but in Mandarin pitch IS part of the word's meaning — the wrong tone turns 'mom' (mā) into 'horse' (mǎ)!" }
+      }
+    },
+    {
+      "id": "m2",
+      "order": 2,
+      "part": "pinyin",
+      "minutes": 4,
+      "badge": "b",
+      "title": { "id": "Trik Tisu: b p m f · d t n l", "en": "Tissue Trick: b p m f · d t n l" },
+      "subtitle": { "id": "Rahasia konsonan Mandarin untuk orang Indonesia: bukan bergetar, tapi beda hembusan udara!", "en": "The secret of Mandarin stops: it's not voicing, it's a puff of air!" },
+      "cards": [
+        {
+          "kind": "pair",
+          "title": { "id": "Bibir: b vs p · m · f", "en": "Lips: b vs p · m · f" },
+          "body": { "id": "Pegang tisu di depan mulut: saat bilang 'b' (seperti 'p' di pagi tanpa angin), tisu diam; saat bilang 'p', tisu langsung terbang oleh hembusan kuat!", "en": "Hold a tissue in front of your mouth: 'b' keeps it still, 'p' blows it away with a strong puff!" },
+          "items": [
+            { "audioId": "py-r-b", "sound": "b → bō", "wordAudioId": "b2-py-i-b", "hanzi": "八", "pinyin": "bā", "label": { "id": "tanpa hembusan · delapan", "en": "no puff · eight" } },
+            { "audioId": "py-r-p", "sound": "p → pō", "wordAudioId": "py-i-p", "hanzi": "坡", "pinyin": "pō", "label": { "id": "hembusan kuat · lereng", "en": "strong puff · slope" } },
+            { "audioId": "py-r-m", "sound": "m → mō", "wordAudioId": "b2-py-i-m", "hanzi": "摸", "pinyin": "mō", "label": { "id": "sama seperti 'm' · meraba", "en": "like 'm' · to touch" } },
+            { "audioId": "py-r-f", "sound": "f → fō", "wordAudioId": "py-i-f", "hanzi": "发", "pinyin": "fā", "label": { "id": "sama seperti 'f' · mengirim", "en": "like 'f' · to send" } }
+          ]
+        },
+        {
+          "kind": "pair",
+          "title": { "id": "Ujung Lidah: d vs t · n · l", "en": "Tongue Tip: d vs t · n · l" },
+          "body": { "id": "Pola sama! 'd' tanpa hembusan (seperti 't' lembut di 'tahu'), sedangkan 't' ditambah hembusan angin kuat.", "en": "Same pattern! 'd' has no puff, while 't' releases a strong burst of air." },
+          "items": [
+            { "audioId": "py-r-d", "sound": "d → dē", "wordAudioId": "py-i-d", "hanzi": "德", "pinyin": "dé", "label": { "id": "tanpa hembusan", "en": "no puff" } },
+            { "audioId": "py-r-t", "sound": "t → tē", "wordAudioId": "py-i-t", "hanzi": "特", "pinyin": "tè", "label": { "id": "hembusan kuat", "en": "strong puff" } },
+            { "audioId": "py-r-n", "sound": "n → nē", "wordAudioId": "py-i-n", "hanzi": "拿", "pinyin": "ná", "label": { "id": "sama seperti 'n' · mengambil", "en": "like 'n' · to take" } },
+            { "audioId": "py-r-l", "sound": "l → lē", "wordAudioId": "py-i-l", "hanzi": "拉", "pinyin": "lā", "label": { "id": "sama seperti 'l' · menarik", "en": "like 'l' · to pull" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "pair-duel", "audioId": "py-s-ba", "answer": "bā", "other": "pā", "hint": { "id": "Tanpa hembusan vs berhembus kuat", "en": "Unaspirated vs strong puff" } },
+        { "kind": "pair-duel", "audioId": "py-s-pa", "answer": "pā", "other": "bā", "hint": { "id": "Dengar hembusan udara kuat di awal!", "en": "Listen for the strong puff of air!" } },
+        { "kind": "pair-duel", "audioId": "py-s-da", "answer": "dā", "other": "tā", "hint": { "id": "Ujung lidah: d lembut vs t berhembus", "en": "Tongue tip: soft d vs puffed t" } },
+        { "kind": "pair-duel", "audioId": "py-s-ta", "answer": "tā", "other": "dā", "hint": { "id": "Apakah ada hembusan kuat di awal?", "en": "Is there a strong puff at the start?" } },
+        { "kind": "listen-pick", "audioId": "py-i-f", "answer": "fā", "options": ["fā", "pō", "mō", "bā"] },
+        { "kind": "listen-pick", "audioId": "py-i-l", "answer": "lā", "options": ["lā", "ná", "tè", "dé"] }
+      ],
+      "tip": {
+        "who": "gege",
+        "title": { "id": "Trik Tisu Anti Tertukar", "en": "The Tissue Test" },
+        "body": { "id": "Di bahasa Indonesia, 'b' dan 'd' membuat tenggorokan bergetar. Di Mandarin, b/d/g TIDAK bergetar — cukup tahan hembusan udara, lalu lepas penuh untuk p/t/k!", "en": "Mandarin b/d/g are voiceless unaspirated — hold the air back for b/d/g, and let out a crisp puff for p/t/k!" }
+      }
+    },
+    {
+      "id": "m3",
+      "order": 3,
+      "part": "pinyin",
+      "minutes": 4,
+      "badge": "q",
+      "title": { "id": "Tenggorokan & Senyum: g k h · j q x", "en": "Throat & Smile: g k h · j q x" },
+      "subtitle": { "id": "Kenali bunyi j q x dengan bibir tersenyum tipis dan rahasia huruf 'u' yang berubah jadi 'ü'!", "en": "Master smiling j q x and the secret of 'u' turning into 'ü'!" },
+      "cards": [
+        {
+          "kind": "pair",
+          "title": { "id": "Tenggorokan: g · k · h", "en": "Throat: g · k · h" },
+          "body": { "id": "'g' seperti 'k' Indonesia tanpa hembusan; 'k' dengan hembusan kuat; 'h' sedikit lebih bergesek hangat di tenggorokan.", "en": "'g' is unaspirated; 'k' adds a strong puff; 'h' has light throat friction." },
+          "items": [
+            { "audioId": "py-r-g", "sound": "g → gē", "wordAudioId": "py-i-g", "hanzi": "哥", "pinyin": "gē", "label": { "id": "tanpa hembusan · kakak laki-laki", "en": "no puff · older brother" } },
+            { "audioId": "py-r-k", "sound": "k → kē", "wordAudioId": "py-i-k", "hanzi": "科", "pinyin": "kē", "label": { "id": "hembusan kuat · pelajaran", "en": "strong puff · subject" } },
+            { "audioId": "py-r-h", "sound": "h → hē", "wordAudioId": "py-i-h", "hanzi": "喝", "pinyin": "hē", "label": { "id": "gesekan hangat · minum", "en": "warm friction · to drink" } }
+          ]
+        },
+        {
+          "kind": "pair",
+          "title": { "id": "Lidah Datar Tersenyum: j · q · x (+ y · w)", "en": "Smiling Flat Tongue: j · q · x (+ y · w)" },
+          "body": { "id": "Ujung lidah menempel di belakang gigi bawah, bibir agak tersenyum: 'j' tanpa hembusan, 'q' berhembus kuat, 'x' desis lembut. Ingat: ju/qu/xu selalu dibaca ü!", "en": "Keep tongue tip behind lower teeth and smile slightly: 'j' unaspirated, 'q' puffed, 'x' soft hiss. Remember: ju/qu/xu always sound like ü!" },
+          "items": [
+            { "audioId": "py-r-j", "sound": "j → jī", "wordAudioId": "py-i-j", "hanzi": "鸡", "pinyin": "jī", "label": { "id": "tanpa hembusan · ayam", "en": "no puff · chicken" } },
+            { "audioId": "py-r-q", "sound": "q → qī", "wordAudioId": "py-i-q", "hanzi": "七", "pinyin": "qī", "label": { "id": "hembusan kuat · tujuh", "en": "strong puff · seven" } },
+            { "audioId": "py-r-x", "sound": "x → xī", "wordAudioId": "py-i-x", "hanzi": "西", "pinyin": "xī", "label": { "id": "desis halus · barat", "en": "soft hiss · west" } },
+            { "audioId": "py-s-ju", "sound": "ju = j+ü", "hanzi": "居", "pinyin": "jū", "label": { "id": "titik ü tidak ditulis setelah j/q/x", "en": "ü dots dropped after j/q/x" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "pair-duel", "audioId": "py-s-ga", "answer": "gā", "other": "kā", "hint": { "id": "g tanpa hembusan vs k berhembus", "en": "g unaspirated vs k puffed" } },
+        { "kind": "pair-duel", "audioId": "py-s-qi", "answer": "qī", "other": "jī", "hint": { "id": "q punya hembusan udara kuat!", "en": "q has a crisp puff of air!" } },
+        { "kind": "pair-duel", "audioId": "py-s-ji", "answer": "jī", "other": "qī", "hint": { "id": "j datar lembut tanpa hembusan", "en": "j is clean without a puff" } },
+        { "kind": "listen-pick", "audioId": "py-i-x", "answer": "xī", "options": ["xī", "qī", "jī", "hē"] },
+        { "kind": "listen-pick", "audioId": "py-i-h", "answer": "hē", "options": ["hē", "gē", "kē", "xī"] },
+        { "kind": "listen-pick", "audioId": "py-s-qu", "answer": "qū", "options": ["qū", "jū", "xū", "chū"] }
+      ],
+      "tip": {
+        "who": "meimei",
+        "title": { "id": "Rahasia titik dua ü yang menghilang", "en": "The disappearing ü dots" },
+        "body": { "id": "Karena j, q, x, dan y TIDAK PERNAH bertemu vokal 'u' biasa, Pinyin menghapus dua titiknya supaya singkat — jadi ju, qu, xu, yu semuanya dibaca dengan bibir bulat 'ü'!", "en": "Because j, q, x, and y never pair with plain 'u', Pinyin drops the two dots as shorthand — ju, qu, xu, yu are ALWAYS pronounced with 'ü'!" }
+      }
+    },
+    {
+      "id": "m4",
+      "order": 4,
+      "part": "pinyin",
+      "minutes": 4,
+      "badge": "zh",
+      "title": { "id": "Duel Lidah: zh ch sh r vs z c s", "en": "Tongue Duel: zh ch sh r vs z c s" },
+      "subtitle": { "id": "Tantangan paling seru di Mandarin: bedakan lidah ditekuk ke atas vs lidah lurus di belakang gigi!", "en": "Mandarin's favorite challenge: curled tongue vs flat tongue behind the teeth!" },
+      "cards": [
+        {
+          "kind": "pair",
+          "title": { "id": "Lidah Ditekuk ke Langit-langit: zh · ch · sh · r", "en": "Tongue Curled Up: zh · ch · sh · r" },
+          "body": { "id": "Tekuk ujung lidah ke atas-belakang! Huruf 'i' setelah kelompok ini bukan 'ee', melainkan dengung singkat mempertahankan posisi lidah.", "en": "Curl your tongue tip up and back! The 'i' after these is a short buzz holding the tongue shape, not 'ee'." },
+          "items": [
+            { "audioId": "py-r-zh", "sound": "zh → zhī", "wordAudioId": "py-i-zh", "hanzi": "知", "pinyin": "zhī", "label": { "id": "lidah tekuk, tanpa hembusan", "en": "curled, no puff" } },
+            { "audioId": "py-r-ch", "sound": "ch → chī", "wordAudioId": "py-i-ch", "hanzi": "吃", "pinyin": "chī", "label": { "id": "lidah tekuk, hembusan kuat · makan", "en": "curled, puffed · to eat" } },
+            { "audioId": "py-r-sh", "sound": "sh → shī", "wordAudioId": "py-i-sh", "hanzi": "诗", "pinyin": "shī", "label": { "id": "lidah tekuk, desis dalam", "en": "curled, deep hiss" } },
+            { "audioId": "py-r-r", "sound": "r → rī", "wordAudioId": "py-i-r", "hanzi": "日", "pinyin": "rì", "label": { "id": "lidah tekuk tanpa getar · matahari", "en": "curled, no trill · sun" } }
+          ]
+        },
+        {
+          "kind": "pair",
+          "title": { "id": "Gigi Datar: z · c · s", "en": "Flat Teeth: z · c · s" },
+          "body": { "id": "Sekarang luruskan lidah di belakang gigi depan: 'z' seperti 'ts' lembut tanpa hembusan, 'c' seperti 'ts' berhembus kuat, 's' desis tajam.", "en": "Flatten your tongue behind your front teeth: 'z' is soft 'ts', 'c' is strongly puffed 'ts', 's' is a crisp 's'." },
+          "items": [
+            { "audioId": "py-r3-z", "sound": "z → zī", "wordAudioId": "py-i-z", "hanzi": "资", "pinyin": "zī", "label": { "id": "ts lembut tanpa angin", "en": "soft unaspirated ts" } },
+            { "audioId": "py-r3-c", "sound": "c → cī", "wordAudioId": "py-i-c", "hanzi": "词", "pinyin": "cí", "label": { "id": "ts dengan hembusan kuat · kata", "en": "strongly puffed ts · word" } },
+            { "audioId": "py-r-s", "sound": "s → sī", "wordAudioId": "py-i-s", "hanzi": "思", "pinyin": "sī", "label": { "id": "desis s tajam", "en": "crisp s hiss" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "pair-duel", "audioId": "py-s-zhi", "answer": "zhī", "other": "zī", "hint": { "id": "Lidah ditekuk (zh) vs lidah datar (z)", "en": "Curled (zh) vs flat (z)" } },
+        { "kind": "pair-duel", "audioId": "py-s-ci", "answer": "cī", "other": "chī", "hint": { "id": "Keduanya berhembus — bedakan datar vs ditekuk!", "en": "Both puffed — flat vs curled!" } },
+        { "kind": "pair-duel", "audioId": "py-s-shi", "answer": "shī", "other": "sī", "hint": { "id": "Desis berat dalam (sh) vs tajam tipis (s)", "en": "Deep curled (sh) vs sharp thin (s)" } },
+        { "kind": "pair-duel", "audioId": "py-s-chi", "answer": "chī", "other": "zhī", "hint": { "id": "ch berhembus kuat, zh tidak", "en": "ch is strongly puffed, zh is not" } },
+        { "kind": "pair-duel", "audioId": "py-s-zi", "answer": "zī", "other": "cī", "hint": { "id": "z lembut vs c berhembus kuat", "en": "soft z vs puffed c" } },
+        { "kind": "listen-pick", "audioId": "py-i-r", "answer": "rì", "options": ["rì", "shī", "zhī", "sī"] }
+      ],
+      "tip": {
+        "who": "baba",
+        "title": { "id": "Huruf 'r' Mandarin tidak bergetar!", "en": "Mandarin 'r' never trills!" },
+        "body": { "id": "Jangan getarkan lidah seperti 'r' bahasa Indonesia. Cukup tekuk lidah seperti mau bilang 'sh', lalu nyalakan suara lembut — itulah bunyi 'r' di 人 (rén) dan 日 (rì)!", "en": "Hold your tongue in the exact 'sh' position and turn your voice on gently — that's the authentic Mandarin 'r' in 人 (rén) and 日 (rì)!" }
+      }
+    },
+    {
+      "id": "m5",
+      "order": 5,
+      "part": "pinyin",
+      "minutes": 4,
+      "badge": "ng",
+      "title": { "id": "Bunyi Akhir, -n vs -ng & Akhiran -r", "en": "Finals, -n vs -ng & -r Ending" },
+      "subtitle": { "id": "Kuasai gabungan vokal, beda dengung depan (-n) vs belakang (-ng), singkatan ui/iu/un, dan erhua (-r).", "en": "Master vowel glides, front -n vs back -ng, ui/iu/un shortcuts, and natural -r erhua." },
+      "cards": [
+        {
+          "kind": "sound",
+          "title": { "id": "Akhiran Gabungan & Nasal", "en": "Compound & Nasal Finals" },
+          "body": { "id": "Rasakan bedanya: '-n' ditutup ujung lidah di depan; '-ng' bergema di belakang. Singkatan ui=uei, iu=iou, un=uen.", "en": "Feel the difference: '-n' closes at the front; '-ng' rings at the back. Shortcuts: ui=uei, iu=iou, un=uen." },
+          "items": [
+            { "audioId": "py-f-ai", "sound": "ai", "hanzi": "菜", "pinyin": "cài", "label": { "id": "sayur / masakan", "en": "dish / vegetable" } },
+            { "audioId": "py-f-ao", "sound": "ao", "hanzi": "好", "pinyin": "hǎo", "label": { "id": "baik", "en": "good" } },
+            { "audioId": "py-f-ua", "sound": "ua", "hanzi": "花", "pinyin": "huā", "label": { "id": "bunga", "en": "flower" } },
+            { "audioId": "py-f-uai", "sound": "uai", "hanzi": "快", "pinyin": "kuài", "label": { "id": "cepat", "en": "fast" } },
+            { "audioId": "py-s-dui", "sound": "ui = uei", "hanzi": "堆", "pinyin": "duī", "label": { "id": "ada 'e' tipis di tengah", "en": "brief 'e' in the middle" } },
+            { "audioId": "py-r3-f-er", "sound": "er", "hanzi": "二", "pinyin": "èr", "label": { "id": "dua (ujung lidah terangkat)", "en": "two (curled -r)" } }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "title": { "id": "Akhiran -n vs -ng & Ciri Khas 儿 (-r)", "en": "-n vs -ng & Signature 儿 (-r)" },
+          "body": { "id": "Bandingkan akhiran -n dan -ng, lalu dengar bunyi '-r' alami pada kata sehari-hari.", "en": "Compare -n vs -ng endings, then hear natural '-r' erhua in everyday words." },
+          "items": [
+            { "audioId": "py-s-ban", "hanzi": "班", "pinyin": "bān", "label": { "id": "ujung lidah ke depan (-n)", "en": "tongue tip forward (-n)" } },
+            { "audioId": "py-s-bang", "hanzi": "帮", "pinyin": "bāng", "label": { "id": "bergema di belakang (-ng)", "en": "resonant back (-ng)" } },
+            { "audioId": "py-f-in", "hanzi": "新", "pinyin": "xīn", "label": { "id": "baru (-in)", "en": "new (-in)" } },
+            { "audioId": "py-f-ing", "hanzi": "星", "pinyin": "xīng", "label": { "id": "bintang (-ing)", "en": "star (-ing)" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "pair-duel", "audioId": "py-s-ban", "answer": "bān", "other": "bāng", "hint": { "id": "-n ringan di depan vs -ng bergema", "en": "front -n vs resonant -ng" } },
+        { "kind": "pair-duel", "audioId": "py-s-bing", "answer": "bīng", "other": "bīn", "hint": { "id": "Dengar dengung belakang -ng!", "en": "Listen for the back -ng ring!" } },
+        { "kind": "pair-duel", "audioId": "py-s-kao", "answer": "kāo", "other": "kōu", "hint": { "id": "ao dibuka lebar dari 'a'; ou dari bulat 'o'", "en": "ao starts wide 'a'; ou starts round 'o'" } },
+        { "kind": "listen-pick", "audioId": "py-f-uai", "answer": "kuài", "options": ["kuài", "huā", "cài", "hǎo"] },
+        { "kind": "listen-pick", "audioId": "py-r3-f-er", "answer": "èr", "options": ["èr", "é", "ā", "wǔ"] },
+        { "kind": "listen-pick", "audioId": "py-f-ua", "answer": "huā", "options": ["huā", "kuài", "jiā", "máng"] }
+      ],
+      "tip": {
+        "who": "yeye",
+        "title": { "id": "Kenapa ada huruf 儿 di akhir kata?", "en": "Why is 儿 added to words?" },
+        "body": { "id": "Di Mandarin utara, huruf 儿 bukan dibaca terpisah 'ér', melainkan langsung melengkungkan ujung lidah di akhir kata sebelumnya — seperti 一点儿 (yìdiǎnr) dan 面条儿 (miàntiáor)!", "en": "In northern Mandarin, 儿 isn't a separate syllable — it curls right onto the end of the previous syllable, as in 一点儿 (yìdiǎnr) and 面条儿 (miàntiáor)!" }
+      }
+    },
+    {
+      "id": "m6",
+      "order": 6,
+      "part": "perubahan-nada",
+      "minutes": 4,
+      "badge": "变",
+      "title": { "id": "Rahasia Perubahan Nada (Sandhi)", "en": "Tone Change Secrets (Sandhi)" },
+      "subtitle": { "id": "3 aturan emas yang bikin pelafalanmu langsung terdengar seperti penutur asli!", "en": "3 golden rules that instantly make your Mandarin sound like a native speaker!" },
+      "cards": [
+        {
+          "kind": "sandhi",
+          "title": { "id": "Aturan 1: Nada 3 + Nada 3 → Jadi 2 + 3", "en": "Rule 1: Tone 3 + Tone 3 → Spoken 2 + 3" },
+          "body": { "id": "Tulisan Pinyin tetap nada 3 (nǐ hǎo), tapi mulut otomatis menaikkan suku kata pertama jadi nada 2 (ní hǎo) agar mudah diucapkan!", "en": "Pinyin still writes Tone 3 (nǐ hǎo), but you speak the first syllable as Tone 2 (ní hǎo)!" },
+          "items": [
+            { "audioId": "sd-nihao", "hanzi": "你好", "pinyin": "nǐ hǎo → ní hǎo", "label": { "id": "halo", "en": "hello" } },
+            { "audioId": "sd-henhao", "hanzi": "很好", "pinyin": "hěn hǎo → hén hǎo", "label": { "id": "sangat baik", "en": "very good" } },
+            { "audioId": "sd-keyi", "hanzi": "可以", "pinyin": "kě yǐ → ké yǐ", "label": { "id": "boleh", "en": "may / can" } }
+          ]
+        },
+        {
+          "kind": "sandhi",
+          "title": { "id": "Aturan 2 & 3: 不 (bù) dan 一 (yī)", "en": "Rules 2 & 3: 不 (bù) and 一 (yī)" },
+          "body": { "id": "Sebelum nada 4, 不 naik jadi bú dan 一 naik jadi yí. Sebelum nada 1/2/3, 一 turun jadi yì. Saat berhitung, 一 tetap yī!", "en": "Before Tone 4, 不 rises to bú and 一 rises to yí. Before Tones 1/2/3, 一 falls to yì. When counting, 一 stays yī!" },
+          "items": [
+            { "audioId": "sd-bushi", "hanzi": "不是", "pinyin": "bù shì → bú shì", "label": { "id": "bukan (sebelum nada 4)", "en": "is not (before Tone 4)" } },
+            { "audioId": "sd-buhao", "hanzi": "不好", "pinyin": "bù hǎo (tetap)", "label": { "id": "tidak baik (sebelum nada 3)", "en": "not good (before Tone 3)" } },
+            { "audioId": "sd-yige", "hanzi": "一个", "pinyin": "yī gè → yí ge", "label": { "id": "satu buah (sebelum nada 4)", "en": "one item (before Tone 4)" } },
+            { "audioId": "sd-yitian", "hanzi": "一天", "pinyin": "yī tiān → yì tiān", "label": { "id": "satu hari (sebelum nada 1)", "en": "one day (before Tone 1)" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "sandhi-pick", "audioId": "sd-nihao", "hanzi": "你好", "prompt": { "id": "Bagaimana cara mengucapkan 你好 (nǐ + hǎo)?", "en": "How is 你好 (nǐ + hǎo) pronounced?" }, "answer": "ní hǎo", "options": ["ní hǎo", "nǐ hǎo", "nì hǎo", "nī hǎo"] },
+        { "kind": "sandhi-pick", "audioId": "sd-buyao", "hanzi": "不要", "prompt": { "id": "要 adalah nada 4 (yào). Maka 不要 diucapkan...", "en": "要 is Tone 4 (yào). So 不要 is spoken..." }, "answer": "bú yào", "options": ["bú yào", "bù yào", "bū yào", "bǔ yào"] },
+        { "kind": "sandhi-pick", "audioId": "sd-buhao", "hanzi": "不好", "prompt": { "id": "好 adalah nada 3 (hǎo). Maka 不好 diucapkan...", "en": "好 is Tone 3 (hǎo). So 不好 is spoken..." }, "answer": "bù hǎo", "options": ["bù hǎo", "bú hǎo", "bǔ hǎo", "bū hǎo"] },
+        { "kind": "sandhi-pick", "audioId": "sd-yinian", "hanzi": "一年", "prompt": { "id": "年 adalah nada 2 (nián). Maka 一年 diucapkan...", "en": "年 is Tone 2 (nián). So 一年 is spoken..." }, "answer": "yì nián", "options": ["yì nián", "yí nián", "yī nián", "yǐ nián"] },
+        { "kind": "sandhi-pick", "audioId": "sd-yiban", "hanzi": "一半", "prompt": { "id": "半 adalah nada 4 (bàn). Maka 一半 diucapkan...", "en": "半 is Tone 4 (bàn). So 一半 is spoken..." }, "answer": "yí bàn", "options": ["yí bàn", "yì bàn", "yī bàn", "yǐ bàn"] },
+        { "kind": "sandhi-pick", "audioId": "sd-diyi", "hanzi": "第一", "prompt": { "id": "Saat menjadi urutan 'ke-1' (第一), 一 diucapkan...", "en": "In ordinal 'first' (第一), 一 is spoken..." }, "answer": "dì yī", "options": ["dì yī", "dì yí", "dì yì", "dì yǐ"] }
+      ],
+      "tip": {
+        "who": "nainai",
+        "title": { "id": "Kenapa nada 3+3 berubah jadi 2+3?", "en": "Why does Tone 3+3 become 2+3?" },
+        "body": { "id": "Coba ucapkan dua nada rendah dalam berturut-turut — tenggorokan cepat lelah! Otak manusia alami menaikkan suku kata pertama jadi nada 2 supaya aliran bicara mulus.", "en": "Saying two deep low tones back-to-back is tiring! Naturally raising the first syllable to Tone 2 makes speech flow effortlessly." }
+      }
+    },
+    {
+      "id": "m7",
+      "order": 7,
+      "part": "coretan",
+      "minutes": 5,
+      "badge": "字",
+      "title": { "id": "Rahasia Huruf Hanzi & Tulis Pertama", "en": "Hanzi Secrets & First Writing" },
+      "subtitle": { "id": "Huruf Mandarin bukan gambar acak — semua tersusun dari coretan teratur dan potongan bermakna (radikal)!", "en": "Chinese characters aren't random pictures — they're built from simple strokes and meaningful radicals!" },
+      "cards": [
+        {
+          "kind": "stroke",
+          "title": { "id": "3 Aturan Emas Menulis Hanzi", "en": "3 Golden Stroke Order Rules" },
+          "body": { "id": "Ingat 3 arah utama: (1) Atas ke bawah, (2) Kiri ke kanan, (3) Mendatar dulu baru tegak. Coba tonton & ikuti garis animasi pada 3 huruf dasar!", "en": "Remember 3 core directions: (1) Top to bottom, (2) Left to right, (3) Horizontal before vertical." },
+          "chars": ["一", "十", "人", "口"]
+        },
+        {
+          "kind": "phrase",
+          "title": { "id": "Puzzle Radikal: 1 Potongan = 1 Petunjuk Arti!", "en": "Radical Puzzle: 1 Piece = 1 Meaning Clue!" },
+          "body": { "id": "Begitu kenal radikal, huruf baru langsung mudah ditebak artinya!", "en": "Once you recognize radicals, new characters become easy meaning puzzles!" },
+          "items": [
+            { "audioId": "cp-hao3", "hanzi": "好", "pinyin": "hǎo", "label": { "id": "女 (ibu) + 子 (anak) = baik", "en": "女 (woman) + 子 (child) = good" } },
+            { "audioId": "cp-ming2", "hanzi": "明", "pinyin": "míng", "label": { "id": "日 (matahari) + 月 (bulan) = terang", "en": "日 (sun) + 月 (moon) = bright" } },
+            { "audioId": "b2-cp-nan2", "hanzi": "男", "pinyin": "nán", "label": { "id": "田 (sawah) + 力 (tenaga) = pria", "en": "田 (field) + 力 (strength) = man" } },
+            { "audioId": "cp-xiu1", "hanzi": "休", "pinyin": "xiū", "label": { "id": "亻 (orang) + 木 (pohon) = istirahat", "en": "亻 (person) + 木 (tree) = rest" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "write-char", "char": "一", "pinyin": "yī", "meaning": { "id": "satu (kiri ke kanan)", "en": "one (left to right)" } },
+        { "kind": "write-char", "char": "人", "pinyin": "rén", "meaning": { "id": "orang (kiri dulu, lalu kanan)", "en": "person (left stroke, then right)" } },
+        { "kind": "write-char", "char": "口", "pinyin": "kǒu", "meaning": { "id": "mulut (tutup paling akhir)", "en": "mouth (close the box last)" } },
+        { "kind": "meaning-pick", "audioId": "cp-ming2", "hanzi": "明", "pinyin": "míng", "answer": { "id": "terang (matahari + bulan)", "en": "bright (sun + moon)" }, "options": [{ "id": "terang (matahari + bulan)", "en": "bright (sun + moon)" }, { "id": "istirahat (orang + pohon)", "en": "rest (person + tree)" }, { "id": "baik (ibu + anak)", "en": "good (mother + child)" }, { "id": "pria (sawah + tenaga)", "en": "man (field + strength)" }] },
+        { "kind": "meaning-pick", "audioId": "cp-xiu1", "hanzi": "休", "pinyin": "xiū", "answer": { "id": "istirahat (orang bersandar di pohon)", "en": "rest (person leaning on a tree)" }, "options": [{ "id": "istirahat (orang bersandar di pohon)", "en": "rest (person leaning on a tree)" }, { "id": "terang (matahari + bulan)", "en": "bright (sun + moon)" }, { "id": "air minum", "en": "drinking water" }, { "id": "mulut", "en": "mouth" }] },
+        { "kind": "meaning-pick", "audioId": "cp-hao3", "hanzi": "好", "pinyin": "hǎo", "answer": { "id": "baik (ibu + anak)", "en": "good (mother + child)" }, "options": [{ "id": "baik (ibu + anak)", "en": "good (mother + child)" }, { "id": "pria (sawah + tenaga)", "en": "man (field + strength)" }, { "id": "terang (matahari + bulan)", "en": "bright (sun + moon)" }, { "id": "istirahat", "en": "rest" }] }
+      ],
+      "tip": {
+        "who": "mama",
+        "title": { "id": "Seperti menyusun lego!", "en": "Just like building blocks!" },
+        "body": { "id": "Ada ribuan huruf Hanzi, tapi sebagian besar tersusun dari ~100 komponen yang sama. Begitu kenal radikal seperti 氵(air), 口(mulut), dan 木(kayu), belajar HSK 1 terasa jauh lebih ringan!", "en": "Thousands of characters share the same ~100 building blocks. Once you spot 氵(water), 口(mouth), and 木(wood), HSK 1 becomes much easier!" }
+      }
+    },
+    {
+      "id": "m8",
+      "order": 8,
+      "part": "ungkapan",
+      "minutes": 4,
+      "badge": "礼",
+      "title": { "id": "Bekal Masuk HSK 1: Angka & Salam", "en": "HSK 1 Launchpad: Numbers & Greetings" },
+      "subtitle": { "id": "Misi terakhir Tahap 0! Kuasai angka 1–10 dan salam harian agar siap menaklukkan Unit 1 HSK 1.", "en": "Final Tahap 0 mission! Master numbers 1–10 and daily greetings to launch into HSK 1." },
+      "cards": [
+        {
+          "kind": "sound",
+          "title": { "id": "Angka 1 sampai 10", "en": "Numbers 1 to 10" },
+          "body": { "id": "Tekan tiap angka untuk mendengar dan menirukan nadanya dengan bersih.", "en": "Tap each number to listen and repeat cleanly." },
+          "items": [
+            { "audioId": "ph-n1", "sound": "1", "hanzi": "一", "pinyin": "yī", "label": { "id": "satu", "en": "one" } },
+            { "audioId": "ph-n2", "sound": "2", "hanzi": "二", "pinyin": "èr", "label": { "id": "dua", "en": "two" } },
+            { "audioId": "ph-n3", "sound": "3", "hanzi": "三", "pinyin": "sān", "label": { "id": "tiga", "en": "three" } },
+            { "audioId": "ph-n4", "sound": "4", "hanzi": "四", "pinyin": "sì", "label": { "id": "empat", "en": "four" } },
+            { "audioId": "ph-n5", "sound": "5", "hanzi": "五", "pinyin": "wǔ", "label": { "id": "lima", "en": "five" } },
+            { "audioId": "ph-n6", "sound": "6", "hanzi": "六", "pinyin": "liù", "label": { "id": "enam", "en": "six" } },
+            { "audioId": "ph-n7", "sound": "7", "hanzi": "七", "pinyin": "qī", "label": { "id": "tujuh", "en": "seven" } },
+            { "audioId": "ph-n8", "sound": "8", "hanzi": "八", "pinyin": "bā", "label": { "id": "delapan", "en": "eight" } },
+            { "audioId": "ph-n9", "sound": "9", "hanzi": "九", "pinyin": "jiǔ", "label": { "id": "sembilan", "en": "nine" } },
+            { "audioId": "ph-n10", "sound": "10", "hanzi": "十", "pinyin": "shí", "label": { "id": "sepuluh", "en": "ten" } }
+          ]
+        },
+        {
+          "kind": "phrase",
+          "title": { "id": "6 Salam Wajib Sehari-hari", "en": "6 Essential Everyday Greetings" },
+          "body": { "id": "Dengarkan dan hafalkan 6 ungkapan emas ini — semuanya langsung dipakai di Unit 1 HSK 1!", "en": "Listen and practice these 6 golden expressions — you'll use them immediately in HSK 1 Unit 1!" },
+          "items": [
+            { "audioId": "sd-nihao", "hanzi": "你好", "pinyin": "ní hǎo", "label": { "id": "Halo", "en": "Hello" } },
+            { "audioId": "ph-zaoshanghao", "hanzi": "早上好", "pinyin": "zǎoshang hǎo", "label": { "id": "Selamat pagi", "en": "Good morning" } },
+            { "audioId": "ph-xiexie", "hanzi": "谢谢", "pinyin": "xièxie", "label": { "id": "Terima kasih", "en": "Thank you" } },
+            { "audioId": "ph-bukeqi", "hanzi": "不客气", "pinyin": "bú kèqi", "label": { "id": "Sama-sama", "en": "You're welcome" } },
+            { "audioId": "ph-duibuqi", "hanzi": "对不起", "pinyin": "duìbuqǐ", "label": { "id": "Maaf", "en": "Sorry" } },
+            { "audioId": "ph-zaijian", "hanzi": "再见", "pinyin": "zàijiàn", "label": { "id": "Sampai jumpa", "en": "Goodbye" } }
+          ]
+        }
+      ],
+      "quiz": [
+        { "kind": "meaning-pick", "audioId": "ph-n8", "hanzi": "八", "pinyin": "bā", "answer": { "id": "8 (delapan)", "en": "8 (eight)" }, "options": [{ "id": "8 (delapan)", "en": "8 (eight)" }, { "id": "6 (enam)", "en": "6 (six)" }, { "id": "4 (empat)", "en": "4 (four)" }, { "id": "10 (sepuluh)", "en": "10 (ten)" }] },
+        { "kind": "meaning-pick", "audioId": "ph-n4", "hanzi": "四", "pinyin": "sì", "answer": { "id": "4 (empat)", "en": "4 (four)" }, "options": [{ "id": "4 (empat)", "en": "4 (four)" }, { "id": "10 (sepuluh)", "en": "10 (ten)" }, { "id": "7 (tujuh)", "en": "7 (seven)" }, { "id": "3 (tiga)", "en": "3 (three)" }] },
+        { "kind": "meaning-pick", "audioId": "ph-n10", "hanzi": "十", "pinyin": "shí", "answer": { "id": "10 (sepuluh)", "en": "10 (ten)" }, "options": [{ "id": "10 (sepuluh)", "en": "10 (ten)" }, { "id": "4 (empat)", "en": "4 (four)" }, { "id": "9 (sembilan)", "en": "9 (nine)" }, { "id": "5 (lima)", "en": "5 (five)" }] },
+        { "kind": "meaning-pick", "audioId": "ph-xiexie", "hanzi": "谢谢", "pinyin": "xièxie", "answer": { "id": "Terima kasih", "en": "Thank you" }, "options": [{ "id": "Terima kasih", "en": "Thank you" }, { "id": "Sama-sama", "en": "You're welcome" }, { "id": "Maaf", "en": "Sorry" }, { "id": "Selamat pagi", "en": "Good morning" }] },
+        { "kind": "meaning-pick", "audioId": "ph-duibuqi", "hanzi": "对不起", "pinyin": "duìbuqǐ", "answer": { "id": "Maaf", "en": "Sorry" }, "options": [{ "id": "Maaf", "en": "Sorry" }, { "id": "Sampai jumpa", "en": "Goodbye" }, { "id": "Terima kasih", "en": "Thank you" }, { "id": "Halo", "en": "Hello" }] },
+        { "kind": "meaning-pick", "audioId": "ph-zaijian", "hanzi": "再见", "pinyin": "zàijiàn", "answer": { "id": "Sampai jumpa", "en": "Goodbye" }, "options": [{ "id": "Sampai jumpa", "en": "Goodbye" }, { "id": "Selamat pagi", "en": "Good morning" }, { "id": "Sama-sama", "en": "You're welcome" }, { "id": "Maaf", "en": "Sorry" }] }
+      ],
+      "tip": {
+        "who": "gege",
+        "title": { "id": "Kenapa angka 8 (bā) & 6 (liù) hoki?", "en": "Why are 8 (bā) and 6 (liù) lucky?" },
+        "body": { "id": "Bunyi 八 (bā) mirip 发 (fā, makmur/kaya), dan 六 (liù) mirip 流 (liú, lancar)! Sebaliknya 四 (sì) mirip 死 (sǐ, mati), jadi beberapa gedung bahkan melewatkan lantai 4!", "en": "八 (bā) sounds close to 发 (fā, prosper), and 六 (liù) to 流 (liú, smooth)! Meanwhile 四 (sì) sounds like 死 (sǐ, death), so some buildings even skip the 4th floor!" }
+      }
+    }
+  ]
+}

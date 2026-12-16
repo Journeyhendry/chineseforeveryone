@@ -1850,7 +1850,297 @@
 
 @media (prefers-reduced-motion: reduce) {
   .syl-tile,
-  .pair-btn {
+  .pair-btn,
+  .mission-sound-btn,
+  .mission-word-btn,
+  .mission-single-btn,
+  .sound-split-btn {
     transition: none;
   }
+}
+
+/* ---------- 1 klik = 1 bunyi bersih (kartu awalan terpisah) ---------- */
+.sound-tile-split {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  cursor: default;
+}
+
+.sound-split-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--tone-surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+
+.sound-split-btn:hover {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.sound-split-btn .pinyin {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.sound-split-btn:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.sound-split-btn.is-playing,
+.mission-sound-btn.is-playing,
+.mission-word-btn.is-playing,
+.mission-single-btn.is-playing {
+  background: var(--yellow);
+  color: var(--ink);
+  transform: scale(0.98);
+}
+
+.sound-split-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+.sound-split-read .sound-big {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ---------- 8 Misi Mini Interaktif Tahap 0 & Lab Pinyin ---------- */
+.basics-ref-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.basics-ref-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  cursor: pointer;
+  list-style-position: inside;
+}
+
+.mission-screen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mission-learn-card,
+.mission-quiz-card,
+.mission-win-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.mission-card-heading {
+  margin: 0;
+  font-size: clamp(22px, 3vw, 28px);
+}
+
+.mission-card-body {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.mission-item-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.mission-item-tile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-md);
+}
+
+.mission-split-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mission-sound-btn,
+.mission-word-btn,
+.mission-single-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--touch);
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--tone-surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--ink);
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+
+.mission-word-btn .pinyin {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.mission-sound-btn {
+  flex: 1 1 88px;
+}
+
+.mission-word-btn {
+  flex: 1 1 108px;
+}
+
+.mission-single-btn {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.mission-single-top {
+  display: inline-flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mission-sound-main,
+.mission-sound-badge {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.mission-single-hz {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mission-single-py {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.mission-item-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tone-label);
+}
+
+.mission-nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.mission-quiz-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.mission-quiz-audio {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.mission-quiz-hz {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mission-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.mission-choices.is-duel {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mission-choice {
+  min-height: 58px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.mission-fb-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 2px dashed var(--line);
+}
+
+.mission-win-card {
+  align-items: center;
+  text-align: center;
+}
+
+.mission-win-title {
+  margin: 0;
+  font-size: clamp(24px, 4vw, 34px);
+}
+
+.mission-win-score {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.mission-win-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.mission-stroke-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lab-tabs {
+  margin-top: var(--space-2);
 }

@@ -37,7 +37,7 @@ export function SyllableTable({ finals }: { finals: string[] }) {
     }
   }, [])
 
-  // Sembunyikan 10 suku kata suspect (yang tidak ada di peta file playable saat manifest siap).
+  // Sembunyikan suku kata yang tidak ada di peta file playable saat manifest siap (semua 411/411 kini terverifikasi).
   const visible = useMemo(() => {
     if (!data) return [] as SyllableEntry[]
     if (!ready) return data.syllables
@@ -83,7 +83,7 @@ export function SyllableTable({ finals }: { finals: string[] }) {
   return (
     <section className="card" aria-labelledby="py-syllables">
       <h2 id="py-syllables" className="card-title">
-        {t('basics.pinyin.syllables.title', { n: visible.length || 401 })}
+        {t('basics.pinyin.syllables.title', { n: visible.length || 411 })}
       </h2>
       <p className="muted">{t('basics.pinyin.syllables.hint')}</p>
 

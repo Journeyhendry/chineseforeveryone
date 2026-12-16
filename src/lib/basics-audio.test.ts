@@ -67,21 +67,17 @@ describe('audioFileMap', () => {
     expect(m.has('py-r-z')).toBe(raw.files['py-r-z']?.ok === true)
   })
 
-  it('checkerWeakSet hanya memuat 5 suku kata checkerWeak tersisa dan bukan suspect/ok', () => {
+  it('checkerWeakSet kosong setelah semua 411 suku kata terverifikasi ok (Standar Audio v2)', () => {
     const raw = JSON.parse(readFileSync(new URL('../../public/audio/basics/manifest.json', import.meta.url), 'utf8')) as {
       files: Record<string, { ok: boolean; checkerWeak?: boolean; verdict?: string }>
     }
     const weak = checkerWeakSet(raw)
-    // py-s-en, py-s-o, py-s-rua, py-s-tei sudah diperbaiki & terverifikasi ok (Standar Audio v2)
-    expect([...weak].sort()).toEqual([
-      'py-s-ei',
-      'py-s-eng',
-      'py-s-miu',
-      'py-s-nou',
-      'py-s-seng',
-    ])
-    expect(weak.has('py-s-den')).toBe(false)
-    expect(weak.has('py-s-ba')).toBe(false)
+    expect([...weak]).toEqual([])
+    const m = audioFileMap(raw)
+    const syl = JSON.parse(readFileSync(new URL('../../data/basics/syllables.json', import.meta.url), 'utf8')) as {
+      syllables: { audioId: string }[]
+    }
+    expect(syl.syllables.filter((s) => m.has(s.audioId)).length).toBe(syl.syllables.length)
     const durs = audioDurationMap(raw)
     expect((durs.get('py-s-ba') ?? 0) > 0).toBe(true)
   })

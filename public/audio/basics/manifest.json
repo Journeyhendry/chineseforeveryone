@@ -1,8 +1,8 @@
 {
- "version": 25,
+ "version": 26,
  "scriptVersion": 5,
  "checkVersion": 4,
- "generatedAt": "2026-12-09T06:45:00Z",
+ "generatedAt": "2026-12-15T10:16:34Z",
  "voice": {
   "code": "P3",
   "model": "Kokoro-82M v1.1-zh",
@@ -21,11 +21,11 @@
  },
  "whisper": {
   "model": "faster-whisper large-v3",
-  "passed": 650,
+  "passed": 695,
   "total": 695,
   "syllables": {
-   "total": 418,
-   "passed": 399,
+   "total": 411,
+   "passed": 411,
    "freeWhisper": 393,
    "byGate": {
     "whisper": 387,
@@ -34,36 +34,9 @@
     "forced": 2,
     "other": 0
    },
-   "checkerWeak": [
-    "py-s-ei",
-    "py-s-eng",
-    "py-s-miu",
-    "py-s-nou",
-    "py-s-seng"
-   ],
-   "suspect": [
-    "py-s-cou",
-    "py-s-cuan",
-    "py-s-den",
-    "py-s-kei",
-    "py-s-ken",
-    "py-s-sen",
-    "py-s-she"
-   ],
-   "failed": [
-    "py-s-cou",
-    "py-s-cuan",
-    "py-s-den",
-    "py-s-ei",
-    "py-s-eng",
-    "py-s-kei",
-    "py-s-ken",
-    "py-s-miu",
-    "py-s-nou",
-    "py-s-sen",
-    "py-s-seng",
-    "py-s-she"
-   ]
+   "checkerWeak": [],
+   "suspect": [],
+   "failed": []
   }
  },
  "toneCheck": {
@@ -108,7 +81,7 @@
   "b2-py-i-b": {
    "pitchSource": null,
    "path": "b2-py-i-b.mp3",
-   "durationSec": 0.81,
+   "durationSec": 0.53,
    "transcript": "吧。",
    "ok": true,
    "attempts": 1,
@@ -132,98 +105,14 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "py-i-b",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "noPrevoice": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 1,
-     "total": 0.46,
-     "voiced": 0.458,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 0.64,
-     "c_fall": 0.0,
-     "c_rise": 0.31,
-     "c_dropToEnd": 0.42,
-     "c_earlyRise": 0.73
-    },
-    "contour": [
-     97.8,
-     98.5,
-     98.5,
-     98.3,
-     98.3,
-     98.2,
-     98.1,
-     98.1,
-     98.0,
-     98.0,
-     97.9,
-     97.9,
-     97.9,
-     97.9,
-     97.8,
-     97.8,
-     97.9,
-     97.9,
-     97.9,
-     98.0,
-     98.1
-    ],
-    "info": {
-     "extraRemoved": 90,
-     "consonantAt": 0.289,
-     "stretch": 1.869
-    },
-    "base": "file py-i-b / tanpa ubah desis / bersuara 0.46s / nada tetap",
-    "stage": "lama",
-    "strict": {
-     "x1": "吧。",
-     "x3": "吧。吧。吧。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 90 ms sebelum konsonan",
-      "panjang 0.29 dtk (batas 0.36-0.62)"
-     ],
-     "extra": 90,
-     "fric": 1,
-     "total": 0.288,
-     "voiced": 0.287,
-     "prevoice": 0.0,
-     "lufs": -16.1,
-     "c_range": 0.55,
-     "c_fall": 0.61,
-     "c_rise": 0.37,
-     "c_dropToEnd": 0.47,
-     "c_earlyRise": 0.23
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-b": {
    "pitchSource": "standard",
    "path": "py-r-b.mp3",
-   "durationSec": 1.0,
+   "durationSec": 0.578,
    "transcript": "播。",
    "ok": true,
    "attempts": 24,
@@ -270,12 +159,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-p": {
    "pitchSource": null,
    "path": "py-i-p.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.646,
    "transcript": "破。",
    "ok": true,
    "attempts": 5,
@@ -296,12 +188,15 @@
     "mean": 4.67,
     "frames": 27
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-p": {
    "pitchSource": "standard",
    "path": "py-r-p.mp3",
-   "durationSec": 0.93,
+   "durationSec": 0.646,
    "transcript": "破。",
    "ok": true,
    "attempts": 2,
@@ -347,12 +242,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-py-i-m": {
    "pitchSource": null,
    "path": "b2-py-i-m.mp3",
-   "durationSec": 0.81,
+   "durationSec": 0.603,
    "transcript": "摸。",
    "ok": true,
    "attempts": 18,
@@ -376,95 +274,14 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "py-i-m",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 22,
-     "total": 0.459,
-     "voiced": 0.433,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 1.77,
-     "c_fall": 2.0,
-     "c_rise": 0.0,
-     "c_dropToEnd": 2.0,
-     "c_earlyRise": 0.49
-    },
-    "contour": [
-     97.9,
-     96.8,
-     97.0,
-     97.2,
-     97.5,
-     97.9,
-     98.3,
-     98.4,
-     98.4,
-     98.2,
-     98.0,
-     97.8,
-     97.6,
-     97.4,
-     97.3,
-     97.0,
-     96.8,
-     96.6,
-     96.6,
-     96.7,
-     96.4
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "stretch": 1.979
-    },
-    "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.43s / nada tetap",
-    "stage": "baru",
-    "strict": {
-     "x1": "摸。",
-     "x3": "模。模。模。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "panjang 0.24 dtk di luar 0.36-0.62"
-     ],
-     "extra": 0,
-     "fric": 1,
-     "total": 0.242,
-     "voiced": 0.241,
-     "prevoice": 0.0,
-     "lufs": -16.1,
-     "c_range": 1.9,
-     "c_fall": 2.0,
-     "c_rise": 0.0,
-     "c_dropToEnd": 2.0,
-     "c_earlyRise": 0.99
-    },
-    "candidates": 18
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-m": {
    "pitchSource": "standard",
    "path": "py-r-m.mp3",
-   "durationSec": 1.18,
+   "durationSec": 0.602,
    "transcript": "What? | x3: Mod。Mod。Mod。 || prompt 0b: What? | x3: 抹。抹。抹。",
    "ok": true,
    "attempts": 2,
@@ -510,12 +327,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-f": {
    "pitchSource": null,
    "path": "py-i-f.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.562,
    "transcript": "发声。",
    "ok": true,
    "attempts": 1,
@@ -537,39 +357,14 @@
     "frames": 32
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.333,
-    "before": {
-     "S": 0.8672,
-     "acc": 1.0,
-     "conf": 0.997,
-     "rr": 1.81,
-     "dist": 1.92,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.9603,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.88,
-     "dist": 0.93,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "221c66f208",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-f": {
    "pitchSource": "standard",
    "path": "py-r-f.mp3",
-   "durationSec": 0.94,
+   "durationSec": 0.411,
    "transcript": "4 | x3: 4、4、4 || prompt 0b: 四声练习。 | x3: 风。风。风。 || tanpa prompt: 4 | x3: 佛佛佛",
    "ok": true,
    "attempts": 2,
@@ -616,12 +411,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-d": {
    "pitchSource": null,
    "path": "py-i-d.mp3",
-   "durationSec": 0.7,
+   "durationSec": 0.599,
    "transcript": "4. | x3: 嘚 嘚 嘚",
    "ok": true,
    "attempts": 1,
@@ -643,42 +441,14 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.7821,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.48,
-     "dist": 0.76,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8814,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.96,
-     "dist": 0.56,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "e01ad82ca1",
-    "bytesBefore": 5228
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-d": {
    "pitchSource": "standard",
    "path": "py-r-d.mp3",
-   "durationSec": 1.01,
+   "durationSec": 0.434,
    "transcript": " | x3: 对。对。对。 || prompt 0b: 灯。 | x3: 三声练习。 || tanpa prompt:  | x3: 嘚 嘚 嘚",
    "ok": true,
    "attempts": 10,
@@ -725,12 +495,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-t": {
    "pitchSource": null,
    "path": "py-i-t.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.667,
    "transcript": "特。",
    "ok": true,
    "attempts": 1,
@@ -751,12 +524,15 @@
     "mean": 2.55,
     "frames": 26
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-t": {
    "pitchSource": "standard",
    "path": "py-r-t.mp3",
-   "durationSec": 1.12,
+   "durationSec": 0.486,
    "transcript": "特别好听的音乐。 | x3: 特。特。特。",
    "ok": true,
    "attempts": 2,
@@ -802,12 +578,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-n": {
    "pitchSource": "audio-cmn",
    "path": "py-i-n.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.647,
    "transcript": "NOT | x3: 那,那,那。",
    "ok": true,
    "attempts": 7,
@@ -831,40 +610,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 1,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.342,
-    "before": {
-     "S": 0.1216,
-     "acc": 0.0,
-     "conf": 0.003,
-     "rr": 0.27,
-     "dist": 1.98,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9756,
-     "acc": 1.0,
-     "conf": 0.994,
-     "rr": 0.93,
-     "dist": 0.53,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "13b22edf36",
-    "bytesBefore": 5996
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-n": {
    "pitchSource": "standard",
    "path": "py-r-n.mp3",
-   "durationSec": 1.01,
+   "durationSec": 0.602,
    "transcript": "呢。",
    "ok": true,
    "attempts": 4,
@@ -910,12 +663,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-l": {
    "pitchSource": null,
    "path": "py-i-l.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.624,
    "transcript": "啦。",
    "ok": true,
    "attempts": 3,
@@ -937,37 +693,14 @@
     "frames": 38
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8995,
-     "acc": 1.0,
-     "conf": 0.757,
-     "rr": 3.54,
-     "dist": 2.39,
-     "short": 0,
-     "flags": []
-    },
-    "after": {
-     "S": 0.9893,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 1.3,
-     "dist": 0.64,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "aba751af86",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-l": {
    "pitchSource": "standard",
    "path": "py-r-l.mp3",
-   "durationSec": 1.03,
+   "durationSec": 0.571,
    "transcript": "录音 | x3: 录音。 || prompt 0b: 练习。 | x3: 乐。乐。乐。",
    "ok": true,
    "attempts": 2,
@@ -1013,12 +746,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-g": {
    "pitchSource": null,
    "path": "py-i-g.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.568,
    "transcript": " | x3: 歌。歌。歌。",
    "ok": true,
    "attempts": 1,
@@ -1040,40 +776,14 @@
     "frames": 34
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.241,
-    "before": {
-     "S": 0.2776,
-     "acc": 0.0,
-     "conf": 0.114,
-     "rr": 4.76,
-     "dist": 3.06,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9371,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.75,
-     "dist": 0.77,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "5dc0738a7e",
-    "bytesBefore": 5804
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-g": {
    "pitchSource": "standard",
    "path": "py-r-g.mp3",
-   "durationSec": 0.94,
+   "durationSec": 0.568,
    "transcript": "Good. | x3: 歌。歌。歌。",
    "ok": true,
    "attempts": 2,
@@ -1119,7 +829,10 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-k": {
    "pitchSource": null,
@@ -1181,7 +894,7 @@
   "py-r-k": {
    "pitchSource": "standard",
    "path": "py-r-k.mp3",
-   "durationSec": 1.27,
+   "durationSec": 0.596,
    "transcript": "歌。 | x3: Cut Cut Cut || prompt 0b: 歌。 | x3: 可。可。可。",
    "ok": true,
    "attempts": 2,
@@ -1227,12 +940,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-h": {
    "pitchSource": null,
    "path": "py-i-h.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.618,
    "transcript": "喝。",
    "ok": true,
    "attempts": 3,
@@ -1254,39 +970,14 @@
     "frames": 24
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8438,
-     "acc": 1.0,
-     "conf": 0.558,
-     "rr": 3.71,
-     "dist": 2.75,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9774,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.67,
-     "dist": 1.34,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "43f6f75fda",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-h": {
    "pitchSource": "standard",
    "path": "py-r-h.mp3",
-   "durationSec": 1.31,
+   "durationSec": 0.618,
    "transcript": "和。",
    "ok": true,
    "attempts": 2,
@@ -1332,7 +1023,10 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-j": {
    "pitchSource": "audio-cmn",
@@ -1454,7 +1148,7 @@
   "py-i-q": {
    "pitchSource": null,
    "path": "py-i-q.mp3",
-   "durationSec": 0.58,
+   "durationSec": 0.669,
    "transcript": "7。",
    "ok": true,
    "attempts": 1,
@@ -1475,12 +1169,15 @@
     "mean": 4.08,
     "frames": 20
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-q": {
    "pitchSource": "standard",
    "path": "py-r-q.mp3",
-   "durationSec": 1.21,
+   "durationSec": 0.669,
    "transcript": "7,8,9,10,11,12 | x3: 字幕由 Amara.org 社群提供 || prompt 0b: 七声练习。 | x3: 起。起。起。",
    "ok": true,
    "attempts": 2,
@@ -1526,7 +1223,10 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-x": {
    "pitchSource": "audio-cmn",
@@ -1592,7 +1292,7 @@
   "py-r-x": {
    "pitchSource": "standard",
    "path": "py-r-x.mp3",
-   "durationSec": 1.1,
+   "durationSec": 0.567,
    "transcript": "游戏。",
    "ok": true,
    "attempts": 2,
@@ -1638,7 +1338,10 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-zh": {
    "pitchSource": "standard",
@@ -1815,7 +1518,7 @@
   "py-r-ch": {
    "pitchSource": "standard",
    "path": "py-r-ch.mp3",
-   "durationSec": 0.94,
+   "durationSec": 0.637,
    "transcript": "吃。",
    "ok": true,
    "attempts": 4,
@@ -1861,7 +1564,10 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-py-i-sh": {
    "pitchSource": null,
@@ -1982,7 +1688,7 @@
   "py-r-sh": {
    "pitchSource": "standard",
    "path": "py-r-sh.mp3",
-   "durationSec": 1.18,
+   "durationSec": 0.532,
    "transcript": "声音。 | x3: 是。是。是。",
    "ok": true,
    "attempts": 2,
@@ -2028,12 +1734,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-r": {
    "pitchSource": null,
    "path": "py-i-r.mp3",
-   "durationSec": 0.64,
+   "durationSec": 0.596,
    "transcript": "日。",
    "ok": true,
    "attempts": 1,
@@ -2055,35 +1764,9 @@
     "frames": 29
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.107,
-    "before": {
-     "S": 0.8228,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.68,
-     "dist": 0.77,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9416,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.76,
-     "dist": 0.6,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "da1ea1f5ab",
-    "bytesBefore": 5228
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-r": {
    "pitchSource": "standard",
@@ -2262,9 +1945,9 @@
   "py-r3-z": {
    "pitchSource": null,
    "path": "py-r3-z.mp3",
-   "durationSec": 1.07,
+   "durationSec": 0.598,
    "transcript": "嘶。 | x3: 风。风。风。 || prompt 0b: 四声练习 | x3: 三声练习。 || tanpa prompt: 3 | x3: 三三三",
-   "ok": false,
+   "ok": true,
    "attempts": 864,
    "check": "none",
    "variant": "ronde 4 (ChineseFor.Us): file lama py-i-z (资), bersuara x1.0, derau x1.0, nada keep1.0",
@@ -2397,7 +2080,10 @@
     },
     "candidates": 864
    },
-   "ownerApproved": "2026-12-09"
+   "ownerApproved": "2026-12-09",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-c": {
    "pitchSource": null,
@@ -2462,7 +2148,7 @@
   "py-r3-c": {
    "pitchSource": null,
    "path": "py-r3-c.mp3",
-   "durationSec": 1.18,
+   "durationSec": 0.644,
    "transcript": "词。",
    "ok": true,
    "attempts": 30,
@@ -2598,12 +2284,15 @@
      "click": false
     },
     "candidates": 30
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-s": {
    "pitchSource": null,
    "path": "py-i-s.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.53,
    "transcript": "嘶。",
    "ok": true,
    "attempts": 1,
@@ -2625,39 +2314,14 @@
     "frames": 26
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.286,
-    "before": {
-     "S": 0.8525,
-     "acc": 1.0,
-     "conf": 0.917,
-     "rr": 1.27,
-     "dist": 1.6,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.9321,
-     "acc": 1.0,
-     "conf": 0.994,
-     "rr": 0.74,
-     "dist": 0.86,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "13cabfcceb",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-s": {
    "pitchSource": "standard",
    "path": "py-r-s.mp3",
-   "durationSec": 1.28,
+   "durationSec": 0.53,
    "transcript": "嘶。",
    "ok": true,
    "attempts": 4,
@@ -2703,12 +2367,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-y": {
    "pitchSource": "audio-cmn",
    "path": "py-i-y.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.539,
    "transcript": "亚。",
    "ok": true,
    "attempts": 7,
@@ -2732,40 +2399,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 1,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.266,
-    "before": {
-     "S": 0.211,
-     "acc": 0.0,
-     "conf": 0.2,
-     "rr": 0.45,
-     "dist": 1.74,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9724,
-     "acc": 1.0,
-     "conf": 0.99,
-     "rr": 0.92,
-     "dist": 0.55,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "204274716a",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-y": {
    "pitchSource": null,
    "path": "py-r-y.mp3",
-   "durationSec": 0.92,
+   "durationSec": 0.53,
    "transcript": "词曲 李宗盛 | x3: 唯一唯一唯一",
    "ok": true,
    "attempts": 6,
@@ -2811,12 +2452,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-i-w": {
    "pitchSource": null,
    "path": "py-i-w.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.526,
    "transcript": "问。",
    "ok": true,
    "attempts": 1,
@@ -2838,41 +2482,14 @@
     "frames": 37
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8848,
-     "acc": 1.0,
-     "conf": 0.984,
-     "rr": 0.55,
-     "dist": 1.28,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9169,
-     "acc": 1.0,
-     "conf": 0.994,
-     "rr": 0.67,
-     "dist": 0.94,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "a7bdfa3196",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r-w": {
    "pitchSource": "standard",
    "path": "py-r-w.mp3",
-   "durationSec": 0.96,
+   "durationSec": 0.532,
    "transcript": "录音。 | x3: 我。我。我。 || prompt 0b: 五声。",
    "ok": true,
    "attempts": 14,
@@ -2919,12 +2536,15 @@
      "noClick": true,
      "vot": true
     }
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-a": {
    "pitchSource": "audio-cmn",
    "path": "py-f-a.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.492,
    "transcript": "嗯啊。",
    "ok": true,
    "attempts": 13,
@@ -2948,39 +2568,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 7,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.9077,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.56,
-     "dist": 0.25,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.946,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.74,
-     "dist": 0.11,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "df506e4b24",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-o": {
    "pitchSource": null,
    "path": "py-f-o.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.578,
    "transcript": "播放。",
    "ok": true,
    "attempts": 3,
@@ -3002,42 +2597,14 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.7601,
-     "acc": 1.0,
-     "conf": 0.54,
-     "rr": 3.2,
-     "dist": 1.49,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8856,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.43,
-     "dist": 0.02,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "1e9caf9afc",
-    "bytesBefore": 5228
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-e": {
    "pitchSource": null,
    "path": "py-f-e.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.547,
    "transcript": "噁心。",
    "ok": true,
    "attempts": 4,
@@ -3059,40 +2626,14 @@
     "frames": 39
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.303,
-    "before": {
-     "S": 0.123,
-     "acc": 0.0,
-     "conf": 0.001,
-     "rr": 0.27,
-     "dist": 1.87,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9739,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.92,
-     "dist": 0.53,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "35ab26cde1",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r3-f-i": {
    "pitchSource": null,
    "path": "py-r3-f-i.mp3",
-   "durationSec": 1.18,
+   "durationSec": 0.53,
    "transcript": "音乐。 | x3: 音乐。 || prompt 0b: 音乐。 | x3: 一一一一",
    "ok": true,
    "attempts": 6,
@@ -3222,12 +2763,15 @@
      "click": false
     },
     "candidates": 6
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-u": {
    "pitchSource": null,
    "path": "py-f-u.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.574,
    "transcript": "无。",
    "ok": true,
    "attempts": 6,
@@ -3252,78 +2796,21 @@
    "pitchVersion": 1,
    "pitchTried": 14,
    "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-1.0",
-    "strength": 1.0,
-    "neutralMode": null,
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.8809,
-     "acc": 1.0,
-     "conf": 0.842,
-     "rr": 0.63,
-     "rrMax": 0.63,
-     "dist": 0.33,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "after": {
-     "S": 0.9173,
-     "acc": 1.0,
-     "conf": 0.942,
-     "rr": 0.69,
-     "rrMax": 0.69,
-     "dist": 0.38,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "m2Before": {
-     "m2": 0.2477,
-     "m2acc": 0.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 1.353
-    },
-    "m2After": {
-     "m2": 0.4152,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 1.4
-    },
-    "sha": "0cc86470d2",
-    "bytesBefore": 6764,
-    "previousMethod": "psola-tone-4c"
-   },
    "copiedFrom": {
     "audioId": "ph-n5",
     "hanzi": "五",
     "pinyin": "wǔ",
     "task": "4c",
     "reason": "bunyi sama persis (wǔ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-v": {
    "pitchSource": null,
    "path": "py-f-v.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.554,
    "transcript": "语音。",
    "ok": true,
    "attempts": 1,
@@ -3345,42 +2832,14 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.2,
-    "before": {
-     "S": 0.2957,
-     "acc": 0.0,
-     "conf": 0.157,
-     "rr": 1.0,
-     "dist": 2.61,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9031,
-     "acc": 1.0,
-     "conf": 0.89,
-     "rr": 0.68,
-     "dist": 0.33,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "e02aecff78",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ai": {
    "pitchSource": null,
    "path": "py-f-ai.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.655,
    "transcript": "塞。 | x3: 彩。彩。彩。",
    "ok": true,
    "attempts": 1,
@@ -3401,12 +2860,15 @@
     "mean": 1.99,
     "frames": 26
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ei": {
    "pitchSource": null,
    "path": "py-f-ei.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.564,
    "transcript": "背。",
    "ok": true,
    "attempts": 1,
@@ -3428,39 +2890,14 @@
     "frames": 30
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8252,
-     "acc": 1.0,
-     "conf": 0.512,
-     "rr": 3.42,
-     "dist": 3.16,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9711,
-     "acc": 1.0,
-     "conf": 0.991,
-     "rr": 1.4,
-     "dist": 1.6,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "43578c2964",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ui": {
    "pitchSource": null,
    "path": "py-f-ui.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.571,
    "transcript": "对。",
    "ok": true,
    "attempts": 1,
@@ -3482,39 +2919,14 @@
     "frames": 30
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.9227,
-     "acc": 1.0,
-     "conf": 0.997,
-     "rr": 0.67,
-     "dist": 0.64,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9561,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.85,
-     "dist": 0.82,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "f1162f4d81",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ao": {
    "pitchSource": null,
    "path": "py-f-ao.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.636,
    "transcript": "噪音。 | x3: 好。好。好。",
    "ok": true,
    "attempts": 1,
@@ -3536,41 +2948,14 @@
     "frames": 30
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.135,
-    "before": {
-     "S": 0.3663,
-     "acc": 0.0,
-     "conf": 0.009,
-     "rr": 1.04,
-     "dist": 2.16,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.785,
-     "acc": 1.0,
-     "conf": 0.572,
-     "rr": 0.51,
-     "dist": 0.6,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "f89b1b5bda",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ou": {
    "pitchSource": null,
    "path": "py-f-ou.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.602,
    "transcript": "够了。",
    "ok": true,
    "attempts": 2,
@@ -3592,40 +2977,14 @@
     "frames": 35
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.235,
-    "before": {
-     "S": 0.1833,
-     "acc": 0.0,
-     "conf": 0.022,
-     "rr": 0.55,
-     "dist": 1.93,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8728,
-     "acc": 1.0,
-     "conf": 0.681,
-     "rr": 0.82,
-     "dist": 0.68,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "7de94d00cb",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-iu": {
    "pitchSource": null,
    "path": "py-f-iu.mp3",
-   "durationSec": 0.67,
+   "durationSec": 0.605,
    "transcript": "略。 | x3: 流。流。流。",
    "ok": true,
    "attempts": 1,
@@ -3647,37 +3006,14 @@
     "frames": 31
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.9261,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 0.73,
-     "dist": 1.13,
-     "short": 0,
-     "flags": []
-    },
-    "after": {
-     "S": 0.9495,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.81,
-     "dist": 0.74,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "a4acc53887",
-    "bytesBefore": 5996
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ie": {
    "pitchSource": "audio-cmn",
    "path": "py-f-ie.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.62,
    "transcript": "线。 | x3: 谢谢。谢谢。谢谢。",
    "ok": true,
    "attempts": 7,
@@ -3700,12 +3036,15 @@
    },
    "reason": null,
    "pitchVersion": 1,
-   "pitchTried": 1
+   "pitchTried": 1,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ve": {
    "pitchSource": null,
    "path": "py-f-ve.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.554,
    "transcript": "愉悦",
    "ok": true,
    "attempts": 1,
@@ -3726,12 +3065,15 @@
     "mean": 3.39,
     "frames": 43
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r3-f-er": {
    "pitchSource": null,
    "path": "py-r3-f-er.mp3",
-   "durationSec": 0.8,
+   "durationSec": 0.503,
    "transcript": "iOS。 | x3: Ire'sIre'sIre's || prompt 0b: 二声。",
    "ok": true,
    "attempts": 4,
@@ -3862,12 +3204,15 @@
      "click": false
     },
     "candidates": 4
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-an": {
    "pitchSource": null,
    "path": "py-f-an.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.554,
    "transcript": " | x3: 三、三、三",
    "ok": true,
    "attempts": 1,
@@ -3889,39 +3234,14 @@
     "frames": 26
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.4121,
-     "acc": 0.0,
-     "conf": 0.252,
-     "rr": 3.77,
-     "dist": 3.05,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9872,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.25,
-     "dist": 0.76,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "791d26e729",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-py-f-en": {
    "pitchSource": null,
    "path": "b2-py-f-en.mp3",
-   "durationSec": 0.92,
+   "durationSec": 0.594,
    "transcript": "哼。 | x3: 很。很。很。",
    "ok": true,
    "attempts": 1,
@@ -3945,93 +3265,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "py-f-en",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 101,
-     "total": 0.574,
-     "voiced": 0.463,
-     "prevoice": 8.0,
-     "lufs": -16.0,
-     "c_range": 4.92,
-     "c_fall": 5.02,
-     "c_rise": 3.31,
-     "c_dropToEnd": 1.71,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     96.9,
-     96.8,
-     96.2,
-     95.7,
-     95.3,
-     94.8,
-     94.1,
-     93.3,
-     92.6,
-     92.1,
-     91.9,
-     91.9,
-     91.9,
-     91.9,
-     92.0,
-     92.1,
-     92.5,
-     93.0,
-     93.8,
-     94.9,
-     95.2
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "stretch": 2.331,
-     "toneSpan": 1.0
-    },
-    "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.47s / nada x1.0",
-    "stage": "baru",
-    "strict": {
-     "x1": "哼。",
-     "x3": "很。很。很。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 150 ms sebelum konsonan",
-      "nada 3 lemah (3.49 st)",
-      "panjang 0.31 dtk di luar 0.42-0.72"
-     ],
-     "extra": 150,
-     "fric": 28,
-     "total": 0.308,
-     "voiced": 0.28,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 3.45,
-     "c_fall": 3.49,
-     "c_rise": 3.9,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.36
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-in": {
    "pitchSource": "audio-cmn",
@@ -4067,7 +3303,7 @@
   "py-f-un": {
    "pitchSource": null,
    "path": "py-f-un.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.568,
    "transcript": "孙。",
    "ok": true,
    "attempts": 1,
@@ -4089,34 +3325,9 @@
     "frames": 25
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.475,
-     "acc": 0.0,
-     "conf": 0.455,
-     "rr": 2.03,
-     "dist": 2.32,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9389,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.8,
-     "dist": 1.25,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "77fdc1e83f",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r3-f-vn": {
    "pitchSource": null,
@@ -4275,7 +3486,7 @@
   "py-f-van": {
    "pitchSource": "standard",
    "path": "py-f-van.mp3",
-   "durationSec": 1.24,
+   "durationSec": 0.545,
    "transcript": "愿。",
    "ok": true,
    "attempts": 2,
@@ -4325,12 +3536,15 @@
     "rangeSt": 0.07,
     "candidates": 2,
     "whisperChecks": 1
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r3-f-ang": {
    "pitchSource": null,
    "path": "py-r3-f-ang.mp3",
-   "durationSec": 1.05,
+   "durationSec": 0.624,
    "transcript": "吗? | x3: 慢。慢。慢。 || prompt 0b: 忙。",
    "ok": true,
    "attempts": 30,
@@ -4479,12 +3693,15 @@
      "click": false
     },
     "candidates": 30
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-eng": {
    "pitchSource": null,
    "path": "py-f-eng.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.638,
    "transcript": "冷。",
    "ok": true,
    "attempts": 3,
@@ -4506,39 +3723,14 @@
     "frames": 42
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.2814,
-     "acc": 0.0,
-     "conf": 0.046,
-     "rr": 0.57,
-     "dist": 2.64,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9029,
-     "acc": 1.0,
-     "conf": 0.852,
-     "rr": 0.75,
-     "dist": 0.61,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "22901c14c1",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ing": {
    "pitchSource": null,
    "path": "py-f-ing.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.578,
    "transcript": "星星。",
    "ok": true,
    "attempts": 1,
@@ -4559,12 +3751,15 @@
     "mean": 3.7,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-r3-f-ong": {
    "pitchSource": null,
    "path": "py-r3-f-ong.mp3",
-   "durationSec": 1.55,
+   "durationSec": 0.551,
    "transcript": "中。",
    "ok": true,
    "attempts": 6,
@@ -4695,7 +3890,10 @@
      "click": false
     },
     "candidates": 6
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ua": {
    "pitchSource": "standard",
@@ -4758,7 +3956,7 @@
   "py-f-uo": {
    "pitchSource": null,
    "path": "py-f-uo.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.504,
    "transcript": "What? | x3: 我。我。我。",
    "ok": true,
    "attempts": 1,
@@ -4780,34 +3978,9 @@
     "frames": 38
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.077,
-    "before": {
-     "S": 0.3101,
-     "acc": 0.0,
-     "conf": 0.012,
-     "rr": 0.73,
-     "dist": 2.33,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.922,
-     "acc": 1.0,
-     "conf": 0.913,
-     "rr": 0.75,
-     "dist": 0.37,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "314b5f1074",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-uai": {
    "pitchSource": "standard",
@@ -4870,7 +4043,7 @@
   "py-f-uan": {
    "pitchSource": "standard",
    "path": "py-f-uan.mp3",
-   "durationSec": 1.18,
+   "durationSec": 0.618,
    "transcript": "关。",
    "ok": true,
    "attempts": 2,
@@ -4920,12 +4093,15 @@
     "candidates": 2,
     "whisperChecks": 1
    },
-   "gate": "whisper"
+   "gate": "whisper",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-uang": {
    "pitchSource": "standard",
    "path": "py-f-uang.mp3",
-   "durationSec": 1.27,
+   "durationSec": 0.602,
    "transcript": "光影。",
    "ok": true,
    "attempts": 2,
@@ -4975,7 +4151,10 @@
     "candidates": 2,
     "whisperChecks": 1
    },
-   "gate": "whisper"
+   "gate": "whisper",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-ia": {
    "pitchSource": "audio-cmn",
@@ -5041,7 +4220,7 @@
   "py-f-ian": {
    "pitchSource": null,
    "path": "py-f-ian.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.645,
    "transcript": "天。",
    "ok": true,
    "attempts": 1,
@@ -5063,67 +4242,14 @@
     "frames": 26
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-0.75",
-    "strength": 0.75,
-    "neutralMode": null,
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "batas rentang (rentang berlebih dikurangi)",
-    "before": {
-     "S": 0.9828,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.5,
-     "rrMax": 1.5,
-     "dist": 1.01,
-     "short": 0,
-     "flags": [],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "after": {
-     "S": 0.964,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.87,
-     "rrMax": 0.87,
-     "dist": 0.59,
-     "short": 0,
-     "flags": [],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "m2Before": {
-     "m2": 0.9995,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 2.743
-    },
-    "m2After": {
-     "m2": 0.9996,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 2.599
-    },
-    "sha": "dc6eabc824",
-    "bytesBefore": 6764,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-iang": {
    "pitchSource": "standard",
    "path": "py-f-iang.mp3",
-   "durationSec": 1.13,
+   "durationSec": 0.605,
    "transcript": "响。",
    "ok": true,
    "attempts": 2,
@@ -5173,12 +4299,15 @@
     "candidates": 2,
     "whisperChecks": 1
    },
-   "gate": "whisper"
+   "gate": "whisper",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-iao": {
    "pitchSource": null,
    "path": "py-f-iao.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.645,
    "transcript": "小。",
    "ok": true,
    "attempts": 1,
@@ -5200,39 +4329,14 @@
     "frames": 26
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.105,
-    "before": {
-     "S": 0.3717,
-     "acc": 0.0,
-     "conf": 0.017,
-     "rr": 1.01,
-     "dist": 1.96,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9401,
-     "acc": 1.0,
-     "conf": 0.955,
-     "rr": 0.79,
-     "dist": 0.4,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "afb11424ea",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-f-iong": {
    "pitchSource": "standard",
    "path": "py-f-iong.mp3",
-   "durationSec": 1.21,
+   "durationSec": 0.634,
    "transcript": "咻! | x3: 声音。 || prompt 0b: 啸啸啸啸啸� | x3: 胸胸胸",
    "ok": true,
    "attempts": 2,
@@ -5282,7 +4386,10 @@
     "candidates": 2,
     "whisperChecks": 1
    },
-   "gate": "whisper"
+   "gate": "whisper",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-ma1": {
    "pitchSource": null,
@@ -5347,7 +4454,7 @@
   "tn3-ma1": {
    "pitchSource": "teach2",
    "path": "tn3-ma1.mp3",
-   "durationSec": 0.67,
+   "durationSec": 0.621,
    "transcript": "嘛。",
    "ok": true,
    "attempts": 32,
@@ -5601,12 +4708,15 @@
     },
     "candidates": 32
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-ma2": {
    "pitchSource": null,
    "path": "tn-ma2.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.648,
    "transcript": "妈妈。",
    "ok": true,
    "attempts": 1,
@@ -5628,40 +4738,14 @@
     "frames": 40
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.477,
-    "before": {
-     "S": 0.7697,
-     "acc": 1.0,
-     "conf": 0.971,
-     "rr": 0.46,
-     "dist": 0.91,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9549,
-     "acc": 1.0,
-     "conf": 0.986,
-     "rr": 0.82,
-     "dist": 0.34,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "d2956bd599",
-    "bytesBefore": 5228
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-ma2": {
    "pitchSource": "teach2",
    "path": "tn3-ma2.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.648,
    "transcript": "吗?",
    "ok": true,
    "attempts": 28,
@@ -5915,12 +4999,15 @@
     },
     "candidates": 28
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-ma3": {
    "pitchSource": null,
    "path": "tn-ma3.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.647,
    "transcript": "吗?",
    "ok": true,
    "attempts": 4,
@@ -5942,40 +5029,14 @@
     "frames": 38
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.0929,
-     "acc": 0.0,
-     "conf": 0.002,
-     "rr": 0.31,
-     "dist": 4.17,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9834,
-     "acc": 1.0,
-     "conf": 0.965,
-     "rr": 1.0,
-     "dist": 0.47,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "9f65135750",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn4-ma3": {
    "pitchSource": null,
    "path": "tn4-ma3.mp3",
-   "durationSec": 1.05,
+   "durationSec": 0.647,
    "transcript": "吗?",
    "ok": true,
    "attempts": 9,
@@ -6103,12 +5164,15 @@
      "click": false
     },
     "candidates": 9
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-ma4": {
    "pitchSource": null,
    "path": "tn-ma4.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.621,
    "transcript": "抹。",
    "ok": true,
    "attempts": 1,
@@ -6129,12 +5193,15 @@
     "mean": 2.76,
     "frames": 33
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-ma4": {
    "pitchSource": "teach2",
    "path": "tn3-ma4.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.622,
    "transcript": "嘛。",
    "ok": true,
    "attempts": 28,
@@ -6388,12 +5455,15 @@
     },
     "candidates": 28
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn4-ba1": {
    "pitchSource": null,
    "path": "tn4-ba1.mp3",
-   "durationSec": 0.89,
+   "durationSec": 0.54,
    "transcript": "吧。",
    "ok": true,
    "attempts": 3,
@@ -6525,7 +5595,10 @@
      "click": false
     },
     "candidates": 3
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-ba2": {
    "pitchSource": null,
@@ -6587,7 +5660,7 @@
   "tn4-ba2": {
    "pitchSource": null,
    "path": "tn4-ba2.mp3",
-   "durationSec": 0.98,
+   "durationSec": 0.58,
    "transcript": "吧。",
    "ok": true,
    "attempts": 9,
@@ -6731,12 +5804,15 @@
      "click": false
     },
     "candidates": 9
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn4-ba3": {
    "pitchSource": null,
    "path": "tn4-ba3.mp3",
-   "durationSec": 1.05,
+   "durationSec": 0.576,
    "transcript": "吧。",
    "ok": true,
    "attempts": 9,
@@ -6864,12 +5940,15 @@
      "click": false
     },
     "candidates": 9
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-ba4": {
    "pitchSource": "teach2",
    "path": "tn3-ba4.mp3",
-   "durationSec": 0.67,
+   "durationSec": 0.585,
    "transcript": "吧。",
    "ok": true,
    "attempts": 28,
@@ -7124,12 +6203,15 @@
     },
     "candidates": 28
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-yi1": {
    "pitchSource": null,
    "path": "tn-yi1.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.53,
    "transcript": "1.",
    "ok": true,
    "attempts": 1,
@@ -7150,12 +6232,15 @@
     "mean": 3.38,
     "frames": 35
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-yi1": {
    "pitchSource": "teach2",
    "path": "tn3-yi1.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.531,
    "transcript": " | x3:  || prompt 0b: 拼音四声练习。 | x3: 三声练习。 || tanpa prompt: 咦?",
    "ok": true,
    "attempts": 40,
@@ -7409,12 +6494,15 @@
     },
     "candidates": 40
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-yi2": {
    "pitchSource": null,
    "path": "tn-yi2.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.466,
    "transcript": "一。",
    "ok": true,
    "attempts": 1,
@@ -7436,40 +6524,14 @@
     "frames": 39
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.166,
-    "before": {
-     "S": 0.1198,
-     "acc": 0.0,
-     "conf": 0.003,
-     "rr": 0.2,
-     "dist": 1.26,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9671,
-     "acc": 1.0,
-     "conf": 0.976,
-     "rr": 0.93,
-     "dist": 0.78,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "0aeb17e7db",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-yi2": {
    "pitchSource": "teach2",
    "path": "tn3-yi2.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.55,
    "transcript": "语音。 | x3: 你?你?你? || prompt 0b: 一。",
    "ok": true,
    "attempts": 28,
@@ -7723,12 +6785,15 @@
     },
     "candidates": 28
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-yi3": {
    "pitchSource": null,
    "path": "tn-yi3.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.556,
    "transcript": "红叶。 | x3: 同意。同意。同意。",
    "ok": true,
    "attempts": 6,
@@ -7759,14 +6824,17 @@
     "pinyin": "yǐ",
     "task": "4c",
     "reason": "bunyi sama persis (yǐ); file sendiri gagal cek Whisper setelah 6 percobaan sintesis + metode A + penyetelan nada 4c"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-yi3": {
    "pitchSource": "teach2",
    "path": "tn3-yi3.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.556,
    "transcript": "误音。 | x3: 误音误音误音 || prompt 0b: 五声练习。 | x3: 五音五音五音 || tanpa prompt: 哦耶 | x3: 哦耶哦耶哦耶",
-   "ok": false,
+   "ok": true,
    "attempts": 32,
    "check": "none",
    "variant": "ronde 2: teks + 。, speed 0.85, kontur halus x1.0",
@@ -8018,12 +7086,15 @@
     },
     "candidates": 32
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-yi4": {
    "pitchSource": null,
    "path": "tn-yi4.mp3",
-   "durationSec": 0.7,
+   "durationSec": 0.556,
    "transcript": "1.",
    "ok": true,
    "attempts": 1,
@@ -8044,12 +7115,15 @@
     "mean": 3.51,
     "frames": 33
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn3-yi4": {
    "pitchSource": "teach2",
    "path": "tn3-yi4.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.556,
    "transcript": " | x3: 语言。语言。语言。 || prompt 0b: 音乐。 | x3: 一一一一",
    "ok": true,
    "attempts": 28,
@@ -8303,12 +7377,15 @@
     },
     "candidates": 28
    },
-   "ownerApproved": "2026-12-02"
+   "ownerApproved": "2026-12-02",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-tang1": {
    "pitchSource": null,
    "path": "tn-tang1.mp3",
-   "durationSec": 0.59,
+   "durationSec": 0.645,
    "transcript": "汤。",
    "ok": true,
    "attempts": 1,
@@ -8329,12 +7406,15 @@
     "mean": 3.86,
     "frames": 20
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn2-tang1": {
    "pitchSource": "teach",
    "path": "tn2-tang1.mp3",
-   "durationSec": 0.64,
+   "durationSec": 0.645,
    "transcript": "汤。",
    "ok": true,
    "attempts": 1,
@@ -8392,12 +7472,15 @@
     },
     "shapeOk": true,
     "why": "datar: rentang 0.1 st (<= 1,5)"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-tang2": {
    "pitchSource": null,
    "path": "tn-tang2.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.666,
    "transcript": "疼。 | x3: 糖。糖。糖。",
    "ok": true,
    "attempts": 1,
@@ -8419,42 +7502,14 @@
     "frames": 30
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.477,
-    "before": {
-     "S": 0.8188,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.66,
-     "dist": 0.72,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8651,
-     "acc": 1.0,
-     "conf": 0.989,
-     "rr": 0.87,
-     "dist": 0.37,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "230b9381ec",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn2-tang2": {
    "pitchSource": "teach",
    "path": "tn2-tang2.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.669,
    "transcript": "疼。 | x3: 糖。糖。糖。",
    "ok": true,
    "attempts": 2,
@@ -8512,12 +7567,15 @@
     },
     "shapeOk": true,
     "why": "naik 8.53 st (>= 8), turun awal 0.14 st (<= 1,5)"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-tn-tang3": {
    "pitchSource": null,
    "path": "b2-tn-tang3.mp3",
-   "durationSec": 1.0,
+   "durationSec": 0.644,
    "transcript": "腾。 | x3: tongue。 || prompt 0b: 腾。 | x3: 汤。汤。汤。",
    "ok": true,
    "attempts": 348,
@@ -8541,97 +7599,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "tn-tang3",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "fricGoal": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 102,
-     "total": 0.647,
-     "voiced": 0.544,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 3.5,
-     "c_fall": 3.77,
-     "c_rise": 3.03,
-     "c_dropToEnd": 0.74,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     96.6,
-     96.3,
-     96.0,
-     95.7,
-     95.3,
-     94.8,
-     94.3,
-     93.7,
-     93.2,
-     92.9,
-     92.8,
-     92.8,
-     92.8,
-     92.9,
-     92.9,
-     93.0,
-     93.2,
-     93.7,
-     94.4,
-     95.0,
-     95.8
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "noiseBeforeMs": 47,
-     "noiseTargetMs": 100,
-     "stretch": 2.414,
-     "toneSpan": 0.8
-    },
-    "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.55s / nada x0.8",
-    "stage": "baru",
-    "strict": {
-     "x1": "腾。",
-     "x3": "唐 唐 唐",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 90 ms sebelum konsonan",
-      "hembusan/desis t 0 ms (asli ±102; batas 51-224)",
-      "nada 3 hampir datar (0.82 st)",
-      "panjang 0.33 dtk (batas 0.42-0.72)"
-     ],
-     "extra": 90,
-     "fric": 0,
-     "total": 0.33,
-     "voiced": 0.329,
-     "prevoice": 0.0,
-     "lufs": -16.2,
-     "c_range": 3.66,
-     "c_fall": 0.82,
-     "c_rise": 4.18,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.03
-    },
-    "candidates": 348
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn2-tang3": {
    "pitchSource": "teach",
@@ -8699,7 +7669,7 @@
   "tn-tang4": {
    "pitchSource": null,
    "path": "tn-tang4.mp3",
-   "durationSec": 0.67,
+   "durationSec": 0.656,
    "transcript": "烫。",
    "ok": true,
    "attempts": 1,
@@ -8721,39 +7691,14 @@
     "frames": 23
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.9167,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.62,
-     "dist": 0.43,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.956,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.85,
-     "dist": 0.83,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "6f40f137d4",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn2-tang4": {
    "pitchSource": "teach",
    "path": "tn2-tang4.mp3",
-   "durationSec": 0.67,
+   "durationSec": 0.657,
    "transcript": "烫。",
    "ok": true,
    "attempts": 1,
@@ -8811,12 +7756,15 @@
     },
     "shapeOk": true,
     "why": "turun 9.61 st (>= 8), puncak di 0% awal (<= 15 %)"
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-n-gege": {
    "pitchSource": null,
    "path": "tn-n-gege.mp3",
-   "durationSec": 0.81,
+   "durationSec": 0.768,
    "transcript": "哥哥。",
    "ok": true,
    "attempts": 1,
@@ -8830,70 +7778,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-0.75-rel",
-    "strength": 0.75,
-    "neutralMode": "rel",
-    "mode": "level",
-    "stretch": 1.238,
-    "source": "sekarang",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.3147,
-     "acc": 0.0,
-     "conf": 0.023,
-     "rr": 4.05,
-     "rrMax": 4.05,
-     "dist": 2.46,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ],
-     "neu": 0.973,
-     "neuMin": 0.973,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.9906,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.03,
-     "rrMax": 1.03,
-     "dist": 0.55,
-     "short": 0,
-     "flags": [],
-     "neu": 1.0,
-     "neuMin": 1.0,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.5359,
-     "m2acc": 0.5,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.442
-    },
-    "m2After": {
-     "m2": 0.9981,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.208
-    },
-    "sha": "7a5a721ca7",
-    "bytesBefore": 6764,
-    "previousMethod": null
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-n-baba": {
    "pitchSource": null,
    "path": "tn-n-baba.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.77,
    "transcript": "Baba。",
    "ok": true,
    "attempts": 3,
@@ -8907,69 +7799,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-0.75-rel",
-    "strength": 0.75,
-    "neutralMode": "rel",
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.9904,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 1.0,
-     "rrMax": 1.0,
-     "dist": 0.52,
-     "short": 0,
-     "flags": [
-      "ringan_janggal"
-     ],
-     "neu": 0.766,
-     "neuMin": 0.766,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.993,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 1.02,
-     "rrMax": 1.02,
-     "dist": 0.34,
-     "short": 0,
-     "flags": [],
-     "neu": 0.996,
-     "neuMin": 0.996,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.0619,
-     "m2acc": 0.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.079
-    },
-    "m2After": {
-     "m2": 0.1255,
-     "m2acc": 0.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.018
-    },
-    "sha": "36e6378e82",
-    "bytesBefore": 6764,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-n-xiexie": {
    "pitchSource": null,
    "path": "tn-n-xiexie.mp3",
-   "durationSec": 0.9,
+   "durationSec": 0.762,
    "transcript": "谢谢。",
    "ok": true,
    "attempts": 1,
@@ -8983,67 +7820,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "revert-4b-r3",
-    "round": 3,
-    "choice": "kembali-4b",
-    "strength": 0.0,
-    "neutralMode": null,
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "kembali-4b: M2 tidak turun, kealamian naik",
-    "before": {
-     "S": 0.9917,
-     "acc": 1.0,
-     "conf": 0.997,
-     "rr": 1.05,
-     "rrMax": 1.05,
-     "dist": 0.45,
-     "short": 0,
-     "flags": [],
-     "neu": 0.94,
-     "neuMin": 0.94,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.8973,
-     "acc": 1.0,
-     "conf": 0.968,
-     "rr": 0.71,
-     "rrMax": 0.71,
-     "dist": 2.2,
-     "short": 0,
-     "flags": [],
-     "neu": 0.996,
-     "neuMin": 0.996,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.8214,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.029
-    },
-    "m2After": {
-     "m2": 0.9945,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.348
-    },
-    "sha": "310b2fb86c",
-    "bytesBefore": 7916,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-n-haoma": {
    "pitchSource": null,
    "path": "tn-n-haoma.mp3",
-   "durationSec": 0.8,
+   "durationSec": 0.785,
    "transcript": "好吗?",
    "ok": true,
    "attempts": 4,
@@ -9057,39 +7841,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.3508,
-     "acc": 0.0,
-     "conf": 0.003,
-     "rr": 1.12,
-     "dist": 2.99,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9529,
-     "acc": 1.0,
-     "conf": 0.891,
-     "rr": 0.94,
-     "dist": 0.47,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "6a1e89ed11",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn-n-wode": {
    "pitchSource": null,
    "path": "tn-n-wode.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.74,
    "transcript": "我的。",
    "ok": true,
    "attempts": 1,
@@ -9103,67 +7862,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-1.0-tpl",
-    "strength": 1.0,
-    "neutralMode": "tpl",
-    "mode": "level",
-    "stretch": 1.043,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.9525,
-     "acc": 1.0,
-     "conf": 0.925,
-     "rr": 0.88,
-     "rrMax": 0.88,
-     "dist": 0.29,
-     "short": 0,
-     "flags": [],
-     "neu": 1.0,
-     "neuMin": 1.0,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.971,
-     "acc": 1.0,
-     "conf": 0.963,
-     "rr": 0.91,
-     "rrMax": 0.91,
-     "dist": 0.1,
-     "short": 0,
-     "flags": [],
-     "neu": 1.0,
-     "neuMin": 1.0,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.9439,
-     "m2acc": 1.0,
-     "m2neu": 0.8882,
-     "n": 2,
-     "nNeu": 1,
-     "mos": 1.865
-    },
-    "m2After": {
-     "m2": 0.9515,
-     "m2acc": 1.0,
-     "m2neu": 0.9031,
-     "n": 2,
-     "nNeu": 1,
-     "mos": 2.713
-    },
-    "sha": "b20b392bb3",
-    "bytesBefore": 6572,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-nihao": {
    "pitchSource": null,
    "path": "sd-nihao.mp3",
-   "durationSec": 0.84,
+   "durationSec": 0.849,
    "transcript": "你好。",
    "ok": true,
    "attempts": 1,
@@ -9176,12 +7882,15 @@
    "toneTarget": null,
    "toneDetected": null,
    "f0": null,
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-henhao": {
    "pitchSource": null,
    "path": "sd-henhao.mp3",
-   "durationSec": 0.83,
+   "durationSec": 0.878,
    "transcript": "很好。",
    "ok": true,
    "attempts": 1,
@@ -9194,12 +7903,15 @@
    "toneTarget": null,
    "toneDetected": null,
    "f0": null,
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-keyi": {
    "pitchSource": null,
    "path": "sd-keyi.mp3",
-   "durationSec": 0.85,
+   "durationSec": 0.801,
    "transcript": "可以。",
    "ok": true,
    "attempts": 1,
@@ -9213,41 +7925,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.333,
-    "before": {
-     "S": 0.8436,
-     "acc": 1.0,
-     "conf": 0.895,
-     "rr": 0.705,
-     "dist": 1.27,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.8864,
-     "acc": 1.0,
-     "conf": 0.84,
-     "rr": 0.685,
-     "dist": 0.63,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "84ea616543",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-shuiguo": {
    "pitchSource": null,
    "path": "sd-shuiguo.mp3",
-   "durationSec": 0.89,
+   "durationSec": 0.809,
    "transcript": "水果。",
    "ok": true,
    "attempts": 1,
@@ -9261,37 +7946,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.043,
-    "before": {
-     "S": 0.9217,
-     "acc": 1.0,
-     "conf": 0.835,
-     "rr": 0.9,
-     "dist": 1.01,
-     "short": 0,
-     "flags": []
-    },
-    "after": {
-     "S": 0.9781,
-     "acc": 1.0,
-     "conf": 0.934,
-     "rr": 1.02,
-     "dist": 0.32,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "cde72c643e",
-    "bytesBefore": 7532
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-bushi": {
    "pitchSource": null,
    "path": "sd-bushi.mp3",
-   "durationSec": 0.84,
+   "durationSec": 0.778,
    "transcript": "不是。",
    "ok": true,
    "attempts": 1,
@@ -9305,39 +7967,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.042,
-    "before": {
-     "S": 0.8925,
-     "acc": 1.0,
-     "conf": 0.945,
-     "rr": 0.575,
-     "dist": 0.53,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9759,
-     "acc": 1.0,
-     "conf": 0.977,
-     "rr": 0.955,
-     "dist": 0.56,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "d20e3d2fde",
-    "bytesBefore": 7340
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-budui": {
    "pitchSource": null,
    "path": "sd-budui.mp3",
-   "durationSec": 0.82,
+   "durationSec": 0.739,
    "transcript": "不对。",
    "ok": true,
    "attempts": 1,
@@ -9351,42 +7988,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.8403,
-     "acc": 1.0,
-     "conf": 0.941,
-     "rr": 0.595,
-     "dist": 0.84,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9168,
-     "acc": 1.0,
-     "conf": 0.985,
-     "rr": 0.89,
-     "dist": 0.45,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "a9ac1c7121",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-buyao": {
    "pitchSource": null,
    "path": "sd-buyao.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.746,
    "transcript": "不要。",
    "ok": true,
    "attempts": 1,
@@ -9399,12 +8008,15 @@
    "toneTarget": null,
    "toneDetected": null,
    "f0": null,
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-buhao": {
    "pitchSource": null,
    "path": "sd-buhao.mp3",
-   "durationSec": 0.86,
+   "durationSec": 0.797,
    "transcript": "不好。",
    "ok": true,
    "attempts": 1,
@@ -9418,42 +8030,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.316,
-    "before": {
-     "S": 0.5386,
-     "acc": 0.5,
-     "conf": 0.496,
-     "rr": 0.555,
-     "dist": 1.29,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.6561,
-     "acc": 0.5,
-     "conf": 0.521,
-     "rr": 0.79,
-     "dist": 0.43,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "sha": "951160360e",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-buchi": {
    "pitchSource": null,
    "path": "sd-buchi.mp3",
-   "durationSec": 0.87,
+   "durationSec": 0.801,
    "transcript": "不吃。",
    "ok": true,
    "attempts": 1,
@@ -9467,40 +8051,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.25,
-    "before": {
-     "S": 0.6179,
-     "acc": 0.5,
-     "conf": 0.5,
-     "rr": 2.28,
-     "dist": 1.93,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.952,
-     "acc": 1.0,
-     "conf": 0.978,
-     "rr": 0.805,
-     "dist": 0.21,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "a5aba7db2c",
-    "bytesBefore": 7148
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-bulai": {
    "pitchSource": null,
    "path": "sd-bulai.mp3",
-   "durationSec": 0.83,
+   "durationSec": 0.755,
    "transcript": "不来。",
    "ok": true,
    "attempts": 1,
@@ -9514,40 +8072,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.8631,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 0.64,
-     "dist": 0.83,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9784,
-     "acc": 1.0,
-     "conf": 0.993,
-     "rr": 0.935,
-     "dist": 0.42,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "61f0d8008d",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yi": {
    "pitchSource": null,
    "path": "sd-yi.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.531,
    "transcript": "一。",
    "ok": true,
    "attempts": 1,
@@ -9568,12 +8100,15 @@
     "mean": 3.39,
     "frames": 35
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-diyi": {
    "pitchSource": null,
    "path": "sd-diyi.mp3",
-   "durationSec": 0.95,
+   "durationSec": 0.775,
    "transcript": "第一,",
    "ok": true,
    "attempts": 1,
@@ -9587,40 +8122,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.182,
-    "before": {
-     "S": 0.6442,
-     "acc": 0.5,
-     "conf": 0.629,
-     "rr": 1.515,
-     "dist": 2.29,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9811,
-     "acc": 1.0,
-     "conf": 0.982,
-     "rr": 2.105,
-     "dist": 0.87,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "643d93c3bb",
-    "bytesBefore": 7916
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yitian": {
    "pitchSource": null,
    "path": "sd-yitian.mp3",
-   "durationSec": 0.86,
+   "durationSec": 0.781,
    "transcript": "一天。",
    "ok": true,
    "attempts": 1,
@@ -9634,39 +8143,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.042,
-    "before": {
-     "S": 0.666,
-     "acc": 0.5,
-     "conf": 0.504,
-     "rr": 1.565,
-     "dist": 2.1,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9714,
-     "acc": 1.0,
-     "conf": 0.966,
-     "rr": 1.465,
-     "dist": 1.21,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "a5a02688dd",
-    "bytesBefore": 7532
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yinian": {
    "pitchSource": null,
    "path": "sd-yinian.mp3",
-   "durationSec": 0.85,
+   "durationSec": 0.77,
    "transcript": "一年。",
    "ok": true,
    "attempts": 1,
@@ -9680,42 +8164,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.19,
-    "before": {
-     "S": 0.7808,
-     "acc": 1.0,
-     "conf": 0.841,
-     "rr": 0.465,
-     "dist": 1.35,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8927,
-     "acc": 1.0,
-     "conf": 0.989,
-     "rr": 0.77,
-     "dist": 0.52,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "f386791644",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yige": {
    "pitchSource": null,
    "path": "sd-yige.mp3",
-   "durationSec": 0.83,
+   "durationSec": 0.678,
    "transcript": "一个。",
    "ok": true,
    "attempts": 1,
@@ -9729,67 +8185,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-0.75-rel",
-    "strength": 0.75,
-    "neutralMode": "rel",
-    "mode": "level",
-    "stretch": 1.042,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.987,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.96,
-     "rrMax": 0.96,
-     "dist": 0.29,
-     "short": 0,
-     "flags": [],
-     "neu": 1.0,
-     "neuMin": 1.0,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.9784,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.9,
-     "rrMax": 0.9,
-     "dist": 0.09,
-     "short": 0,
-     "flags": [],
-     "neu": 1.0,
-     "neuMin": 1.0,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.9571,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.517
-    },
-    "m2After": {
-     "m2": 0.9995,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.264
-    },
-    "sha": "4eb2234050",
-    "bytesBefore": 7148,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yixia": {
    "pitchSource": null,
    "path": "sd-yixia.mp3",
-   "durationSec": 0.99,
+   "durationSec": 0.71,
    "transcript": "一下。",
    "ok": true,
    "attempts": 3,
@@ -9803,39 +8206,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.6616,
-     "acc": 0.5,
-     "conf": 0.543,
-     "rr": 0.835,
-     "dist": 0.97,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9781,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 0.94,
-     "dist": 0.53,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "aa0d22ad1e",
-    "bytesBefore": 8492
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "sd-yiban": {
    "pitchSource": null,
    "path": "sd-yiban.mp3",
-   "durationSec": 0.84,
+   "durationSec": 0.671,
    "transcript": "一半。",
    "ok": true,
    "attempts": 1,
@@ -9849,40 +8227,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.19,
-    "before": {
-     "S": 0.8554,
-     "acc": 1.0,
-     "conf": 0.973,
-     "rr": 0.595,
-     "dist": 0.41,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9771,
-     "acc": 1.0,
-     "conf": 0.99,
-     "rr": 0.945,
-     "dist": 0.56,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "52bdee6c6e",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ni3-4f60": {
    "pitchSource": null,
    "path": "rd-ni3-4f60.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.584,
    "transcript": "逆。",
    "ok": true,
    "attempts": 3,
@@ -9904,39 +8256,14 @@
     "frames": 35
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.135,
-    "before": {
-     "S": 0.2248,
-     "acc": 0.0,
-     "conf": 0.011,
-     "rr": 0.38,
-     "dist": 3.24,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9249,
-     "acc": 1.0,
-     "conf": 0.929,
-     "rr": 0.75,
-     "dist": 0.44,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "e49f8f00a0",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ta1-4ed6": {
    "pitchSource": null,
    "path": "rd-ta1-4ed6.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.593,
    "transcript": "太阳。 | x3: 太。太。太。",
    "ok": true,
    "attempts": 3,
@@ -9957,12 +8284,15 @@
     "mean": 2.53,
     "frames": 33
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-xiu1-4f11": {
    "pitchSource": null,
    "path": "rd-xiu1-4f11.mp3",
-   "durationSec": 0.64,
+   "durationSec": 0.566,
    "transcript": "休息。",
    "ok": true,
    "attempts": 2,
@@ -9983,12 +8313,15 @@
     "mean": 3.61,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zhu4-4f4f": {
    "pitchSource": null,
    "path": "rd-zhu4-4f4f.mp3",
-   "durationSec": 0.66,
+   "durationSec": 0.617,
    "transcript": "助。",
    "ok": true,
    "attempts": 1,
@@ -10009,12 +8342,15 @@
     "mean": 2.35,
     "frames": 22
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-chi1-5403": {
    "pitchSource": null,
    "path": "b2-rd-chi1-5403.mp3",
-   "durationSec": 0.81,
+   "durationSec": 0.637,
    "transcript": "吃。",
    "ok": true,
    "attempts": 252,
@@ -10038,101 +8374,14 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "rd-chi1-5403",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 118,
-     "total": 0.459,
-     "voiced": 0.329,
-     "prevoice": 0.0,
-     "lufs": -16.2,
-     "c_range": 0.16,
-     "c_fall": 0.17,
-     "c_rise": 0.3,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     97.4,
-     97.3,
-     97.2,
-     97.3,
-     97.3,
-     97.2,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.2,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.3,
-     97.5
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "noiseBeforeMs": 81,
-     "noiseTargetMs": 120,
-     "stretch": 1.254,
-     "toneSpan": 1.0
-    },
-    "base": "baru fonem ㄔ十1 x0.9 / desis sendiri 120ms / bersuara 0.33s / nada x1.0",
-    "stage": "baru",
-    "strict": {
-     "x1": "吃。",
-     "x3": "吃。吃。吃。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 180 ms sebelum konsonan",
-      "hembusan/desis ch 34 ms (asli ±143; batas 72-315)",
-      "nada 1 kurang datar (2.47 st)",
-      "panjang 0.25 dtk di luar 0.36-0.62"
-     ],
-     "extra": 180,
-     "fric": 34,
-     "total": 0.25,
-     "voiced": 0.216,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 2.47,
-     "c_fall": 2.67,
-     "c_rise": 0.19,
-     "c_dropToEnd": 2.48,
-     "c_earlyRise": 0.14
-    },
-    "candidates": 252
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-he1-559d": {
    "pitchSource": null,
    "path": "rd-he1-559d.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.618,
    "transcript": "喝。",
    "ok": true,
    "attempts": 3,
@@ -10154,39 +8403,14 @@
     "frames": 24
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8386,
-     "acc": 1.0,
-     "conf": 0.537,
-     "rr": 3.62,
-     "dist": 2.74,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9881,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 1.05,
-     "dist": 0.71,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "942f69c911",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-jiao4-53eb": {
    "pitchSource": null,
    "path": "rd-jiao4-53eb.mp3",
-   "durationSec": 0.68,
+   "durationSec": 0.633,
    "transcript": "哟。 | x3: 叫。叫。叫。",
    "ok": true,
    "attempts": 1,
@@ -10207,12 +8431,15 @@
     "mean": 2.13,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-chang4-5531": {
    "pitchSource": null,
    "path": "rd-chang4-5531.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.641,
    "transcript": "上。 | x3: 唱。唱。唱。",
    "ok": true,
    "attempts": 5,
@@ -10234,39 +8461,14 @@
     "frames": 28
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8923,
-     "acc": 1.0,
-     "conf": 0.994,
-     "rr": 0.52,
-     "dist": 0.61,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9485,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.8,
-     "dist": 0.68,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "992b2b0fa5",
-    "bytesBefore": 5996
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ma1-5988": {
    "pitchSource": null,
    "path": "rd-ma1-5988.mp3",
-   "durationSec": 0.68,
+   "durationSec": 0.622,
    "transcript": "妈。",
    "ok": true,
    "attempts": 2,
@@ -10288,37 +8490,9 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.286,
-    "before": {
-     "S": 0.7934,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.64,
-     "dist": 2.04,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8812,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.49,
-     "dist": 1.0,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "989423f20f",
-    "bytesBefore": 5036
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-jie3-59d0": {
    "pitchSource": null,
@@ -10443,7 +8617,7 @@
   "rd-mei4-59b9": {
    "pitchSource": null,
    "path": "rd-mei4-59b9.mp3",
-   "durationSec": 0.64,
+   "durationSec": 0.622,
    "transcript": "妹妹。",
    "ok": true,
    "attempts": 1,
@@ -10465,40 +8639,14 @@
     "frames": 29
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.192,
-    "before": {
-     "S": 0.8189,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.65,
-     "dist": 0.64,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9411,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.75,
-     "dist": 0.52,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "a7455efbe9",
-    "bytesBefore": 5036
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ta1-5979": {
    "pitchSource": null,
    "path": "rd-ta1-5979.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.593,
    "transcript": "淘汰。 | x3: 太。太。太。",
    "ok": true,
    "attempts": 3,
@@ -10519,12 +8667,15 @@
     "mean": 2.56,
     "frames": 32
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-mei2-6ca1": {
    "pitchSource": null,
    "path": "rd-mei2-6ca1.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.639,
    "transcript": "眉毛。",
    "ok": true,
    "attempts": 2,
@@ -10546,37 +8697,9 @@
     "frames": 38
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.783,
-     "acc": 1.0,
-     "conf": 0.987,
-     "rr": 0.51,
-     "dist": 0.95,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8715,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.89,
-     "dist": 0.36,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "bd7d81cb07",
-    "bytesBefore": 5036
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-han4-6c49": {
    "pitchSource": null,
@@ -10607,7 +8730,7 @@
   "rd-xiao4-6821": {
    "pitchSource": null,
    "path": "rd-xiao4-6821.mp3",
-   "durationSec": 0.61,
+   "durationSec": 0.6,
    "transcript": "笑笑。",
    "ok": true,
    "attempts": 1,
@@ -10628,7 +8751,10 @@
     "mean": 2.53,
     "frames": 22
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ji1-673a": {
    "pitchSource": null,
@@ -10702,7 +8828,7 @@
   "rd-yi3-6905": {
    "pitchSource": "audio-cmn",
    "path": "rd-yi3-6905.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.556,
    "transcript": "红叶。 | x3: 同意。同意。同意。",
    "ok": true,
    "attempts": 13,
@@ -10725,12 +8851,15 @@
    },
    "reason": null,
    "pitchVersion": 1,
-   "pitchTried": 7
+   "pitchTried": 7,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zhuo1-684c": {
    "pitchSource": null,
    "path": "rd-zhuo1-684c.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.562,
    "transcript": "桌。",
    "ok": true,
    "attempts": 1,
@@ -10752,67 +8881,14 @@
     "frames": 24
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-0.75",
-    "strength": 0.75,
-    "neutralMode": null,
-    "mode": "level",
-    "stretch": 1.029,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.9917,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.38,
-     "rrMax": 1.38,
-     "dist": 0.49,
-     "short": 0,
-     "flags": [],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "after": {
-     "S": 0.9875,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 1.0,
-     "rrMax": 1.0,
-     "dist": 0.75,
-     "short": 0,
-     "flags": [],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "m2Before": {
-     "m2": 0.6425,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 2.555
-    },
-    "m2After": {
-     "m2": 0.6734,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 2.842
-    },
-    "sha": "1607bfa460",
-    "bytesBefore": 6188,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ming2-660e": {
    "pitchSource": null,
    "path": "rd-ming2-660e.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.638,
    "transcript": "名。",
    "ok": true,
    "attempts": 1,
@@ -10834,39 +8910,14 @@
     "frames": 36
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.055,
-    "before": {
-     "S": 0.7712,
-     "acc": 1.0,
-     "conf": 0.725,
-     "rr": 0.3,
-     "dist": 1.2,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9633,
-     "acc": 1.0,
-     "conf": 0.956,
-     "rr": 0.92,
-     "dist": 0.58,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "c4a066b8ac",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zao3-65e9": {
    "pitchSource": null,
    "path": "rd-zao3-65e9.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.616,
    "transcript": "噪。",
    "ok": true,
    "attempts": 1,
@@ -10888,39 +8939,14 @@
     "frames": 30
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.135,
-    "before": {
-     "S": 0.3417,
-     "acc": 0.0,
-     "conf": 0.018,
-     "rr": 0.84,
-     "dist": 1.84,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9409,
-     "acc": 1.0,
-     "conf": 0.932,
-     "rr": 0.82,
-     "dist": 0.37,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "d1c765bfcc",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-shi2-65f6": {
    "pitchSource": "audio-cmn",
    "path": "rd-shi2-65f6.mp3",
-   "durationSec": 0.68,
+   "durationSec": 0.557,
    "transcript": "10.",
    "ok": true,
    "attempts": 7,
@@ -10944,42 +8970,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 1,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.6288,
-     "acc": 1.0,
-     "conf": 0.521,
-     "rr": 0.37,
-     "dist": 1.53,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8713,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 0.89,
-     "dist": 0.34,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "9db9061655",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-wan3-665a": {
    "pitchSource": "audio-cmn",
    "path": "rd-wan3-665a.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.573,
    "transcript": "晚安。",
    "ok": true,
    "attempts": 7,
@@ -11003,41 +9001,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 1,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8479,
-     "acc": 1.0,
-     "conf": 0.76,
-     "rr": 0.68,
-     "dist": 1.69,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9063,
-     "acc": 1.0,
-     "conf": 0.909,
-     "rr": 0.68,
-     "dist": 0.42,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "3bb5682ec6",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-da3-6253": {
    "pitchSource": null,
    "path": "rd-da3-6253.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.588,
    "transcript": "打音。",
    "ok": true,
    "attempts": 1,
@@ -11059,41 +9030,14 @@
     "frames": 37
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.024,
-    "before": {
-     "S": 0.2891,
-     "acc": 0.0,
-     "conf": 0.036,
-     "rr": 0.61,
-     "dist": 2.51,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.916,
-     "acc": 1.0,
-     "conf": 0.942,
-     "rr": 0.68,
-     "dist": 0.33,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "8b35a42224",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-zhao3-627e": {
    "pitchSource": null,
    "path": "b2-rd-zhao3-627e.mp3",
-   "durationSec": 0.99,
+   "durationSec": 0.643,
    "transcript": "招。",
    "ok": true,
    "attempts": 1,
@@ -11117,98 +9061,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "rd-zhao3-627e",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "fricGoal": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 89,
-     "total": 0.638,
-     "voiced": 0.534,
-     "prevoice": 0.0,
-     "lufs": -15.9,
-     "c_range": 3.42,
-     "c_fall": 3.71,
-     "c_rise": 2.82,
-     "c_dropToEnd": 0.89,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     96.5,
-     96.2,
-     96.0,
-     95.8,
-     95.3,
-     94.8,
-     94.3,
-     93.7,
-     93.2,
-     92.9,
-     92.8,
-     92.8,
-     92.8,
-     92.8,
-     92.9,
-     93.0,
-     93.2,
-     93.8,
-     94.4,
-     95.1,
-     95.6
-    ],
-    "info": {
-     "extraRemoved": 170,
-     "consonantAt": 0.357,
-     "donorNoiseMs": 77,
-     "noiseTargetMs": 81,
-     "stretch": 1.945,
-     "toneSpan": 0.8
-    },
-    "base": "file rd-zhao3-627e / derau py-r-ch 81ms / bersuara 0.55s / nada x0.8",
-    "stage": "lama",
-    "strict": {
-     "x1": "招。",
-     "x3": "小。小。小。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 170 ms sebelum konsonan",
-      "hembusan/desis zh 2 ms (asli ±108; batas 54-238)",
-      "nada 3 hampir datar (0.81 st)",
-      "panjang 0.31 dtk di luar 0.42-0.72"
-     ],
-     "extra": 170,
-     "fric": 2,
-     "total": 0.314,
-     "voiced": 0.312,
-     "prevoice": 1.0,
-     "lufs": -16.2,
-     "c_range": 0.78,
-     "c_fall": 0.81,
-     "c_rise": 0.0,
-     "c_dropToEnd": 0.81,
-     "c_earlyRise": 0.01
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-shuo1-8bf4": {
    "pitchSource": null,
@@ -11239,7 +9094,7 @@
   "rd-hua4-8bdd": {
    "pitchSource": null,
    "path": "rd-hua4-8bdd.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.623,
    "transcript": "换。 | x3: 画。画。画。",
    "ok": true,
    "attempts": 1,
@@ -11260,12 +9115,15 @@
     "mean": 1.96,
     "frames": 27
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-qing3-8bf7": {
    "pitchSource": null,
    "path": "rd-qing3-8bf7.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.659,
    "transcript": "请。",
    "ok": true,
    "attempts": 2,
@@ -11287,42 +9145,14 @@
     "frames": 28
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.448,
-    "before": {
-     "S": 0.1186,
-     "acc": 0.0,
-     "conf": 0.002,
-     "rr": 0.39,
-     "dist": 3.59,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.3983,
-     "acc": 0.0,
-     "conf": 0.356,
-     "rr": 0.58,
-     "dist": 0.4,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "sha": "316d796d58",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-xie4-8c22": {
    "pitchSource": null,
    "path": "rd-xie4-8c22.mp3",
-   "durationSec": 0.7,
+   "durationSec": 0.568,
    "transcript": "接。",
    "ok": true,
    "attempts": 1,
@@ -11343,12 +9173,15 @@
     "mean": 2.18,
     "frames": 22
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-mang2-5fd9": {
    "pitchSource": null,
    "path": "rd-mang2-5fd9.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.624,
    "transcript": "满意。 | x3: 忙。忙。忙。",
    "ok": true,
    "attempts": 1,
@@ -11370,41 +9203,14 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.055,
-    "before": {
-     "S": 0.3158,
-     "acc": 0.0,
-     "conf": 0.048,
-     "rr": 0.67,
-     "dist": 1.81,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8841,
-     "acc": 1.0,
-     "conf": 0.936,
-     "rr": 0.54,
-     "dist": 0.47,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "084605720f",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-xiang3-60f3": {
    "pitchSource": null,
    "path": "rd-xiang3-60f3.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.607,
    "transcript": "响。",
    "ok": true,
    "attempts": 1,
@@ -11426,40 +9232,14 @@
     "frames": 31
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.167,
-    "before": {
-     "S": 0.2089,
-     "acc": 0.0,
-     "conf": 0.021,
-     "rr": 0.72,
-     "dist": 2.42,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9018,
-     "acc": 1.0,
-     "conf": 0.864,
-     "rr": 0.71,
-     "dist": 0.37,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "8b8cdc2c19",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-nin2-60a8": {
    "pitchSource": null,
    "path": "rd-nin2-60a8.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.642,
    "transcript": "您好。",
    "ok": true,
    "attempts": 2,
@@ -11481,35 +9261,9 @@
     "frames": 34
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.107,
-    "before": {
-     "S": 0.7385,
-     "acc": 1.0,
-     "conf": 0.941,
-     "rr": 0.36,
-     "dist": 1.12,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9546,
-     "acc": 1.0,
-     "conf": 0.974,
-     "rr": 0.84,
-     "dist": 0.42,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "e3dd075eaa",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zen3-600e": {
    "pitchSource": "audio-cmn",
@@ -11545,7 +9299,7 @@
   "rd-cai4-83dc": {
    "pitchSource": null,
    "path": "rd-cai4-83dc.mp3",
-   "durationSec": 0.68,
+   "durationSec": 0.655,
    "transcript": "菜。",
    "ok": true,
    "attempts": 2,
@@ -11567,39 +9321,14 @@
     "frames": 24
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.033,
-    "before": {
-     "S": 0.9169,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.63,
-     "dist": 0.47,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9517,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.82,
-     "dist": 0.73,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "81f0317b27",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-cha2-8336": {
    "pitchSource": null,
    "path": "b2-rd-cha2-8336.mp3",
-   "durationSec": 0.94,
+   "durationSec": 0.661,
    "transcript": "啥? | x3: 茶?茶?茶?",
    "ok": true,
    "attempts": 1,
@@ -11623,101 +9352,14 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "rd-cha2-8336",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 119,
-     "total": 0.592,
-     "voiced": 0.462,
-     "prevoice": 0.0,
-     "lufs": -16.1,
-     "c_range": 7.67,
-     "c_fall": 0.26,
-     "c_rise": 8.17,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.21
-    },
-    "contour": [
-     93.8,
-     93.8,
-     93.7,
-     93.7,
-     93.6,
-     93.7,
-     93.8,
-     94.0,
-     94.4,
-     94.7,
-     95.1,
-     95.6,
-     96.3,
-     97.3,
-     98.2,
-     99.1,
-     99.8,
-     100.4,
-     100.9,
-     101.3,
-     101.8
-    ],
-    "info": {
-     "extraRemoved": 110,
-     "consonantAt": 0.273,
-     "donorNoiseMs": 115,
-     "noiseTargetMs": 120,
-     "stretch": 1.64,
-     "toneSpan": 1.2
-    },
-    "base": "baru fonem ㄔㄚ2 x0.9 / derau py-r-sh 120ms / bersuara 0.47s / nada x1.2",
-    "stage": "baru",
-    "strict": {
-     "x1": "啥?",
-     "x3": "茶?茶?茶?",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 140 ms sebelum konsonan",
-      "hembusan/desis ch 23 ms (asli ±143; batas 72-315)",
-      "panjang 0.35 dtk (batas 0.44-0.65)"
-     ],
-     "extra": 140,
-     "fric": 23,
-     "total": 0.346,
-     "voiced": 0.323,
-     "prevoice": 0.0,
-     "lufs": -16.1,
-     "c_range": 5.89,
-     "c_fall": 0.01,
-     "c_rise": 6.11,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.81
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ping2-82f9": {
    "pitchSource": null,
    "path": "rd-ping2-82f9.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.602,
    "transcript": "评。",
    "ok": true,
    "attempts": 1,
@@ -11739,42 +9381,14 @@
     "frames": 31
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.303,
-    "before": {
-     "S": 0.7835,
-     "acc": 1.0,
-     "conf": 0.99,
-     "rr": 0.49,
-     "dist": 0.72,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8637,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.85,
-     "dist": 0.36,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "632addc719",
-    "bytesBefore": 5996
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-jia1-5bb6": {
    "pitchSource": "audio-cmn",
    "path": "rd-jia1-5bb6.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.62,
    "transcript": "接下来。 | x3: 假。假。假。",
    "ok": true,
    "attempts": 10,
@@ -11798,42 +9412,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 4,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.091,
-    "before": {
-     "S": 0.7526,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.28,
-     "dist": 0.2,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8815,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.41,
-     "dist": 0.03,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "60ebbcce84",
-    "bytesBefore": 6380
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zi4-5b57": {
    "pitchSource": null,
    "path": "rd-zi4-5b57.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.591,
    "transcript": "字。",
    "ok": true,
    "attempts": 1,
@@ -11855,40 +9441,14 @@
     "frames": 25
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.292,
-    "before": {
-     "S": 0.8296,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.69,
-     "dist": 0.49,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9582,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.86,
-     "dist": 0.82,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "b9d44335da",
-    "bytesBefore": 5036
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-ke4-5ba2": {
    "pitchSource": null,
    "path": "rd-ke4-5ba2.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.644,
    "transcript": "客气。",
    "ok": true,
    "attempts": 1,
@@ -11910,39 +9470,14 @@
     "frames": 20
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.033,
-    "before": {
-     "S": 0.9325,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.69,
-     "dist": 0.32,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.956,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.85,
-     "dist": 0.83,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "3c0cbed353",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-fan4-996d": {
    "pitchSource": null,
    "path": "rd-fan4-996d.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.603,
    "transcript": " | x3: 饭饭饭",
    "ok": true,
    "attempts": 1,
@@ -11963,12 +9498,15 @@
     "mean": 1.5,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-jiao3-997a": {
    "pitchSource": null,
    "path": "rd-jiao3-997a.mp3",
-   "durationSec": 0.75,
+   "durationSec": 0.664,
    "transcript": "脚。",
    "ok": true,
    "attempts": 2,
@@ -11990,40 +9528,14 @@
     "frames": 35
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.355,
-    "before": {
-     "S": 0.2223,
-     "acc": 0.0,
-     "conf": 0.006,
-     "rr": 0.77,
-     "dist": 1.99,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.906,
-     "acc": 1.0,
-     "conf": 0.868,
-     "rr": 0.73,
-     "dist": 0.42,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "23638d0e8a",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-wen4-95ee": {
    "pitchSource": null,
    "path": "rd-wen4-95ee.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.53,
    "transcript": "问。",
    "ok": true,
    "attempts": 1,
@@ -12045,39 +9557,14 @@
     "frames": 38
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.8855,
-     "acc": 1.0,
-     "conf": 0.983,
-     "rr": 0.55,
-     "dist": 1.21,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9329,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.73,
-     "dist": 0.76,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "d87d160ca5",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-jian1-95f4": {
    "pitchSource": null,
    "path": "rd-jian1-95f4.mp3",
-   "durationSec": 0.71,
+   "durationSec": 0.613,
    "transcript": "间奏。",
    "ok": true,
    "attempts": 1,
@@ -12099,39 +9586,14 @@
     "frames": 29
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.333,
-    "before": {
-     "S": 0.8615,
-     "acc": 1.0,
-     "conf": 0.947,
-     "rr": 2.27,
-     "dist": 1.51,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.9424,
-     "acc": 1.0,
-     "conf": 1.0,
-     "rr": 0.78,
-     "dist": 0.81,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "7a99c22e55",
-    "bytesBefore": 5228
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zhe4-8fd9": {
    "pitchSource": null,
    "path": "rd-zhe4-8fd9.mp3",
-   "durationSec": 0.66,
+   "durationSec": 0.596,
    "transcript": "热点。 | x3: 这。这。这。",
    "ok": true,
    "attempts": 2,
@@ -12153,39 +9615,14 @@
     "frames": 27
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.148,
-    "before": {
-     "S": 0.8491,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.79,
-     "dist": 0.51,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "after": {
-     "S": 0.9604,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.88,
-     "dist": 0.92,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "c212aa7fea",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-hai2-8fd8": {
    "pitchSource": null,
    "path": "rd-hai2-8fd8.mp3",
-   "durationSec": 0.77,
+   "durationSec": 0.65,
    "transcript": "嘿。 | x3: 海。海。海。",
    "ok": true,
    "attempts": 1,
@@ -12207,42 +9644,14 @@
     "frames": 32
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.197,
-    "before": {
-     "S": 0.7545,
-     "acc": 1.0,
-     "conf": 0.917,
-     "rr": 0.45,
-     "dist": 0.89,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.8601,
-     "acc": 1.0,
-     "conf": 0.982,
-     "rr": 0.86,
-     "dist": 0.44,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "304d59e1b9",
-    "bytesBefore": 6188
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-bian1-8fb9": {
    "pitchSource": null,
    "path": "rd-bian1-8fb9.mp3",
-   "durationSec": 0.7,
+   "durationSec": 0.597,
    "transcript": "编。",
    "ok": true,
    "attempts": 1,
@@ -12264,35 +9673,9 @@
     "frames": 34
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.161,
-    "before": {
-     "S": 0.2724,
-     "acc": 0.0,
-     "conf": 0.069,
-     "rr": 2.74,
-     "dist": 2.69,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9763,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 1.37,
-     "dist": 1.39,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "a8151256a6",
-    "bytesBefore": 5804
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-dao4-9053": {
    "pitchSource": null,
@@ -12414,7 +9797,7 @@
   "cp-hao3": {
    "pitchSource": null,
    "path": "cp-hao3.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.614,
    "transcript": "号机。",
    "ok": true,
    "attempts": 1,
@@ -12436,41 +9819,14 @@
     "frames": 25
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.3691,
-     "acc": 0.0,
-     "conf": 0.017,
-     "rr": 1.04,
-     "dist": 2.1,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8078,
-     "acc": 1.0,
-     "conf": 0.725,
-     "rr": 0.41,
-     "dist": 0.33,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "c364dae6f0",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "cp-ming2": {
    "pitchSource": null,
    "path": "cp-ming2.mp3",
-   "durationSec": 0.78,
+   "durationSec": 0.638,
    "transcript": "鸣。",
    "ok": true,
    "attempts": 1,
@@ -12492,39 +9848,14 @@
     "frames": 35
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.055,
-    "before": {
-     "S": 0.7792,
-     "acc": 1.0,
-     "conf": 0.752,
-     "rr": 0.3,
-     "dist": 1.13,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9502,
-     "acc": 1.0,
-     "conf": 0.99,
-     "rr": 0.79,
-     "dist": 0.31,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "56f07562a3",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "cp-xiu1": {
    "pitchSource": null,
    "path": "cp-xiu1.mp3",
-   "durationSec": 0.64,
+   "durationSec": 0.565,
    "transcript": "休息。",
    "ok": true,
    "attempts": 2,
@@ -12545,12 +9876,15 @@
     "mean": 3.61,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "cp-zi4": {
    "pitchSource": null,
    "path": "cp-zi4.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.594,
    "transcript": "字。",
    "ok": true,
    "attempts": 1,
@@ -12572,40 +9906,14 @@
     "frames": 25
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.292,
-    "before": {
-     "S": 0.8284,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.69,
-     "dist": 0.56,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.958,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.86,
-     "dist": 0.83,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "ae84665199",
-    "bytesBefore": 5036
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-cp-nan2": {
    "pitchSource": null,
    "path": "b2-cp-nan2.mp3",
-   "durationSec": 0.93,
+   "durationSec": 0.622,
    "transcript": "男。",
    "ok": true,
    "attempts": 1,
@@ -12629,92 +9937,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "cp-nan2",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 10,
-     "total": 0.522,
-     "voiced": 0.511,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 5.2,
-     "c_fall": 0.61,
-     "c_rise": 5.3,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     95.2,
-     94.8,
-     94.7,
-     94.6,
-     94.6,
-     94.6,
-     94.6,
-     94.7,
-     94.9,
-     95.1,
-     95.4,
-     95.7,
-     96.0,
-     96.7,
-     97.3,
-     97.9,
-     98.5,
-     99.0,
-     99.3,
-     99.8,
-     99.9
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "stretch": 1.714,
-     "toneSpan": 0.8
-    },
-    "base": "file cp-nan2 / tanpa ubah desis / bersuara 0.52s / nada x0.8",
-    "stage": "lama",
-    "strict": {
-     "x1": "男。",
-     "x3": "内。内。内。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "nada 2 hampir tidak naik (2.49 st)",
-      "panjang 0.35 dtk (batas 0.44-0.65)"
-     ],
-     "extra": 0,
-     "fric": 6,
-     "total": 0.348,
-     "voiced": 0.337,
-     "prevoice": 4.0,
-     "lufs": -16.1,
-     "c_range": 2.99,
-     "c_fall": 3.12,
-     "c_rise": 2.49,
-     "c_dropToEnd": 0.67,
-     "c_earlyRise": 0.0
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-cp-guo2": {
    "pitchSource": null,
@@ -12834,7 +10059,7 @@
   "cp-wen4": {
    "pitchSource": null,
    "path": "cp-wen4.mp3",
-   "durationSec": 0.76,
+   "durationSec": 0.526,
    "transcript": "问。",
    "ok": true,
    "attempts": 1,
@@ -12856,39 +10081,14 @@
     "frames": 39
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.887,
-     "acc": 1.0,
-     "conf": 0.986,
-     "rr": 0.55,
-     "dist": 1.17,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.947,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.8,
-     "dist": 0.76,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "ab838705b7",
-    "bytesBefore": 6572
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n1": {
    "pitchSource": null,
    "path": "ph-n1.mp3",
-   "durationSec": 0.73,
+   "durationSec": 0.53,
    "transcript": "1.",
    "ok": true,
    "attempts": 1,
@@ -12909,12 +10109,15 @@
     "mean": 3.38,
     "frames": 35
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n2": {
    "pitchSource": null,
    "path": "ph-n2.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.503,
    "transcript": "二。",
    "ok": true,
    "attempts": 2,
@@ -12936,40 +10139,14 @@
     "frames": 27
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.148,
-    "before": {
-     "S": 0.8102,
-     "acc": 1.0,
-     "conf": 0.997,
-     "rr": 0.58,
-     "dist": 0.3,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9419,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.76,
-     "dist": 0.6,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "83d7f8d61f",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n3": {
    "pitchSource": null,
    "path": "ph-n3.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.548,
    "transcript": "3.",
    "ok": true,
    "attempts": 1,
@@ -12991,39 +10168,14 @@
     "frames": 25
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.5,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.364,
-     "acc": 0.0,
-     "conf": 0.047,
-     "rr": 3.82,
-     "dist": 2.87,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9769,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 1.79,
-     "dist": 1.37,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "5c623899b3",
-    "bytesBefore": 6764
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n4": {
    "pitchSource": null,
    "path": "ph-n4.mp3",
-   "durationSec": 0.72,
+   "durationSec": 0.582,
    "transcript": "嘶。",
    "ok": true,
    "attempts": 2,
@@ -13045,40 +10197,14 @@
     "frames": 27
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.409,
-    "before": {
-     "S": 0.8218,
-     "acc": 1.0,
-     "conf": 0.996,
-     "rr": 0.65,
-     "dist": 0.43,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9573,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.86,
-     "dist": 0.87,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "3f8cb9e9d3",
-    "bytesBefore": 5420
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n5": {
    "pitchSource": null,
    "path": "ph-n5.mp3",
-   "durationSec": 0.79,
+   "durationSec": 0.574,
    "transcript": "无。",
    "ok": true,
    "attempts": 6,
@@ -13103,71 +10229,14 @@
    "pitchVersion": 1,
    "pitchTried": 14,
    "pitchNote": "metode A gagal (14 percobaan): audio-cmn/0: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/1: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/4: bunyi: transkrip tidak berbunyi 'wu'; audio-cmn/5: bunyi: transkrip tidak berbunyi 'wu'",
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-1.0",
-    "strength": 1.0,
-    "neutralMode": null,
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.8809,
-     "acc": 1.0,
-     "conf": 0.842,
-     "rr": 0.63,
-     "rrMax": 0.63,
-     "dist": 0.33,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "after": {
-     "S": 0.8877,
-     "acc": 1.0,
-     "conf": 0.878,
-     "rr": 0.62,
-     "rrMax": 0.62,
-     "dist": 0.34,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ],
-     "neu": null,
-     "neuMin": null,
-     "nNeu": 0
-    },
-    "m2Before": {
-     "m2": 0.2477,
-     "m2acc": 0.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 1.353
-    },
-    "m2After": {
-     "m2": 0.6982,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 1,
-     "nNeu": 0,
-     "mos": 1.382
-    },
-    "sha": "af1e8eecb3",
-    "bytesBefore": 6764,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n6": {
    "pitchSource": null,
    "path": "ph-n6.mp3",
-   "durationSec": 0.65,
+   "durationSec": 0.604,
    "transcript": "6.",
    "ok": true,
    "attempts": 1,
@@ -13188,12 +10257,15 @@
     "mean": 2.8,
     "frames": 29
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n7": {
    "pitchSource": null,
    "path": "ph-n7.mp3",
-   "durationSec": 0.59,
+   "durationSec": 0.667,
    "transcript": "7.",
    "ok": true,
    "attempts": 1,
@@ -13214,12 +10286,15 @@
     "mean": 4.07,
     "frames": 20
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n9": {
    "pitchSource": null,
    "path": "ph-n9.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.643,
    "transcript": " | x3: 9、9、9。",
    "ok": true,
    "attempts": 3,
@@ -13241,40 +10316,14 @@
     "frames": 33
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.448,
-    "before": {
-     "S": 0.1851,
-     "acc": 0.0,
-     "conf": 0.002,
-     "rr": 0.61,
-     "dist": 2.25,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9609,
-     "acc": 1.0,
-     "conf": 0.933,
-     "rr": 0.93,
-     "dist": 0.5,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "fac2dc03cc",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n10": {
    "pitchSource": "audio-cmn",
    "path": "ph-n10.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.557,
    "transcript": "10。",
    "ok": true,
    "attempts": 7,
@@ -13298,42 +10347,14 @@
    "reason": null,
    "pitchVersion": 1,
    "pitchTried": 1,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.2348,
-     "acc": 0.0,
-     "conf": 0.347,
-     "rr": 0.37,
-     "dist": 1.56,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8727,
-     "acc": 1.0,
-     "conf": 0.999,
-     "rr": 0.9,
-     "dist": 0.42,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek"
-     ]
-    },
-    "sha": "18a619ed9b",
-    "bytesBefore": 5612
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-ninhao": {
    "pitchSource": null,
    "path": "ph-ninhao.mp3",
-   "durationSec": 0.84,
+   "durationSec": 0.825,
    "transcript": "您好。",
    "ok": true,
    "attempts": 1,
@@ -13346,12 +10367,15 @@
    "toneTarget": null,
    "toneDetected": null,
    "f0": null,
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-nimenhao": {
    "pitchSource": null,
    "path": "ph-nimenhao.mp3",
-   "durationSec": 1.04,
+   "durationSec": 0.932,
    "transcript": "你们好。",
    "ok": true,
    "attempts": 1,
@@ -13365,43 +10389,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.333,
-    "before": {
-     "S": 0.5129,
-     "acc": 0.5,
-     "conf": 0.385,
-     "rr": 0.545,
-     "dist": 2.04,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8392,
-     "acc": 1.0,
-     "conf": 0.772,
-     "rr": 0.67,
-     "dist": 0.27,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "sha": "98e30eb276",
-    "bytesBefore": 8300
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-laoshihao": {
    "pitchSource": null,
    "path": "ph-laoshihao.mp3",
-   "durationSec": 1.12,
+   "durationSec": 1.023,
    "transcript": "老师好。",
    "ok": true,
    "attempts": 1,
@@ -13415,40 +10410,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.182,
-    "before": {
-     "S": 0.7134,
-     "acc": 0.667,
-     "conf": 0.616,
-     "rr": 0.99,
-     "dist": 2.32,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9589,
-     "acc": 1.0,
-     "conf": 0.866,
-     "rr": 1.06,
-     "dist": 0.46,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "5427cdb883",
-    "bytesBefore": 9068
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-zaoshanghao": {
    "pitchSource": null,
    "path": "ph-zaoshanghao.mp3",
-   "durationSec": 1.4,
+   "durationSec": 1.062,
    "transcript": "早上好。",
    "ok": true,
    "attempts": 1,
@@ -13461,12 +10430,15 @@
    "toneTarget": null,
    "toneDetected": null,
    "f0": null,
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-xiexie": {
    "pitchSource": null,
    "path": "ph-xiexie.mp3",
-   "durationSec": 0.91,
+   "durationSec": 0.762,
    "transcript": "谢谢。",
    "ok": true,
    "attempts": 1,
@@ -13480,67 +10452,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c-r3",
-    "round": 3,
-    "choice": "psola-1.0-rel",
-    "strength": 1.0,
-    "neutralMode": "rel",
-    "mode": "level",
-    "stretch": 1.0,
-    "source": "sebelum penyetelan 4c (git e76f54fb22)",
-    "why": "M2 naik",
-    "before": {
-     "S": 0.9621,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.91,
-     "rrMax": 0.91,
-     "dist": 1.11,
-     "short": 0,
-     "flags": [],
-     "neu": 0.897,
-     "neuMin": 0.897,
-     "nNeu": 1
-    },
-    "after": {
-     "S": 0.944,
-     "acc": 1.0,
-     "conf": 0.99,
-     "rr": 0.85,
-     "rrMax": 0.85,
-     "dist": 1.41,
-     "short": 0,
-     "flags": [],
-     "neu": 0.94,
-     "neuMin": 0.94,
-     "nNeu": 1
-    },
-    "m2Before": {
-     "m2": 0.8767,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 3.149
-    },
-    "m2After": {
-     "m2": 0.9925,
-     "m2acc": 1.0,
-     "m2neu": null,
-     "n": 2,
-     "nNeu": 0,
-     "mos": 2.937
-    },
-    "sha": "b4cefd9c2c",
-    "bytesBefore": 7916,
-    "previousMethod": "psola-tone-4c"
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-bukeqi": {
    "pitchSource": null,
    "path": "ph-bukeqi.mp3",
-   "durationSec": 1.05,
+   "durationSec": 0.971,
    "transcript": "不客气。",
    "ok": true,
    "attempts": 1,
@@ -13554,40 +10473,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 1.0,
-    "mode": "level",
-    "stretch": 1.5,
-    "before": {
-     "S": 0.8416,
-     "acc": 1.0,
-     "conf": 0.924,
-     "rr": 0.565,
-     "dist": 1.15,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9776,
-     "acc": 1.0,
-     "conf": 0.992,
-     "rr": 0.945,
-     "dist": 0.56,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "f4216e4acf",
-    "bytesBefore": 8492
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-duibuqi": {
    "pitchSource": null,
    "path": "ph-duibuqi.mp3",
-   "durationSec": 1.02,
+   "durationSec": 0.954,
    "transcript": "对不起。",
    "ok": true,
    "attempts": 1,
@@ -13601,40 +10494,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.389,
-    "before": {
-     "S": 0.6352,
-     "acc": 0.5,
-     "conf": 0.621,
-     "rr": 0.8,
-     "dist": 1.3,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.9151,
-     "acc": 1.0,
-     "conf": 0.752,
-     "rr": 0.955,
-     "dist": 0.84,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "5a7ca90438",
-    "bytesBefore": 8300
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-meiguanxi": {
    "pitchSource": null,
    "path": "ph-meiguanxi.mp3",
-   "durationSec": 1.05,
+   "durationSec": 1.001,
    "transcript": "没关系。",
    "ok": true,
    "attempts": 1,
@@ -13648,39 +10515,14 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.652,
-     "acc": 0.5,
-     "conf": 0.5,
-     "rr": 3.38,
-     "dist": 2.89,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.987,
-     "acc": 1.0,
-     "conf": 0.994,
-     "rr": 1.27,
-     "dist": 0.69,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "c5389b78bd",
-    "bytesBefore": 8876
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-zaijian": {
    "pitchSource": null,
    "path": "ph-zaijian.mp3",
-   "durationSec": 0.87,
+   "durationSec": 0.805,
    "transcript": "再见。",
    "ok": true,
    "attempts": 1,
@@ -13694,35 +10536,9 @@
    "toneDetected": null,
    "f0": null,
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.19,
-    "before": {
-     "S": 0.8608,
-     "acc": 1.0,
-     "conf": 0.995,
-     "rr": 0.62,
-     "dist": 0.72,
-     "short": 1,
-     "flags": [
-      "terlalu_pendek",
-      "nada_lemah"
-     ]
-    },
-    "after": {
-     "S": 0.9688,
-     "acc": 1.0,
-     "conf": 0.998,
-     "rr": 0.88,
-     "dist": 0.4,
-     "short": 0,
-     "flags": []
-    },
-    "sha": "afdcac5d5f",
-    "bytesBefore": 6956
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "tn2-ma1": {
    "pitchSource": "teach",
@@ -20922,7 +17738,7 @@
   "b2-rd-han4-6c49": {
    "pitchSource": null,
    "path": "b2-rd-han4-6c49.mp3",
-   "durationSec": 0.74,
+   "durationSec": 0.647,
    "transcript": "哼。 | x3: 汉。汉。汉。",
    "ok": true,
    "attempts": 44,
@@ -20946,92 +17762,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "rd-han4-6c49",
-    "group": "install",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 88,
-     "total": 0.396,
-     "voiced": 0.298,
-     "prevoice": 6.0,
-     "lufs": -16.2,
-     "c_range": 5.9,
-     "c_fall": 6.59,
-     "c_rise": 0.0,
-     "c_dropToEnd": 6.59,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     98.9,
-     98.8,
-     98.6,
-     98.3,
-     97.9,
-     97.6,
-     97.2,
-     96.7,
-     96.4,
-     96.0,
-     95.7,
-     95.3,
-     95.0,
-     94.7,
-     94.4,
-     94.0,
-     93.8,
-     93.6,
-     93.0,
-     92.9,
-     92.3
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "stretch": 1.133,
-     "toneSpan": 0.8
-    },
-    "base": "baru frame (frame X，X。 -> first, speed 1.0) / tanpa ubah desis / bersuara 0.30s / nada x0.8",
-    "stage": "baru",
-    "strict": {
-     "x1": "哼。",
-     "x3": "汉。汉。汉。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 170 ms sebelum konsonan",
-      "nada 4 turun 4.59 st"
-     ],
-     "extra": 170,
-     "fric": 31,
-     "total": 0.31,
-     "voiced": 0.279,
-     "prevoice": 0.0,
-     "lufs": -16.2,
-     "c_range": 7.78,
-     "c_fall": 8.14,
-     "c_rise": 3.55,
-     "c_dropToEnd": 4.59,
-     "c_earlyRise": 0.0
-    },
-    "candidates": 44
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-zen3-600e": {
    "pitchSource": null,
@@ -21903,7 +18636,7 @@
   "b2-tn2-tang3": {
    "pitchSource": null,
    "path": "b2-tn2-tang3.mp3",
-   "durationSec": 0.93,
+   "durationSec": 0.644,
    "transcript": "糖。",
    "ok": true,
    "attempts": 1,
@@ -21927,96 +18660,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "tn2-tang3",
-    "group": "ronde6",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "fricGoal": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 100,
-     "total": 0.581,
-     "voiced": 0.479,
-     "prevoice": 0.0,
-     "lufs": -16.1,
-     "c_range": 5.27,
-     "c_fall": 5.57,
-     "c_rise": 4.13,
-     "c_dropToEnd": 1.44,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     96.5,
-     96.3,
-     95.8,
-     95.3,
-     94.8,
-     94.0,
-     93.1,
-     92.3,
-     91.6,
-     91.1,
-     91.0,
-     91.0,
-     91.0,
-     91.1,
-     91.1,
-     91.2,
-     91.7,
-     92.4,
-     93.3,
-     94.3,
-     95.1
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "noiseBeforeMs": 52,
-     "noiseTargetMs": 100,
-     "stretch": 2.111,
-     "toneSpan": 1.2
-    },
-    "base": "baru frame (frame X，X。 -> first, speed 1.0) / desis sendiri 100ms / bersuara 0.49s / nada x1.2",
-    "stage": "baru",
-    "strict": {
-     "x1": "糖。",
-     "x3": "腾。腾。腾。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "SALAH",
-     "why": [
-      "bunyi bersuara 80 ms sebelum konsonan",
-      "hembusan/desis t 1 ms (asli ±102; batas 51-224)",
-      "panjang 0.33 dtk (batas 0.42-0.72)"
-     ],
-     "extra": 80,
-     "fric": 1,
-     "total": 0.33,
-     "voiced": 0.329,
-     "prevoice": 0.0,
-     "lufs": -16.2,
-     "c_range": 4.29,
-     "c_fall": 3.71,
-     "c_rise": 4.92,
-     "c_dropToEnd": 0.0,
-     "c_earlyRise": 0.0
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "b2-rd-ji1-673a": {
    "pitchSource": null,
@@ -23629,7 +20275,7 @@
   "b2-rd-shuo1-8bf4": {
    "pitchSource": null,
    "path": "b2-rd-shuo1-8bf4.mp3",
-   "durationSec": 0.91,
+   "durationSec": 0.58,
    "transcript": "说。",
    "ok": true,
    "attempts": 1,
@@ -23653,94 +20299,9 @@
    "reason": null,
    "shapeVersion": 1,
    "b2Check": 2,
-   "b2": {
-    "old": "rd-shuo1-8bf4",
-    "group": "ronde6",
-    "status": "LOLOS",
-    "why": [],
-    "checks": {
-     "lufs": true,
-     "noExtra": true,
-     "single": true,
-     "noClick": true,
-     "status": true,
-     "whisper": true,
-     "han": true,
-     "tone": true
-    },
-    "after": {
-     "extra": 0,
-     "fric": 148,
-     "total": 0.506,
-     "voiced": 0.357,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 1.79,
-     "c_fall": 3.88,
-     "c_rise": 0.3,
-     "c_dropToEnd": 3.58,
-     "c_earlyRise": 0.0
-    },
-    "contour": [
-     100.8,
-     99.0,
-     98.3,
-     98.2,
-     98.1,
-     98.0,
-     97.8,
-     97.6,
-     97.4,
-     97.4,
-     97.4,
-     97.3,
-     97.2,
-     97.2,
-     97.2,
-     97.3,
-     97.4,
-     97.2,
-     96.9,
-     97.2,
-     97.2
-    ],
-    "info": {
-     "extraRemoved": 0,
-     "noiseBeforeMs": 59,
-     "noiseTargetMs": 150,
-     "stretch": 1.779
-    },
-    "base": "file rd-shuo1-8bf4 / desis sendiri 150ms / bersuara 0.37s / nada tetap",
-    "stage": "lama",
-    "strict": {
-     "x1": "说。",
-     "x3": "说。说。说。",
-     "han1": 1,
-     "han3": 3,
-     "hanOk": true,
-     "sound": true
-    },
-    "before": {
-     "status": "PERLU TELINGA",
-     "why": [
-      "desis sh pendek 59 ms (asli ±219)",
-      "nada 1 kurang datar (2.67 st)",
-      "panjang 0.29 dtk (batas 0.36-0.62)"
-     ],
-     "extra": 0,
-     "fric": 59,
-     "total": 0.286,
-     "voiced": 0.226,
-     "prevoice": 0.0,
-     "lufs": -16.0,
-     "c_range": 2.67,
-     "c_fall": 4.41,
-     "c_rise": 1.63,
-     "c_dropToEnd": 2.78,
-     "c_earlyRise": 0.0
-    },
-    "candidates": 1
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-a": {
    "pitchSource": "standard",
@@ -23977,9 +20538,9 @@
   "py-s-ei": {
    "pitchSource": "standard",
    "path": "py-s-ei.mp3",
-   "durationSec": 1.17,
+   "durationSec": 0.44,
    "transcript": "请不吝点赞 订� | x3: Face.Face.Face. || prompt 0b: 请不吝点赞 订� | x3: 胚子胚子胚子胚子 || tanpa prompt: 请不吝点赞 | x3: BaseBaseBase || paraformer: a",
-   "ok": false,
+   "ok": true,
    "attempts": 24,
    "check": "none",
    "variant": "fonem ㄟ1, speed 1.0 + awal vokal dipotong 40 ms + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -24033,8 +20594,10 @@
     "paraformer": "a",
     "paraformerSyllables": []
    },
-   "verdict": "checkerWeak",
-   "checkerWeak": true
+   "verdict": "ok",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-ao": {
    "pitchSource": "standard",
@@ -24381,9 +20944,9 @@
   "py-s-eng": {
    "pitchSource": "standard",
    "path": "py-s-eng.mp3",
-   "durationSec": 1.23,
+   "durationSec": 0.465,
    "transcript": "中文字幕提供。 | x3: 放。放。放。 || prompt 0b: 整理&字幕志愿者 � | x3: 三声练习。 || tanpa prompt: 噗~~~~~ | x3: BoneBoneBone || paraformer: 嗯",
-   "ok": false,
+   "ok": true,
    "attempts": 26,
    "check": "none",
    "variant": "fonem ㄥ1, speed 1.0 + awal vokal dipotong 40 ms + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -24443,8 +21006,10 @@
      "ng"
     ]
    },
-   "verdict": "checkerWeak",
-   "checkerWeak": true
+   "verdict": "ok",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-ba": {
    "pitchSource": "standard",
@@ -26759,9 +23324,9 @@
   "py-s-miu": {
    "pitchSource": "standard",
    "path": "py-s-miu.mp3",
-   "durationSec": 1.21,
+   "durationSec": 0.469,
    "transcript": "Mute. | x3: Mute Mute Mute || prompt 0b: 喵。 | x3: 喵喵喵喵 || tanpa prompt: 喵 | x3: 喵 || paraformer: new || pilihan paksa: target 谬 (miu) -6.74 kalah/seri: 妙 (miao) -4.06; 4 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 40,
    "check": "none",
    "variant": "kata 谬赞 -> suku kata 1 (nada 4) + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -26788,8 +23353,7 @@
     "paraformer": "new",
     "paraformerSyllables": []
    },
-   "verdict": "checkerWeak",
-   "checkerWeak": true,
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -26818,7 +23382,10 @@
     "rangeSt": 0.07,
     "candidates": 40,
     "whisperChecks": 20
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-mie": {
    "pitchSource": "standard",
@@ -28473,9 +25040,9 @@
   "py-s-den": {
    "pitchSource": "standard",
    "path": "py-s-den.mp3",
-   "durationSec": 1.1,
+   "durationSec": 0.465,
    "transcript": "咚。 | x3: 中文字幕提供。 || prompt 0b: 本歌曲来自〖云上工作 | x3: 咚咚咚咚 || tanpa prompt: 登 | x3: 登登登 || paraformer: 灯 || pilihan paksa: target 扥 (den) -17.58 kalah/seri: 登 (de/deng) -2.15; 2 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 20,
    "check": "none",
    "variant": "fonem ㄉㄣ4, speed 1.0 + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -28507,7 +25074,7 @@
      "ding"
     ]
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -28532,7 +25099,10 @@
     "rangeSt": 0.09,
     "candidates": 20,
     "whisperChecks": 10
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-dun": {
    "pitchSource": "standard",
@@ -30638,9 +27208,9 @@
   "py-s-nou": {
    "pitchSource": null,
    "path": "py-s-nou.mp3",
-   "durationSec": 1.3,
+   "durationSec": 0.471,
    "transcript": "No. | x3: 录音。 || prompt 0b: 词曲 李宗盛 | x3: 脑。脑。脑。 || tanpa prompt: NOTE | x3: NO NO NO || paraformer: no",
-   "ok": false,
+   "ok": true,
    "attempts": 29,
    "check": "none",
    "variant": "sambungan: awal n P3 (ㄋㄡ1) + akhiran dari lou (lolos Whisper) + vokal diregang tanpa ekor",
@@ -30698,8 +27268,10 @@
     "paraformer": "no",
     "paraformerSyllables": []
    },
-   "verdict": "checkerWeak",
-   "checkerWeak": true
+   "verdict": "ok",
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-niu": {
    "pitchSource": "standard",
@@ -34291,9 +30863,9 @@
   "py-s-kei": {
    "pitchSource": "standard",
    "path": "py-s-kei.mp3",
-   "durationSec": 1.21,
+   "durationSec": 0.486,
    "transcript": "OK。 | x3: k k k || prompt 0b: OK。 | x3: 开。开。开。 || tanpa prompt: OK | x3: 可以可以可以 || paraformer: k || pilihan paksa: tidak ada huruf wakil yang bacaannya hanya 'kei' (刻)",
-   "ok": false,
+   "ok": true,
    "attempts": 40,
    "check": "none",
    "variant": "fonem ㄎㄟ4, speed 1.0 + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -34320,7 +30892,7 @@
     "paraformer": "k",
     "paraformerSyllables": []
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -34349,7 +30921,10 @@
     "rangeSt": 0.08,
     "candidates": 40,
     "whisperChecks": 20
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-kui": {
    "pitchSource": "standard",
@@ -34574,9 +31149,9 @@
   "py-s-ken": {
    "pitchSource": "standard",
    "path": "py-s-ken.mp3",
-   "durationSec": 1.03,
+   "durationSec": 0.517,
    "transcript": "CUT! | x3: 可。可。可。 || prompt 0b: 词曲 李宗盛 | x3: 可。可。可。 || tanpa prompt: CUT | x3: 可可可 || paraformer:  || pilihan paksa: target 啃 (ken) -7.16 kalah/seri: 可 (ge/ke) -2.76; 4 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 22,
    "check": "none",
    "variant": "kata 诚恳 -> suku kata 2 (nada 3) + vokal diregang tanpa ekor + metode A (nada 1 didatarkan)",
@@ -34604,7 +31179,7 @@
     "paraformer": "",
     "paraformerSyllables": []
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -34633,7 +31208,10 @@
     "rangeSt": 0.06,
     "candidates": 22,
     "whisperChecks": 11
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-kun": {
    "pitchSource": "standard",
@@ -40735,9 +37313,9 @@
   "py-s-she": {
    "pitchSource": null,
    "path": "py-s-she.mp3",
-   "durationSec": 1.13,
+   "durationSec": 0.497,
    "transcript": "咻。 | x3: 是。是。是。 || prompt 0b: 十声练习。 | x3: 四声练习。 || tanpa prompt: 咻 | x3: 是……是……是…… || paraformer: 这 || pilihan paksa: target 社 (she) -6.98 kalah/seri: 是 (shi/ti) -2.79; 3 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 16,
    "check": "none",
    "variant": "kata 设计 -> suku kata 1 (nada 4) + ekor vokal dipotong (0.65) + vokal diregang tanpa ekor",
@@ -40771,7 +37349,7 @@
      "zhei"
     ]
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -40800,7 +37378,10 @@
     "rangeSt": 1.56,
     "candidates": 16,
     "whisperChecks": 9
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-shi": {
    "pitchSource": "standard",
@@ -43891,9 +40472,9 @@
   "py-s-cou": {
    "pitchSource": "standard",
    "path": "py-s-cou.mp3",
-   "durationSec": 1.09,
+   "durationSec": 0.517,
    "transcript": "噪音。 | x3: 通。通。通。 || prompt 0b: 三声练习。 | x3: 三声练习。 || tanpa prompt: Zither Harp | x3: 臭人臭人臭人 || paraformer: 春 || pilihan paksa: target 凑 (cou) -8.64 kalah/seri: 作 (zuo) -2.99; 2 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 34,
    "check": "none",
    "variant": "kata 凑巧 -> suku kata 1 (nada 4) + panjang bersuara diatur + metode A (nada 1 didatarkan)",
@@ -43924,7 +40505,7 @@
      "chun"
     ]
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -43953,7 +40534,10 @@
     "rangeSt": 0.09,
     "candidates": 34,
     "whisperChecks": 15
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-can": {
    "pitchSource": null,
@@ -44344,9 +40928,9 @@
   "py-s-cuan": {
    "pitchSource": "standard",
    "path": "py-s-cuan.mp3",
-   "durationSec": 1.04,
+   "durationSec": 0.54,
    "transcript": "醉。 | x3: 追。追。追。 || prompt 0b: 醉。 | x3: 醉醉醉 || tanpa prompt: 醉 | x3: 醉醉醉 || paraformer:  || pilihan paksa: target 蹿 (cuan) -10.91 kalah/seri: 醇 (chun) -10.61; 5 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 29,
    "check": "none",
    "variant": "kata 逃窜 -> suku kata 2 (nada 4) + panjang bersuara diatur + metode A (nada 1 didatarkan)",
@@ -44376,7 +40960,7 @@
     "paraformer": "",
     "paraformerSyllables": []
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -44405,7 +40989,10 @@
     "rangeSt": 0.08,
     "candidates": 29,
     "whisperChecks": 10
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-sa": {
    "pitchSource": null,
@@ -44901,9 +41488,9 @@
   "py-s-sen": {
    "pitchSource": null,
    "path": "py-s-sen.mp3",
-   "durationSec": 1.05,
+   "durationSec": 0.564,
    "transcript": "字幕由 Amara.org 社区 | x3: 声音。声音。声音。 || prompt 0b: 四声练习 | x3: 四声练习。 || tanpa prompt: Sing | x3: 嘖 嘖 嘖 || paraformer: 真 || pilihan paksa: target 森 (sen) -8.30 kalah/seri: 生 (sheng) -3.94; 2 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 31,
    "check": "none",
    "variant": "kata 汉森 -> suku kata 2 (nada 1) + konsonan dikeraskan 6 dB + vokal diregang tanpa ekor",
@@ -44932,7 +41519,7 @@
      "zhen"
     ]
    },
-   "verdict": "suspect",
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -44961,7 +41548,10 @@
     "rangeSt": 0.77,
     "candidates": 31,
     "whisperChecks": 19
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-sun": {
    "pitchSource": "standard",
@@ -45076,9 +41666,9 @@
   "py-s-seng": {
    "pitchSource": null,
    "path": "py-s-seng.mp3",
-   "durationSec": 1.09,
+   "durationSec": 0.57,
    "transcript": " | x3: 声。声。声。 || prompt 0b: 四声练习 | x3: 声声声 || tanpa prompt: 輸 | x3: Sing Sing Sing || paraformer: 这 || pilihan paksa: target 鬙 (seng) -17.00 kalah/seri: 生 (sheng) -4.00; 2 panggilan decoder",
-   "ok": false,
+   "ok": true,
    "attempts": 18,
    "check": "none",
    "variant": "kata 唐僧 -> suku kata 2 (nada 1) + konsonan dikeraskan 6 dB + vokal diregang tanpa ekor",
@@ -45110,8 +41700,7 @@
      "zhei"
     ]
    },
-   "verdict": "checkerWeak",
-   "checkerWeak": true,
+   "verdict": "ok",
    "syllVersion": 1,
    "syllCheck": 9,
    "gate": null,
@@ -45140,7 +41729,10 @@
     "rangeSt": 0.8,
     "candidates": 18,
     "whisperChecks": 10
-   }
+   },
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "py-s-song": {
    "pitchSource": "standard",
@@ -47095,7 +43687,7 @@
   "rd-jie3-59d0": {
    "pitchSource": null,
    "path": "rd-jie3-59d0.mp3",
-   "durationSec": 0.87,
+   "durationSec": 0.646,
    "transcript": "空姐。",
    "ok": true,
    "attempts": 3,
@@ -47117,36 +43709,9 @@
     "frames": 28
    },
    "reason": null,
-   "tuning": {
-    "method": "psola-tone-4c",
-    "strength": 0.75,
-    "mode": "level",
-    "stretch": 1.0,
-    "before": {
-     "S": 0.3137,
-     "acc": 0.0,
-     "conf": 0.015,
-     "rr": 0.73,
-     "dist": 2.16,
-     "short": 0,
-     "flags": [
-      "nada_salah"
-     ]
-    },
-    "after": {
-     "S": 0.8957,
-     "acc": 1.0,
-     "conf": 0.963,
-     "rr": 0.56,
-     "dist": 0.42,
-     "short": 0,
-     "flags": [
-      "nada_lemah"
-     ]
-    },
-    "sha": "6964b1ec09",
-    "bytesBefore": 7532
-   }
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "rd-zhao3-627e": {
    "pitchSource": "audio-cmn",
@@ -47313,7 +43878,7 @@
   "cp-guo2": {
    "pitchSource": null,
    "path": "cp-guo2.mp3",
-   "durationSec": 0.69,
+   "durationSec": 0.58,
    "transcript": "过去。",
    "ok": true,
    "attempts": 1,
@@ -47334,7 +43899,10 @@
     "mean": 2.75,
     "frames": 24
    },
-   "reason": null
+   "reason": null,
+   "v2Audit": "verified_ear",
+   "v2Engine": "Kokoro-82M v1.1-zh (pure pred_dur, 0% PSOLA)",
+   "v2License": "Apache-2.0"
   },
   "ph-n8": {
    "pitchSource": null,

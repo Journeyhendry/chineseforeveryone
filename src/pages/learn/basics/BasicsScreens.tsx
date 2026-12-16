@@ -4,15 +4,18 @@ import { useT } from '../../../i18n/context'
 import { waitForAudio } from '../../../lib/audio'
 import { BASICS_PARTS, loadBasics, nextPart, type AudioItem, type BasicsData, type BasicsPart } from '../../../lib/basics'
 import { loadBasicsAudio } from '../../../lib/basics-audio'
+import { loadBasicsMissions, type BasicsMission } from '../../../lib/basics-missions'
 import { buildBasicsQuiz, type BQuestion } from '../../../lib/basics-quiz'
 import { levelState } from '../../../lib/level'
-import { basicsDoneCount, recordBasicsResult, starsFor } from '../../../lib/progress'
+import { basicsDoneCount, basicsMissionsDoneCount, isBasicsMissionDone, recordBasicsResult, starsFor } from '../../../lib/progress'
 import { learnHref, type LearnRoute } from '../../../lib/router'
 import { useSettings } from '../../../lib/settings-context'
 import { updateProgress, useDocumentTitle, useFocusOnChange, useProgress, useResource } from '../hooks'
 import { BackLink, LoadState, Stars } from '../parts'
 import { ResultScreen } from '../ResultScreen'
 import { BasicsQuizRunner, type BasicsQuizResult } from './BasicsQuiz'
+import { BasicsMissionScreen } from './BasicsMissionScreen'
+import { PinyinLabScreen } from './PinyinLabScreen'
 import { BasicsLevelEntry } from '../level/LevelEntry'
 import { PartNav } from './common'
 import { PhrasesPart } from './PhrasesPart'
@@ -24,13 +27,25 @@ import { TonesPart } from './TonesPart'
 import '../map.css'
 import './basics.css'
 
-type BasicsRouteT = Extract<LearnRoute, { screen: 'basics' | 'basics-part' | 'basics-practice' }>
+type BasicsRouteT = Extract<
+  LearnRoute,
+  { screen: 'basics' | 'basics-part' | 'basics-practice' | 'basics-mission' | 'basics-lab' }
+>
 
 export function BasicsRoute({ route }: { route: BasicsRouteT }) {
   const t = useT()
   const data = useResource('basics', loadBasics)
+  const missions = useResource('basics-missions', loadBasicsMissions)
   if (data.status !== 'ready') return <BasicsLoading status={data.status} retry={data.retry} title={t('basics.home.title')} />
-  if (route.screen === 'basics') return <BasicsHome />
+  if (route.screen === 'basics-lab') return <PinyinLabScreen data={data.data} />
+  if (route.screen === 'basics-mission') {
+    if (missions.status !== 'ready') return <BasicsLoading status={missions.status} retry={missions.retry} title={t('basics.home.title')} />
+    const m = missions.data.missions.find((x) => x.order === route.n) ?? missions.data.missions[0]
+    return <BasicsMissionScreen key={m.id} mission={m} allMissions={missions.data.missions} />
+  }
+  if (route.screen === 'basics') {
+    return <BasicsHome missions={missions.status === 'ready' ? missions.data.missions : []} />
+  }
   if (route.screen === 'basics-part') return <BasicsPartScreen key={route.part} part={route.part} data={data.data} />
   return <BasicsPractice key={route.part} part={route.part} data={data.data} />
 }
@@ -76,12 +91,14 @@ function PartList() {
   )
 }
 
-function BasicsHome() {
+function BasicsHome({ missions }: { missions: BasicsMission[] }) {
   const t = useT()
+  const lang = useSettings().settings.lang
   const progress = useProgress()
-  const done = basicsDoneCount(progress)
+  const doneMissions = basicsMissionsDoneCount(progress)
+  const doneParts = basicsDoneCount(progress)
   const h1 = useRef<HTMLHeadingElement>(null)
-  const first = BASICS_PARTS.find((p) => (progress.basics?.[p]?.stars ?? 0) < 1) ?? BASICS_PARTS[0]
+  const nextMission = missions.find((m) => !isBasicsMissionDone(progress, m.id)) ?? missions[0]
   useDocumentTitle(t('basics.home.title'))
   useFocusOnChange(h1, 'basics-home')
   return (
@@ -93,19 +110,76 @@ function BasicsHome() {
           {t('basics.home.title')}
         </h1>
         <p className="unit-header-desc">{t('basics.home.desc')}</p>
-        <p className="unit-best">{t('basics.map.done', { done, total: BASICS_PARTS.length })}</p>
+        <p className="unit-best">
+          {t('basics.mission.progress', { done: doneMissions, total: missions.length || 8 })}
+        </p>
         <div className="unit-actions">
-          <a className="btn" href={learnHref({ screen: 'basics-part', part: first })}>
-            {t(done > 0 ? 'learn.map.continue' : 'basics.home.start')}
+          <a
+            className="btn"
+            href={
+              nextMission
+                ? learnHref({ screen: 'basics-mission', n: nextMission.order })
+                : learnHref({ screen: 'basics-part', part: BASICS_PARTS[0] })
+            }
+          >
+            {t(doneMissions > 0 ? 'learn.map.continue' : 'basics.home.start')}
+          </a>
+          <a className="btn btn-purple" href={learnHref({ screen: 'basics-lab' })}>
+            {t('basics.lab.openBtn')}
           </a>
           <a className="btn btn-white" href={learnHref({ screen: 'unit', unitId: 'u01' })}>
             {t('basics.home.skipToUnit1')}
           </a>
         </div>
       </header>
-      <section className="card" aria-label={t('basics.home.partsLabel')}>
-        <PartList />
-        <BasicsLevelEntry />
+
+      {missions.length > 0 ? (
+        <section className="card" aria-labelledby="basics-missions-heading">
+          <h2 id="basics-missions-heading" className="card-title">
+            {t('basics.mission.listTitle')}
+          </h2>
+          <p className="muted">{t('basics.mission.listDesc')}</p>
+          <ol className="unit-path basics-path">
+            {missions.map((m) => {
+              const best = progress.basicsMissions?.[m.id]
+              const done = (best?.stars ?? 0) >= 1
+              const isNext = nextMission?.id === m.id && !done
+              return (
+                <li key={m.id} className={`unit-node ${done ? 'is-done' : 'is-open'}${isNext ? ' is-next' : ''}`}>
+                  <span className="unit-badge" aria-hidden="true">
+                    {done ? <CheckIcon /> : m.order}
+                  </span>
+                  <div className="unit-body">
+                    <span className="unit-no">
+                      {t('basics.mission.label', { n: m.order })} · {t('basics.mission.mins', { m: m.minutes })}
+                    </span>
+                    <h3 className="unit-title">
+                      <a href={learnHref({ screen: 'basics-mission', n: m.order })}>{m.title[lang]}</a>
+                    </h3>
+                    <p className="unit-desc">{m.subtitle[lang]}</p>
+                    <p className="unit-meta">
+                      {best ? <Stars stars={best.stars} /> : null}
+                      <span className={`unit-status status-${done ? 'done' : 'open'}`}>
+                        {t(done ? 'learn.status.done' : 'learn.status.open')}
+                      </span>
+                    </p>
+                  </div>
+                </li>
+              )
+            })}
+          </ol>
+          <BasicsLevelEntry />
+        </section>
+      ) : null}
+
+      <section className="card card-soft" aria-label={t('basics.home.partsLabel')}>
+        <details className="basics-ref-details">
+          <summary className="basics-ref-summary">
+            <strong>{t('basics.ref.toggleTitle')}</strong>
+            <span className="muted">{t('basics.map.done', { done: doneParts, total: BASICS_PARTS.length })}</span>
+          </summary>
+          <PartList />
+        </details>
       </section>
     </div>
   )

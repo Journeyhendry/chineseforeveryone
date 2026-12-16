@@ -9,6 +9,7 @@
 // normalizeProgress (lihat migrateV1); kolom lama tetap dipakai layar yang ada.
 import miniLessonsFile from '../../data/hsk1/mini-lessons.json'
 import { BASICS_PARTS, type BasicsPart } from './basics.ts'
+import { BASICS_MISSION_IDS, isBasicsMissionId, type BasicsMissionId } from './basics-missions.ts'
 import { normalizeStreak, normalizeToday, normalizeWords, type LeitnerEntry, type Streak, type TodayList } from './leitner.ts'
 import { GAME_KINDS, type GameKind } from '../games/kinds.ts'
 import { lessonIndexOf, type LessonIndex } from './mini-lessons.ts'
@@ -56,6 +57,10 @@ export interface Progress {
   streak?: Streak
   /** Tahap 0 · Dasar: nilai terbaik per bagian. */
   basics?: Partial<Record<BasicsPart, UnitProgress>>
+  /** Tahap 0 · 8 Misi Mini Interaktif (m1..m8). */
+  basicsMissions?: Partial<Record<BasicsMissionId, LessonProgress>>
+  /** Pilihan sambutan pengguna baru: mulai dari nol (Tahap 0) atau langsung HSK 1. */
+  onboarded?: 'zero' | 'hsk1'
   /** Task 7: skor terbaik game per unit (bintang 0-3) + berapa kali dimainkan. Tidak memengaruhi bintang unit. */
   games?: Record<string, Partial<Record<GameKind, GameProgress>>>
   /** Task 11: hasil pelajaran kecil (kunci = id pelajaran, mis. u01-l1). */
@@ -171,6 +176,9 @@ export function normalizeProgress(raw: unknown, knownUnitIds?: Iterable<string>,
   if (streak) out.streak = streak
   const basics = normalizeBasics(o.basics)
   if (basics) out.basics = basics
+  const basicsMissions = normalizeBasicsMissions(o.basicsMissions)
+  if (basicsMissions) out.basicsMissions = basicsMissions
+  if (o.onboarded === 'zero' || o.onboarded === 'hsk1') out.onboarded = o.onboarded
   const games = normalizeGames(o.games, known)
   if (games) out.games = games
   const levels = normalizeLevels(o.levels)
@@ -288,6 +296,19 @@ function normalizeBasics(raw: unknown): Progress['basics'] | null {
   return Object.keys(out).length > 0 ? out : null
 }
 
+function normalizeBasicsMissions(raw: unknown): Progress['basicsMissions'] | undefined {
+  if (!isRecord(raw)) return undefined
+  const out: NonNullable<Progress['basicsMissions']> = {}
+  for (const [id, value] of Object.entries(raw)) {
+    if (!isBasicsMissionId(id) || !isRecord(value)) continue
+    const score = clamp01(value.bestScore)
+    const l: LessonProgress = { bestScore: score, stars: lessonStarsFor(score) }
+    if (isTime(value.completedAt)) l.completedAt = value.completedAt
+    out[id] = l
+  }
+  return Object.keys(out).length ? out : undefined
+}
+
 function normalizeGames(raw: unknown, known: Set<string> | null): Progress['games'] | undefined {
   if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return undefined
   const out: NonNullable<Progress['games']> = {}
@@ -379,6 +400,25 @@ export function recordSkipResult(p: Progress, targetOrder: number, score: number
 
 export const isBasicsDone = (p: Progress, part: BasicsPart) => (p.basics?.[part]?.stars ?? 0) >= 1
 export const basicsDoneCount = (p: Progress) => BASICS_PARTS.filter((part) => isBasicsDone(p, part)).length
+
+export const isBasicsMissionDone = (p: Progress, id: BasicsMissionId) => p.basicsMissions?.[id] !== undefined
+export const basicsMissionsDoneCount = (p: Progress) => BASICS_MISSION_IDS.filter((id) => isBasicsMissionDone(p, id)).length
+export const allBasicsMissionsDone = (p: Progress) => basicsMissionsDoneCount(p) === BASICS_MISSION_IDS.length
+
+/** Simpan hasil satu Misi Mini Tahap 0 (m1..m8); hanya nilai terbaik. */
+export function recordBasicsMission(p: Progress, id: BasicsMissionId, score: number, now: Date): Progress {
+  const s = clamp01(score)
+  const old = p.basicsMissions?.[id]
+  if (old && old.bestScore >= s) return p
+  const next: LessonProgress = { bestScore: s, stars: lessonStarsFor(s), completedAt: old?.completedAt ?? now.toISOString() }
+  return { ...p, basicsMissions: { ...p.basicsMissions, [id]: next } }
+}
+
+/** Catat pilihan sambutan pengguna baru ('zero' = mulai dari Tahap 0, 'hsk1' = langsung HSK 1). */
+export function setOnboarded(p: Progress, mode: 'zero' | 'hsk1'): Progress {
+  if (p.onboarded === mode) return p
+  return { ...p, onboarded: mode }
+}
 
 /** Simpan hasil latihan Tahap 0; hanya nilai terbaik yang disimpan. Tidak mengubah unit/Leitner. */
 export function recordBasicsResult(p: Progress, part: BasicsPart, score: number, now: Date): Progress {

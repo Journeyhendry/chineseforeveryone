@@ -82,6 +82,8 @@ export type LearnRoute =
   | { screen: 'lesson'; unitId: string; n: number }
   | { screen: 'skip'; unitId: string }
   | { screen: 'basics' }
+  | { screen: 'basics-mission'; n: number }
+  | { screen: 'basics-lab' }
   | { screen: 'basics-part'; part: BasicsPart }
   | { screen: 'basics-practice'; part: BasicsPart }
   | { screen: 'games'; unitId: string }
@@ -102,6 +104,8 @@ export function parseLearnRoute(segments: string[]): LearnRoute {
   if (s.length === 0) return { screen: 'map' }
   if (s[0] === 'dasar') {
     if (s.length === 1) return { screen: 'basics' }
+    if (s.length === 2 && s[1] === 'lab') return { screen: 'basics-lab' }
+    if (s.length === 3 && s[1] === 'misi' && /^[1-8]$/.test(s[2])) return { screen: 'basics-mission', n: Number(s[2]) }
     if (!isBasicsPart(s[1])) return { screen: 'notfound' }
     if (s.length === 2) return { screen: 'basics-part', part: s[1] }
     if (s.length === 3 && s[2] === 'latihan') return { screen: 'basics-practice', part: s[1] }
@@ -144,6 +148,10 @@ export function learnHref(route: LearnRoute): string {
       return `#/belajar/loncat/${route.unitId}`
     case 'basics':
       return '#/belajar/dasar'
+    case 'basics-mission':
+      return `#/belajar/dasar/misi/${route.n}`
+    case 'basics-lab':
+      return '#/belajar/dasar/lab'
     case 'basics-part':
       return `#/belajar/dasar/${route.part}`
     case 'basics-practice':

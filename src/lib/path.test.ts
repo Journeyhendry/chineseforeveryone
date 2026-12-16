@@ -171,7 +171,7 @@ describe('progres v1 termigrasi (fixture)', () => {
     if (!r.ok) return
     const step = nextStep(r.progress, units, L)
     expect(step.kind).not.toBe('done')
-    if (step.kind === 'done' || step.kind === 'level') return
+    if (step.kind === 'done' || step.kind === 'level' || step.kind === 'basics-mission') return
     const target = units.find((x) => x.id === step.unitId)!
     // Semua unit sebelum langkah berikut tuntas.
     for (const x of units.filter((x) => x.order < target.order)) expect(unitPathStatus(r.progress, x, units)).toBe('cleared')
